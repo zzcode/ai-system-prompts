@@ -21,9 +21,9 @@ for(const file of walk('dist').filter(p=>p.endsWith('.html'))){
 const tools=JSON.parse(fs.readFileSync('src/data/tools.json','utf8'));
 const home=fs.readFileSync('dist/index.html','utf8');
 const newTools=['/finance/escrow-analysis-checker','/finance/unemployment-benefits-by-state'];
-const promoted=new Set(newTools);
-for(const href of ['/finance','/health','/math','/date-time','/converters','/everyday','/construction','/tools/excel-to-json','/construction/material-planner']) {
- assert.ok(!home.includes(`href="${href}"`),`Legacy link shown on homepage: ${href}`);
+const promoted=new Set([...newTools, '/construction/material-planner', '/finance/amazon-promotion-profit-calculator']);
+for(const href of ['/finance','/health','/math','/date-time','/converters','/everyday','/construction']) {
+ assert.ok(home.includes(`href="${href}"`),`Missing topic on homepage: ${href}`);
 }
 const hasLink=(html,href)=>html.includes(`href="${href}"`);
 for(const t of tools){

@@ -273,7 +273,7 @@
 | /health/sleep-calculator | Sleep Calculator | Sleep Calculator - Best Time to Sleep & Wake Up — KodaTools |
 | /health/tdee-calculator | TDEE Calculator | TDEE Calculator - Total Daily Energy Expenditure — KodaTools |
 | /health/water-intake-calculator | Water Intake Calculator | Water Intake Calculator - Daily Hydration Goal — KodaTools |
-| / | Check the numbers before you make a decision. | Escrow, Unemployment & Practical Tools — KodaTools |
+| / | Free online calculators | Free Calculators for Finance, Construction & Everyday Use — KodaTools |
 | /math/average-calculator | Average Calculator | Average Calculator - Mean, Median, Mode of Numbers — KodaTools |
 | /math/fraction-calculator | Fraction Calculator | Fraction Calculator - Add, Subtract, Multiply & Divide — KodaTools |
 | /math/gpa-calculator | GPA Calculator | GPA Calculator - Calculate Your Grade Point Average — KodaTools |
