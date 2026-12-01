@@ -5,7 +5,7 @@
 | URL | 主主题 | 页面标题 |
 |---|---|---|
 | /about | About KodaTools | About KodaTools |
-| /construction/concrete-calculator | Concrete Calculator | Concrete Bag Calculator: Slab Yards & 40–80 lb Bags — KodaTools |
+| /construction/concrete-calculator | Concrete Bag Calculator | Concrete Bag Calculator: Slab Yards & 40–80 lb Bags — KodaTools |
 | /construction | Construction Calculators | Construction Calculators - Area & Materials — KodaTools |
 | /construction/material-planner | Material Planner | Material Planner: Multi-Room Shopping List — KodaTools |
 | /construction/paint-calculator | Paint Calculator | Paint Calculator: Room Walls, Ceiling & Two Coats — KodaTools |
@@ -231,11 +231,13 @@
 | /everyday/qr-code-generator | QR Code Generator | QR Code Generator - Create Free QR Codes Online — KodaTools |
 | /everyday/random-number-generator | Random Number Generator | Random Number Generator - Pick Random Numbers Online — KodaTools |
 | /everyday/word-counter | Word Counter | Word Counter - Count Words, Characters & Reading Time — KodaTools |
+| /finance/amazon-promotion-profit-calculator | Amazon promotion profit calculator | Amazon Promotion Profit Calculator & Ad Spend Limit — KodaTools |
 | /finance/amortization-calculator | Amortization Calculator | Amortization Calculator - Loan Payment Schedule — KodaTools |
 | /finance/auto-loan-calculator | Auto Loan Calculator | Auto Loan Calculator - Car Payment & Total Cost — KodaTools |
 | /finance/compound-interest-calculator | Compound Interest Calculator | Compound Interest Calculator with Monthly Contributions — KodaTools |
 | /finance/credit-card-payoff-calculator | Credit Card Payoff Calculator | Credit Card Payoff Calculator - When Will I Be Debt Free? — KodaTools |
 | /finance/discount-calculator | Discount Calculator | Discount Calculator - Sale Price & Savings Calculator — KodaTools |
+| /finance/escrow-analysis-checker | Escrow Analysis Calculator | Escrow Analysis Calculator: Check Your Payment Increase — KodaTools |
 | /finance/hourly-to-salary-calculator | Hourly to Salary Calculator | Hourly to Salary Calculator - Annual Pay — KodaTools |
 | /finance | Finance Calculators | Finance Calculators - Mortgage, Loan, Interest & More — KodaTools |
 | /finance/inflation-calculator | Inflation Calculator | Inflation Calculator - How Much Is Your Money Worth? — KodaTools |
@@ -248,6 +250,16 @@
 | /finance/sales-tax-calculator | Sales Tax Calculator | Sales Tax Calculator - Add or Remove Tax from Price — KodaTools |
 | /finance/savings-calculator | Savings Calculator | Savings Calculator - Reach Your Savings Goal — KodaTools |
 | /finance/tip-calculator | Tip Calculator | Tip Calculator - Calculate Tip & Split the Bill — KodaTools |
+| /finance/unemployment-benefits-by-state | U.S. Unemployment Benefits by State | U.S. Unemployment Benefits by State — KodaTools |
+| /guides/how-does-compound-interest-work | How Does Compound Interest Work? | How Does Compound Interest Work? — KodaTools |
+| /guides/how-long-to-pay-off-credit-card | How Long Will It Take to Pay Off My Credit Card? | How Long Will It Take to Pay Off My Credit Card? — KodaTools |
+| /guides/how-much-car-can-i-afford | How Much Car Can I Afford? | How Much Car Can I Afford? — KodaTools |
+| /guides/how-much-house-can-i-afford | How Much House Can I Afford? | How Much House Can I Afford? — KodaTools |
+| /guides/how-much-should-i-save-for-retirement | How Much Should I Save for Retirement? | How Much Should I Save for Retirement? — KodaTools |
+| /guides/how-much-unemployment-will-i-get | How Much Unemployment Will I Get? | How Much Unemployment Will I Get? — KodaTools |
+| /guides/how-much-will-my-savings-grow | How Much Will My Savings Grow? | How Much Will My Savings Grow? — KodaTools |
+| /guides/what-is-inflation | What Is Inflation and How Does It Affect My Money? | What Is Inflation and How Does It Affect My Money? — KodaTools |
+| /guides/why-did-my-escrow-payment-go-up | Why Did My Escrow Payment Go Up? | Why Did My Escrow Payment Go Up? — KodaTools |
 | /health/bmi-calculator | BMI Calculator | BMI Calculator - Metric & Imperial — KodaTools |
 | /health/bmr-calculator | BMR Calculator | BMR Calculator - Basal Metabolic Rate (Mifflin-St Jeor) — KodaTools |
 | /health/body-fat-calculator | Body Fat Calculator | Body Fat Calculator - U.S. Navy Method — KodaTools |
@@ -261,7 +273,7 @@
 | /health/sleep-calculator | Sleep Calculator | Sleep Calculator - Best Time to Sleep & Wake Up — KodaTools |
 | /health/tdee-calculator | TDEE Calculator | TDEE Calculator - Total Daily Energy Expenditure — KodaTools |
 | /health/water-intake-calculator | Water Intake Calculator | Water Intake Calculator - Daily Hydration Goal — KodaTools |
-| / | Plan your materialsbefore you buy. | Material Planner & Free Online Calculators — KodaTools |
+| / | Check the numbers before you make a decision. | Escrow, Unemployment & Practical Tools — KodaTools |
 | /math/average-calculator | Average Calculator | Average Calculator - Mean, Median, Mode of Numbers — KodaTools |
 | /math/fraction-calculator | Fraction Calculator | Fraction Calculator - Add, Subtract, Multiply & Divide — KodaTools |
 | /math/gpa-calculator | GPA Calculator | GPA Calculator - Calculate Your Grade Point Average — KodaTools |

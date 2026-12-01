@@ -12,6 +12,7 @@ const staticPages = [
   { url: '/converters', priority: '0.8', changefreq: 'weekly' },
   { url: '/everyday', priority: '0.8', changefreq: 'weekly' },
   { url: '/construction', priority: '0.8', changefreq: 'weekly' },
+  { url: '/finance/amazon-promotion-profit-calculator', priority: '0.8', changefreq: 'monthly' },
   // Finance
   { url: '/finance/escrow-analysis-checker', priority: '0.9', changefreq: 'monthly' },
   { url: '/finance/unemployment-benefits-by-state', priority: '0.9', changefreq: 'monthly' },

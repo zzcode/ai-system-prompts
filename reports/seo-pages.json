@@ -17,9 +17,9 @@
   },
   {
     "route": "/construction/concrete-calculator",
-    "primaryTopic": "Concrete Calculator",
+    "primaryTopic": "Concrete Bag Calculator",
     "title": "Concrete Bag Calculator: Slab Yards & 40–80 lb Bags | KodaTools",
-    "description": "Calculate concrete bags and cubic yards for a slab. Compare 40, 50, 60 and 80 lb bags, add waste and check 10x10 or 12x12 slab examples.",
+    "description": "Calculate concrete bags and cubic yards for a slab. Compare 40–80 lb bags or enter the yield printed on your mix to get a whole-bag count.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2708,6 +2708,16 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/amazon-promotion-profit-calculator",
+    "primaryTopic": "Amazon promotion profit calculator",
+    "title": "Amazon Promotion Profit Calculator & Ad Spend Limit | KodaTools",
+    "description": "Compare Amazon US seller contribution per unit before and after a promotion. Enter your own fees to calculate break-even ad spend and a target margin in dollars.",
+    "structuredData": [
+      "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/amortization-calculator",
     "primaryTopic": "Amortization Calculator",
     "title": "Amortization Calculator - Loan Payment Schedule | KodaTools",
@@ -2765,6 +2775,14 @@
       "FAQPage",
       "BreadcrumbList"
     ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/escrow-analysis-checker",
+    "primaryTopic": "Escrow Analysis Calculator",
+    "title": "Escrow Analysis Calculator: Check Your Payment Increase | KodaTools",
+    "description": "Compare two U.S. mortgage escrow statements. Separate tax and insurance changes from temporary shortage payments, then check the difference against your bill.",
+    "structuredData": [],
     "technicalSEO": "pass"
   },
   {
@@ -2904,6 +2922,104 @@
       "WebApplication",
       "FAQPage",
       "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits-by-state",
+    "primaryTopic": "U.S. Unemployment Benefits by State",
+    "title": "U.S. Unemployment Benefits by State | KodaTools",
+    "description": "Find the official unemployment insurance program for any U.S. state or D.C. Compare verified weekly benefit limits and durations for selected states.",
+    "structuredData": [],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides/how-does-compound-interest-work",
+    "primaryTopic": "How Does Compound Interest Work?",
+    "title": "How Does Compound Interest Work? | KodaTools",
+    "description": "Learn how compound interest grows your money over time, why starting early matters, and how to calculate it with a real example.",
+    "structuredData": [
+      "FAQPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides/how-long-to-pay-off-credit-card",
+    "primaryTopic": "How Long Will It Take to Pay Off My Credit Card?",
+    "title": "How Long Will It Take to Pay Off My Credit Card? | KodaTools",
+    "description": "Learn how minimum payments stretch out credit card debt, why extra payments matter so much, and how to estimate your payoff date.",
+    "structuredData": [
+      "FAQPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides/how-much-car-can-i-afford",
+    "primaryTopic": "How Much Car Can I Afford?",
+    "title": "How Much Car Can I Afford? | KodaTools",
+    "description": "Learn how to set a realistic car budget using the 20/4/10 rule, how down payment and loan term affect your payment, and a worked example.",
+    "structuredData": [
+      "FAQPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides/how-much-house-can-i-afford",
+    "primaryTopic": "How Much House Can I Afford?",
+    "title": "How Much House Can I Afford? | KodaTools",
+    "description": "Estimate how much home you can afford based on income, debt, down payment, and interest rates. Includes the 28/36 rule and a step-by-step example.",
+    "structuredData": [
+      "FAQPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides/how-much-should-i-save-for-retirement",
+    "primaryTopic": "How Much Should I Save for Retirement?",
+    "title": "How Much Should I Save for Retirement? | KodaTools",
+    "description": "Estimate how much you need to retire comfortably using the 25x rule and the 4% rule, with a step-by-step example and key factors to adjust.",
+    "structuredData": [
+      "FAQPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides/how-much-unemployment-will-i-get",
+    "primaryTopic": "How Much Unemployment Will I Get?",
+    "title": "How Much Unemployment Will I Get? | KodaTools",
+    "description": "Understand how U.S. unemployment benefits are calculated, why the weekly amount varies by state, and how to find your state’s official program and benefit limits.",
+    "structuredData": [
+      "FAQPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides/how-much-will-my-savings-grow",
+    "primaryTopic": "How Much Will My Savings Grow?",
+    "title": "How Much Will My Savings Grow? | KodaTools",
+    "description": "Learn how to project your savings growth using interest rate, monthly contributions, and time — with a worked example and key factors to consider.",
+    "structuredData": [
+      "FAQPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides/what-is-inflation",
+    "primaryTopic": "What Is Inflation and How Does It Affect My Money?",
+    "title": "What Is Inflation and How Does It Affect My Money? | KodaTools",
+    "description": "Understand what inflation is, why it happens, how it erodes purchasing power, and how to calculate its real impact on your savings.",
+    "structuredData": [
+      "FAQPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides/why-did-my-escrow-payment-go-up",
+    "primaryTopic": "Why Did My Escrow Payment Go Up?",
+    "title": "Why Did My Escrow Payment Go Up? | KodaTools",
+    "description": "Learn why your mortgage escrow payment increased. We break down property taxes, insurance premiums, and temporary shortage installments, and show how to verify your statement.",
+    "structuredData": [
+      "FAQPage"
     ],
     "technicalSEO": "pass"
   },
@@ -3061,9 +3177,9 @@
   },
   {
     "route": "/",
-    "primaryTopic": "Plan your materialsbefore you buy.",
-    "title": "Material Planner & Free Online Calculators | KodaTools",
-    "description": "Plan tile, paint and concrete purchases across multiple areas. Save and export a material list, or use free calculators for money, dates and everyday tasks.",
+    "primaryTopic": "Check the numbers before you make a decision.",
+    "title": "Escrow, Unemployment & Practical Tools | KodaTools",
+    "description": "Check why your U.S. mortgage escrow payment changed, find your state unemployment agency, and compare verified benefit limits for selected states.",
     "structuredData": [
       "WebSite"
     ],
@@ -3181,7 +3297,7 @@
     "route": "/tools/excel-to-json",
     "primaryTopic": "Excel to JSON Converter",
     "title": "Excel to JSON Converter: XLSX & CSV, No Upload | KodaTools",
-    "description": "Convert XLSX or CSV to JSON in your browser. Choose a worksheet, preserve text IDs and download JSON. Files stay on your device. No account or upload.",
+    "description": "Convert XLSX or CSV to JSON in your browser. Export one worksheet or all sheets, preview the result and download JSON. Files stay on your device. No account or upload.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
