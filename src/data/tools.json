@@ -1,4 +1,5 @@
 [
+  {"name": "Amazon Promotion Profit Calculator", "href": "/finance/amazon-promotion-profit-calculator", "icon": "$", "category": "Finance", "description": "Estimate per-unit contribution and advertising limits for Amazon US promotions.", "desc": "Discounts, seller costs and break-even advertising", "title": "Amazon Promotion Profit Calculator"},
   {
     "name": "Material Planner",
     "href": "/construction/material-planner",
