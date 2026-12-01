@@ -3177,9 +3177,9 @@
   },
   {
     "route": "/",
-    "primaryTopic": "Check the numbers before you make a decision.",
-    "title": "Escrow, Unemployment & Practical Tools | KodaTools",
-    "description": "Check why your U.S. mortgage escrow payment changed, find your state unemployment agency, and compare verified benefit limits for selected states.",
+    "primaryTopic": "Free online calculators",
+    "title": "Free Calculators for Finance, Construction & Everyday Use | KodaTools",
+    "description": "Use free calculators for escrow payments, state unemployment benefits, Amazon seller margins and construction materials. Browse tools by topic.",
     "structuredData": [
       "WebSite"
     ],

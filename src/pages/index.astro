@@ -1,18 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const topics = [
+  ['/finance', 'Finance', 'Estimate loan payments, model seller margins and compare savings.'],
+  ['/construction', 'Construction', 'Plan concrete bags, paint coverage and tile quantities.'],
+  ['/date-time', 'Dates & time', 'Count days between dates and total your work hours.'],
+  ['/converters', 'Unit conversions', 'Convert measurements between metric and US units.'],
+  ['/math', 'Math', 'Find percentages, simplify ratios and work with fractions.'],
+  ['/health', 'Health', 'Estimate daily calorie needs, pace and body measurements.'],
+  ['/everyday', 'Everyday tools', 'Count words, generate QR codes and format text.'],
+];
 const featured = [
   { href: '/finance/escrow-analysis-checker', category: 'U.S. HOMEOWNERS', title: 'Escrow Analysis Checker', description: 'Break down a mortgage escrow increase. See what changed in taxes and insurance, what is temporary, and what to verify on your statement.', action: 'Check an escrow statement' },
   { href: '/finance/unemployment-benefits-by-state', category: 'U.S. JOB LOSS', title: 'Unemployment Benefits by State', description: 'Find the official unemployment agency for any U.S. state or D.C. Compare published weekly limits and durations where we’ve verified them.', action: 'Look up a state' },
 ];
-const description = 'Check why your U.S. mortgage escrow payment changed, find your state unemployment agency, and compare verified benefit limits for selected states.';
+const description = 'Use free calculators for escrow payments, state unemployment benefits, Amazon seller margins and construction materials. Browse tools by topic.';
 ---
-<BaseLayout title="Escrow, Unemployment & Practical Tools | KodaTools" description={description} focusedHome schema={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'KodaTools', url: 'https://www.kodatools.com', description }}>
+<BaseLayout title="Free Calculators for Finance, Construction & Everyday Use | KodaTools" description={description} focusedHome schema={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'KodaTools', url: 'https://www.kodatools.com', description }}>
   <section class="hero">
     <div class="container">
       <p class="eyebrow">FREE TOOLS · NO ACCOUNT REQUIRED</p>
-      <h1>Check the numbers before you make a decision.</h1>
-      <p class="intro">Check why your U.S. mortgage escrow payment changed or find the right state agency for unemployment benefits.</p>
+      <h1>Free online calculators</h1>
+      <p class="intro">Start with a household finance question or browse the calculators below.</p>
       <div class="featured">
         {featured.map((tool) => <article class="feature card">
           <p class="eyebrow">{tool.category}</p>
@@ -23,8 +32,21 @@ const description = 'Check why your U.S. mortgage escrow payment changed, find y
       </div>
     </div>
   </section>
+  <section class="directory container" aria-labelledby="topics">
+    <h2 id="topics">Browse by topic</h2>
+    <div class="topic-grid">{topics.map(([href, label, summary]) => <a href={href}><strong>{label}</strong><span>{summary}</span></a>)}</div>
+    <h2>Planning tools</h2>
+    <div class="topic-grid"><a href="/construction/material-planner"><strong>Material shopping list</strong><span>Combine concrete, tile and paint quantities across rooms.</span></a><a href="/finance/amazon-promotion-profit-calculator"><strong>Amazon promotion profit calculator</strong><span>Compare per-unit earnings and advertising limits at different sale prices.</span></a></div>
+  </section>
 </BaseLayout>
 <style>
+  .directory { padding-block: 36px; }
+  .directory h2 { margin-bottom:12px; }
+  .topic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px; margin-bottom:32px; }
+  .topic-grid a { display:grid; gap:4px; padding:12px 0; border-top:1px solid #cbdad6; color:var(--primary-dark); text-decoration:none; }
+  .topic-grid a:hover strong { text-decoration:underline; }
+  .topic-grid span { color:var(--text-secondary); }
+
   .hero { padding: clamp(38px, 7vw, 74px) 0 42px; background: radial-gradient(ellipse at 100% 0, #d2faed, transparent 62%), #eff8f5; border-bottom: 1px solid #d8e9e5; }
   .eyebrow { font-size: .75rem; font-weight: 750; letter-spacing: .12em; color: var(--primary-dark); }
   h1 { max-width: 21ch; margin: 10px 0 14px; font-size: clamp(2.05rem, 5.7vw, 4.15rem); line-height: 1.06; letter-spacing: -.048em; }
