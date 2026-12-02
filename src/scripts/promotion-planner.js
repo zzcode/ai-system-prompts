@@ -1,9 +1,10 @@
+import { estimatePromotion as estimate } from '../lib/promotion.js';
 const fieldGroups = [
   ['Pricing', [['name','Product name'],['price','List price ($)'],['discount','Discount per unit ($)'],['rate','Referral fee (%)']]],
   ['Unit costs', [['cost','Landed cost ($)'],['ship','Fulfillment ($)'],['other','Other costs ($)'],['promo','Promotion fee ($)']]],
-  ['Advertising & target', [['ad','Ad spend per unit ($)'],['extra','Additional ad spend ($)'],['target','Target contribution ($)']]]
+  ['Advertising & target', [['ad','Ad spend per unit ($)'],['extra','Additional ad spend ($)'],['target','Target contribution ($)'],['conversion','Click-to-order conversion (%, optional)']]]
 ];
-const example = {name:'Sample product',price:30,discount:3,rate:15,cost:12,ship:4,other:.5,promo:0,ad:3,extra:2,target:2};
+const example = {name:'Sample product',price:30,discount:3,rate:15,cost:12,ship:4,other:.5,promo:0,ad:3,extra:2,target:2,conversion:null};
 const key='promo-us-v1', byId=id=>document.getElementById(id);
 const money=value=>value.toLocaleString('en-US',{style:'currency',currency:'USD'});
 let products=[{...example}],active=0;
@@ -12,7 +13,8 @@ try {
   if(Array.isArray(stored)&&stored.length&&stored.every(p=>p&&typeof p.name==='string')) products=stored;
 } catch {}
 function errorFor(k,p){
-  if(k==='name') return '';
+  if(k==='name' || (k==='conversion' && p[k] == null)) return '';
+  if(k==='conversion' && p[k]>100) return 'Enter a conversion rate from 0 to 100%.';
   if(!Number.isFinite(p[k])||p[k]<0) return 'Enter a non-negative amount.';
   if(k==='price'&&p.price===0) return 'List price must be above zero.';
   if(k==='rate'&&p.rate>100) return 'Referral fee cannot exceed 100%.';
@@ -20,11 +22,6 @@ function errorFor(k,p){
   return '';
 }
 function valid(p){return Object.keys(example).every(k=>!errorFor(k,p))}
-function estimate(p,discount,ads){
-  const revenue=p.price-discount;
-  const breakEven=revenue*(1-p.rate/100)-p.cost-p.ship-p.other-(discount>0?p.promo:0);
-  return {net:breakEven-ads,breakEven,cap:breakEven-p.target,ads,revenue};
-}
 function el(tag,text,cls){const node=document.createElement(tag);node.textContent=text??'';if(cls)node.className=cls;return node}
 function persist(){try{localStorage.setItem(key,JSON.stringify(products));byId('status').textContent='Saved on this device'}catch{byId('status').textContent='Browser storage unavailable'}}
 function menu(){byId('pick').replaceChildren(...products.map((p,i)=>new Option(p.name||'Untitled product',i)));byId('pick').value=active;byId('del').disabled=products.length===1}
@@ -33,6 +30,12 @@ function draw(){
   byId('hero').textContent=ok?money(s.net):'—';
   byId('verdict').textContent=!ok?'Check the highlighted inputs.':(Math.abs(s.net-p.target)<.005?'On target':money(Math.abs(s.net-p.target))+(s.net>=p.target?' above target':' below target'));
   byId('even').textContent=ok?money(s.breakEven):'—';byId('cap').textContent=ok?money(s.cap):'—';
+  const fullPrice = estimate(p, 0, p.ad);
+  for (const [id, scenario] of [['full',fullPrice], ['deal',s]]) {
+    byId(id+'-acos').textContent = !ok ? '—' : scenario.acos === null ? 'No break-even ratio' : scenario.acos.toFixed(2)+'%';
+    byId(id+'-cpc').textContent = !ok ? '—' : scenario.breakEven < 0 ? 'Loss before ads' :
+      scenario.cpc === null ? 'Enter conversion rate' : money(scenario.cpc);
+  }
   const box=byId('scenarios');box.replaceChildren();
   if(ok){
     const cases=[['Full price',estimate(p,0,p.ad)],['Promotion',s],['Promotion + extra ads',estimate(p,p.discount,p.ad+p.extra)]];
@@ -50,7 +53,7 @@ function edit(){
   for(const [title,fields] of fieldGroups){const group=el('fieldset');group.append(el('legend',title));box.append(group);
     for(const [k,title] of fields){const label=el('label',title),input=el('input'),error=el('span','','loss');input.id=k;error.id=k+'-error';input.setAttribute('aria-describedby',error.id);
       if(k!=='name'){input.type='number';input.min=0;input.step='any';input.inputMode='decimal'}input.value=p[k]??'';
-      input.oninput=()=>{p[k]=k==='name'?input.value:input.value===''?null:input.valueAsNumber;menu();validateFields(p);draw();persist()};label.append(input,error);group.append(label);
+      input.oninput=()=>{p[k]=k==='name'?input.value:input.validity.badInput?NaN:input.value===''?null:input.valueAsNumber;menu();validateFields(p);draw();persist()};label.append(input,error);group.append(label);
     }
   }validateFields(p);draw();
 }

@@ -5,7 +5,7 @@
 | URL | 主主题 | 页面标题 |
 |---|---|---|
 | /about | About KodaTools | About KodaTools |
-| /construction/concrete-calculator | Concrete Bag Calculator | Concrete Bag Calculator: Slab Yards & 40–80 lb Bags — KodaTools |
+| /construction/concrete-calculator | Concrete Bag Calculator | Concrete Bag Calculator for Slabs & Fence Post Holes — KodaTools |
 | /construction | Construction Calculators | Construction Calculators - Area & Materials — KodaTools |
 | /construction/material-planner | Material Planner | Material Planner: Multi-Room Shopping List — KodaTools |
 | /construction/paint-calculator | Paint Calculator | Paint Calculator: Room Walls, Ceiling & Two Coats — KodaTools |
@@ -231,7 +231,7 @@
 | /everyday/qr-code-generator | QR Code Generator | QR Code Generator - Create Free QR Codes Online — KodaTools |
 | /everyday/random-number-generator | Random Number Generator | Random Number Generator - Pick Random Numbers Online — KodaTools |
 | /everyday/word-counter | Word Counter | Word Counter - Count Words, Characters & Reading Time — KodaTools |
-| /finance/amazon-promotion-profit-calculator | Amazon promotion profit calculator | Amazon Promotion Profit Calculator & Ad Spend Limit — KodaTools |
+| /finance/amazon-promotion-profit-calculator | Amazon break-even ACoS & promotion profit calculator | Amazon Break-Even ACoS & Promotion Profit Calculator — KodaTools |
 | /finance/amortization-calculator | Amortization Calculator | Amortization Calculator - Loan Payment Schedule — KodaTools |
 | /finance/auto-loan-calculator | Auto Loan Calculator | Auto Loan Calculator - Car Payment & Total Cost — KodaTools |
 | /finance/compound-interest-calculator | Compound Interest Calculator | Compound Interest Calculator with Monthly Contributions — KodaTools |

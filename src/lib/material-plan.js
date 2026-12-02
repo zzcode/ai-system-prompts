@@ -1,4 +1,4 @@
-import { tileEstimate, concreteEstimate, paintEstimate } from './materials.js';
+import { postHoleEstimate, tileEstimate, concreteEstimate, paintEstimate } from './materials.js';
 
 export const PLAN_KEY = 'kodatools.material-plan.v1';
 export const PENDING_KEY = 'kodatools.material-plan.pending.v1';
@@ -14,6 +14,11 @@ export const FIELD_SETS = {
   concrete: [
     ['Length (ft)', 10, 0.001], ['Width (ft)', 10, 0.001],
     ['Thickness (in)', 4, 0.001], ['Extra allowance (%)', 10, 0, 100]
+  ],
+  fence: [
+    ['Hole diameter (in)', 10, 0.001], ['Concrete fill depth (in)', 24, 0.001],
+    ['Actual post width or diameter (in)', 3.5, 0.001], ['Number of posts', 6, 1, null, 1],
+    ['Extra allowance (%)', 10, 0, 100], ['Post shape', 0, 0, 1, 1]
   ],
   paint: [
     ['Room length (ft)', 12, 0.001], ['Room width (ft)', 12, 0.001],
@@ -35,8 +40,8 @@ export function validateItem(item) {
   const normalized = {kind, label: item.label.trim(), product: item.product.trim(), values: [...values]};
   let result;
   if (kind === 'tile') result = tileEstimate(...values);
-  if (kind === 'concrete') {
-    result = concreteEstimate(...values);
+  if (kind === 'concrete' || kind === 'fence') {
+    result = kind === 'fence' ? postHoleEstimate(...values) : concreteEstimate(...values);
     if (!Object.hasOwn(BAG_YIELDS, item.bagSize) || !Number.isFinite(item.yield) || item.yield <= 0 || !priceOK(item.unitPrice)) throw new Error('Choose a bag size, positive yield and a non-negative price, or leave the price blank.');
     Object.assign(normalized, {bagSize: Number(item.bagSize), yield: item.yield, unitPrice: item.unitPrice});
   }
@@ -56,12 +61,13 @@ export function estimatePlan(items) {
     const {item, result} = validateItem(raw);
     const v = item.values;
     // Different products, package sizes, coverage or prices must not share rounding.
-    const specs = item.kind === 'tile' ? [v[2],v[3],v[5],v[6]] : item.kind === 'concrete' ? [item.bagSize,item.yield,item.unitPrice] : [v[8],item.unitPrice];
-    const key = JSON.stringify([item.kind, item.product.toLowerCase(), ...specs]);
-    if (!groups.has(key)) groups.set(key, {kind: item.kind, product: item.product, labels: [], area: 0, required: 0, specs});
+    const material = item.kind === 'fence' ? 'concrete' : item.kind;
+    const specs = material === 'tile' ? [v[2],v[3],v[5],v[6]] : material === 'concrete' ? [item.bagSize,item.yield,item.unitPrice] : [v[8],item.unitPrice];
+    const key = JSON.stringify([material, item.product.toLowerCase(), ...specs]);
+    if (!groups.has(key)) groups.set(key, {kind: material, product: item.product, labels: [], area: 0, required: 0, specs});
     const group = groups.get(key);
     group.labels.push(item.label);
-    group.area += item.kind === 'tile' ? result.area : item.kind === 'paint' ? result.net : v[0]*v[1];
+    group.area += item.kind === 'tile' ? result.area : item.kind === 'paint' ? result.net : item.kind === 'fence' ? result.area : v[0]*v[1];
     group.required += item.kind === 'tile' ? result.orderArea : item.kind === 'paint' ? result.gallons : result.cubicFeet;
   }
   const summary = [...groups.values()].map(group => {

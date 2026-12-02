@@ -1,0 +1,77 @@
+---
+import { FIELD_SETS, BAG_YIELDS } from '../lib/material-plan.js';
+import { postHoleEstimate, concreteBagCount } from '../lib/materials.js';
+const fields = FIELD_SETS.fence;
+const example = postHoleEstimate(...fields.map(field => field[1]));
+const bags = concreteBagCount(example.cubicFeet, BAG_YIELDS[80]);
+---
+<section id="fence-posts" class="content-section">
+  <h2>Fence post concrete calculator</h2>
+  <p>Measure the hole and the post itself. For a nominal 4×4, enter the actual width. Use only the depth filled with concrete above any gravel.</p>
+  <div class="calc-grid">
+    <div class="post-fields">
+      {fields.map(([label, value, min, max, step], i) => <div class="field">
+        <label for={'post-'+i}>{label}</label>
+        {i === 5 ? <select id="post-5"><option value="0">Square</option><option value="1">Round</option></select> :
+          <input id={'post-'+i} type="number" {value} {min} max={max ?? undefined} step={step ?? 'any'} required />}
+      </div>)}
+      <div class="field"><label for="post-size">Bag weight</label><select id="post-size">{Object.keys(BAG_YIELDS).map(size => <option selected={size === '80'} value={size}>{size} lb</option>)}</select></div>
+      <div class="field"><label for="post-yield">Yield per bag (ft³)</label><input id="post-yield" type="number" step="any" min="0.001" value="0.60" required /></div>
+      <div class="field"><label for="post-price">Price per bag (USD, optional)</label><input id="post-price" type="number" min="0" step="any" placeholder="Local price" /></div>
+    </div>
+    <div class="result-panel" aria-live="polite">
+      <div class="result-main"><div class="result-label">Whole project order</div><strong class="result-value" id="post-bags">{bags} bags</strong><p id="post-detail"></p></div>
+      <p id="post-cost"></p>
+      <button type="button" id="post-add" class="btn btn-secondary">Add fence posts to material list</button>
+      <p id="post-status" role="status"></p>
+    </div>
+  </div>
+  <h3>How many bags of concrete per fence post?</h3>
+  <p>A 10-inch round hole with 24 inches of concrete around a 3.5-inch square post takes {example.perHole.toFixed(2)} ft³ per hole. For six posts, adding 10% gives {example.cubicFeet.toFixed(2)} ft³. At 0.60 ft³ per bag, buy <strong>{bags} bags total</strong>. Combine all holes before rounding up.</p>
+  <p>Concrete volume equals hole area minus post area, multiplied by fill depth. For round shapes use π × radius². Enter project-specific dimensions and the mixed yield printed on your bag. <a href="https://www.quikrete.com/calculator/main.asp">QUIKRETE post-setting estimates</a>.</p>
+</section>
+<style>
+  .post-fields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px}
+  .post-fields .field {margin:0}
+  #fence-posts {scroll-margin-top:5rem}
+  #fence-posts .result-panel {align-self:start;padding:18px}
+  #fence-posts h3 {margin-top:1.5rem}
+  @media(max-width:480px){.post-fields {grid-template-columns:1fr}}
+</style>
+<script>
+  import { BAG_YIELDS, FIELD_SETS, PENDING_KEY, estimatePlan } from '../lib/material-plan.js';
+  import { postHoleEstimate } from '../lib/materials.js';
+  const section = document.querySelector('#fence-posts');
+  const field = id => document.getElementById('post-' + id);
+  function currentItem() {
+    const values = FIELD_SETS.fence.map((_, i) => field(i).value === '' ? NaN : Number(field(i).value));
+    return {kind:'fence', label:'Fence posts', product:'Concrete mix', values, bagSize:Number(field('size').value),
+      yield:field('yield').valueAsNumber, unitPrice:field('price').value === '' ? null : field('price').valueAsNumber};
+  }
+  function render() {
+    const item = currentItem();
+    try {
+      if (field('price').validity.badInput) throw new Error('Enter a valid price.');
+      const group = estimatePlan([item]).groups[0];
+      const hole = postHoleEstimate(...item.values);
+      field('bags').textContent = group.quantity + (group.quantity === 1 ? ' bag' : ' bags');
+      field('detail').textContent = hole.perHole.toFixed(2) + ' ft³ per hole before allowance · ' + hole.cubicFeet.toFixed(2) + ' ft³ total including allowance';
+      field('cost').textContent = group.cost === null ? '' : 'Material cost: ' + group.cost.toLocaleString('en-US',{style:'currency',currency:'USD'});
+      field('add').disabled = false;
+    } catch {
+      field('bags').textContent = '—';
+      field('detail').textContent = 'Check dimensions, bag yield, whole post count, allowance (0–100%) and price. The post must fit inside the hole.';
+      field('cost').textContent = '';
+      field('add').disabled = true;
+    }
+  }
+  field('size').addEventListener('input', () => {field('yield').value = BAG_YIELDS[field('size').value];});
+  section.addEventListener('input',render);
+  field('add').addEventListener('click', () => {
+    try {
+      sessionStorage.setItem(PENDING_KEY,JSON.stringify(currentItem()));
+      location.assign('/construction/material-planner');
+    } catch {field('status').textContent = 'Storage is unavailable. Enter the measurements in the material planner.';}
+  });
+  render();
+</script>

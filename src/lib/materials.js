@@ -32,3 +32,16 @@ export function paintEstimate(length, width, height, coats, doors, windows, door
   if (!positive([walls,net,coated,gallons]) || !Number.isSafeInteger(purchase)) return null;
   return {walls, openings, ceilingArea, net, coated, gallons, purchase};
 }
+
+export function postHoleEstimate(diameter, fillDepth, postWidth, count, waste, roundPost) {
+  if (!positive([diameter, fillDepth, postWidth]) || !Number.isSafeInteger(count) || count < 1 ||
+      !Number.isFinite(waste) || waste < 0 || waste > 100 || ![0, 1].includes(roundPost)) return null;
+  const diagonal = roundPost ? postWidth : Math.SQRT2 * postWidth;
+  if (diagonal >= diameter) return null;
+  const holeArea = Math.PI * (diameter / 2) ** 2;
+  const postArea = roundPost ? Math.PI * (postWidth / 2) ** 2 : postWidth ** 2;
+  const perHole = (holeArea - postArea) * fillDepth / 1728;
+  const cubicFeet = perHole * count * (1 + waste / 100);
+  if (!positive([perHole, cubicFeet])) return null;
+  return {perHole, cubicFeet, area: holeArea * count / 144};
+}

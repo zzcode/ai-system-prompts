@@ -7,7 +7,7 @@ let items = [], editIndex = null, currentPlan = estimatePlan([]);
 function keepDraft() {
   try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({version:1,title:$('plan-title').value.trim() || 'My material list',items})); } catch { /* Storage is optional. */ }
 }
-const defaults = {tile: 'Floor tile', concrete: 'Concrete mix', paint: 'Wall paint'};
+const defaults = {tile: 'Floor tile', concrete: 'Concrete mix', fence: 'Concrete mix', paint: 'Wall paint'};
 const money = n => new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'}).format(n);
 const element = (tag, text, className) => {
   const node = document.createElement(tag);
@@ -40,9 +40,10 @@ function loadEditor(item, index = null) {
   $('area-label').value = item.label;
   $('area-product').value = item.product;
   item.values.forEach((value,i) => { $(`plan-${item.kind}-${i}`).value = value ?? ''; });
-  if (item.kind === 'concrete') {
-    $('plan-bag-size').value = item.bagSize;
-    $('plan-bag-yield').value = item.yield;
+  if (item.kind === 'concrete' || item.kind === 'fence') {
+    const prefix = item.kind === 'fence' ? 'plan-fence-' : 'plan-';
+    $(prefix + 'bag-size').value = item.bagSize;
+    $(prefix + 'bag-yield').value = item.yield;
   }
   if (item.kind !== 'tile') $(`plan-${item.kind}-price`).value = item.unitPrice ?? '';
   editIndex = index;
@@ -94,7 +95,11 @@ form.addEventListener('submit',event => {
       const price = $(`plan-${kind}-price`).value.trim();
       item.unitPrice = price === '' ? null : Number(price);
     }
-    if (kind === 'concrete') Object.assign(item, {bagSize:Number($('plan-bag-size').value), yield:Number($('plan-bag-yield').value)});
+    if (kind === 'concrete' || kind === 'fence') {
+      const prefix = kind === 'fence' ? 'plan-fence-' : 'plan-';
+      item.bagSize = Number($(prefix + 'bag-size').value);
+      item.yield = Number($(prefix + 'bag-yield').value);
+    }
     const normalized = validateItem(item).item;
     const updated = [...items];
     if (editIndex === null) updated.push(normalized); else updated[editIndex] = normalized;
@@ -111,7 +116,9 @@ $('plan-kind').addEventListener('change',() => {
   $('area-error').textContent = '';
 });
 $('plan-title').addEventListener('input',keepDraft);
-$('plan-bag-size').addEventListener('change',() => { $('plan-bag-yield').value = BAG_YIELDS[$('plan-bag-size').value]; });
+for (const prefix of ['plan-', 'plan-fence-']) {
+  $(prefix+'bag-size').addEventListener('change', () => { $(prefix+'bag-yield').value = BAG_YIELDS[$(prefix+'bag-size').value]; });
+}
 $('area-cancel').addEventListener('click',resetEditor);
 $('plan-save').addEventListener('click',() => {
   try {
@@ -167,7 +174,7 @@ try {
   if (pending) {
     const item = validateItem(JSON.parse(pending)).item;
     sessionStorage.removeItem(PENDING_KEY);
-    loadEditor({...item,label:`Area ${items.length+1}`});
+    loadEditor({...item,label:item.kind === 'fence' ? item.label : `Area ${items.length+1}`});
     status.textContent = 'Calculator measurements loaded. Name the area and product, then add it to your list.';
   }
 } catch { status.textContent = 'The transferred estimate could not be loaded. Enter your measurements below.'; }

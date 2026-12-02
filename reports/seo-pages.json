@@ -18,8 +18,8 @@
   {
     "route": "/construction/concrete-calculator",
     "primaryTopic": "Concrete Bag Calculator",
-    "title": "Concrete Bag Calculator: Slab Yards & 40–80 lb Bags | KodaTools",
-    "description": "Calculate concrete bags and cubic yards for a slab. Compare 40–80 lb bags or enter the yield printed on your mix to get a whole-bag count.",
+    "title": "Concrete Bag Calculator for Slabs & Fence Post Holes | KodaTools",
+    "description": "Calculate concrete bags for slabs or fence posts. Subtract the post volume, compare bag sizes and estimate the total cost for a whole fence.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2709,9 +2709,9 @@
   },
   {
     "route": "/finance/amazon-promotion-profit-calculator",
-    "primaryTopic": "Amazon promotion profit calculator",
-    "title": "Amazon Promotion Profit Calculator & Ad Spend Limit | KodaTools",
-    "description": "Compare Amazon US seller contribution per unit before and after a promotion. Enter your own fees to calculate break-even ad spend and a target margin in dollars.",
+    "primaryTopic": "Amazon break-even ACoS & promotion profit calculator",
+    "title": "Amazon Break-Even ACoS & Promotion Profit Calculator | KodaTools",
+    "description": "Compare Amazon US break-even ACoS, maximum CPC and profit per unit before and after a coupon. Enter your selling fees, discount and conversion rate.",
     "structuredData": [
       "WebApplication"
     ],
