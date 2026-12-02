@@ -1,4 +1,5 @@
 ---
+import AdSlot from '../../components/AdSlot.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 const title = 'Amazon Break-Even ACoS & Promotion Profit Calculator';
 const description = 'Compare Amazon US break-even ACoS, maximum CPC and profit per unit before and after a coupon. Enter your selling fees, discount and conversion rate.';
@@ -10,6 +11,7 @@ const description = 'Compare Amazon US break-even ACoS, maximum CPC and profit p
 <div class="layout"><section class="panel inputs"><h2>Product assumptions</h2><div id="fields"></div></section>
 <section class="results"><div class="hero"><span>Contribution per promoted unit</span><strong id="hero">—</strong><div id="verdict" role="status"></div></div><div class="panel"><h2>Scenario comparison</h2><div id="scenarios"></div></div><div class="panel"><h2>Advertising limits</h2><dl><dt>Break-even spend per unit</dt><dd id="even">—</dd><dt>Spend allowed at your target</dt><dd id="cap">—</dd></dl><table class="ad-limits" id="break-even-acos"><caption>Break-even advertising limits</caption><thead><tr><th scope="col">Scenario</th><th scope="col">ACoS</th><th scope="col">Max CPC</th></tr></thead><tbody><tr><th scope="row">Full price</th><td id="full-acos">—</td><td id="full-cpc">—</td></tr><tr><th scope="row">Promotion</th><td id="deal-acos">—</td><td id="deal-cpc">—</td></tr></tbody></table><small>Based on the discounted price and entered costs.</small></div></section></div>
 <section class="panel portfolio"><h2>Product comparison</h2><div id="all"></div></section>
+<AdSlot />
 <section class="panel portfolio"><h2>How much can I spend on ads after a discount?</h2><p>Subtract the referral fee, unit costs, promotion fee and target contribution from the discounted selling price. The remainder is your maximum advertising spend per unit at that target.</p><p>For a $30 item discounted to $27, a 15% referral fee is $4.05. With $16.50 in unit costs and a $2 target, the advertising limit is $4.45. Spending $3 leaves $3.45 before fixed overhead and taxes.</p><p>Enter your own rates from your seller statement or <a href="https://sell.amazon.com/pricing/">Amazon’s US selling fee schedule</a>. For percentage discounts, first find the sale price with the <a href="/finance/discount-calculator">discount calculator</a>.</p></section>
 <section class="panel portfolio"><h2>How do I calculate break-even ACoS after a coupon?</h2>
 <p>Divide contribution before advertising by the discounted sales price, then multiply by 100. Include redemption costs and any campaign fee allocated across the expected redeemed units in the promotion fee per unit. Use your own fee schedule.</p>

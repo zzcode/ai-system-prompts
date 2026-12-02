@@ -601,16 +601,34 @@ body {
 }
 
 /* ---------- AdSense Ad Containers ---------- */
-.ad-container {
-  margin: 28px auto;
+.display-placement {
+  width: 100%;
+  margin: 32px auto;
   text-align: center;
-  min-height: 90px;
-  max-width: 100%;
-  overflow: hidden;
 }
-.ad-container ins.adsbygoogle {
+.display-placement-label {
   display: block;
-  margin: 0 auto;
+  margin-bottom: 6px;
+  color: #526171;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+.display-placement .display-banner {
+  width: 100%;
+  max-width: 970px;
+  height: 100px;
+  margin-inline: auto;
+}
+@media (min-width: 768px) {
+  .display-placement .display-banner { height: 90px; }
+}
+.display-placement:has(.display-banner[data-ad-status="unfilled"]),
+html[data-ad-loader-failed] .display-placement { display: none; }
+@media print {
+  .display-placement { display: none; }
+}
+@media (scripting: none) {
+  .display-placement { display: none; }
 }
 
 /* ---------- Category page grids ---------- */

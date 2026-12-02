@@ -80,7 +80,7 @@ const currentPath = Astro.url.pathname;
   )}
 
   <!-- Google AdSense -->
-  {externalServices && showAds && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous"></script>}
+  {externalServices && showAds && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous" onerror="document.documentElement.dataset.adLoaderFailed = ''"></script>}
 
   <!-- Google Analytics (gtag.js) -->
   {externalServices && <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PKY9KBW0E"></script>}
