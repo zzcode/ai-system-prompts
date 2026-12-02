@@ -1,5 +1,5 @@
 [
-  {"name": "Amazon Promotion Profit Calculator", "href": "/finance/amazon-promotion-profit-calculator", "icon": "$", "category": "Finance", "description": "Estimate per-unit contribution and advertising limits for Amazon US promotions.", "desc": "Discounts, seller costs and break-even advertising", "title": "Amazon Promotion Profit Calculator"},
+  {"name": "Amazon Promotion Profit Calculator", "href": "/finance/amazon-promotion-profit-calculator", "icon": "$", "category": "Finance", "description": "Compare break-even ACoS, CPC and contribution per unit before and after a coupon.", "desc": "Break-even ACoS and CPC before and after a coupon", "title": "Amazon Promotion Profit Calculator"},
   {
     "name": "Material Planner",
     "href": "/construction/material-planner",
@@ -21,11 +21,11 @@
   },
   {
     "href": "/construction/concrete-calculator",
-    "title": "Concrete Bag Calculator: Slab Yards & 40–80 lb Bags",
-    "description": "Calculate concrete bags and cubic yards for a slab. Compare 40, 50, 60 and 80 lb bags, add waste and check 10x10 or 12x12 slab examples.",
+    "title": "Concrete Bag Calculator for Slabs & Fence Post Holes",
+    "description": "Estimate slab yardage or fence post concrete bags. Compare bag yields and whole-project quantities.",
     "category": "Construction",
     "name": "Concrete Calculator",
-    "desc": "Calculate concrete bags and cubic yards for a slab. Compare 40, 50, 60 and 80 lb bags, add waste and check 10x10 or 12x12 slab examples.",
+    "desc": "Estimate slab yardage or fence post concrete bags. Compare bag yields and whole-project quantities.",
     "icon": "📐"
   },
   {

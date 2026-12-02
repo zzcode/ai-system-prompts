@@ -1,7 +1,7 @@
 ---
 import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
 import { FIELD_SETS } from '../../lib/material-plan.js';
-const names = {tile: 'Tile', concrete: 'Concrete', paint: 'Paint'};
+const names = {tile: 'Tile', concrete: 'Concrete', fence: 'Fence post', paint: 'Paint'};
 const faqs = [
   {q:'How are areas combined into a shopping list?',a:'Areas with the same product name, material and compatible packaging or coverage are combined before rounding. Tile dimensions, tiles per box and quoted price must match; concrete bag size, yield and price must match; paint coverage and price must match. Different products stay separate. Use different product names for different colors, finishes or mixes.'},
   {q:'Can I save or share my material list?',a:'Save on this browser keeps one plan on this device until you remove it or clear browser storage. Load saved plan restores it. Export CSV creates a file you can share yourself, and Print list opens a print-friendly view. There is no account or cloud sync.'},
@@ -30,7 +30,7 @@ const related = [
     <div class="planner-layout">
       <form id="area-form" class="area-editor">
         <h2 id="area-form-heading">Add an area</h2>
-        <div class="field"><label for="plan-kind">Material</label><select id="plan-kind"><option value="tile">Tile</option><option value="concrete">Concrete bags</option><option value="paint">Paint</option></select></div>
+        <div class="field"><label for="plan-kind">Material</label><select id="plan-kind"><option value="tile">Tile</option><option value="concrete">Concrete slab</option><option value="fence">Fence posts</option><option value="paint">Paint</option></select></div>
         <div class="field"><label for="area-label">Area name</label><input type="text" id="area-label" maxlength="80" required value="Area 1" /></div>
         <div class="field"><label for="area-product">Product name / color / finish</label><input type="text" id="area-product" maxlength="80" required value="Floor tile" /><p class="hint">Use the same name only for the same product. Different colors or finishes need separate names.</p></div>
         {Object.entries(FIELD_SETS).map(([kind, fields]) => (
@@ -39,12 +39,12 @@ const related = [
             <div class="planner-fields">
               {fields.map(([label, value, min, max, step], index) => <div class="field">
                 <label for={`plan-${kind}-${index}`}>{label}</label>
-                {kind === 'paint' && index === 9 ? <select id={`plan-${kind}-${index}`}><option value="0">Walls only</option><option value="1">Walls plus ceiling (same paint)</option></select> : <input type="number" id={`plan-${kind}-${index}`} data-value-index={index} value={value} min={min} max={max ?? undefined} step={step ?? 'any'} required={!(kind === 'tile' && index === 6)} />}
+                {kind === 'fence' && index === 5 ? <select id="plan-fence-5"><option value="0">Square</option><option value="1">Round</option></select> : kind === 'paint' && index === 9 ? <select id={`plan-${kind}-${index}`}><option value="0">Walls only</option><option value="1">Walls plus ceiling (same paint)</option></select> : <input type="number" id={`plan-${kind}-${index}`} data-value-index={index} value={value} min={min} max={max ?? undefined} step={step ?? 'any'} required={!(kind === 'tile' && index === 6)} />}
               </div>)}
-              {kind === 'concrete' && <>
-                <div class="field"><label for="plan-bag-size">Bag weight</label><select id="plan-bag-size"><option value="40">40 lb</option><option value="50">50 lb</option><option value="60">60 lb</option><option value="80" selected>80 lb</option></select></div>
-                <div class="field"><label for="plan-bag-yield">Yield per bag (ft³)</label><input id="plan-bag-yield" type="number" min="0.001" step="any" value="0.60" required /><p class="hint">Check the yield printed on your mix. Changing bag weight resets this example yield.</p></div>
-                <div class="field"><label for="plan-concrete-price">Price per bag (USD, optional)</label><input id="plan-concrete-price" type="number" min="0" step="any" /></div>
+              {(kind === 'concrete' || kind === 'fence') && <>
+                <div class="field"><label for={kind === 'fence' ? 'plan-fence-bag-size' : 'plan-bag-size'}>Bag weight</label><select id={kind === 'fence' ? 'plan-fence-bag-size' : 'plan-bag-size'}><option value="40">40 lb</option><option value="50">50 lb</option><option value="60">60 lb</option><option value="80" selected>80 lb</option></select></div>
+                <div class="field"><label for={kind === 'fence' ? 'plan-fence-bag-yield' : 'plan-bag-yield'}>Yield per bag (ft³)</label><input id={kind === 'fence' ? 'plan-fence-bag-yield' : 'plan-bag-yield'} type="number" min="0.001" step="any" value="0.60" required /><p class="hint">Check the yield printed on your mix. Changing bag weight resets this example yield.</p></div>
+                <div class="field"><label for={kind === 'fence' ? 'plan-fence-price' : 'plan-concrete-price'}>Price per bag (USD, optional)</label><input id={kind === 'fence' ? 'plan-fence-price' : 'plan-concrete-price'} type="number" min="0" step="any" /></div>
               </>}
               {kind === 'paint' && <div class="field"><label for="plan-paint-price">Price per US gallon (USD, optional)</label><input id="plan-paint-price" type="number" min="0" step="any" /></div>}
             </div>
