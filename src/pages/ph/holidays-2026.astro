@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { PH_HOLIDAYS_2026 } from '../../lib/ph-data.js';
+const url = 'https://www.kodatools.com/ph/holidays-2026';
+const fmtDay = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-PH', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+const faq = [
+  ['How many regular holidays does the Philippines have in 2026?', 'Twelve regular holidays: the ten in Proclamation No. 1006 plus Eid’l Fitr (March 20) and Eid’l Adha (May 27), proclaimed separately. There are also eight special non-working days and one special working day (EDSA anniversary, February 25).'],
+  ['What is the difference between regular and special non-working holidays?', 'Regular holidays generally carry 100% additional pay if worked (200% of daily rate) and paid leave if not worked, subject to DOLE rules. Special non-working days follow “no work, no pay” unless company policy says otherwise, with a 30% premium if worked. Check DOLE advisories for exact pay rules.'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Philippines Holidays 2026', url, inLanguage: 'en-PH' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Holidays 2026', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title="Philippines Holidays 2026: Regular & Special Non-Working Days" description="Complete list of Philippine holidays in 2026 from Proclamation No. 1006: 12 regular holidays including Eid'l Fitr and Eid'l Adha, plus special non-working days with dates." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Holidays 2026</nav>
+    <p class="eyebrow">Philippines · Official holidays</p>
+    <h1>Philippines Holidays 2026</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> 2026 has 12 regular holidays and 8 special non-working days. The next long weekends and every date are listed below, from Proclamation No. 1006 and the separate Eid proclamations.</p>
+  </section>
+  <section class="container">
+    <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Holiday</th><th>Type</th></tr></thead><tbody>
+      {PH_HOLIDAYS_2026.map(([iso, name, type]) => <tr><td>{fmtDay(iso)}</td><td>{name}</td><td><span class="pill">{type}</span></td></tr>)}
+    </tbody></table></div>
+    <p class="source-note">Sources: Proclamation No. 1006, s. 2025 (September 3, 2025) via the Presidential Communications Office; Eid’l Fitr and Eid’l Adha proclaimed separately for March 20 and May 27, 2026. Reviewed December 14, 2026. Local holidays and later proclamations can add dates — confirm with the Official Gazette or DOLE.</p>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Planning around the 2026 holidays</h2>
+      <p>For payroll, the type matters more than the name. Regular holidays are paid days off for eligible employees and carry premium pay when worked; special non-working days are generally “no work, no pay” unless your company policy or collective agreement says otherwise. The EDSA anniversary on February 25, 2026 is a special <em>working</em> day — work and classes continue as usual.</p>
+      <p>Employers: align cut-offs before Holy Week (April 2–4) and the Christmas stretch (December 24–31 has four non-working days). Employees planning leave get the longest breaks by filing around April 9, August 31 and November 30.</p>
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Related Philippines tools: <a href="/ph/payslip-generator">payslip generator</a> · <a href="/ph/sss-contribution-table">SSS contribution table 2026</a> · <a href="/ph/minimum-wage">minimum wage NCR 2026</a> · <a href="/ph/invoice-generator">invoice generator</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>

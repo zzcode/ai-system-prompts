@@ -2786,6 +2786,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/gig-driver-tax-calculator",
+    "primaryTopic": "Gig Driver Tax Calculator 2026",
+    "title": "Gig Driver Tax Calculator 2026: DoorDash, Uber, Instacart | KodaTools",
+    "description": "Estimate 2026 taxes for gig drivers: platform gross pay minus the split 72.5¢/76¢ mileage deduction, then self-employment and federal income tax with quarterly amounts.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/hourly-to-salary-calculator",
     "primaryTopic": "Hourly to Salary Calculator",
     "title": "Hourly to Salary Calculator - Annual Pay | KodaTools",
@@ -2842,6 +2854,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/mileage-deduction-calculator",
+    "primaryTopic": "Mileage Deduction Calculator 2026",
+    "title": "Mileage Deduction Calculator 2026: 72.5¢ / 76¢ IRS Rates | KodaTools",
+    "description": "Calculate your 2026 mileage deduction with the split IRS rates: 72.5 cents per business mile Jan–Jun and 76 cents Jul–Dec 2026. Medical and charity rates included.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/mortgage-calculator",
     "primaryTopic": "Mortgage Calculator",
     "title": "Mortgage Calculator - Monthly Payment & Amortization | KodaTools",
@@ -2858,6 +2882,18 @@
     "primaryTopic": "Net Worth Calculator",
     "title": "Net Worth Calculator - Calculate Your Net Worth | KodaTools",
     "description": "Free net worth calculator. Add up your assets and liabilities to find your net worth. See your financial position instantly. No sign-up.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/quarterly-estimated-tax-calculator",
+    "primaryTopic": "Quarterly Estimated Tax Calculator 2026",
+    "title": "Quarterly Estimated Tax Calculator 2026 for 1099 & Self-Employed | KodaTools",
+    "description": "Estimate 2026 quarterly taxes for 1099 and self-employed income: 15.3% self-employment tax plus federal income tax with 2026 brackets and standard deduction. Due dates included, free, no sign-up.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3288,6 +3324,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ph/holidays-2026",
+    "primaryTopic": "Philippines Holidays 2026",
+    "title": "Philippines Holidays 2026: Regular & Special Non-Working Days | KodaTools",
+    "description": "Complete list of Philippine holidays in 2026 from Proclamation No. 1006: 12 regular holidays including Eid'l Fitr and Eid'l Adha, plus special non-working days with dates.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ph",
     "primaryTopic": "Business documents, done right",
     "title": "Free Philippines Business Tools: Invoice, Receipt, Payslip | KodaTools",
@@ -3302,6 +3350,18 @@
     "description": "Free Philippine invoice generator with seller and buyer TIN, 12% VAT options, itemised totals and amount in words. Print or save as PDF. No sign-up, data stays on your device.",
     "structuredData": [
       "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/minimum-wage",
+    "primaryTopic": "Minimum Wage in Metro Manila 2026",
+    "title": "Minimum Wage Philippines 2026: NCR ₱755 / ₱718 per Day | KodaTools",
+    "description": "Metro Manila minimum wage in 2026 under Wage Order NCR-28: ₱755/day non-agriculture, ₱718/day agriculture and small establishments, kasambahay ₱7,800/month. Source and effectivity included.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "technicalSEO": "pass"
   },
@@ -3332,6 +3392,18 @@
     "description": "Free quotation template for Philippine freelancers and shops: itemised prices, VAT option, validity date and terms. Print or save as PDF, no sign-up.",
     "structuredData": [
       "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/sss-contribution-table",
+    "primaryTopic": "SSS Contribution Table 2026",
+    "title": "SSS Contribution Table 2026 & Calculator (15% Rate) | KodaTools",
+    "description": "SSS contribution table for 2026: 15% of monthly salary credit, employee 5% and employer 10% plus EC. Calculator plus all 61 MSC brackets from ₱5,000 to ₱35,000.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "technicalSEO": "pass"
   },

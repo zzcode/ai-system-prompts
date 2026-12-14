@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/finance/quarterly-estimated-tax-calculator';
+const faq = [
+  ['How much should a 1099 worker set aside for taxes?', 'Many 1099 workers set aside 20–30% of net profit, but the right figure depends on profit, filing status and state tax. This calculator computes self-employment tax (15.3% on 92.35% of net profit) plus 2026 federal income tax after the standard deduction, then divides by four quarterly payments.'],
+  ['When are 2026 quarterly estimated taxes due?', 'April 15, June 15 and September 15, 2026, and January 15, 2027 (Form 1040-ES). The January payment can be skipped if you file your 2026 return and pay in full by February 1, 2027.'],
+  ['Does this include state tax?', 'Only if you enter a state rate. State rules vary widely, so the field is optional and applied as a flat percentage of net profit for planning.'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Quarterly Estimated Tax Calculator 2026 (1099)', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Finance', item: 'https://www.kodatools.com/finance' }, { '@type': 'ListItem', position: 2, name: 'Quarterly Estimated Tax Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-US" title="Quarterly Estimated Tax Calculator 2026 for 1099 & Self-Employed" description="Estimate 2026 quarterly taxes for 1099 and self-employed income: 15.3% self-employment tax plus federal income tax with 2026 brackets and standard deduction. Due dates included, free, no sign-up." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/finance">Finance</a><span class="sep">/</span>Quarterly Estimated Tax</nav>
+    <p class="eyebrow">United States · 1099 &amp; self-employed</p>
+    <h1>Quarterly Estimated Tax Calculator 2026</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> your quarterly payment is roughly (self-employment tax + federal income tax − withholding) ÷ 4. Enter your expected 2026 net profit below to get the amount per quarter and the percentage of profit to set aside.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="qet-form">
+        <div class="field"><label for="profit">Expected 2026 net profit ($)</label><input type="number" id="profit" min="0" step="100" value="60000" inputmode="decimal"><p class="hint">1099 income minus business expenses — profit, not gross pay.</p></div>
+        <div class="field"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="married_joint">Married filing jointly</option><option value="head_household">Head of household</option></select></div>
+        <div class="input-row">
+          <div class="field"><label for="w2">W-2 wages ($, optional)</label><input type="number" id="w2" min="0" step="100" value="0" inputmode="decimal"></div>
+          <div class="field"><label for="withholding">Tax already withheld ($)</label><input type="number" id="withholding" min="0" step="100" value="0" inputmode="decimal"></div>
+        </div>
+        <div class="field"><label for="state">State tax rate on profit (%, optional)</label><input type="number" id="state" min="0" max="15" step="0.1" value="0" inputmode="decimal"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Pay each quarter</div><div class="result-value" id="r-quarterly">—</div><div class="result-sub" id="r-setaside"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Self-employment tax (15.3%)</span><span class="rr-value" id="r-se">—</span></div>
+          <div class="result-row"><span class="rr-label">Federal income tax</span><span class="rr-value" id="r-income">—</span></div>
+          <div class="result-row"><span class="rr-label">State tax (your rate)</span><span class="rr-value" id="r-state">—</span></div>
+          <div class="result-row"><span class="rr-label">Total estimated tax</span><span class="rr-value" id="r-total">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>How the estimate is calculated</h2>
+      <p>Self-employment tax is 15.3% (12.4% Social Security + 2.9% Medicare) applied to 92.35% of net profit; the Social Security part stops at the 2026 wage base of $184,500 including any W-2 wages. Half of the SE tax is deducted before income tax. Federal income tax uses the 2026 standard deduction ($16,100 single, $32,200 married filing jointly, $24,150 head of household) and the 2026 brackets from IRS Revenue Procedure 2025-32. This is a planning estimate: it excludes the qualified business income deduction, credits, additional Medicare tax and most state rules.</p>
+      <h2>2026 quarterly due dates</h2>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Payment</th><th>Income period</th><th>Due date</th></tr></thead><tbody>
+        <tr><td>Q1</td><td>Jan 1 – Mar 31, 2026</td><td>April 15, 2026</td></tr>
+        <tr><td>Q2</td><td>Apr 1 – May 31, 2026</td><td>June 15, 2026</td></tr>
+        <tr><td>Q3</td><td>Jun 1 – Aug 31, 2026</td><td>September 15, 2026</td></tr>
+        <tr><td>Q4</td><td>Sep 1 – Dec 31, 2026</td><td>January 15, 2027</td></tr>
+      </tbody></table></div>
+      <p class="source-note">Sources: IRS Form 1040-ES (2026) due dates; IRS Rev. Proc. 2025-32 / IR-2025-103 for brackets and standard deduction; IRS Topic No. 554 for self-employment tax. Reviewed December 14, 2026. Confirm on <a href="https://www.irs.gov/payments/estimated-taxes" rel="noopener">irs.gov</a> before paying. Not tax advice.</p>
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Driving for work? Subtract mileage first with the <a href="/finance/mileage-deduction-calculator">mileage deduction calculator</a>, or use the <a href="/finance/gig-driver-tax-calculator">gig driver tax calculator</a> that combines both. Selling on Amazon? See the <a href="/finance/amazon-promotion-profit-calculator">Amazon promotion profit calculator</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { estimatedTax } from '../../lib/us-tax.js';
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  function render() {
+    const r = estimatedTax({ netProfit: parseFloat($('profit').value) || 0, filingStatus: $('status').value, w2Wages: parseFloat($('w2').value) || 0, withholding: parseFloat($('withholding').value) || 0, stateRate: (parseFloat($('state').value) || 0) / 100 });
+    $('r-quarterly').textContent = fmt(r.quarterly);
+    $('r-setaside').textContent = 'Set aside about ' + (r.setAsideRate * 100).toFixed(1) + '% of net profit';
+    $('r-se').textContent = fmt(r.seTax); $('r-income').textContent = fmt(r.incomeTax);
+    $('r-state').textContent = fmt(r.stateTax); $('r-total').textContent = fmt(r.totalTax);
+  }
+  $('qet-form').addEventListener('input', render); render();
+</script>

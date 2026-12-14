@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/finance/mileage-deduction-calculator';
+const faq = [
+  ['What is the IRS mileage rate for 2026?', '2026 has two business rates: 72.5 cents per mile for January 1 to June 30, 2026 (IRS Notice 2026-10) and 76 cents per mile from July 1, 2026 (IRS Announcement 2026-11). Medical miles are 20.5 then 23.5 cents; charitable miles are 14 cents all year.'],
+  ['Can employees deduct unreimbursed mileage?', 'Generally no. Since 2018, employees cannot deduct unreimbursed business mileage on federal returns. The deduction mainly applies to self-employed and business owners; employees should ask their employer for reimbursement at the IRS rate.'],
+  ['What records do I need?', 'A contemporaneous log with date, miles, destination and business purpose for each trip. Apps or a notebook both work; reconstructed estimates are weak in an audit.'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Mileage Deduction Calculator 2026', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Finance', item: 'https://www.kodatools.com/finance' }, { '@type': 'ListItem', position: 2, name: 'Mileage Deduction Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-US" title="Mileage Deduction Calculator 2026: 72.5¢ / 76¢ IRS Rates" description="Calculate your 2026 mileage deduction with the split IRS rates: 72.5 cents per business mile Jan–Jun and 76 cents Jul–Dec 2026. Medical and charity rates included." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/finance">Finance</a><span class="sep">/</span>Mileage Deduction</nav>
+    <p class="eyebrow">United States · IRS standard mileage</p>
+    <h1>Mileage Deduction Calculator 2026</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> 2026 business miles are worth 72.5¢ each in the first half of the year and 76¢ each from July 1. Enter miles for each half below — most calculators still use a single outdated rate.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="mile-form">
+        <div class="field"><label for="purpose">Purpose</label><select id="purpose"><option value="business">Business / self-employed</option><option value="medical">Medical</option><option value="charity">Charitable service</option></select></div>
+        <div class="input-row">
+          <div class="field"><label for="h1">Miles Jan 1 – Jun 30, 2026</label><input type="number" id="h1" min="0" step="10" value="5000" inputmode="decimal"></div>
+          <div class="field"><label for="h2">Miles Jul 1 – Dec 31, 2026</label><input type="number" id="h2" min="0" step="10" value="5000" inputmode="decimal"></div>
+        </div>
+        <div class="field"><label for="rate">Your marginal tax rate (%, optional)</label><input type="number" id="rate" min="0" max="50" step="1" value="22" inputmode="decimal"><p class="hint">Used only to estimate tax saved. Self-employed drivers often save SE tax too.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Mileage deduction</div><div class="result-value" id="r-deduction">—</div><div class="result-sub" id="r-rates"></div></div>
+        <div class="result-rows"><div class="result-row"><span class="rr-label">Estimated tax saved</span><span class="rr-value" id="r-saved">—</span></div></div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>2026 IRS standard mileage rates</h2>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Purpose</th><th>Jan 1 – Jun 30, 2026</th><th>Jul 1 – Dec 31, 2026</th></tr></thead><tbody>
+        <tr><td>Business</td><td>72.5¢ / mile</td><td>76¢ / mile</td></tr>
+        <tr><td>Medical</td><td>20.5¢ / mile</td><td>23.5¢ / mile</td></tr>
+        <tr><td>Charitable service</td><td>14¢ / mile</td><td>14¢ / mile</td></tr>
+      </tbody></table></div>
+      <p>The IRS raised the business and medical rates mid-year in Announcement 2026-11 because of fuel prices — the first mid-year change since 2022. Which rate applies depends on when the miles were driven, not when you file. The standard mileage rate replaces actual car costs (fuel, insurance, depreciation); you still deduct parking and tolls separately.</p>
+      <p class="source-note">Sources: IRS Notice 2026-10 and IR-2025-128 (first-half rates); IRS Announcement 2026-11, Internal Revenue Bulletin 2026-29 (second-half rates). Reviewed December 14, 2026. Confirm on <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" rel="noopener">irs.gov</a>. Not tax advice.</p>
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Next step: put the deduction into your <a href="/finance/quarterly-estimated-tax-calculator">quarterly estimated tax</a>, or use the combined <a href="/finance/gig-driver-tax-calculator">gig driver tax calculator</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { mileageDeduction } from '../../lib/us-tax.js';
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  function render() {
+    const r = mileageDeduction({ milesH1: parseFloat($('h1').value) || 0, milesH2: parseFloat($('h2').value) || 0, purpose: $('purpose').value, marginalRate: (parseFloat($('rate').value) || 0) / 100 });
+    $('r-deduction').textContent = fmt(r.deduction);
+    $('r-rates').textContent = 'At ' + (r.rateH1 * 100) + '¢ then ' + (r.rateH2 * 100) + '¢ per mile';
+    $('r-saved').textContent = fmt(r.taxSaved);
+  }
+  $('mile-form').addEventListener('input', render); render();
+</script>

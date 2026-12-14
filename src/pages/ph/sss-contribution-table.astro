@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { sssTable } from '../../lib/ph-data.js';
+const url = 'https://www.kodatools.com/ph/sss-contribution-table';
+const rows = sssTable();
+const peso = (n) => '₱' + n.toLocaleString('en-PH');
+const faq = [
+  ['What is the SSS contribution rate in 2026?', '15% of the monthly salary credit (MSC): the employee pays 5%, the employer pays 10% plus the EC premium (₱10 for MSC up to ₱14,500, ₱30 above). The schedule is SSS Circular No. 2024-006, effective January 2025 and still in force in 2026.'],
+  ['How is my monthly salary credit (MSC) determined?', 'Your monthly compensation is matched to the nearest ₱500 bracket between ₱5,000 and ₱35,000. For example, pay of ₱20,000 falls in the ₱20,000 MSC bracket: employee ₱1,000, employer ₱2,030 including EC, total ₱3,030.'],
+  ['Do self-employed and voluntary members pay the same?', 'They pay the full 15% themselves under separate SSS schedules, without the employer EC premium. Check the SSS contribution table for your member type.'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'SSS Contribution Table & Calculator 2026', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'SSS Contribution Table 2026', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title="SSS Contribution Table 2026 & Calculator (15% Rate)" description="SSS contribution table for 2026: 15% of monthly salary credit, employee 5% and employer 10% plus EC. Calculator plus all 61 MSC brackets from ₱5,000 to ₱35,000." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>SSS Contribution Table</nav>
+    <p class="eyebrow">Philippines · SSS</p>
+    <h1>SSS Contribution Table 2026</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> SSS is 15% of your monthly salary credit — you pay 5%, your employer pays 10% plus EC. Enter your monthly pay to see your exact bracket, or scan the full table below.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="sss-form">
+        <div class="field"><label for="salary">Monthly compensation (₱)</label><input type="number" id="salary" min="0" step="100" value="20000" inputmode="decimal"><p class="hint">Basic pay plus regular allowances that count as compensation.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Your SSS deduction</div><div class="result-value" id="r-employee">—</div><div class="result-sub" id="r-msc"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Employer share (incl. EC)</span><span class="rr-value" id="r-employer">—</span></div>
+          <div class="result-row"><span class="rr-label">Total contribution</span><span class="rr-value" id="r-total">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Full SSS table by monthly salary credit</h2>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Monthly salary credit</th><th>Employee (5%)</th><th>Employer (10% + EC)</th><th>Total</th></tr></thead><tbody>
+        {rows.map((r) => <tr><td>{peso(r.msc)}</td><td>{peso(r.employee)}</td><td>{peso(r.employer)}</td><td>{peso(r.total)}</td></tr>)}
+      </tbody></table></div>
+      <p class="source-note">Source: SSS Circular No. 2024-006, Schedule of SSS Contributions effective January 2025, still in force for 2026 (RA 11199 final 15% step). EC is ₱10 for MSC up to ₱14,500 and ₱30 above; amounts above ₱20,000 MSC are partly credited to the MySSS Pension Booster (MPF). Reviewed December 14, 2026. Confirm at <a href="https://www.sss.gov.ph" rel="noopener">sss.gov.ph</a>.</p>
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Use it on a payslip with the <a href="/ph/payslip-generator">payslip generator</a>, and check the <a href="/ph/minimum-wage">NCR minimum wage</a> and <a href="/ph/holidays-2026">2026 holidays</a> for payroll planning.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { sssContribution } from '../../lib/ph-data.js';
+  const $ = (id) => document.getElementById(id);
+  const peso = (n) => '₱' + n.toLocaleString('en-PH');
+  function render() {
+    const r = sssContribution(parseFloat($('salary').value) || 0);
+    $('r-employee').textContent = peso(r.employee);
+    $('r-msc').textContent = 'Monthly salary credit bracket: ' + peso(r.msc);
+    $('r-employer').textContent = peso(r.employer);
+    $('r-total').textContent = peso(r.total);
+  }
+  $('sss-form').addEventListener('input', render); render();
+</script>
