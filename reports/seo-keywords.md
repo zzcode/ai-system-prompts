@@ -5,6 +5,11 @@
 | URL | 主主题 | 页面标题 |
 |---|---|---|
 | /about | About KodaTools | About KodaTools |
+| /ar/gosi-salary-calculator | حاسبة التأمينات الاجتماعية والراتب | حاسبة التأمينات الاجتماعية GOSI — خصم الراتب وصافي الأجر — KodaTools |
+| /ar/hasibat-al-zakat | حاسبة الزكاة | حاسبة الزكاة: زكاة المال والذهب والفضة ونصابها — KodaTools |
+| /ar | أدوات مالية مجانية بالعربية | أدوات مجانية بالعربية: تفقيط المبلغ وحاسبة الزكاة — KodaTools |
+| /ar/invoice-amount-in-words | مبلغ الفاتورة بالحروف وضريبة القيمة المضافة | مبلغ الفاتورة بالحروف مع ضريبة القيمة المضافة 15٪ — تفقيط الإجمالي — KodaTools |
+| /ar/tafqit | تفقيط المبلغ بالحروف | تفقيط المبلغ: كتابة المبلغ بالحروف بالريال والهللة — KodaTools |
 | /construction/concrete-calculator | Concrete Bag Calculator | Concrete Bag Calculator for Slabs & Fence Post Holes — KodaTools |
 | /construction | Construction Calculators | Construction Calculators - Area & Materials — KodaTools |
 | /construction/material-planner | Material Planner | Material Planner: Multi-Room Shopping List — KodaTools |
@@ -224,6 +229,19 @@
 | /date-time/days-from-today | Days From Today Calculator | Days From Today Calculator - Add or Subtract Days — KodaTools |
 | /date-time | Date & Time Calculators | Date & Time Calculators - Age, Dates & Countdowns — KodaTools |
 | /date-time/time-calculator | Time Calculator | Time Calculator - Hours Between Times & Duration — KodaTools |
+| /es/calculadora-aguinaldo | Calculadora de aguinaldo — México | Calculadora de aguinaldo México — 15 días y parte proporcional — KodaTools |
+| /es/calculadora-finiquito | Calculadora de finiquito — México | Calculadora de finiquito México — renuncia y despido (LFT) — KodaTools |
+| /es/carta-de-renuncia-argentina | Carta de renuncia — Argentina | Carta de renuncia Argentina — texto para telegrama laboral gratuito — KodaTools |
+| /es/carta-de-renuncia-chile | Carta de renuncia — Chile | Carta de renuncia Chile — modelo con aviso de 30 días y ratificación — KodaTools |
+| /es/carta-de-renuncia-colombia | Carta de renuncia — Colombia | Carta de renuncia Colombia: modelo con preaviso de 30 días — KodaTools |
+| /es/carta-de-renuncia-mexico | Carta de renuncia — México | Carta de renuncia México: formato breve para imprimir — KodaTools |
+| /es/carta-de-renuncia-peru | Carta de renuncia — Perú | Carta de renuncia Perú: modelo con preaviso de 30 días — KodaTools |
+| /es/convertir-numero-a-letra | Convertir número a letra | Convertir número a letra: cantidad en letra para cheques y facturas — KodaTools |
+| /es/factura | Generador de facturas | Generador de facturas gratis en PDF, con IVA o IGV — KodaTools |
+| /es | Herramientas gratuitas en español, listas en un minuto | Herramientas gratuitas en español: facturas, cartas y conversores — KodaTools |
+| /es/recibo | Generador de recibos de pago | Generador de recibos de pago gratis, con cantidad en letra — KodaTools |
+| /es/validar-clabe | Validar CLABE | Validar CLABE interbancaria: dígito verificador y código de institución — KodaTools |
+| /es/validar-curp | Validar CURP | Validar CURP: comprueba los 18 caracteres y el dígito verificador — KodaTools |
 | /everyday/case-converter | Case Converter | Case Converter - Uppercase, Lowercase & Title Case — KodaTools |
 | /everyday | Everyday Tools | Everyday Tools - Word Counter, Text Tools & More — KodaTools |
 | /everyday/lorem-ipsum-generator | Lorem Ipsum Generator | Lorem Ipsum Generator - Free Placeholder Text Generator — KodaTools |
@@ -231,6 +249,7 @@
 | /everyday/qr-code-generator | QR Code Generator | QR Code Generator - Create Free QR Codes Online — KodaTools |
 | /everyday/random-number-generator | Random Number Generator | Random Number Generator - Pick Random Numbers Online — KodaTools |
 | /everyday/word-counter | Word Counter | Word Counter - Count Words, Characters & Reading Time — KodaTools |
+| /finance/1099-tax-deadlines-2026 | 1099 Tax Deadlines 2026: Quarterly Due Dates | 1099 Tax Deadlines 2026 — Quarterly Estimated Tax Due Dates & Safe Harbor — KodaTools |
 | /finance/amazon-promotion-profit-calculator | Amazon break-even ACoS & promotion profit calculator | Amazon Break-Even ACoS & Promotion Profit Calculator — KodaTools |
 | /finance/amortization-calculator | Amortization Calculator | Amortization Calculator - Loan Payment Schedule — KodaTools |
 | /finance/auto-loan-calculator | Auto Loan Calculator | Auto Loan Calculator - Car Payment & Total Cost — KodaTools |
@@ -239,6 +258,7 @@
 | /finance/discount-calculator | Discount Calculator | Discount Calculator - Sale Price & Savings Calculator — KodaTools |
 | /finance/escrow-analysis-checker | Escrow Analysis Calculator | Escrow Analysis Calculator: Check Your Payment Increase — KodaTools |
 | /finance/gig-driver-tax-calculator | Gig Driver Tax Calculator 2026 | Gig Driver Tax Calculator 2026: DoorDash, Uber, Instacart — KodaTools |
+| /finance/gig-tax-set-aside-calculator | Gig Tax Set-Aside Calculator | Gig Tax Set-Aside Calculator 2026 — What % of 1099 Income to Reserve — KodaTools |
 | /finance/hourly-to-salary-calculator | Hourly to Salary Calculator | Hourly to Salary Calculator - Annual Pay — KodaTools |
 | /finance | Finance Calculators | Finance Calculators - Mortgage, Loan, Interest & More — KodaTools |
 | /finance/inflation-calculator | Inflation Calculator | Inflation Calculator - How Much Is Your Money Worth? — KodaTools |
@@ -253,14 +273,39 @@
 | /finance/sales-tax-calculator | Sales Tax Calculator | Sales Tax Calculator - Add or Remove Tax from Price — KodaTools |
 | /finance/savings-calculator | Savings Calculator | Savings Calculator - Reach Your Savings Goal — KodaTools |
 | /finance/tip-calculator | Tip Calculator | Tip Calculator - Calculate Tip & Split the Bill — KodaTools |
+| /finance/unemployment-benefits/arizona | Arizona Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Arizona Unemployment Benefits 2026: Max $320/Week for 24 Weeks — KodaTools |
+| /finance/unemployment-benefits/california | California Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | California Unemployment Benefits 2026: Max $450/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/colorado | Colorado Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Colorado Unemployment Benefits 2026: Max $884/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/florida | Florida Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Florida Unemployment Benefits 2026: Max $275/Week for 12 Weeks — KodaTools |
+| /finance/unemployment-benefits/georgia | Georgia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Georgia Unemployment Benefits 2026: Max $365/Week for 14 Weeks — KodaTools |
+| /finance/unemployment-benefits/illinois | Illinois Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Illinois Unemployment Benefits 2026: Max $628/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/indiana | Indiana Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Indiana Unemployment Benefits 2026: Max $390/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/massachusetts | Massachusetts Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Massachusetts Unemployment Benefits 2026: Max $1154/Week for 30 Weeks — KodaTools |
+| /finance/unemployment-benefits/michigan | Michigan Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Michigan Unemployment Benefits 2026: Max $530/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/missouri | Missouri Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Missouri Unemployment Benefits 2026: Max $320/Week for 20 Weeks — KodaTools |
+| /finance/unemployment-benefits/new-jersey | New Jersey Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | New Jersey Unemployment Benefits 2026: Max $905/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/new-york | New York Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | New York Unemployment Benefits 2026: Max $869/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/north-carolina | North Carolina Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | North Carolina Unemployment Benefits 2026: Max $350/Week for 12 Weeks — KodaTools |
+| /finance/unemployment-benefits/ohio | Ohio Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Ohio Unemployment Benefits 2026: Max $624–$842/Week — KodaTools |
+| /finance/unemployment-benefits/pennsylvania | Pennsylvania Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Pennsylvania Unemployment Benefits 2026: Max $605/Week for 18–26 Weeks — KodaTools |
+| /finance/unemployment-benefits/tennessee | Tennessee Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Tennessee Unemployment Benefits 2026: Max $325/Week for 12 Weeks — KodaTools |
+| /finance/unemployment-benefits/texas | Texas Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Texas Unemployment Benefits 2026: Max $619/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/virginia | Virginia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Virginia Unemployment Benefits 2026: Max $478/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/washington | Washington Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Washington Unemployment Benefits 2026: Max $1208/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/wisconsin | Wisconsin Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Wisconsin Unemployment Benefits 2026: Max $370/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits-by-state | U.S. Unemployment Benefits by State | U.S. Unemployment Benefits by State — KodaTools |
+| /guides/escrow-shortage-lump-sum-vs-spread | Escrow Shortage: Lump Sum vs. Spreading It Over 12 Months | Escrow Shortage: Pay Lump Sum or Spread Over 12 Months? — KodaTools |
+| /guides/escrow-shortage-vs-deficiency | Escrow Shortage vs. Deficiency: The Difference That Changes Your Repayment Timeline | Escrow Shortage vs. Deficiency: What's the Difference? — KodaTools |
 | /guides/how-does-compound-interest-work | How Does Compound Interest Work? | How Does Compound Interest Work? — KodaTools |
 | /guides/how-long-to-pay-off-credit-card | How Long Will It Take to Pay Off My Credit Card? | How Long Will It Take to Pay Off My Credit Card? — KodaTools |
+| /guides/how-many-bags-of-concrete-per-fence-post | How Many Bags of Concrete per Fence Post? | How Many Bags of Concrete per Fence Post? (4x4 & 6x6 Chart) — KodaTools |
 | /guides/how-much-car-can-i-afford | How Much Car Can I Afford? | How Much Car Can I Afford? — KodaTools |
 | /guides/how-much-house-can-i-afford | How Much House Can I Afford? | How Much House Can I Afford? — KodaTools |
+| /guides/how-much-paint-for-12x12-room | How Much Paint for a 12x12 Room? | How Much Paint for a 12x12 Room? Gallons for Two Coats — KodaTools |
 | /guides/how-much-should-i-save-for-retirement | How Much Should I Save for Retirement? | How Much Should I Save for Retirement? — KodaTools |
 | /guides/how-much-unemployment-will-i-get | How Much Unemployment Will I Get? | How Much Unemployment Will I Get? — KodaTools |
 | /guides/how-much-will-my-savings-grow | How Much Will My Savings Grow? | How Much Will My Savings Grow? — KodaTools |
+| /guides | Understand the number before you decide | Guides: Escrow, Unemployment, Renovation & Money Basics — KodaTools |
 | /guides/what-is-inflation | What Is Inflation and How Does It Affect My Money? | What Is Inflation and How Does It Affect My Money? — KodaTools |
 | /guides/why-did-my-escrow-payment-go-up | Why Did My Escrow Payment Go Up? | Why Did My Escrow Payment Go Up? — KodaTools |
 | /health/bmi-calculator | BMI Calculator | BMI Calculator - Metric & Imperial — KodaTools |
@@ -276,7 +321,7 @@
 | /health/sleep-calculator | Sleep Calculator | Sleep Calculator - Best Time to Sleep & Wake Up — KodaTools |
 | /health/tdee-calculator | TDEE Calculator | TDEE Calculator - Total Daily Energy Expenditure — KodaTools |
 | /health/water-intake-calculator | Water Intake Calculator | Water Intake Calculator - Daily Hydration Goal — KodaTools |
-| / | Check the numbers behind big decisions | Free Tools for Finance, Business Documents & Everyday Decisions — KodaTools |
+| / | Check the numbers behind big decisions | Free Online Tools by Country — KodaTools |
 | /math/average-calculator | Average Calculator | Average Calculator - Mean, Median, Mode of Numbers — KodaTools |
 | /math/fraction-calculator | Fraction Calculator | Fraction Calculator - Add, Subtract, Multiply & Divide — KodaTools |
 | /math/gpa-calculator | GPA Calculator | GPA Calculator - Calculate Your Grade Point Average — KodaTools |
@@ -285,20 +330,36 @@
 | /math/percentage-calculator | Percentage Calculator | Percentage Calculator - Free Online Percent Calculator — KodaTools |
 | /math/ratio-calculator | Ratio Calculator | Ratio Calculator - Simplify and Solve Ratios — KodaTools |
 | /math/scientific-calculator | Scientific Calculator | Scientific Calculator - Trig, Logs & Powers — KodaTools |
+| /ph/13th-month-pay-calculator | 13th Month Pay Calculator | 13th Month Pay Calculator Philippines 2026 — Pro-Rated & Tax-Free Limit — KodaTools |
 | /ph/amount-in-words-pesos | Amount in Words — Philippine Pesos | Amount in Words Philippines: Pesos & Centavos Converter — KodaTools |
+| /ph/contributions-calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026 — Employee vs Employer — KodaTools |
+| /ph/final-pay-calculator | Philippines Final Pay Calculator | Final Pay Calculator Philippines — Last Pay, 13th Month & SIL Conversion — KodaTools |
+| /ph/freelancer-contributions-tax-calculator | Freelancer Contributions & Tax Calculator | Freelancer SSS, PhilHealth, Pag-IBIG & Tax Calculator Philippines 2026 — KodaTools |
 | /ph/holidays-2026 | Philippines Holidays 2026 | Philippines Holidays 2026: Regular & Special Non-Working Days — KodaTools |
+| /ph/income-tax-calculator | Philippines Income Tax Calculator | Philippines Income Tax Calculator 2026 — TRAIN Law Rates — KodaTools |
 | /ph | Business documents, done right | Free Philippines Business Tools: Invoice, Receipt, Payslip — KodaTools |
 | /ph/invoice-generator | Invoice Generator Philippines | Invoice Generator Philippines: TIN & 12% VAT, Free PDF — KodaTools |
 | /ph/minimum-wage | Minimum Wage in Metro Manila 2026 | Minimum Wage Philippines 2026: NCR ₱755 / ₱718 per Day — KodaTools |
 | /ph/official-receipt-template | Official Receipt Template | Official Receipt Template Philippines: Free OR Layout — KodaTools |
+| /ph/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator — Chase Overdue Invoices Politely — KodaTools |
 | /ph/payslip-generator | Payslip Generator Philippines | Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG — KodaTools |
 | /ph/quotation-template | Quotation Template | Quotation Template Philippines: Free Price Quote PDF — KodaTools |
+| /ph/salary-calculator | Philippines Salary Calculator | Philippines Salary Calculator 2026 — Take-Home Pay After SSS, PhilHealth, Pag-IBIG & Tax — KodaTools |
 | /ph/sss-contribution-table | SSS Contribution Table 2026 | SSS Contribution Table 2026 & Calculator (15% Rate) — KodaTools |
+| /ph/zip-code | Philippines ZIP Code Finder | Philippines ZIP Codes — Postal Codes for Metro Manila, Cebu, Davao & Major Cities — KodaTools |
 | /privacy-policy | Privacy Policy | Privacy Policy — KodaTools |
+| /search | Search by the task you have | Search All Free Tools — KodaTools |
 | /terms | Terms of Service | Terms of Service — KodaTools |
+| /th/baht-amount-in-words | เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน) | เขียนจำนวนเงินเป็นตัวอักษร บาทถ้วน สตางค์ — แปลงตัวเลขเป็นคำอ่านไทย — KodaTools |
 | /th/buddhist-year-converter | แปลงปี พ.ศ. ↔ ค.ศ. | แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. — KodaTools |
 | /th | เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย | เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย — KodaTools |
 | /th/land-unit-converter | แปลงหน่วยที่ดินไทย | แปลงหน่วยที่ดิน ไร่ งาน ตารางวา เป็นตารางเมตร — KodaTools |
 | /th/promptpay-qr | สร้าง QR พร้อมเพย์ | สร้าง QR พร้อมเพย์ ฟรี ระบุยอดเงินได้ — KodaTools |
+| /th/salary-withholding-calculator | คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน | คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน — ภาษีเงินได้บุคคลธรรมดาและประกันสังคม — KodaTools |
 | /th/vat-withholding-calculator | คำนวณ VAT และภาษีหัก ณ ที่จ่าย | คำนวณ VAT 7% และภาษีหัก ณ ที่จ่าย 3% — KodaTools |
 | /tools/excel-to-json | Excel to JSON Converter | Excel to JSON Converter: XLSX & CSV, No Upload — KodaTools |
+| /uk/amount-in-words | Amount in Words (Pounds & Pence) | Amount in Words — Pounds and Pence Converter for Cheques — KodaTools |
+| /uk | UK numbers, checked properly | Free UK Tools: Amount in Words & Maternity Pay — KodaTools |
+| /uk/maternity-allowance-calculator | Maternity Allowance Calculator 2026/27 | Maternity Allowance Calculator 2026/27 — SMP vs MA vs Occupational Pay — KodaTools |
+| /uk/statutory-maternity-pay-calculator | Statutory Maternity Pay Calculator | Statutory Maternity Pay Calculator 2026/27 — SMP at 90% Then £194.32 — KodaTools |
+| /uk/take-home-pay-calculator | UK Take-Home Pay Calculator 2026/27 | UK Take-Home Pay Calculator 2026/27 — Salary After Tax, NI, Pension & Student Loan — KodaTools |

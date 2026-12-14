@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/th/salary-withholding-calculator';
+const faq = [["เงินเดือนเท่าไรเริ่มเสียภาษี?", "หลังหักค่าใช้จ่าย 50% (ไม่เกิน 100,000 บาท) ค่าลดหย่อนส่วนตัว 60,000 บาท และประกันสังคม เงินได้สุทธิ 150,000 บาทแรกได้รับยกเว้นภาษี เงินเดือนประมาณ 26,000 บาทต่อเดือนขึ้นไปจึงเริ่มมีภาษีหัก ณ ที่จ่าย หากไม่มีค่าลดหย่อนอื่น"], ["ภาษีหัก ณ ที่จ่ายเงินเดือนคำนวณอย่างไร?", "นายจ้างคำนวณภาษีทั้งปีจากเงินเดือนที่คาดว่าจะได้รับตลอดปี หักค่าใช้จ่ายและค่าลดหย่อน แล้วหารเฉลี่ยหักรายเดือน เมื่อสิ้นปีหรือออกจากงานจะมีการคำนวณใหม่ตามเงินได้จริง ส่วนต่างคืนหรือเก็บเพิ่มในแบบ ภ.ง.ด. 91"], ["ประกันสังคมลดภาษีได้หรือไม่?", "เงินสมทบประกันสังคมที่ลูกจ้างจ่าย (5% ของค่าจ้าง เพดานค่าจ้าง 17,500 บาทตั้งแต่ปี 2569 สูงสุดเดือนละ 875 บาท) นำไปหักเป็นค่าลดหย่อนได้เต็มจำนวนที่จ่ายจริง"], ["ทำไมสลิปเงินเดือนหักภาษีไม่ตรงกับเครื่องคำนวณนี้?", "ค่าลดหย่อนอื่น เช่น เบี้ยประกันชีวิต กองทุนสำรองเลี้ยงชีพ ดอกเบี้ยบ้าน บุตรหรือบิดามารดา รวมถึงโบนัสและเงินได้อื่น ทำให้ยอดต่างกัน เครื่องมือนี้คิดเฉพาะค่าลดหย่อนพื้นฐานและประกันสังคม ใส่ค่าลดหย่อนอื่นเพิ่มเติมได้"]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เครื่องมือภาษาไทย', item: 'https://www.kodatools.com/th' }, { '@type': 'ListItem', position: 2, name: 'ภาษีเงินเดือน', item: url }] },
+];
+---
+<BaseLayout lang="th" title="คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน — ภาษีเงินได้บุคคลธรรมดาและประกันสังคม" description="คำนวณภาษีเงินเดือนที่ถูกหัก ณ ที่จ่ายรายเดือน หลังหักค่าใช้จ่าย ค่าลดหย่อนส่วนตัว และประกันสังคม ตามอัตราภาษีเงินได้บุคคลธรรมดา ฟรี ไม่ต้องสมัคร" schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>ภาษีหัก ณ ที่จ่ายเงินเดือน</nav>
+    <p class="eyebrow">ภาษาไทย · เงินเดือนและภาษี</p>
+    <h1>คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน</h1>
+    <p class="subtitle"><strong>คำตอบสั้น:</strong> เงินเดือน 30,000 บาท ถูกหักภาษีประมาณเดือนละ 165 บาท และประกันสังคม 875 บาท เหลือรับสุทธิประมาณ 28,960 บาท (เฉพาะค่าลดหย่อนพื้นฐาน) กรอกเงินเดือนของคุณเพื่อคำนวณ</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">เงินเดือน (บาท/เดือน)</label><input type="number" id="salary" min="0" step="500" value="30000" inputmode="decimal"></div>
+        <div class="field"><label for="allowances">ค่าลดหย่อนอื่นต่อปี (บาท)</label><input type="number" id="allowances" min="0" step="1000" value="0" inputmode="decimal"><p class="hint">เช่น เบี้ยประกัน กองทุน ดอกเบี้ยบ้าน ค่าลดหย่อนบุตร/บิดามารดา (ไม่รวมส่วนตัว 60,000 และประกันสังคมที่ระบบคิดให้)</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">เงินเดือนสุทธิ / เดือน</div><div class="result-value" id="r-net">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">ภาษีหัก ณ ที่จ่าย / เดือน</span><span class="rr-value" id="r-tax">—</span></div>
+          <div class="result-row"><span class="rr-label">ประกันสังคม / เดือน</span><span class="rr-value" id="r-sso">—</span></div>
+          <div class="result-row"><span class="rr-label">เงินได้สุทธิ / ปี</span><span class="rr-value" id="r-income">—</span></div>
+          <div class="result-row"><span class="rr-label">ภาษีทั้งปี</span><span class="rr-value" id="r-annual">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>แชร์:</span><a id="line-share" href="#" target="_blank" rel="noopener">LINE</a><a id="copy-link" href="#">คัดลอกลิงก์</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>วิธีคำนวณภาษีเงินเดือน</h2>
+      <p>เงินเดือนทั้งปีหักค่าใช้จ่าย 50% แต่ไม่เกิน 100,000 บาท หักค่าลดหย่อนส่วนตัว 60,000 บาท และเงินสมทบประกันสังคมที่จ่ายจริง (5% ของค่าจ้าง เพดานค่าจ้าง 17,500 บาทตั้งแต่ 1 มกราคม 2569 สูงสุดเดือนละ 875 บาท) เหลือเป็นเงินได้สุทธิ แล้วคิดภาษีอัตราก้าวหน้า: 150,000 บาทแรกยกเว้น, 5% ถึง 300,000, 10% ถึง 500,000, 15% ถึง 750,000, 20% ถึง 1,000,000, 25% ถึง 2,000,000, 30% ถึง 5,000,000 และ 35% ส่วนที่เกิน นายจ้างหารภาษีทั้งปีเฉลี่ยหักรายเดือน</p>
+      <table class="ref-table"><thead><tr><th>เงินเดือน</th><th>ภาษี/เดือน</th><th>ประกันสังคม</th><th>รับสุทธิ</th></tr></thead><tbody>
+      <tr><td>15,000</td><td>0</td><td>750</td><td>14,250</td></tr>
+      <tr><td>30,000</td><td>165</td><td>875</td><td>28,960</td></tr>
+      <tr><td>50,000</td><td>1,704</td><td>875</td><td>47,421</td></tr>
+      <tr><td>100,000</td><td>10,198</td><td>875</td><td>88,927</td></tr>
+      </tbody></table>
+      <p class="source-note">อัตราภาษีและค่าลดหย่อนตรวจทาน 14 ธันวาคม 2026 อ้างอิง <a href="https://www.rd.go.th" rel="noopener">กรมสรรพากร</a> และสำนักงานประกันสังคม ผลลัพธ์เป็นค่าประมาณเพื่อวางแผน ไม่ใช่คำแนะนำทางภาษี โปรดยืนยันกับนายจ้างหรือกรมสรรพากร</p>
+      <p>เครื่องมือที่เกี่ยวข้อง: <a href="/th/vat-withholding-calculator">VAT และภาษีหัก ณ ที่จ่ายค่าบริการ</a> · <a href="/th/baht-amount-in-words">เขียนจำนวนเงินเป็นตัวอักษร</a> · <a href="/th">เครื่องมือภาษาไทยทั้งหมด</a></p>
+    </div>
+    <div class="content-section">
+      <h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { salaryWithholding } from '../../lib/th-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const baht=(n)=>n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})+' บาท';
+  function render(){ const r=salaryWithholding(parseFloat($('salary').value)||0,{ otherAllowances:parseFloat($('allowances').value)||0 });
+    $('r-net').textContent=baht(r.netMonthly);
+    $('r-sub').textContent='เงินเดือน '+baht(r.salary)+' หักภาษีและประกันสังคม';
+    $('r-tax').textContent='−'+baht(r.monthlyTax); $('r-sso').textContent='−'+baht(r.ssoMonthly);
+    $('r-income').textContent=baht(r.netIncome); $('r-annual').textContent=baht(r.annualTax); }
+  ['salary','allowances'].forEach(id=>$(id).addEventListener('input',render)); render();
+  const u=encodeURIComponent(location.href); $('line-share').href='https://social-plugins.line.me/lineit/share?url='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='คัดลอกแล้ว';});
+</script>

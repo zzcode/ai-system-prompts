@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { unemploymentStatePages } from '../src/data/unemployment-state-pages.js';
 import { postHoleEstimate, paintEstimate, concreteBagCount } from '../src/lib/materials.js';
 
-test('US unemployment detailed pages cover ten verified states', () => {
-  assert.equal(unemploymentStatePages.length, 10);
-  assert.equal(new Set(unemploymentStatePages.map(s => s.slug)).size, 10);
+test('US unemployment detailed pages cover twenty verified states', () => {
+  assert.equal(unemploymentStatePages.length, 20);
+  assert.equal(new Set(unemploymentStatePages.map(s => s.slug)).size, 20);
   const bySlug = Object.fromEntries(unemploymentStatePages.map(s => [s.slug, s]));
   assert.equal(bySlug.texas.max, 619);
   assert.equal(bySlug.new_york, undefined);

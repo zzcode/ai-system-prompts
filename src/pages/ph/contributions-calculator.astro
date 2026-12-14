@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ph/contributions-calculator';
+const faq = [["How much SSS, PhilHealth and Pag-IBIG is deducted from a ₱30,000 salary?", "Your employee share is ₱2,450 a month: SSS ₱1,500 (5% of the ₱30,000 monthly salary credit), PhilHealth ₱750 (2.5% of basic salary) and Pag-IBIG ₱200 (capped). Your employer adds ₱3,980 on top, including the ₱30 EC contribution."], ["Why is my SSS deduction not exactly 5% of my salary?", "SSS is based on the monthly salary credit (MSC) bracket your compensation falls into — ₱500 steps from ₱5,000 to ₱35,000 — not on your exact salary. Two salaries ₱200 apart can share the same MSC, so the deduction can look slightly above or below 5%."], ["What are the maximum monthly deductions?", "Employee shares cap at SSS ₱1,750 (MSC ₱35,000), PhilHealth ₱2,500 (salary ₱100,000 and up) and Pag-IBIG ₱200 — ₱4,450 a month in total, however high the salary goes."], ["Can I contribute more to Pag-IBIG than ₱200?", "Yes. Members may voluntarily contribute above the required amount and it earns dividends in Regular Savings, but your employer is not required to match the extra."], ["What is the MPF part of my SSS contribution?", "Contributions on MSC above ₱20,000 go to the MySSS Pension Booster (MPF) individual account. The 5%/10% employee-employer split does not change; only where the money is credited."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'SSS, PhilHealth and Pag-IBIG Contributions Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Contributions Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title="SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026 — Employee vs Employer" description="See exactly how much SSS, PhilHealth and Pag-IBIG you and your employer each pay every month in the Philippines, with MSC bracket, caps and total employer cost." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Contributions Calculator</nav>
+    <p class="eyebrow">Philippines · Salary & payroll</p>
+    <h1>SSS, PhilHealth & Pag-IBIG Contributions Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> On a ₱30,000 monthly salary you pay ₱2,450 a month in mandatory contributions (SSS ₱1,500 + PhilHealth ₱750 + Pag-IBIG ₱200) and your employer pays ₱3,980 more. Enter your salary for your own split.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Monthly basic salary (₱)</label><input type="number" id="salary" min="0" step="100" value="30000" inputmode="decimal"><p class="hint">SSS uses the monthly salary credit (MSC) bracket for your compensation; PhilHealth uses basic salary; Pag-IBIG caps at a ₱10,000 fund salary.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Your share / month</div><div class="result-value" id="r-emp-share">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">SSS — you 5% / employer 10% + EC</span><span class="rr-value" id="r-sss">—</span></div>
+          <div class="result-row"><span class="rr-label">PhilHealth — 2.5% each</span><span class="rr-value" id="r-ph">—</span></div>
+          <div class="result-row"><span class="rr-label">Pag-IBIG — capped ₱200 each</span><span class="rr-value" id="r-pi">—</span></div>
+          <div class="result-row"><span class="rr-label">Employer share / month</span><span class="rr-value" id="r-er">—</span></div>
+          <div class="result-row"><span class="rr-label">Total employer cost</span><span class="rr-value" id="r-cost">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Share:</span><a id="fb-share" href="#" target="_blank" rel="noopener">Share on Facebook</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>How the three contributions are split</h2>
+      <p><strong>SSS</strong> is 15% of your monthly salary credit (MSC) — the ₱500-step bracket from ₱5,000 to ₱35,000 that your compensation falls into. You pay 5%, your employer 10%, plus an Employees' Compensation (EC) amount of ₱10 or ₱30 paid by the employer. Contributions on MSC above ₱20,000 are credited to the MySSS Pension Booster (MPF).</p>
+      <p><strong>PhilHealth</strong> is 5% of monthly basic salary, split evenly, on a base floored at ₱10,000 and capped at ₱100,000 — so even a ₱8,000 salary pays the ₱250 employee minimum. <strong>Pag-IBIG</strong> is 1% (salary up to ₱1,500) or 2% of fund salary capped at ₱10,000, so the required share never exceeds ₱200 each; voluntary top-ups are allowed but the employer need not match them.</p>
+      <table class="ref-table"><thead><tr><th>Monthly salary</th><th>SSS (you)</th><th>PhilHealth (you)</th><th>Pag-IBIG (you)</th><th>Your total</th><th>Employer total</th></tr></thead><tbody>
+      <tr><td>₱8,000</td><td>₱400</td><td>₱250</td><td>₱160</td><td>₱810</td><td>₱1,220</td></tr>
+      <tr><td>₱15,000</td><td>₱750</td><td>₱375</td><td>₱200</td><td>₱1,325</td><td>₱2,105</td></tr>
+      <tr><td>₱30,000</td><td>₱1,500</td><td>₱750</td><td>₱200</td><td>₱2,450</td><td>₱3,980</td></tr>
+      <tr><td>₱60,000</td><td>₱1,750</td><td>₱1,500</td><td>₱200</td><td>₱3,450</td><td>₱5,230</td></tr>
+      <tr><td>₱120,000</td><td>₱1,750</td><td>₱2,500</td><td>₱200</td><td>₱4,450</td><td>₱6,230</td></tr>
+      </tbody></table>
+      <p class="source-note">Rates checked December 14, 2026. Sources: <a href="https://www.sss.gov.ph/pay-contribution" rel="noopener">SSS pay contributions</a> (15% from January 1, 2025, Circular No. 2024-006), <a href="https://www.philhealth.gov.ph" rel="noopener">PhilHealth</a> (5% under RA 11223), <a href="https://www.pagibigfund.gov.ph" rel="noopener">Pag-IBIG</a> (Circular No. 460, ₱10,000 maximum fund salary). Estimate only — official records prevail.</p>
+      <p>Next steps: see your full <a href="/ph/salary-calculator">take-home pay after tax</a>, the <a href="/ph/sss-contribution-table">SSS contribution table</a>, or <a href="/ph/payslip-generator">build a payslip</a> with these lines.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { contributionsBreakdown } from '../../lib/ph-payroll.js';
+  const $=(id)=>document.getElementById(id);
+  const peso=(n)=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function render(){ const r=contributionsBreakdown(parseFloat($('salary').value)||0);
+    $('r-emp-share').textContent=peso(r.employeeTotal);
+    $('r-sub').textContent='SSS MSC bracket '+peso(r.sss.msc)+' · PhilHealth base '+peso(r.philHealth.base);
+    $('r-sss').textContent=peso(r.sss.employee)+' / '+peso(r.sss.employer);
+    $('r-ph').textContent=peso(r.philHealth.employee)+' / '+peso(r.philHealth.employer);
+    $('r-pi').textContent=peso(r.pagIbig.employee)+' / '+peso(r.pagIbig.employer);
+    $('r-er').textContent=peso(r.employerTotal);
+    $('r-cost').textContent=peso(r.salary+r.employerTotal); }
+  $('salary').addEventListener('input',render); render();
+  const u=encodeURIComponent(location.href); $('fb-share').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='Link copied';});
+</script>

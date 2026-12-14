@@ -60,3 +60,49 @@ export function validateClabe(input){
   if(digit!==+clabe[17]) errors.push('El dígito verificador no coincide.');
   return {valid:errors.length===0,errors,institution:clabe.slice(0,3),plaza:clabe.slice(3,6),account:clabe.slice(6,17)};
 }
+
+// Mexico finiquito / aguinaldo (LFT). Reviewed 2026-12-14.
+// Aguinaldo: 15 days minimum, pro-rated; ISR exempt up to 30 UMA.
+// Vacaciones by seniority (2023 reform): 12 days year 1, +2/yr to 20 at
+// year 5, then +2 every 5 years. Prima vacacional 25%.
+// Prima de antigüedad: 12 days/year, salary capped at 2x minimum wage.
+export function vacationDays(yearsOfService) {
+  const y = Math.floor(Math.max(0, Number(yearsOfService) || 0));
+  if (y < 1) return 12; // pro-rated in first year
+  if (y <= 5) return 10 + y * 2;
+  return 20 + Math.ceil((y - 5) / 5) * 2;
+}
+export function aguinaldo({ monthlySalary = 0, daysWorked = 365, dailySalary = null, umaDaily = 117.31 } = {}) {
+  const daily = dailySalary != null ? Math.max(0, Number(dailySalary) || 0)
+    : Math.max(0, Number(monthlySalary) || 0) / 30;
+  const days = Math.min(Math.max(0, Number(daysWorked) || 0), 365);
+  const full = daily * 15;
+  const amount = full * days / 365;
+  const exempt = Math.min(amount, 30 * Math.max(0, Number(umaDaily) || 0));
+  return { daily, full, amount, exempt, taxable: amount - exempt, days };
+}
+export function finiquito({ monthlySalary = 0, yearsOfService = 0, daysWorkedThisYear = 0, unpaidDays = 0, unusedVacationDays = null, reason = 'renuncia', include20Days = false, minimumWageDaily = 315.04 } = {}) {
+  const salary = Math.max(0, Number(monthlySalary) || 0);
+  const daily = salary / 30;
+  const years = Math.max(0, Number(yearsOfService) || 0);
+  const daysYear = Math.min(Math.max(0, Number(daysWorkedThisYear) || 0), 365);
+  const unpaid = daily * Math.max(0, Number(unpaidDays) || 0);
+  const aguinaldoPart = daily * 15 * daysYear / 365;
+  const vacEntitlement = vacationDays(years);
+  const vacDays = unusedVacationDays != null
+    ? Math.max(0, Number(unusedVacationDays) || 0)
+    : vacEntitlement * daysYear / 365;
+  const vacaciones = daily * vacDays;
+  const primaVacacional = vacaciones * 0.25;
+  const cappedDaily = Math.min(daily, 2 * Math.max(0, Number(minimumWageDaily) || 0));
+  const primaAntiguedad = (reason === 'despido' || years >= 15)
+    ? cappedDaily * 12 * years : 0;
+  // Indemnización uses salario diario integrado (SDI): daily wage plus
+  // proportional aguinaldo and vacation premium. The 20-days-per-year
+  // component (LFT art. 50) is conditional, not automatic — opt-in only.
+  const sdi = daily * (1 + (15 + vacEntitlement * 0.25) / 365);
+  const indemnizacion = reason === 'despido'
+    ? sdi * 90 + (include20Days ? sdi * 20 * years : 0) : 0;
+  const total = unpaid + aguinaldoPart + vacaciones + primaVacacional + primaAntiguedad + indemnizacion;
+  return { daily, sdi, unpaid, aguinaldoPart, vacDays, vacaciones, primaVacacional, primaAntiguedad, indemnizacion, total };
+}

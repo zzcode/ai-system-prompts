@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/finance/1099-tax-deadlines-2026';
+const faq = [["When are 2026 quarterly estimated taxes due?", "April 15, June 15 and September 15, 2026, and January 15, 2027. The periods are uneven — the second covers only April and May — so equal payments do not match equal income periods."], ["What is the safe harbor for estimated taxes?", "You generally avoid an underpayment penalty if withholding plus estimated payments reach the smaller of 90% of this year's tax or 100% of last year's tax (110% if last year's AGI was over $150,000, or $75,000 filing separately). Last year's return must cover 12 months."], ["Do I still owe tax if I get no 1099-NEC?", "Yes. From 2026 the reporting threshold rises from $600 to $2,000, so some clients will not send a 1099-NEC — but the income is still taxable and must be reported."], ["When are W-2 and 1099-NEC forms due for 2026?", "Both are due to recipients and the government by January 31, 2027 — which is a Sunday, so the deadline moves to Monday, February 1, 2027."], ["Can I skip the January 15 payment?", "If you file your 2026 return and pay the full balance by February 1, 2027, you do not need the January 15 estimated payment."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: '1099 Tax Deadlines 2026', url, dateModified: '2026-12-14' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'U.S. Money', item: 'https://www.kodatools.com/finance' }, { '@type': 'ListItem', position: 2, name: '1099 Tax Deadlines 2026', item: url }] },
+];
+const deadlines = [
+  ['Q1', 'Jan 1 – Mar 31, 2026', '2026-04-15', 'April 15, 2026'],
+  ['Q2', 'Apr 1 – May 31, 2026', '2026-06-15', 'June 15, 2026'],
+  ['Q3', 'Jun 1 – Aug 31, 2026', '2026-09-15', 'September 15, 2026'],
+  ['Q4', 'Sep 1 – Dec 31, 2026', '2027-01-15', 'January 15, 2027'],
+];
+---
+<BaseLayout lang="en-US" title="1099 Tax Deadlines 2026 — Quarterly Estimated Tax Due Dates & Safe Harbor" description="2026 quarterly estimated tax due dates for 1099 and self-employed workers: Apr 15, Jun 15, Sep 15 and Jan 15, 2027. Safe harbor 90/100/110% rules and the new $2,000 1099-NEC threshold." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/finance">U.S. Money</a><span class="sep">/</span>1099 Tax Deadlines 2026</nav>
+    <p class="eyebrow">United States · 1099 & self-employed</p>
+    <h1>1099 Tax Deadlines 2026: Quarterly Due Dates</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> 2026 estimated taxes are due <strong>April 15, June 15 and September 15, 2026, and January 15, 2027</strong>. The quarters are uneven — Q2 covers only two months — and from 2026 clients only issue Form 1099-NEC at $2,000 or more, up from $600.</p>
+  </section>
+  <section class="container">
+    <div class="content-section">
+      <h2>2026 quarterly estimated tax calendar</h2>
+      <table class="ref-table"><thead><tr><th>Payment</th><th>Income period</th><th>Due date</th><th>Status</th></tr></thead><tbody>
+      {deadlines.map(([q, period, iso, label]) => <tr><td>{q}</td><td>{period}</td><td>{label}</td><td data-deadline={iso}>—</td></tr>)}
+      </tbody></table>
+      <p>Pay with Form 1040-ES vouchers or electronically through IRS Direct Pay / EFTPS. You may also pay the full year by April 15. If you file your 2026 return and pay the balance by February 1, 2027, the January 15 payment is not required.</p>
+      <p>Not sure how much to send? Use the <a href="/finance/quarterly-estimated-tax-calculator">quarterly estimated tax calculator</a> — gig drivers can start from the <a href="/finance/gig-driver-tax-calculator">gig driver tax calculator</a> and the <a href="/finance/mileage-deduction-calculator">2026 mileage deduction rates</a>.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Safe harbor: how much is enough?</h2>
+      <p>If you expect to owe at least $1,000 after withholding and refundable credits, estimated payments generally must reach the <strong>smaller</strong> of:</p>
+      <ul>
+        <li><strong>90%</strong> of the tax on your 2026 return, or</li>
+        <li><strong>100%</strong> of the tax on your 2025 return — <strong>110%</strong> if 2025 adjusted gross income was over $150,000 ($75,000 if married filing separately). The 2025 return must cover 12 months.</li>
+      </ul>
+      <p>Farmers and fishers with at least two-thirds of income from those activities use 66⅔% of current-year tax and may pay once by January 15. Uneven income can be handled with the annualized income installment method on Form 2210.</p>
+    </div>
+    <div class="content-section">
+      <h2>Year-end forms: W-2 and 1099-NEC</h2>
+      <p>For 2026 payments, W-2 forms and Forms 1099-NEC are due to recipients and the government by January 31, 2027 — a Sunday — so the deadline moves to <strong>Monday, February 1, 2027</strong>. The 1099-NEC reporting threshold rises to <strong>$2,000</strong> for 2026 payments (indexed after 2027). Below that threshold no form is required, but the income is still taxable. Businesses filing 10 or more information returns must e-file.</p>
+      <p class="source-note">Dates and rules checked December 14, 2026 against IRS <a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf" rel="noopener">Form 1040-ES</a>, <a href="https://www.irs.gov/faqs/estimated-tax" rel="noopener">IRS estimated tax FAQ</a> and <a href="https://www.irs.gov/businesses/small-businesses-self-employed/a-guide-to-information-returns" rel="noopener">IRS guide to information returns</a>. General information only — not tax advice.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  const today = new Date(); today.setHours(0,0,0,0);
+  document.querySelectorAll('[data-deadline]').forEach((cell) => {
+    const due = new Date(cell.dataset.deadline + 'T00:00:00');
+    const days = Math.round((due - today) / 86400000);
+    cell.textContent = days < 0 ? 'Passed' : days === 0 ? 'Due today' : 'In ' + days + ' days';
+  });
+</script>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/finance/gig-tax-set-aside-calculator';
+const faq = [["What percentage should gig workers set aside for taxes?", "It depends on profit, filing status and state tax — commonly 15–30% of net profit. On $40,000 profit, single, no state tax, federal SE plus income tax is about $7,933, roughly 20% of profit. Use your numbers above instead of a rule of thumb."], ["I missed a quarterly payment. What do I do?", "Pay as soon as you can — the underpayment penalty runs from each due date, so earlier stops it growing. You can also increase withholding from a W-2 job, which counts as paid evenly through the year, and use Form 2210 annualized installments if income arrived late in the year."], ["I have both W-2 and 1099 income. How does that change things?", "W-2 withholding counts toward your total tax and can cover the 1099 side if you withhold extra. W-2 wages also use up part of the Social Security wage base, lowering SE tax on gig profit. Enter both above."], ["Is the reserve based on gross or profit?", "Profit. Mileage and expenses reduce taxable profit first — drivers should deduct 2026 mileage (72.5¢/mile Jan–Jun, 76¢ Jul–Dec) before applying a percentage."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Gig Tax Set-Aside Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'U.S. Money', item: 'https://www.kodatools.com/finance' }, { '@type': 'ListItem', position: 2, name: 'Gig Tax Set-Aside Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-US" title="Gig Tax Set-Aside Calculator 2026 — What % of 1099 Income to Reserve" description="Work out what percentage of gig and 1099 income to set aside for 2026 federal and state taxes, including W-2 withholding, missed quarterly payments and per-quarter amounts." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/finance">U.S. Money</a><span class="sep">/</span>Gig Tax Set-Aside</nav>
+    <p class="eyebrow">United States · 1099 & gig work</p>
+    <h1>Gig Tax Set-Aside Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> There is no single safe percentage. On $40,000 of net gig profit (single, no state tax) reserve about 20% — roughly $1,983 a quarter. Enter your profit, W-2 withholding and state rate for your own number.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="profit">Annual net gig profit ($)</label><input type="number" id="profit" min="0" step="500" value="40000" inputmode="decimal"><p class="hint">After mileage and expenses. Drivers: estimate profit with the <a href="/finance/gig-driver-tax-calculator">gig driver tax calculator</a> first.</p></div>
+        <div class="field"><label for="status">Filing status</label><select id="status">
+          <option value="single">Single</option><option value="married_joint">Married filing jointly</option><option value="head_household">Head of household</option>
+        </select></div>
+        <div class="field"><label for="w2">W-2 wages ($, optional)</label><input type="number" id="w2" min="0" step="500" value="0" inputmode="decimal"></div>
+        <div class="field"><label for="withholding">W-2 withholding for the year ($)</label><input type="number" id="withholding" min="0" step="100" value="0" inputmode="decimal"><p class="hint">Withholding counts as paid evenly all year — extra W-2 withholding can rescue a missed quarter.</p></div>
+        <div class="field"><label for="state">State tax rate on profit (%)</label><input type="number" id="state" min="0" max="15" step="0.5" value="0" inputmode="decimal"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Set aside</div><div class="result-value" id="r-rate">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Self-employment tax</span><span class="rr-value" id="r-se">—</span></div>
+          <div class="result-row"><span class="rr-label">Federal income tax on profit</span><span class="rr-value" id="r-fed">—</span></div>
+          <div class="result-row"><span class="rr-label">State tax estimate</span><span class="rr-value" id="r-state">—</span></div>
+          <div class="result-row"><span class="rr-label">Still due after withholding</span><span class="rr-value" id="r-due">—</span></div>
+          <div class="result-row"><span class="rr-label">Per quarterly payment</span><span class="rr-value" id="r-quarter">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Missed a quarterly payment?</h2>
+      <p>Pay as soon as possible: the underpayment penalty is computed per period from each due date (April 15, June 15, September 15, January 15 — see the <a href="/finance/1099-tax-deadlines-2026">2026 deadline calendar</a>), so catching up early stops it growing. Two legal rescues: increase W-2 withholding for the rest of the year (withholding is treated as paid evenly), and, if your income arrived late in the year, use the annualized income installment method on Form 2210 so early quarters are judged on early income.</p>
+      <h2>W-2 plus 1099</h2>
+      <p>Your W-2 wages use up part of the $184,500 Social Security wage base for 2026, which lowers the Social Security part of SE tax on gig profit, and W-2 withholding offsets the total bill. This estimate taxes gig profit after the standard deduction and half of SE tax; if W-2 wages already absorb the standard deduction, your true marginal rate on gig profit is higher — treat the reserve as a floor and check the <a href="/finance/quarterly-estimated-tax-calculator">quarterly estimated tax calculator</a> for the full picture.</p>
+      <p class="source-note">2026 figures checked December 14, 2026: IRS Rev. Proc. 2025-32 (standard deduction and brackets), SE tax 15.3% on 92.35% of profit, SSA wage base $184,500, IRS estimated-tax safe harbor rules. Estimate only — excludes QBI, credits and additional Medicare tax; not tax advice.</p>
+    </div>
+    <div class="content-section"><h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { estimatedTax } from '../../lib/us-tax.js';
+  const $=(id)=>document.getElementById(id);
+  const usd=(n)=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const num=(id)=>parseFloat($(id).value)||0;
+  function render(){ const r=estimatedTax({ netProfit:num('profit'), filingStatus:$('status').value, w2Wages:num('w2'), withholding:num('withholding'), stateRate:num('state')/100 });
+    $('r-rate').textContent=(r.setAsideRate*100).toFixed(1)+'% of profit';
+    $('r-sub').textContent=usd(r.totalTax)+' total tax on '+usd(r.profit)+' profit';
+    $('r-se').textContent=usd(r.seTax); $('r-fed').textContent=usd(r.incomeTax);
+    $('r-state').textContent=usd(r.stateTax); $('r-due').textContent=usd(r.amountDue);
+    $('r-quarter').textContent=usd(r.quarterly); }
+  ['profit','status','w2','withholding','state'].forEach(id=>$(id).addEventListener('input',render)); render();
+</script>

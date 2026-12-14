@@ -29,3 +29,70 @@ export function thirteenthMonth(annualBasic, otherBenefits=0){
   const taxFree=Math.min(combined,90000), taxable=Math.max(0,combined-90000);
   return {pay,combined,taxFree,taxable};
 }
+
+// Contributions breakdown (employee vs employer) for one monthly salary.
+export function contributionsBreakdown(monthlySalary) {
+  const salary = clamp(monthlySalary);
+  const sss = sssContribution(salary);
+  const philHealthTotal = Math.min(100000, Math.max(10000, salary)) * 0.05;
+  const pagIbigBase = Math.min(salary, 10000);
+  const pagIbigEmpRate = salary <= 1500 ? 0.01 : 0.02;
+  return {
+    salary,
+    sss: { msc: sss.msc, employee: sss.employee, employer: sss.employer, total: sss.employee + sss.employer },
+    philHealth: { base: Math.min(100000, Math.max(10000, salary)), employee: philHealthTotal / 2, employer: philHealthTotal / 2, total: philHealthTotal },
+    pagIbig: { base: pagIbigBase, employee: pagIbigBase * pagIbigEmpRate, employer: pagIbigBase * 0.02, total: pagIbigBase * (pagIbigEmpRate + 0.02) },
+    employeeTotal: sss.employee + philHealthTotal / 2 + pagIbigBase * pagIbigEmpRate,
+    employerTotal: sss.employer + philHealthTotal / 2 + pagIbigBase * 0.02,
+  };
+}
+
+// Final pay estimate (DOLE Labor Advisory No. 06-20 components):
+// unpaid salary, pro-rated 13th month, unused SIL (5 days/yr) conversion,
+// optional separation/retirement pay, less deductions entered by user.
+// Daily rate uses the common 261-day divisor for monthly-paid staff;
+// the page lets users override the divisor.
+export function finalPay({ monthlySalary = 0, unpaidDays = 0, monthsWorkedThisYear = 0, unusedSilDays = 0, yearsOfService = 0, separation = 'none', deductions = 0, divisor = 261 } = {}) {
+  const salary = clamp(monthlySalary);
+  const dailyRate = divisor > 0 ? salary * 12 / divisor : 0;
+  const unpaid = dailyRate * clamp(unpaidDays);
+  const thirteenth = salary * Math.min(clamp(monthsWorkedThisYear), 12) / 12;
+  const sil = dailyRate * clamp(unusedSilDays);
+  const years = clamp(yearsOfService);
+  const roundedYears = Math.floor(years) + (years - Math.floor(years) >= 0.5 ? 1 : 0);
+  let separationPay = 0;
+  if (separation === 'authorized-half') separationPay = Math.max(salary, salary * 0.5 * roundedYears);
+  else if (separation === 'authorized-full') separationPay = Math.max(salary, salary * roundedYears);
+  else if (separation === 'retirement') separationPay = dailyRate * 22.5 * roundedYears;
+  const gross = unpaid + thirteenth + sil + separationPay;
+  const ded = clamp(deductions);
+  return { dailyRate, unpaid, thirteenth, sil, separationPay, gross, deductions: ded, net: gross - ded, roundedYears };
+}
+
+// Freelancer / self-employed: pays both shares. SSS 15% of MSC + EC,
+// PhilHealth full 5% (floor 10k, ceiling 100k), Pag-IBIG both shares
+// up to 400. Tax estimate: annual income less expenses (or 40% OSD)
+// less contributions, TRAIN rates. Estimate only.
+export function freelancerBreakdown(monthlyIncome, { expenseMode = 'osd', expensesMonthly = 0 } = {}) {
+  const income = clamp(monthlyIncome);
+  const sss = sssContribution(income);
+  const sssTotal = sss.employee + sss.employer;
+  const philHealth = Math.min(100000, Math.max(10000, income)) * 0.05;
+  const pagIbigBase = Math.min(income, 10000);
+  const pagIbig = pagIbigBase * ((income <= 1500 ? 0.01 : 0.02) + 0.02);
+  const contributions = sssTotal + philHealth + pagIbig;
+  const annualIncome = income * 12;
+  const expenses = expenseMode === 'osd' ? annualIncome * 0.40 : clamp(expensesMonthly) * 12;
+  const taxable = Math.max(0, annualIncome - expenses - contributions * 12);
+  const annualTax = annualIncomeTax(taxable);
+  return { income, msc: sss.msc, sss: sssTotal, philHealth, pagIbig, contributions,
+    annualIncome, expenses, taxable, annualTax, monthlyTax: annualTax / 12,
+    netMonthly: income - contributions - annualTax / 12 };
+}
+
+// Late-payment interest (simple, user-agreed rate).
+export function latePayment({ amount = 0, daysOverdue = 0, monthlyRatePercent = 0 } = {}) {
+  const principal = clamp(amount);
+  const interest = principal * clamp(monthlyRatePercent) / 100 * clamp(daysOverdue) / 30;
+  return { principal, interest, total: principal + interest };
+}

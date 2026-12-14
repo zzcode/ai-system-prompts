@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/uk/maternity-allowance-calculator';
+const faq = [["What is the difference between SMP and Maternity Allowance?", "Statutory Maternity Pay comes from your employer if you have 26 weeks with them into the qualifying week and average at least £129 a week. Maternity Allowance comes from the government if you do not qualify for SMP — for example after a job change, on low earnings, or self-employed. Both run up to 39 weeks; SMP pays 90% of earnings for the first 6 weeks, Maternity Allowance is capped at £194.32 throughout and is tax-free."], ["How much Maternity Allowance do self-employed people get?", "Between £27 and £194.32 a week for 39 weeks in 2026/27. The full rate needs 26 weeks registered with HMRC in the 66 weeks before your due date and Class 2 National Insurance paid for at least 13 of those weeks."], ["What is occupational maternity pay?", "Enhanced pay from your employer above the statutory minimum — for example full pay for a number of weeks. It depends entirely on your contract or staff handbook, so enter your employer's total in the savings planner instead of a statutory figure."], ["When can I claim Maternity Allowance?", "From the 26th week of pregnancy, using form MA1. You generally need 26 weeks of employment or self-employment in the 66 weeks before your baby is due, earning £30 a week or more in at least 13 of them if employed."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Maternity Allowance Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'Maternity Allowance Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-GB" title="Maternity Allowance Calculator 2026/27 — SMP vs MA vs Occupational Pay" description="Compare Statutory Maternity Pay, Maternity Allowance (£194.32/week, tax-free) and occupational maternity pay for 2026/27, and plan savings for time off with a baby." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>Maternity Allowance Calculator</nav>
+    <p class="eyebrow">United Kingdom · Maternity pay</p>
+    <h1>Maternity Allowance Calculator 2026/27</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> Maternity Allowance pays up to £194.32 a week for 39 weeks (£7,578.48 total), tax-free, if you do not qualify for Statutory Maternity Pay. On £30,000 a year SMP totals £9,527.94 before tax — the gap is the first 6 weeks at 90% of earnings.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Annual salary before tax (£)</label><input type="number" id="salary" min="0" step="500" value="30000" inputmode="decimal"></div>
+        <div class="field"><label for="mode">Your situation</label><select id="mode">
+          <option value="employed">Employed / recently stopped — Maternity Allowance</option>
+          <option value="self-full">Self-employed, 13+ weeks Class 2 paid</option>
+          <option value="self-low">Self-employed, under 13 weeks Class 2</option>
+        </select></div>
+        <div class="field"><label for="spend">Monthly household spend (£)</label><input type="number" id="spend" min="0" step="50" value="2000" inputmode="decimal"></div>
+        <div class="field"><label for="months">Months off work</label><input type="number" id="months" min="0" max="12" step="0.5" value="9" inputmode="decimal"></div>
+        <div class="field"><label for="omp">Occupational maternity pay total (£, if any)</label><input type="number" id="omp" min="0" step="100" value="0" inputmode="decimal"><p class="hint">Enhanced employer pay above statutory. Leave 0 to plan on Maternity Allowance alone.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Maternity Allowance total (39 weeks)</div><div class="result-value" id="r-ma">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Weekly Maternity Allowance</span><span class="rr-value" id="r-weekly">—</span></div>
+          <div class="result-row"><span class="rr-label">SMP total for comparison (before tax)</span><span class="rr-value" id="r-smp">—</span></div>
+          <div class="result-row"><span class="rr-label">Spending while off</span><span class="rr-value" id="r-need">—</span></div>
+          <div class="result-row"><span class="rr-label">Savings shortfall to plan for</span><span class="rr-value" id="r-shortfall">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>SMP, Maternity Allowance or occupational pay?</h2>
+      <p><strong>Statutory Maternity Pay</strong> needs 26 weeks with the same employer into the qualifying week and average earnings of at least £129 a week; it pays 90% of average weekly earnings for 6 weeks, then £194.32 (or 90% if lower) for 33 weeks, through payroll with tax and National Insurance deducted. <strong>Maternity Allowance</strong> is the government fallback — job changers, low earners and the self-employed — at up to £194.32 a week for 39 weeks, tax-free. <strong>Occupational maternity pay</strong> is whatever your employer adds on top; there is no national rate, so check your contract and enter the total above.</p>
+      <table class="ref-table"><thead><tr><th>Annual salary</th><th>SMP total (before tax)</th><th>Maternity Allowance total</th></tr></thead><tbody>
+      <tr><td>£20,000</td><td>£8,489.46</td><td>£7,578.48</td></tr>
+      <tr><td>£30,000</td><td>£9,527.94</td><td>£7,578.48</td></tr>
+      <tr><td>£50,000</td><td>£11,604.84</td><td>£7,578.48</td></tr>
+      </tbody></table>
+      <p class="source-note">2026/27 rates checked December 14, 2026 against <a href="https://www.gov.uk/maternity-allowance" rel="noopener">GOV.UK Maternity Allowance</a> and <a href="https://www.gov.uk/maternity-pay-leave" rel="noopener">GOV.UK maternity pay and leave</a>. Eligibility depends on your work and National Insurance record in the 66 weeks before your due date. Estimate only.</p>
+      <p>Related: <a href="/uk/statutory-maternity-pay-calculator">Statutory Maternity Pay calculator</a> · <a href="/uk/take-home-pay-calculator">take-home pay calculator</a> · <a href="/uk">all UK tools</a></p>
+    </div>
+    <div class="content-section"><h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { maternityAllowance, maternitySavings, statutoryMaternityPay } from '../../lib/uk-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const gbp=(n)=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const num=(id)=>parseFloat($(id).value)||0;
+  function render(){ const awe=num('salary')/52;
+    const mode=$('mode').value;
+    const ma=maternityAllowance(awe,{ selfEmployed:mode!=='employed', class2Weeks:mode==='self-full'?13:0 });
+    const smp=statutoryMaternityPay(awe);
+    const save=maternitySavings({ monthlySpend:num('spend'), monthsOff:num('months'), maternityPayTotal:ma.total+num('omp') });
+    $('r-ma').textContent=gbp(ma.total);
+    $('r-sub').textContent=gbp(ma.weekly)+' a week for 39 weeks, tax-free';
+    $('r-weekly').textContent=gbp(ma.weekly); $('r-smp').textContent=gbp(smp.total);
+    $('r-need').textContent=gbp(save.need); $('r-shortfall').textContent=gbp(save.shortfall); }
+  ['salary','mode','spend','months','omp'].forEach(id=>$(id).addEventListener('input',render)); render();
+</script>

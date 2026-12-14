@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/th/baht-amount-in-words';
+const faq = [["เขียนจำนวนเงินเป็นตัวอักษรอย่างไรให้ถูกต้อง?", "เขียนจำนวนเต็มบาทตามหลักการอ่านตัวเลขไทย แล้วตามด้วยคำว่า บาท หากไม่มีเศษสตางค์ให้เติม ถ้วน เช่น 100 บาท เขียนว่า หนึ่งร้อยบาทถ้วน หากมีเศษสตางค์ให้เขียนจำนวนสตางค์ตามหลัง เช่น หนึ่งร้อยบาทห้าสิบสตางค์"], ["ทำไม 21 อ่านว่า ยี่สิบเอ็ด ไม่ใช่ ยี่สิบหนึ่ง?", "หลักภาษาไทยกำหนดให้เลข 1 ในหลักหน่วยที่ตามหลังหลักสิบขึ้นไปอ่านว่า เอ็ด และเลข 2 ในหลักสิบอ่านว่า ยี่สิบ เช่น 11 สิบเอ็ด 21 ยี่สิบเอ็ด 101 หนึ่งร้อยเอ็ด"], ["จำนวนเงินหลักล้านเขียนอย่างไร?", "ภาษาไทยวนคำว่า ล้าน ทุก 6 หลัก เช่น 1,000,001 เขียนว่า หนึ่งล้านเอ็ดบาทถ้วน และ 21,000,000 เขียนว่า ยี่สิบเอ็ดล้านบาทถ้วน"], ["ใช้กับเช็คและใบเสร็จได้หรือไม่?", "ใช้เป็นตัวช่วยเขียนจำนวนเงินบนเช็ค ใบเสร็จ และสัญญาได้ แต่ควรตรวจทานตัวอักษรเทียบกับตัวเลขทุกครั้งก่อนลงนาม เพราะธนาคารและคู่สัญญายึดจำนวนที่เขียนเป็นตัวอักษรเป็นสำคัญ"]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน)', url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เครื่องมือภาษาไทย', item: 'https://www.kodatools.com/th' }, { '@type': 'ListItem', position: 2, name: 'จำนวนเงินเป็นตัวอักษร', item: url }] },
+];
+---
+<BaseLayout lang="th" title="เขียนจำนวนเงินเป็นตัวอักษร บาทถ้วน สตางค์ — แปลงตัวเลขเป็นคำอ่านไทย" description="แปลงจำนวนเงินบาทเป็นตัวอักษรภาษาไทยสำหรับเช็ค ใบเสร็จ และสัญญา พร้อมเศษสตางค์และคำว่า บาทถ้วน คัดลอกได้ทันที ฟรี ไม่ต้องสมัคร" schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>จำนวนเงินเป็นตัวอักษร</nav>
+    <p class="eyebrow">ภาษาไทย · เอกสารการเงิน</p>
+    <h1>เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน)</h1>
+    <p class="subtitle"><strong>คำตอบสั้น:</strong> 1,234.50 บาท เขียนว่า “หนึ่งพันสองร้อยสามสิบสี่บาทห้าสิบสตางค์” และจำนวนเต็มบาทต้องลงท้ายด้วย “บาทถ้วน” กรอกยอดเงินของคุณเพื่อแปลงทันที</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="amount">จำนวนเงิน (บาท)</label><input type="number" id="amount" min="0" step="0.01" value="1234.50" inputmode="decimal"><p class="hint">ใส่เศษสตางค์ได้ เช่น 1234.50 ระบบอ่านตามหลักภาษาไทย (เอ็ด ยี่สิบ ล้าน)</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">จำนวนเงินตัวอักษร</div><div class="result-value" id="r-words" style="font-size:1.35rem;line-height:1.6">—</div></div>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">คัดลอกข้อความ</button>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>แชร์:</span><a id="line-share" href="#" target="_blank" rel="noopener">LINE</a><a id="copy-link" href="#">คัดลอกลิงก์</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>หลักการอ่านจำนวนเงินภาษาไทย</h2>
+      <p>เลข 1 ในหลักหน่วยที่ตามหลังหลักสิบขึ้นไปอ่านว่า <strong>เอ็ด</strong> (11 สิบเอ็ด, 21 ยี่สิบเอ็ด, 101 หนึ่งร้อยเอ็ด) เลข 2 ในหลักสิบอ่านว่า <strong>ยี่สิบ</strong> และคำว่า <strong>ล้าน</strong> วนซ้ำทุก 6 หลัก (1,000,001 คือ หนึ่งล้านเอ็ด) จำนวนเต็มบาทลงท้ายด้วย <strong>บาทถ้วน</strong> ส่วนเศษสตางค์เขียนตามหลังจำนวนบาท เช่น หนึ่งร้อยบาทห้าสิบสตางค์</p>
+      <table class="ref-table"><thead><tr><th>ตัวเลข</th><th>ตัวอักษร</th></tr></thead><tbody>
+      <tr><td>21</td><td>ยี่สิบเอ็ดบาทถ้วน</td></tr>
+      <tr><td>101</td><td>หนึ่งร้อยเอ็ดบาทถ้วน</td></tr>
+      <tr><td>1,234.50</td><td>หนึ่งพันสองร้อยสามสิบสี่บาทห้าสิบสตางค์</td></tr>
+      <tr><td>100,000</td><td>หนึ่งแสนบาทถ้วน</td></tr>
+      <tr><td>1,000,001</td><td>หนึ่งล้านเอ็ดบาทถ้วน</td></tr>
+      </tbody></table>
+      <p class="source-note">ตรวจทานหลักการอ่านล่าสุด 14 ธันวาคม 2026 เครื่องมือนี้ช่วยเขียนจำนวนเงินเท่านั้น โปรดเทียบตัวอักษรกับตัวเลขก่อนลงนามในเช็คหรือสัญญาทุกครั้ง</p>
+      <p>เครื่องมือที่เกี่ยวข้อง: <a href="/th/promptpay-qr">สร้าง QR พร้อมเพย์</a> · <a href="/th/vat-withholding-calculator">คำนวณ VAT และภาษีหัก ณ ที่จ่าย</a> · <a href="/th">เครื่องมือภาษาไทยทั้งหมด</a></p>
+    </div>
+    <div class="content-section">
+      <h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { bahtWords } from '../../lib/th-tools.js';
+  const $=(id)=>document.getElementById(id);
+  function render(){ $('r-words').textContent=bahtWords(parseFloat($('amount').value)||0); }
+  $('amount').addEventListener('input',render); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('r-words').textContent);$('copy-btn').textContent='คัดลอกแล้ว';});
+  const u=encodeURIComponent(location.href); $('line-share').href='https://social-plugins.line.me/lineit/share?url='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='คัดลอกแล้ว';});
+</script>

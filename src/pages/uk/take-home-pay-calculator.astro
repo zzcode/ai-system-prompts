@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/uk/take-home-pay-calculator';
+const faq = [["How much is £50,000 a year after tax in the UK?", "About £39,520 a year (£3,293 a month) in 2026/27 with a standard 1257L tax code, no student loan and no pension: £7,486 income tax and £2,994 National Insurance. Pension and student loan deductions reduce it further."], ["Why does take-home pay barely rise between £100,000 and £125,140?", "The personal allowance tapers by £1 for every £2 earned over £100,000, so that band faces an effective 60% marginal income tax rate plus 2% National Insurance. Pension contributions can reduce adjusted net income and restore some allowance."], ["Is the pension deduction really 5% of my salary?", "Usually not. Auto-enrolment minimums are 8% of qualifying earnings (£6,240 to £50,270), with at least 3% from your employer and 5% from you including tax relief. With relief at source you pay 4% of qualifying earnings from net pay and the provider adds 1%."], ["Does this calculator work for Scotland?", "No. Scotland sets its own income tax bands and rates, so Scottish taxpayers get different results. This page uses England, Wales and Northern Ireland rates for 2026/27."], ["Why does my payslip differ?", "National Insurance and student loans are calculated per pay period, not across the year, so bonuses and uneven pay change deductions. Tax code, benefits in kind, salary sacrifice and pension scheme type also matter."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'UK Take-Home Pay Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'Take-Home Pay Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-GB" title="UK Take-Home Pay Calculator 2026/27 — Salary After Tax, NI, Pension & Student Loan" description="Work out UK take-home pay for 2026/27: income tax, National Insurance, auto-enrolment pension and student loan plans 1, 2, 4, 5 and postgraduate. England, Wales & NI rates." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>Take-Home Pay Calculator</nav>
+    <p class="eyebrow">United Kingdom · Salary & tax</p>
+    <h1>UK Take-Home Pay Calculator 2026/27</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> A £50,000 salary takes home about £3,293 a month (£39,520 a year) with a standard tax code and no pension or student loan. Add your pension and student loan below for your real figure.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Annual salary before tax (£)</label><input type="number" id="salary" min="0" step="500" value="50000" inputmode="decimal"></div>
+        <div class="field"><label for="pension">Pension</label><select id="pension">
+          <option value="none">No pension deduction</option>
+          <option value="auto" selected>Auto-enrolment minimum (relief at source)</option>
+          <option value="percent">Percentage of gross salary</option>
+        </select><p class="hint">Auto-enrolment minimum: you pay 4% of qualifying earnings (£6,240–£50,270) from net pay; 1% tax relief is added, employer pays at least 3%.</p></div>
+        <div class="field" id="percent-field" hidden><label for="percent">Pension (% of gross, from net pay)</label><input type="number" id="percent" min="0" max="100" step="0.5" value="5" inputmode="decimal"></div>
+        <div class="field"><label for="loan">Student loan</label><select id="loan">
+          <option value="none">None</option>
+          <option value="plan1">Plan 1 (threshold £26,900)</option>
+          <option value="plan2">Plan 2 (threshold £29,385)</option>
+          <option value="plan4">Plan 4 — Scotland (threshold £33,795)</option>
+          <option value="plan5">Plan 5 (threshold £25,000)</option>
+        </select></div>
+        <div class="field"><label for="pg">Postgraduate loan (6% over £21,000)</label><select id="pg"><option value="no">No</option><option value="yes">Yes — deducted on top</option></select></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Take-home pay / month</div><div class="result-value" id="r-month">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Income tax / year</span><span class="rr-value" id="r-tax">—</span></div>
+          <div class="result-row"><span class="rr-label">National Insurance / year</span><span class="rr-value" id="r-ni">—</span></div>
+          <div class="result-row"><span class="rr-label">Pension from net pay / year</span><span class="rr-value" id="r-pension">—</span></div>
+          <div class="result-row"><span class="rr-label">Student loan / year</span><span class="rr-value" id="r-loan">—</span></div>
+          <div class="result-row"><span class="rr-label">Take-home / year</span><span class="rr-value" id="r-year">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>How 2026/27 take-home pay is worked out</h2>
+      <p>Income tax (England, Wales and Northern Ireland): no tax on the first £12,570 personal allowance, 20% up to £50,270, 40% up to £125,140 and 45% above. Over £100,000 the allowance tapers away — £1 lost per £2 earned — which creates the well-known 60% marginal band. Employee National Insurance is 8% between £12,570 and £50,270, then 2%.</p>
+      <p>Student loans for 2026/27: Plan 1 repays 9% over £26,900, Plan 2 over £29,385, Plan 4 over £33,795 and Plan 5 — entering repayment for the first time — over £25,000. A postgraduate loan adds 6% over £21,000 on top of any undergraduate plan. Deductions are taken per pay period, so this annual view assumes even pay through the year.</p>
+      <table class="ref-table"><thead><tr><th>Annual salary</th><th>Income tax</th><th>National Insurance</th><th>Take-home / year</th><th>Take-home / month</th></tr></thead><tbody>
+      <tr><td>£30,000</td><td>£3,486</td><td>£1,394</td><td>£25,120</td><td>£2,093</td></tr>
+      <tr><td>£50,000</td><td>£7,486</td><td>£2,994</td><td>£39,520</td><td>£3,293</td></tr>
+      <tr><td>£80,000</td><td>£19,432</td><td>£3,611</td><td>£56,957</td><td>£4,746</td></tr>
+      </tbody></table>
+      <p class="source-note">2026/27 rates checked December 14, 2026 against <a href="https://www.gov.uk/income-tax-rates" rel="noopener">GOV.UK income tax rates</a>, <a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" rel="noopener">HMRC rates and thresholds for employers 2026 to 2027</a> and <a href="https://www.gov.uk/workplace-pensions" rel="noopener">GOV.UK workplace pensions</a>. Assumes tax code 1257L, Category A National Insurance, even pay, no benefits in kind or salary sacrifice. Scotland has different income tax bands. Estimate only.</p>
+      <p>Related: <a href="/uk/statutory-maternity-pay-calculator">Statutory Maternity Pay calculator</a> · <a href="/uk/amount-in-words">amount in words (pounds)</a> · <a href="/uk">all UK tools</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { ukTakeHome } from '../../lib/uk-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const gbp=(n)=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function render(){ $('percent-field').hidden=$('pension').value!=='percent';
+    const r=ukTakeHome(parseFloat($('salary').value)||0,{ pensionMode:$('pension').value, pensionPercent:parseFloat($('percent').value)||0, studentLoan:$('loan').value, postgraduateLoan:$('pg').value==='yes' });
+    $('r-month').textContent=gbp(r.netMonthly);
+    $('r-sub').textContent=gbp(r.netAnnual)+' a year · personal allowance '+gbp(r.allowance);
+    $('r-tax').textContent='−'+gbp(r.tax); $('r-ni').textContent='−'+gbp(r.ni);
+    $('r-pension').textContent='−'+gbp(r.pension); $('r-loan').textContent='−'+gbp(r.studentLoan);
+    $('r-year').textContent=gbp(r.netAnnual); }
+  ['salary','pension','percent','loan','pg'].forEach(id=>$(id).addEventListener('input',render)); render();
+</script>

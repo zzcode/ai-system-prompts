@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/carta-de-renuncia-argentina';
+const faq = [["¿La renuncia por carta o WhatsApp es válida en Argentina?", "No. El artículo 240 de la Ley de Contrato de Trabajo exige telegrama (papel o digital, con identidad verificada) al empleador o gestión personal ante la autoridad administrativa del trabajo. Una carta común, correo o WhatsApp no constituye renuncia válida."], ["¿El telegrama de renuncia es gratis?", "Sí. El telegrama laboral de la Ley 23.789 es gratuito para el trabajador en el Correo Argentino; debes presentarte con tu DNI."], ["¿Cuánto preaviso debo dar?", "15 días para el trabajador en el régimen general (artículo 231 LCT), salvo pacto más largo. En período de prueba no se requiere preaviso. El personal de casas particulares tiene un régimen distinto (10 días)."], ["¿Cuándo me pagan la liquidación final?", "En 4 días hábiles para remuneración mensual o quincenal (3 si es semanal): días trabajados, SAC proporcional y vacaciones no gozadas proporcionales, más los certificados del artículo 80."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Carta de renuncia — Argentina', url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Carta de renuncia — Argentina', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Carta de renuncia Argentina — texto para telegrama laboral gratuito" description="Texto de renuncia laboral para Argentina listo para el telegrama gratuito: preaviso de 15 días, liquidación final y certificados del artículo 80 LCT." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Carta de renuncia — Argentina</nav>
+    <p class="eyebrow">Español · Cartas laborales</p>
+    <h1>Carta de renuncia — Argentina</h1>
+    <p class="subtitle">En Argentina la renuncia debe enviarse por telegrama laboral (gratuito) o ante la autoridad del trabajo; una carta común no alcanza. Este es el texto breve y correcto para ese telegrama, con el preaviso de 15 días.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f"><div class="field"><label for="f-empresa">Empresa / empleador</label><input type="text" id="f-empresa" placeholder="Nombre de la empresa"></div>
+<div class="field"><label for="f-nombre">Tu nombre completo</label><input type="text" id="f-nombre" placeholder=""></div>
+<div class="field"><label for="f-dni">DNI</label><input type="text" id="f-dni" placeholder=""></div>
+<div class="field"><label for="f-cargo">Tu cargo</label><input type="text" id="f-cargo" placeholder=""></div>
+<div class="field"><label for="f-ultimo">Último día de trabajo</label><input type="text" id="f-ultimo" placeholder="29 de diciembre de 2026"></div></form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+    <div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section"><h2>Antes de enviarla: el telegrama es obligatorio</h2>
+    <p>En Argentina la renuncia solo es válida por <strong>telegrama laboral</strong> (gratuito en el Correo Argentino con tu DNI, Ley 23.789) o ante la autoridad administrativa del trabajo. Usa este texto como contenido del telegrama: es breve a propósito, porque el telegrama cobra por palabra en otros casos y la ley solo exige comunicar la renuncia y poner el preaviso a disposición. Guarda el comprobante de envío.</p>
+    <p class="source-note">Modelo orientativo según la Ley de Contrato de Trabajo 20.744 (arts. 231, 232 y 240) revisado el 14 de diciembre de 2026. No es asesoría legal; ante un conflicto consulta al Ministerio de Trabajo o a un abogado laboralista.</p>
+    <p>¿Renuncias en otro país? <a href="/es/carta-de-renuncia-peru">Perú</a> · <a href="/es/carta-de-renuncia-mexico">México</a> · <a href="/es/carta-de-renuncia-colombia">Colombia</a> · <a href="/es/carta-de-renuncia-argentina">Argentina</a> · <a href="/es/carta-de-renuncia-chile">Chile</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  function render(){ $('preview').textContent=`Comunico mi renuncia al empleo que desempeño en ${val('f-empresa','[empresa]')} como ${val('f-cargo','[cargo]')}, a partir del ${val('f-ultimo','[último día]')}. Pongo a disposición el preaviso de ley (15 días, artículo 231 de la Ley de Contrato de Trabajo).
+
+Solicito el pago de mi liquidación final y la entrega de los certificados del artículo 80 de la LCT dentro de los plazos legales.
+
+${val('f-nombre','[Nombre completo]')}
+DNI ${val('f-dni','[DNI]')}`; }
+  document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>
