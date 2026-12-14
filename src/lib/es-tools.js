@@ -106,3 +106,22 @@ export function finiquito({ monthlySalary = 0, yearsOfService = 0, daysWorkedThi
   const total = unpaid + aguinaldoPart + vacaciones + primaVacacional + primaAntiguedad + indemnizacion;
   return { daily, sdi, unpaid, aguinaldoPart, vacDays, vacaciones, primaVacacional, primaAntiguedad, indemnizacion, total };
 }
+
+// Letter helpers (round 3): notice-period dates and late-payment sums.
+export function addDaysISO(isoDate, days) {
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return null;
+  d.setUTCDate(d.getUTCDate() + (Math.trunc(Number(days)) || 0));
+  return d.toISOString().slice(0, 10);
+}
+export function daysBetweenISO(fromISO, toISO) {
+  const a = new Date(`${fromISO}T00:00:00Z`), b = new Date(`${toISO}T00:00:00Z`);
+  if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return null;
+  return Math.round((b - a) / 86400000);
+}
+export function cobroTotals({ amount = 0, annualRatePercent = 0, daysOverdue = 0 } = {}) {
+  const principal = Math.max(0, Number(amount) || 0);
+  const days = Math.max(0, Number(daysOverdue) || 0);
+  const interest = principal * Math.max(0, Number(annualRatePercent) || 0) / 100 * days / 365;
+  return { principal, days, interest, total: principal + interest };
+}

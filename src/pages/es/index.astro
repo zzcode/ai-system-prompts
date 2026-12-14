@@ -1,42 +1,62 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
+const groups = [
+  ['Cartas laborales', [
+    ['/es/carta-de-renuncia-peru', 'Carta de renuncia — Perú', 'Modelo con el preaviso de 30 días y la solicitud de exoneración, listo para firmar.'],
+    ['/es/carta-de-renuncia-mexico', 'Carta de renuncia — México', 'Formato breve y correcto para entregar a tu patrón, sin renunciar a tu finiquito.'],
+    ['/es/carta-de-renuncia-colombia', 'Carta de renuncia — Colombia', 'Modelo con el preaviso de 30 días calendario.'],
+    ['/es/carta-de-renuncia-argentina', 'Carta de renuncia — Argentina', 'Texto breve para el telegrama laboral gratuito, con preaviso de 15 días.'],
+    ['/es/carta-de-renuncia-chile', 'Carta de renuncia — Chile', 'Modelo con aviso de 30 días y ratificación ante ministro de fe.'],
+    ['/es/carta-de-renuncia-espana', 'Carta de renuncia — España', 'Dimisión / baja voluntaria con el preaviso de tu convenio colectivo.'],
+    ['/es/solicitud-permiso-laboral-peru', 'Solicitud de permiso — Perú', 'Licencia por fallecimiento de 5 días, vacaciones y permiso personal.'],
+    ['/es/solicitud-permiso-laboral-colombia', 'Solicitud de permiso — Colombia', 'Licencia por luto de 5 días hábiles y demás licencias remuneradas.'],
+    ['/es/solicitud-permiso-laboral-espana', 'Permiso retribuido — España', 'Matrimonio 15 días, familiar grave 5, fallecimiento 2+2, mudanza 1.'],
+    ['/es/carta-de-recomendacion-peru', 'Recomendación y certificado — Perú', 'Certificado de trabajo en 48 horas y carta de recomendación laboral.'],
+    ['/es/carta-de-recomendacion-colombia', 'Recomendación y certificación — Colombia', 'Certificación laboral obligatoria y carta de recomendación.'],
+  ]],
+  ['Documentos y cobros', [
+    ['/es/factura', 'Generador de facturas', 'Completa los datos, elige el impuesto de tu país y descarga o imprime tu factura en PDF.'],
+    ['/es/recibo', 'Generador de recibos', 'Recibo de pago sencillo con monto en número y en letra, para imprimir o enviar por WhatsApp.'],
+    ['/es/carta-de-cobro-peru', 'Carta de cobranza — Perú', 'Factura vencida en tres tonos: amable, formal y previa a carta notarial.'],
+    ['/es/carta-de-cobro-colombia', 'Carta de cobro — Colombia', 'Con los plazos justos de 45 días de la Ley 2024 de 2020.'],
+    ['/es/carta-de-cobro-espana', 'Reclamación de deuda — España', 'Factura impagada entre empresas: mora automática, intereses y 40 € de costes.'],
+    ['/es/convertir-numero-a-letra', 'Convertir número a letra', 'Escribe una cantidad y obtén cómo se escribe en pesos, euros o soles, con centavos.'],
+  ]],
+  ['Calculadoras y validadores', [
+    ['/es/calculadora-finiquito', 'Calculadora de finiquito — México', 'Salarios pendientes, aguinaldo y vacaciones proporcionales, prima e indemnización.'],
+    ['/es/calculadora-aguinaldo', 'Calculadora de aguinaldo — México', '15 días de salario, parte proporcional y monto exento de ISR.'],
+    ['/es/validar-curp', 'Validar CURP', 'Comprueba los 18 caracteres y el dígito verificador de tu CURP antes de un trámite.'],
+    ['/es/validar-clabe', 'Validar CLABE', 'Verifica el dígito de control de una CLABE interbancaria antes de transferir.'],
+  ]],
+];
+const allTools = groups.flatMap(([, tools]) => tools);
 const schema = [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Herramientas gratuitas en español, listas en un minuto', url: 'https://www.kodatools.com/es', inLanguage: 'es' },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }] },
-  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Convertir número a letra', url: 'https://www.kodatools.com/es/convertir-numero-a-letra' }, { '@type': 'ListItem', position: 2, name: 'Generador de facturas', url: 'https://www.kodatools.com/es/factura' }, { '@type': 'ListItem', position: 3, name: 'Generador de recibos', url: 'https://www.kodatools.com/es/recibo' }, { '@type': 'ListItem', position: 4, name: 'Carta de renuncia — Perú', url: 'https://www.kodatools.com/es/carta-de-renuncia-peru' }, { '@type': 'ListItem', position: 5, name: 'Carta de renuncia — México', url: 'https://www.kodatools.com/es/carta-de-renuncia-mexico' }, { '@type': 'ListItem', position: 6, name: 'Carta de renuncia — Colombia', url: 'https://www.kodatools.com/es/carta-de-renuncia-colombia' }, { '@type': 'ListItem', position: 7, name: 'Validar CURP', url: 'https://www.kodatools.com/es/validar-curp' }, { '@type': 'ListItem', position: 8, name: 'Validar CLABE', url: 'https://www.kodatools.com/es/validar-clabe' }, { '@type': 'ListItem', position: 9, name: 'Calculadora de finiquito', url: 'https://www.kodatools.com/es/calculadora-finiquito' }, { '@type': 'ListItem', position: 10, name: 'Calculadora de aguinaldo', url: 'https://www.kodatools.com/es/calculadora-aguinaldo' }, { '@type': 'ListItem', position: 11, name: 'Carta de renuncia — Argentina', url: 'https://www.kodatools.com/es/carta-de-renuncia-argentina' }, { '@type': 'ListItem', position: 12, name: 'Carta de renuncia — Chile', url: 'https://www.kodatools.com/es/carta-de-renuncia-chile' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: allTools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
 ];
 ---
-<BaseLayout lang="es" title="Herramientas gratuitas en español: facturas, cartas y conversores" description="Crea facturas y recibos, convierte números a letra, redacta tu carta de renuncia y valida tu CURP o CLABE. Gratis, sin registro y sin subir tus datos." alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={schema}>
+<BaseLayout lang="es" title="Herramientas gratuitas en español: facturas, cartas y conversores" description="Crea facturas y recibos, convierte números a letra, redacta cartas de renuncia, permiso, recomendación y cobro para Perú, Colombia y España, y valida tu CURP o CLABE. Gratis y sin subir tus datos." alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={schema}>
   <section class="hero-band"><div class="container">
     <nav class="breadcrumb"><a href="/">Inicio</a><span class="sep">/</span><span>Herramientas en español</span></nav>
     <p class="eyebrow">Español · Gratis · Sin registro</p>
     <h1>Herramientas gratuitas en español, listas en un minuto</h1>
-    <p class="intro">Aquí puedes crear una factura o un recibo, pasar cualquier cantidad a letra para un cheque o contrato, redactar tu carta de renuncia para Perú, México o Colombia y comprobar que tu CURP o tu CLABE estén bien escritas. Todo funciona en tu navegador: no necesitas registrarte y tus datos no se envían a ningún servidor.</p>
+    <p class="intro">Cartas laborales por país (renuncia, permiso, recomendación), documentos y cartas de cobro, y calculadoras y validadores. Todo funciona en tu navegador: no necesitas registrarte y tus datos no se envían a ningún servidor.</p>
     <div class="trust-row"><span>Imprimir o guardar en PDF</span><span>Compartir por WhatsApp</span><span>Funciona en tu móvil</span></div>
   </div></section>
-  <section class="container section-pad"><p class="eyebrow">Herramientas</p><h2 class="section-title">Elige la herramienta que necesitas</h2>
-    <div class="feature-grid"><article class="feature-card"><h3>Convertir número a letra</h3><p>Escribe una cantidad y obtén cómo se escribe en pesos, euros o soles, con centavos, lista para copiar.</p><a href="/es/convertir-numero-a-letra">Abrir herramienta →</a></article>
-<article class="feature-card"><h3>Generador de facturas</h3><p>Completa los datos, elige el impuesto de tu país y descarga o imprime tu factura en PDF.</p><a href="/es/factura">Abrir herramienta →</a></article>
-<article class="feature-card"><h3>Generador de recibos</h3><p>Recibo de pago sencillo con monto en número y en letra, para imprimir o enviar por WhatsApp.</p><a href="/es/recibo">Abrir herramienta →</a></article>
-<article class="feature-card"><h3>Carta de renuncia — Perú</h3><p>Modelo con el preaviso de 30 días y la solicitud de exoneración, listo para firmar.</p><a href="/es/carta-de-renuncia-peru">Abrir herramienta →</a></article>
-<article class="feature-card"><h3>Carta de renuncia — México</h3><p>Formato breve y correcto para entregar a tu patrón, sin renunciar a tu finiquito.</p><a href="/es/carta-de-renuncia-mexico">Abrir herramienta →</a></article>
-<article class="feature-card"><h3>Carta de renuncia — Colombia</h3><p>Modelo con el preaviso de 30 días calendario y formato de solicitud de permiso.</p><a href="/es/carta-de-renuncia-colombia">Abrir herramienta →</a></article>
-<article class="feature-card"><h3>Validar CURP</h3><p>Comprueba los 18 caracteres y el dígito verificador de tu CURP antes de un trámite.</p><a href="/es/validar-curp">Abrir herramienta →</a></article>
-<article class="feature-card"><h3>Calculadora de finiquito — México</h3><p>Salarios pendientes, aguinaldo y vacaciones proporcionales, prima de antigüedad e indemnización.</p><a href="/es/calculadora-finiquito">Abrir herramienta →</a></article>
-<article class="feature-card"><h3>Calculadora de aguinaldo — México</h3><p>15 días de salario, parte proporcional y monto exento de ISR.</p><a href="/es/calculadora-aguinaldo">Abrir herramienta →</a></article>
-<article class="feature-card"><h3>Carta de renuncia — Argentina</h3><p>Texto breve para el telegrama laboral gratuito, con preaviso de 15 días.</p><a href="/es/carta-de-renuncia-argentina">Abrir herramienta →</a></article>
-<article class="feature-card"><h3>Carta de renuncia — Chile</h3><p>Modelo con aviso de 30 días y ratificación ante ministro de fe.</p><a href="/es/carta-de-renuncia-chile">Abrir herramienta →</a></article>
-<article class="feature-card"><h3>Validar CLABE</h3><p>Verifica el dígito de control de una CLABE interbancaria antes de transferir.</p><a href="/es/validar-clabe">Abrir herramienta →</a></article></div>
-    <AdSlot />
-  </section>
+  {groups.map(([group, tools]) => (
+    <section class="container section-pad"><p class="eyebrow">{group}</p><h2 class="section-title">{group}</h2>
+      <div class="feature-grid">{tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Abrir herramienta →</a></article>)}</div>
+    </section>
+  ))}
+  <section class="container"><AdSlot /></section>
   <section class="container" style="padding-bottom:56px"><div class="content-section">
     <h2>Preguntas frecuentes</h2>
     <details class="faq-item"><summary>¿Las herramientas son gratis?</summary><p class="faq-answer">Sí. Puedes usarlas sin registro y sin límite. El sitio se sostiene con publicidad.</p></details>
     <details class="faq-item"><summary>¿Mis datos se guardan en algún servidor?</summary><p class="faq-answer">No. Los cálculos y documentos se generan en tu propio navegador; al cerrar la página, la información desaparece.</p></details>
-    <details class="faq-item"><summary>¿Sirven para mi país?</summary><p class="faq-answer">Factura, recibo y cantidad en letra permiten elegir moneda e impuesto según tu país. Las cartas están adaptadas a Perú, México y Colombia; CURP y CLABE son de México.</p></details>
+    <details class="faq-item"><summary>¿Sirven para mi país?</summary><p class="faq-answer">Las cartas están adaptadas a Perú, México, Colombia, Argentina, Chile y España según el tipo; factura, recibo y cantidad en letra permiten elegir moneda e impuesto. CURP y CLABE son de México.</p></details>
     <details class="faq-item"><summary>¿Puedo imprimir o guardar en PDF?</summary><p class="faq-answer">Sí, cada herramienta incluye botones para copiar, imprimir o guardar como PDF desde tu navegador.</p></details>
-    <p>Empieza por la tarea que tengas entre manos: <a href="/es/convertir-numero-a-letra">convertir un número a letra</a> para un cheque, crear una factura con el <a href="/es/factura">generador de facturas</a>, redactar tu <a href="/es/carta-de-renuncia-peru">carta de renuncia</a> o <a href="/es/validar-curp">validar tu CURP</a> antes de un trámite.</p>
     <p class="source-note">Última revisión: 14 de diciembre de 2026.</p>
   </div></section>
 </BaseLayout>

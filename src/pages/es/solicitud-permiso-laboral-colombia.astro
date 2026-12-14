@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/solicitud-permiso-laboral-colombia';
+const faq = [["¿Cuántos días de licencia por luto tengo en Colombia?", "Cinco días hábiles remunerados por fallecimiento del cónyuge o compañero(a) permanente o de un familiar hasta el segundo grado de consanguinidad, primero de afinidad o primero civil. Debes entregar el soporte oficial dentro de los 30 días siguientes."], ["¿Qué es la grave calamidad doméstica?", "Un evento grave e imprevisto que te afecta a ti o a tus familiares cercanos y que debes comprobar. La ley no fija un número exacto de días: la licencia cubre los días necesarios."], ["¿Las citas médicas son remuneradas?", "Sí, están entre las licencias remuneradas del artículo 57 del CST, con el soporte correspondiente. Avisa con anticipación siempre que sea posible."], ["¿Me pueden descontar el día si falto sin permiso?", "Faltar sin justa causa o sin permiso está prohibido (art. 60 CST) y puede traer descuento y sanción disciplinaria. Por eso conviene solicitar por escrito y guardar el radicado."], ["¿Dónde reclamo si me niegan una licencia legal?", "Ante la Inspección de Trabajo del Ministerio del Trabajo, llevando tu solicitud radicada y los soportes."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Solicitud de permiso laboral — Colombia", url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: "Solicitud de permiso laboral — Colombia", item: url }] },
+];
+---
+<BaseLayout lang="es" title="Carta de permiso laboral en Colombia: modelo de licencia remunerada" description="Modelo de solicitud de permiso laboral para Colombia: licencia por luto de 5 días hábiles y demás licencias remuneradas del art. 57 del Código Sustantivo del Trabajo. Completa y descarga." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Solicitud de permiso laboral — Colombia</nav>
+    <p class="eyebrow">Español · Cartas laborales y de cobro</p>
+    <h1>Solicitud de permiso laboral — Colombia</h1>
+    <p class="subtitle">Por fallecimiento de tu cónyuge o compañero(a) permanente, o de un familiar hasta el segundo grado de consanguinidad, tienes 5 días hábiles de licencia remunerada por luto. Otras licencias pagadas (calamidad doméstica, citas médicas, citaciones judiciales) están en el artículo 57 del CST.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+<div class="field"><label for="f-motivo">Motivo</label><select id="f-motivo"><option value="luto">Licencia por luto (5 días hábiles)</option><option value="calamidad">Grave calamidad doméstica</option><option value="medica">Cita médica</option><option value="escolar">Obligación escolar / citación judicial</option><option value="personal">Permiso personal (negociado)</option><option value="otro">Otro motivo</option></select></div>
+<div class="field"><label for="f-empresa">Empresa</label><input type="text" id="f-empresa" placeholder="Nombre de la empresa"></div>
+<div class="field"><label for="f-destinatario">Destinatario (nombre y cargo)</label><input type="text" id="f-destinatario" placeholder="Jefe de Recursos Humanos"></div>
+<div class="field"><label for="f-nombre">Tu nombre completo</label><input type="text" id="f-nombre" placeholder=""></div>
+<div class="field"><label for="f-cedula">Cédula</label><input type="text" id="f-cedula" placeholder=""></div>
+<div class="field"><label for="f-cargo">Tu cargo</label><input type="text" id="f-cargo" placeholder=""></div>
+<div class="field"><label for="f-area">Área</label><input type="text" id="f-area" placeholder=""></div>
+<div class="field"><label for="f-inicio">Fecha de inicio</label><input type="date" id="f-inicio" placeholder=""></div>
+<div class="field"><label for="f-fin">Fecha de término</label><input type="date" id="f-fin" placeholder=""></div>
+<div class="field"><label for="f-detalle">Detalle del motivo</label><textarea id="f-detalle" rows="3" placeholder=""></textarea></div>
+<div class="field"><label for="f-anexos">Documentos que adjuntas</label><textarea id="f-anexos" rows="3" placeholder="Registro civil de defunción…"></textarea></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+<h2>Antes de entregarla</h2>
+<p>La licencia por luto cubre el fallecimiento del cónyuge o compañero(a) permanente y de familiares hasta el segundo grado de consanguinidad, primero de afinidad o primero civil, incluidos familiares de crianza: son 5 días hábiles pagados y tienes 30 días para entregar el documento oficial que lo acredite. No se descuenta de la calamidad doméstica: son licencias distintas.</p>
+<p>La grave calamidad doméstica debe estar debidamente comprobada y la ley no fija un número cerrado de días: se conceden los necesarios. Presenta la solicitud antes de ausentarte y guarda el radicado; faltar sin permiso o sin justa causa está prohibido y puede sancionarse.</p>
+<p class="source-note">Base legal: Código Sustantivo del Trabajo, art. 57 (licencias remuneradas, texto reformado por la Ley 2466 de 2025) y art. 60. Modelo orientativo, no es asesoría legal. Última revisión: 14 de diciembre de 2026.</p>
+    <p>Cartas relacionadas: <a href="/es/carta-de-renuncia-colombia">renuncia Colombia</a> · <a href="/es/carta-de-recomendacion-colombia">certificación y recomendación Colombia</a> · <a href="/es/carta-de-cobro-colombia">carta de cobro Colombia</a> · <a href="/es/solicitud-permiso-laboral-peru">permiso Perú</a> · <a href="/es/solicitud-permiso-laboral-espana">permiso España</a> · <a href="/es/factura">factura</a> · <a href="/es/recibo">recibo</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const fmtDate=(iso)=>{ if(!iso) return '[fecha]'; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}); };
+  const MOTIVOS={
+    luto:'solicito la licencia remunerada por luto de cinco (5) días hábiles prevista en el numeral 10 del artículo 57 del Código Sustantivo del Trabajo',
+    calamidad:'solicito la licencia remunerada por grave calamidad doméstica prevista en el numeral 6 del artículo 57 del Código Sustantivo del Trabajo, por los días necesarios debidamente comprobados',
+    medica:'solicito la licencia remunerada para asistir a una cita médica, prevista en el artículo 57 del Código Sustantivo del Trabajo',
+    escolar:'solicito la licencia remunerada prevista en el artículo 57 del Código Sustantivo del Trabajo para atender la obligación que detallo',
+    personal:'solicito un permiso personal por el periodo indicado, en las condiciones que acordemos (con o sin remuneración, o compensando el tiempo)',
+    otro:'solicito permiso por el motivo que detallo a continuación'};
+  function render(){ const m=$('f-motivo').value;
+    $('preview').textContent=`Señores\n${val('f-empresa','[Nombre de la empresa]')}\nAtención: ${val('f-destinatario','[Nombre y cargo]')}\n\nYo, ${val('f-nombre','[nombre completo]')}, identificado(a) con cédula de ciudadanía N.º ${val('f-cedula','[cédula]')}, trabajador(a) del área de ${val('f-area','[área]')} en el cargo de ${val('f-cargo','[cargo]')}, ${MOTIVOS[m]}, desde el ${fmtDate($('f-inicio').value)} hasta el ${fmtDate($('f-fin').value)}.\n\nDetalle: ${val('f-detalle','[detalle del motivo]')}\n\nAdjunto: ${val('f-anexos','[documentos de soporte]')}\n\nAgradezco de antemano la atención a la presente.\n\nCordialmente,\n\n_________________________\n${val('f-nombre','[Nombre completo]')}\nC.C. N.º ${val('f-cedula','[cédula]')}`; }
+  document.querySelectorAll('#f input, #f select, #f textarea').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { PH_HOLIDAYS_2026 } from '../../lib/ph-data.js';
+const url = 'https://www.kodatools.com/ph/holiday-pay-calculator';
+const faq = [
+["Do I get paid if I don't work on a special non-working day?", "Generally no — special non-working days follow 'no work, no pay' unless your contract, collective agreement or company practice says otherwise. If you do work, the first eight hours pay 130% of your daily rate."],
+["What if a regular holiday falls on my rest day?", "If you work it, the first eight hours pay 260% of your daily rate (200% holiday pay plus the 30% rest-day premium). If you don't work, you still get the 100% holiday pay if you meet the prior-day attendance rule."],
+["I was absent the day before a regular holiday. Do I lose holiday pay?", "For the unworked holiday pay, yes if the absence was without pay: you must be present or on paid leave on the workday immediately before the holiday (or the last workday before a rest day or shutdown). Working on the holiday itself still pays 200% regardless."],
+["How is holiday overtime calculated?", "Overtime on a regular holiday pays 260% of your hourly rate (338% if it is also your rest day). Night-shift hours between 10 p.m. and 6 a.m. on a regular holiday pay 220% of the hourly rate. Enter overtime and night hours separately above."],
+["I'm monthly-paid. Why does the calculator show a smaller amount?", "Your monthly salary already includes the ordinary day's pay, so the extra cash due for working a regular holiday is the additional 100% premium, not the full 200%. Switch to monthly-paid mode to see the incremental amount and the daily rate used."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Holiday Pay Calculator Philippines', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Holiday Pay Calculator', item: url }] },
+];
+const fmtDay = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-PH', { month: 'short', day: 'numeric' });
+---
+<BaseLayout lang="en-PH" title="Holiday Pay Calculator Philippines: Regular & Special Day Rates" description="Compute Philippine holiday pay: regular holiday 200% worked / 100% unworked, special non-working 130%, rest-day and overtime premiums, daily-paid or monthly-paid. DOLE rules." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Holiday Pay Calculator</nav>
+    <p class="eyebrow">Philippines · Payroll</p>
+    <h1>Holiday Pay Calculator Philippines</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> Working a regular holiday pays 200% of your daily rate for the first eight hours; not working pays 100% if you were present or on paid leave the workday before. A special non-working day pays 130% if worked and nothing if not. At the NCR minimum wage of ₱755, a worked regular holiday with 2 overtime hours pays ₱2,000.75.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="basis">How are you paid?</label><select id="basis">
+          <option value="daily" selected>Daily-paid</option>
+          <option value="monthly">Monthly-paid (show extra premium due)</option>
+        </select></div>
+        <div class="field" id="daily-field"><label for="daily">Basic daily wage (₱)</label><input type="number" id="daily" min="0" step="0.01" value="755" inputmode="decimal"><p class="hint">Pre-filled with the NCR non-agriculture minimum wage, ₱755/day (Wage Order NCR-28, Sep 26, 2026). See <a href="/ph/minimum-wage">minimum wage by region</a>.</p></div>
+        <div class="input-row" id="monthly-fields" hidden>
+          <div class="field"><label for="monthly">Monthly salary (₱)</label><input type="number" id="monthly" min="0" step="0.01" value="19673" inputmode="decimal"></div>
+          <div class="field"><label for="factor">Daily-rate factor</label><select id="factor">
+            <option value="313" selected>313 (6-day week)</option>
+            <option value="261">261 (5-day week)</option>
+            <option value="365">365 (paid all days)</option>
+          </select></div>
+        </div>
+        <div class="field"><label for="daytype">Type of day</label><select id="daytype">
+          <option value="regular" selected>Regular holiday</option>
+          <option value="special-non-working">Special non-working day</option>
+          <option value="special-working">Special working day</option>
+          <option value="double-regular">Two regular holidays on one day</option>
+        </select></div>
+        <div class="input-row">
+          <div class="field"><label for="worked">Did you work?</label><select id="worked"><option value="yes" selected>Yes, I worked</option><option value="no">No, day off</option></select></div>
+          <div class="field"><label for="rest">Was it your rest day?</label><select id="rest"><option value="no" selected>No</option><option value="yes">Yes, scheduled rest day</option></select></div>
+        </div>
+        <div class="field" id="prior-field"><label for="prior">Workday before the holiday</label><select id="prior">
+          <option value="present" selected>Present at work</option>
+          <option value="paid-leave">On paid leave</option>
+          <option value="absent">Absent without pay</option>
+        </select><p class="hint">Matters only for unworked regular-holiday pay.</p></div>
+        <div class="input-row">
+          <div class="field"><label for="ot">Overtime hours (beyond 8)</label><input type="number" id="ot" min="0" step="0.5" value="2" inputmode="decimal"></div>
+          <div class="field"><label for="night">Night hours (10 p.m.–6 a.m.)</label><input type="number" id="night" min="0" step="0.5" value="0" inputmode="decimal"></div>
+        </div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label" id="r-label">Holiday pay for the day</div><div class="result-value" id="r-total">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows" id="r-rows"></div>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Share this tool:</span><a id="fb-share" href="#" target="_blank" rel="noopener">Share on Facebook</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Holiday pay rates at a glance</h2>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Situation</th><th>Not worked</th><th>Worked, first 8 hrs</th><th>Overtime / hr</th><th>Night hr</th></tr></thead><tbody>
+      <tr><td>Regular holiday</td><td>100%*</td><td>200%</td><td>260% of hourly</td><td>220% of hourly</td></tr>
+      <tr><td>Regular holiday on rest day</td><td>100%*</td><td>260%</td><td>338% of hourly</td><td>286% of hourly</td></tr>
+      <tr><td>Special non-working day</td><td>0 (no work, no pay)</td><td>130%</td><td>169% of hourly</td><td>143% of hourly</td></tr>
+      <tr><td>Special non-working on rest day</td><td>0</td><td>150%</td><td>195% of hourly</td><td>165% of hourly</td></tr>
+      <tr><td>Special working day</td><td>0</td><td>100% (ordinary day)</td><td>125% of hourly</td><td>110% of hourly</td></tr>
+      <tr><td>Two regular holidays, same day</td><td>200%*</td><td>300% (390% on rest day)</td><td>390% of hourly</td><td>—</td></tr>
+      </tbody></table></div>
+      <p>*Unworked regular-holiday pay requires presence or paid leave on the workday immediately before the holiday. Percentages are of the basic daily wage (first eight hours) or hourly rate (overtime/night). These are statutory minimums for covered private-sector employees; exclusions apply and contracts or collective agreements can pay more — check the DOLE handbook for your category.</p>
+      <h2>Worked example: ₱755 regular holiday + 2 overtime hours</h2>
+      <p>First eight hours: ₱755 × 200% = ₱1,510. Overtime: hourly rate ₱755 ÷ 8 = ₱94.375, paid at 260% = ₱245.375 per hour, so 2 hours = ₱490.75. Total for the day: <strong>₱2,000.75</strong> for a daily-paid worker. A monthly-paid worker whose salary already covers the ordinary day is due the ₱1,245.75 premium on top.</p>
+      <h2>2026 holiday types</h2>
+      <p>{PH_HOLIDAYS_2026.map(([iso, name, type]) => `${fmtDay(iso)} ${name} (${type.replace(' day', '')})`).join(' · ')}. Full dates and planning notes are on the <a href="/ph/holidays-2026">Philippines holidays 2026</a> page.</p>
+      <p class="source-note">Rates from Labor Code articles 86, 87, 93 and 94 and the DOLE Handbook on Workers' Statutory Monetary Benefits, reviewed December 14, 2026. Holiday dates: Proclamation No. 1006 plus Eid proclamations. Estimate only — your employer and DOLE advisories control your case.</p>
+      <p>Related: <a href="/ph/holidays-2026">holidays 2026</a> · <a href="/ph/minimum-wage">minimum wage by region</a> · <a href="/ph/payslip-generator">payslip generator</a> · <a href="/ph/salary-calculator">salary calculator</a> · <a href="/ph/final-pay-calculator">final pay calculator</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { holidayPay } from '../../lib/ph-payroll.js';
+  const $=(id)=>document.getElementById(id);
+  const php=(n)=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const row=(l,v)=>'<div class="result-row"><span class="rr-label">'+l+'</span><span class="rr-value">'+v+'</span></div>';
+  function render(){
+    const monthly=$('basis').value==='monthly';
+    $('daily-field').hidden=monthly; $('monthly-fields').hidden=!monthly;
+    const worked=$('worked').value==='yes';
+    $('prior-field').hidden=worked;
+    const r=holidayPay({dailyWage:monthly?null:parseFloat($('daily').value)||0,monthlySalary:monthly?parseFloat($('monthly').value)||0:null,factor:parseFloat($('factor').value),payBasis:$('basis').value,dayType:$('daytype').value,worked,restDay:$('rest').value==='yes',priorDay:$('prior').value,overtimeHours:parseFloat($('ot').value)||0,nightHours:parseFloat($('night').value)||0});
+    $('r-label').textContent=monthly?'Extra premium due (on top of salary)':'Holiday pay for the day';
+    $('r-total').textContent=php(r.due);
+    $('r-sub').textContent='Daily rate '+php(r.dailyWage)+' · base at '+Math.round(r.baseMultiplier*100)+'%';
+    $('r-rows').innerHTML=row('First 8 hours ('+Math.round(r.baseMultiplier*100)+'%)',php(r.basePay))
+      +(r.overtimePay?row('Overtime',php(r.overtimePay)):'')
+      +(r.nightPay?row('Night hours',php(r.nightPay)):'')
+      +row('Full value of the day',php(r.total))
+      +(monthly?row('Already in monthly salary',php(Math.min(r.dailyWage,r.total))):'')
+      +row('vs ordinary day',php(r.total-r.dailyWage));
+  }
+  ['basis','daily','monthly','factor','daytype','worked','rest','prior','ot','night'].forEach(id=>$(id).addEventListener('input',render)); render();
+  const u=encodeURIComponent(location.href);
+  $('fb-share').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='Link copied';});
+</script>

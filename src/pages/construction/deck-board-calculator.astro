@@ -1,0 +1,76 @@
+---
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+const faqs=[
+{q:"How many deck boards do I need for a 12×16 deck?",a:"With boards running the 16 ft direction, 5/4×6 boards (5.5 in actual width) and a 1/8 in gap: 26 rows, so 26 boards of 16 ft before waste, 29 with 10% extra. Screws come to about 676, or 744 with waste."},
+{q:"Why can't I calculate with 6-inch boards?",a:"A nominal 6-inch deck board is actually 5.5 inches wide. Using 6 inches undercounts rows by roughly 6% — the classic reason a deck runs a board or two short."},
+{q:"What gap should I leave between deck boards?",a:"About 1/8 inch is standard for dry lumber; composite boards often specify 3/16 to 1/4 inch for expansion. Wet pressure-treated boards are often laid tight and shrink to a gap as they dry. Follow your board manufacturer's instructions."},
+{q:"Does this calculator design my deck structure?",a:"No. It counts surface boards and fasteners only. Joist spans, beam and footing sizing and railings must follow your local building code and permit requirements."}
+];
+const related=[
+{href:"/construction/concrete-calculator",icon:"🧱",title:"Concrete Calculator",desc:"Footings and fence-post concrete"},
+{href:"/construction/square-footage-calculator",icon:"📏",title:"Square Footage",desc:"Deck area in square feet"},
+{href:"/construction/material-planner",icon:"📋",title:"Material Planner",desc:"Whole-project shopping list"},
+{href:"/construction/gravel-calculator",icon:"🪨",title:"Gravel Calculator",desc:"Stone under and around the deck"},
+{href:"/construction/mulch-calculator",icon:"🌿",title:"Mulch Calculator",desc:"Beds around the deck"},
+{href:"/guides/how-many-bags-of-concrete-per-fence-post",icon:"🕳️",title:"Concrete per Fence Post",desc:"Bag chart for posts"}
+];
+---
+<CalculatorLayout title="How Many Deck Boards Do I Need for a 12×16 Deck? Deck Board Calculator" h1="How Many Deck Boards Do I Need?" description="Deck board calculator: rows, boards by length, waste and screws. A 12×16 deck with 5/4×6 boards needs 26 rows — 29 boards of 16 ft with 10% waste." subtitle="Direct answer: a 12×16 ft deck with boards running 16 ft, 5.5 in actual width and a 1/8 in gap needs 26 rows — buy 29 boards of 16 ft with 10% waste, plus about 744 screws." category="Construction" categoryHref="/construction" appCategory="UtilitiesApplication" faqs={faqs} relatedTools={related}>
+<div slot="calculator">
+<div class="calc-grid">
+<div>
+<div class="input-row">
+<div class="field"><label for="dk-len">Deck length (ft)</label><input type="number" id="dk-len" value="16" min="0" step="any"></div>
+<div class="field"><label for="dk-wid">Deck width (ft)</label><input type="number" id="dk-wid" value="12" min="0" step="any"></div>
+</div>
+<div class="field"><label for="dk-run">Boards run along</label><select id="dk-run"><option value="length" selected>The length (16 ft boards above)</option><option value="width">The width</option></select></div>
+<div class="input-row">
+<div class="field"><label for="dk-boardw">Board actual width (in)</label><select id="dk-boardw"><option value="5.5" selected>5.5 in — 5/4×6 / 2×6</option><option value="3.5">3.5 in — 2×4 / narrow</option></select></div>
+<div class="field"><label for="dk-gap">Gap between boards (in)</label><select id="dk-gap"><option value="0.125" selected>1/8 in — standard</option><option value="0.1875">3/16 in — composite</option><option value="0.25">1/4 in — composite, hot climate</option><option value="0">0 — wet PT laid tight</option></select></div>
+</div>
+<div class="input-row">
+<div class="field"><label for="dk-boardlen">Board length to buy (ft)</label><select id="dk-boardlen"><option value="8">8 ft</option><option value="10">10 ft</option><option value="12">12 ft</option><option value="16" selected>16 ft</option><option value="20">20 ft</option></select></div>
+<div class="field"><label for="dk-joist">Joist spacing (in OC, for screws)</label><select id="dk-joist"><option value="12">12 in</option><option value="16" selected>16 in</option><option value="24">24 in</option></select></div>
+</div>
+<div class="input-row">
+<div class="field"><label for="dk-waste">Waste / spares (%)</label><input type="number" id="dk-waste" value="10" min="0" max="100" step="any"></div>
+<div class="field"><label for="dk-price">Price per board (USD, optional)</label><input type="number" id="dk-price" min="0" step="any" placeholder="Your store price"></div>
+</div>
+</div>
+<div class="result-panel" aria-live="polite">
+<div class="result-main"><div class="result-label">Boards to buy</div><div class="result-value" id="dk-boards">—</div><div class="result-sub" id="dk-sub"></div></div>
+<div class="result-rows" id="dk-rows"></div>
+</div>
+</div>
+</div>
+<script>
+import { deckEstimate } from '../../lib/materials.js';
+const $=(id)=>document.getElementById(id);
+const row=(l,v)=>'<div class="result-row"><span class="rr-label">'+l+'</span><span class="rr-value">'+v+'</span></div>';
+function calc(){
+  const base={deckLengthFt:Number($('dk-len').value),deckWidthFt:Number($('dk-wid').value),runAlong:$('dk-run').value,boardWidthIn:Number($('dk-boardw').value),gapIn:Number($('dk-gap').value),wastePercent:Number($('dk-waste').value),joistSpacingIn:Number($('dk-joist').value)};
+  const r=deckEstimate({...base,boardLengthFt:Number($('dk-boardlen').value),pricePerBoard:$('dk-price').value.trim()===''?null:Number($('dk-price').value)});
+  if(!r){$('dk-boards').textContent='—';$('dk-sub').textContent='Enter positive deck dimensions';$('dk-rows').innerHTML='';return;}
+  $('dk-boards').textContent=r.boards+' boards';
+  $('dk-sub').textContent=r.rows+' rows · '+r.netBoards+' boards before waste';
+  let html=row('Rows across the deck',r.rows)+row('Boards per row',r.boardsPerRow+(r.seamsPerRow?' ('+r.seamsPerRow+' seam'+(r.seamsPerRow>1?'s':'')+' per row)':' (no seams)'))+row('Offcut per row',r.offcutFt.toFixed(1)+' ft')+row('Screws (2 per joist crossing)',r.screws+' · buy ≈'+r.screwsWithWaste);
+  if(r.cost!==null)html+=row('Board cost','$'+r.cost.toFixed(2));
+  html+='<div class="result-row"><span class="rr-label">Compare lengths (with waste)</span><span class="rr-value">'+[8,10,12,16,20].map(L=>{const a=deckEstimate({...base,boardLengthFt:L});return a?L+' ft: '+a.boards:'';}).join(' · ')+'</span></div>';
+  $('dk-rows').innerHTML=html;
+}
+['dk-len','dk-wid','dk-run','dk-boardw','dk-gap','dk-boardlen','dk-joist','dk-waste','dk-price'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+<section class="content-section">
+<h2>Deck board chart (5/4×6 boards, 1/8 in gap, 10% waste)</h2>
+<div class="formula-box">Rows = round up [(deck width in + gap) ÷ (actual board width + gap)]<br>Boards = round up [rows × boards per row × (1 + waste %)]<br>Screws = rows × joists crossed × 2</div>
+<table class="ref-table"><thead><tr><th>Deck (boards run long way)</th><th>Rows</th><th>16 ft boards to buy</th></tr></thead><tbody>
+<tr><td>10×10 ft</td><td>22</td><td>25 (12 ft boards suffice)</td></tr>
+<tr><td>12×12 ft</td><td>26</td><td>29 (12 ft boards suffice)</td></tr>
+<tr><td>12×16 ft</td><td>26</td><td>29</td></tr>
+<tr><td>16×20 ft</td><td>35</td><td>77 (two 10 ft or seamed 16 ft)</td></tr>
+</tbody></table>
+<p>Nominal vs actual lumber sizes are the whole game: a 5/4×6 deck board measures 1 × 5.5 inches, a 2×6 measures 1.5 × 5.5, and a 2×4 measures 1.5 × 3.5. The calculator uses actual widths throughout. Diagonal (45°) layouts need more waste — plan 15% or more — and usually closer joist spacing; this tool assumes boards run parallel to a side.</p>
+<p>Size the footings with the <a href="/construction/concrete-calculator">concrete calculator</a>, check area with <a href="/construction/square-footage-calculator">square footage</a>, and combine purchases in the <a href="/construction/material-planner">material planner</a>.</p>
+<p class="source-note">Actual lumber dimensions follow U.S. softwood standard sizes (PS 20); gap guidance is manufacturer-typical. Reviewed December 14, 2026. Quantity estimate only — structure and code compliance are separate.</p>
+</section>
+</CalculatorLayout>

@@ -92,3 +92,56 @@ export function maternitySavings({ monthlySpend = 0, monthsOff = 9, maternityPay
     + Math.max(0, Number(otherIncomeMonthly) || 0) * Math.max(0, Number(monthsOff) || 0);
   return { need, covered, shortfall: Math.max(0, need - covered) };
 }
+
+// Student loan + HICBC 2026/27 (GOV.UK, reviewed 2026-12-14).
+export const STUDENT_LOAN_WRITE_OFF_YEARS = { plan1: 25, plan2: 30, plan4: 30, plan5: 40, postgraduate: 30 };
+export function studentLoanInterestRate(plan, annualSalary = 0) {
+  if (plan === 'plan2') {
+    const s = Math.max(0, Number(annualSalary) || 0);
+    if (s <= 29385) return 0.041;
+    if (s >= 52885) return 0.06;
+    return 0.041 + (s - 29385) / (52885 - 29385) * (0.06 - 0.041);
+  }
+  if (plan === 'postgraduate') return 0.06;
+  return 0.041; // Plan 1, 4, 5 for 2026-09-01 to 2027-08-31
+}
+export function studentLoanRepayment({ annualSalary = 0, plan = 'plan2', postgraduate = false, balance = null, annualRaisePercent = 0, yearsToWriteOff = null } = {}) {
+  const salary = Math.max(0, Number(annualSalary) || 0);
+  const loan = STUDENT_LOANS[plan];
+  const undergraduate = loan && plan !== 'postgraduate' ? Math.max(0, salary - loan.threshold) * loan.rate : 0;
+  const pg = (postgraduate || plan === 'postgraduate') ? Math.max(0, salary - STUDENT_LOANS.postgraduate.threshold) * STUDENT_LOANS.postgraduate.rate : 0;
+  const annual = undergraduate + pg;
+  let projection = null;
+  if (balance != null && Number(balance) > 0) {
+    const limit = yearsToWriteOff != null && Number(yearsToWriteOff) > 0
+      ? Math.min(60, Math.floor(Number(yearsToWriteOff)))
+      : (STUDENT_LOAN_WRITE_OFF_YEARS[plan] || 30);
+    let bal = Number(balance), pay = salary, totalPaid = 0, years = 0, paidOff = false;
+    const raise = Math.max(-50, Math.min(50, Number(annualRaisePercent) || 0)) / 100;
+    while (years < limit && bal > 0) {
+      const r = studentLoanRepayment({ annualSalary: pay, plan, postgraduate });
+      const interest = bal * studentLoanInterestRate(plan === 'postgraduate' ? 'postgraduate' : plan, pay);
+      bal += interest;
+      const paid = Math.min(bal, r.annual);
+      bal -= paid; totalPaid += paid; years += 1;
+      if (bal <= 0.005) { paidOff = true; bal = 0; break; }
+      pay *= (1 + raise);
+    }
+    projection = { years, paidOff, totalPaid: r2(totalPaid), remainingAtWriteOff: r2(Math.max(0, bal)), limit };
+  }
+  return { salary, undergraduate: r2(undergraduate), postgraduate: r2(pg), annual: r2(annual), monthly: r2(annual / 12), projection };
+}
+export const CHILD_BENEFIT_WEEKLY_2026 = { first: 27.05, additional: 17.90 };
+export function childBenefitAnnual(children = 1, weeks = 52) {
+  const n = Math.max(0, Math.floor(Number(children) || 0));
+  if (!n) return 0;
+  return r2((CHILD_BENEFIT_WEEKLY_2026.first + CHILD_BENEFIT_WEEKLY_2026.additional * (n - 1)) * weeks);
+}
+export function hicbc({ income = 0, partnerIncome = 0, pensionGross = 0, giftAidGross = 0, children = 2, benefitReceived = null } = {}) {
+  const higher = Math.max(Math.max(0, Number(income) || 0), Math.max(0, Number(partnerIncome) || 0));
+  const deductions = Math.max(0, Number(pensionGross) || 0) + Math.max(0, Number(giftAidGross) || 0);
+  const ani = Math.max(0, higher - deductions);
+  const percent = Math.min(100, Math.floor(Math.max(0, ani - 60000) / 200));
+  const benefit = benefitReceived != null && benefitReceived !== '' ? Math.max(0, Number(benefitReceived) || 0) : childBenefitAnnual(children);
+  return { higherIncome: higher, ani, percent, benefit: r2(benefit), charge: r2(benefit * percent / 100), pensionToReach60000: Math.max(0, ani - 60000) };
+}

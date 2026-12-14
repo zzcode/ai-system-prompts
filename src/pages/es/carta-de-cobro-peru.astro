@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/carta-de-cobro-peru';
+const faq = [["¿La carta de cobro tiene un formato legal en Perú?", "No. Es una comunicación de exigencia de pago; su fuerza está en identificar la deuda, el vencimiento y el plazo, y en poder probar que la enviaste."], ["¿Qué es la carta notarial y para qué sirve?", "Es una carta diligenciada por notario que deja constancia de su entrega. Sirve como requerimiento formal previo a una conciliación o demanda y suele destrabar pagos."], ["¿Puedo cobrar intereses si no los pacté?", "Solo en los términos que la ley y tu contrato permitan. Si no pactaste tasa, reclama el capital y busca asesoría antes de fijar un interés por tu cuenta."], ["¿Qué documentos debo guardar?", "Factura o comprobante, contrato u orden de compra, constancia de entrega o conformidad, y las comunicaciones de cobranza con sus cargos."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Carta de cobranza — Perú", url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: "Carta de cobranza — Perú", item: url }] },
+];
+---
+<BaseLayout lang="es" title="Carta de cobranza en Perú: modelo para factura vencida (amable, formal y notarial)" description="Modelo de carta de cobro para Perú en tres tonos: recordatorio amable, carta formal y texto previo a carta notarial. Calcula días de mora y monto en letras en soles." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Carta de cobranza — Perú</nav>
+    <p class="eyebrow">Español · Cartas laborales y de cobro</p>
+    <h1>Carta de cobranza — Perú</h1>
+    <p class="subtitle">Escala tu cobranza sin quemar la relación: primero un recordatorio amable, luego una carta formal con plazo, y si no pagan, la carta notarial deja constancia de la exigencia. Elige el tono y completa los datos de la factura.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+<div class="field"><label for="f-tono">Tono</label><select id="f-tono"><option value="amable">Recordatorio amable</option><option value="formal">Carta formal de cobro</option><option value="notarial">Previa a carta notarial</option></select></div>
+<div class="field"><label for="f-acreedor">Tu nombre / empresa acreedora</label><input type="text" id="f-acreedor" placeholder=""></div>
+<div class="field"><label for="f-ruc">Tu RUC (opcional)</label><input type="text" id="f-ruc" placeholder=""></div>
+<div class="field"><label for="f-deudor">Cliente deudor</label><input type="text" id="f-deudor" placeholder=""></div>
+<div class="field"><label for="f-factura">N.º de factura / comprobante</label><input type="text" id="f-factura" placeholder="F001-123"></div>
+<div class="field"><label for="f-monto">Monto adeudado (S/)</label><input type="number" id="f-monto" placeholder="" min="0" step="0.01"></div>
+<div class="field"><label for="f-emision">Fecha de emisión</label><input type="date" id="f-emision" placeholder=""></div>
+<div class="field"><label for="f-vencimiento">Fecha de vencimiento</label><input type="date" id="f-vencimiento" placeholder=""></div>
+<div class="field"><label for="f-fecha">Fecha de esta carta</label><input type="date" id="f-fecha" placeholder=""></div>
+<div class="field"><label for="f-tasa">Interés pactado (% anual, opcional)</label><input type="number" id="f-tasa" placeholder="" min="0" step="0.1"></div>
+<div class="field"><label for="f-plazo">Plazo para pagar (días)</label><input type="number" id="f-plazo" placeholder="7" value="7" min="0"></div>
+<div class="field"><label for="f-cuenta">Cuenta / medio de pago</label><input type="text" id="f-cuenta" placeholder="CCI / Yape / Plin…"></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+<h2>Cómo escalar la cobranza en Perú</h2>
+<p>La carta de cobro no tiene formato legal obligatorio; lo que importa es la secuencia y la prueba. Empieza con un recordatorio amable (muchas moras son olvidos), sigue con una carta formal con plazo cierto y, si no hay respuesta, la carta notarial deja constancia fehaciente de que exigiste el pago en una fecha determinada — útil si luego vas a conciliación o a juicio.</p>
+<p>El interés moratorio se aplica según lo pactado en tu contrato u orden de compra; si no pactaste tasa, no inventes una en la carta: deja el campo vacío y reclama el capital. Guarda la factura, la constancia de entrega o conformidad del servicio y todas las comunicaciones.</p>
+<p class="source-note">Práctica de cobranza general en Perú; la carta notarial se tramita ante notario. Modelo orientativo, no es asesoría legal. Última revisión: 14 de diciembre de 2026.</p>
+    <p>Cartas relacionadas: <a href="/es/factura">generador de facturas</a> · <a href="/es/recibo">generador de recibos</a> · <a href="/es/convertir-numero-a-letra">número a letra</a> · <a href="/es/carta-de-cobro-colombia">cobro Colombia</a> · <a href="/es/carta-de-cobro-espana">cobro España</a> · <a href="/es/carta-de-renuncia-peru">renuncia Perú</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { amountInWordsEs, cobroTotals, daysBetweenISO } from '../../lib/es-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const fmtDate=(iso)=>{ if(!iso) return '[fecha]'; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}); };
+  function render(){ const monto=parseFloat($('f-monto').value)||0; const tasa=parseFloat($('f-tasa').value)||0;
+    const dias=$('f-vencimiento').value&&$('f-fecha').value?Math.max(0,daysBetweenISO($('f-vencimiento').value,$('f-fecha').value)):0;
+    const t=cobroTotals({amount:monto,annualRatePercent:tasa,daysOverdue:dias});
+    const tono=$('f-tono').value;
+    const apertura={amable:'Espero que se encuentre bien. Le escribo como recordatorio amistoso de un pago pendiente.',
+      formal:'Por medio de la presente le requiero formalmente el pago de la deuda vencida que detallo a continuación.',
+      notarial:'Por medio de la presente le requiero el pago inmediato de la deuda vencida que detallo. De no regularizarse en el plazo indicado, procederé a remitir carta notarial y a ejercer las acciones de cobranza que correspondan.'}[tono];
+    let doc=`${val('f-deudor','[Cliente]')}\n\n${apertura}\n\nComprobante: ${val('f-factura','[N.º de factura]')}, emitido el ${fmtDate($('f-emision').value)} y vencido el ${fmtDate($('f-vencimiento').value)} (${dias} días de mora).\nMonto adeudado: S/ ${monto.toLocaleString('es-PE',{minimumFractionDigits:2})} (${amountInWordsEs(monto,'soles')}).`;
+    if(tasa>0)doc+=`\nInterés pactado (${tasa}% anual): S/ ${t.interest.toLocaleString('es-PE',{minimumFractionDigits:2})}. Total a la fecha: S/ ${t.total.toLocaleString('es-PE',{minimumFractionDigits:2})}.`;
+    doc+=`\n\nLe agradeceré regularizar el pago dentro de los próximos ${val('f-plazo','7')} días${$('f-cuenta').value.trim()?', mediante '+$('f-cuenta').value.trim():''}. Si ya realizó el pago, por favor compártanos la constancia para actualizar nuestros registros.\n\nAtentamente,\n\n_________________________\n${val('f-acreedor','[Tu nombre / empresa]')}${$('f-ruc').value.trim()?'\nRUC N.º '+$('f-ruc').value.trim():''}\n${fmtDate($('f-fecha').value)}`;
+    $('preview').textContent=doc; }
+  document.querySelectorAll('#f input, #f select, #f textarea').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

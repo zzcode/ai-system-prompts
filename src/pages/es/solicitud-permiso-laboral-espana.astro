@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/solicitud-permiso-laboral-espana';
+const faq = [["¿Cuántos días de permiso tengo por matrimonio?", "Quince días naturales por matrimonio o registro de pareja de hecho, según el artículo 37.3 del Estatuto de los Trabajadores. Tu convenio puede dar más."], ["¿Y si hospitalizan a un familiar?", "Cinco días de permiso retribuido por accidente o enfermedad graves, hospitalización o intervención quirúrgica sin hospitalización que precise reposo domiciliario, de tu cónyuge o pareja, familiares hasta segundo grado o convivientes que requieran cuidado."], ["¿Cuántos días por fallecimiento?", "Dos días por fallecimiento de cónyuge o pareja o familiar hasta segundo grado, ampliables en dos días más si necesitas desplazarte."], ["¿Tengo que justificar el permiso?", "Sí: la ley exige previo aviso y justificación. Avisa cuanto antes y aporta el documento que acredite la causa."], ["¿Mi convenio puede darme menos días?", "No. El convenio puede mejorar los permisos legales, pero no reducirlos por debajo del Estatuto de los Trabajadores."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Solicitud de permiso retribuido — España", url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: "Solicitud de permiso retribuido — España", item: url }] },
+];
+---
+<BaseLayout lang="es" title="Solicitud de permiso retribuido en España: modelo con días por motivo" description="Modelo para pedir un permiso retribuido en España: matrimonio 15 días, enfermedad grave de familiar 5, fallecimiento 2 (+2 por desplazamiento), mudanza 1. Art. 37 del Estatuto de los Trabajadores." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Solicitud de permiso retribuido — España</nav>
+    <p class="eyebrow">Español · Cartas laborales y de cobro</p>
+    <h1>Solicitud de permiso retribuido — España</h1>
+    <p class="subtitle">Matrimonio o pareja de hecho: 15 días naturales. Enfermedad grave u hospitalización de familiar: 5 días. Fallecimiento: 2 días, 4 si necesitas desplazarte. Mudanza: 1 día. Todo con previo aviso y justificación (art. 37 del Estatuto de los Trabajadores).</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+<div class="field"><label for="f-motivo">Motivo</label><select id="f-motivo"><option value="matrimonio">Matrimonio / pareja de hecho (15 días naturales)</option><option value="grave">Enfermedad grave / hospitalización de familiar (5 días)</option><option value="fallecimiento">Fallecimiento de familiar (2 días, +2 con desplazamiento)</option><option value="mudanza">Traslado de domicilio habitual (1 día)</option><option value="fuerza">Fuerza mayor familiar urgente</option><option value="otro">Otro permiso de mi convenio</option></select></div>
+<div class="field"><label for="f-empresa">Empresa</label><input type="text" id="f-empresa" placeholder="Nombre de la empresa"></div>
+<div class="field"><label for="f-destinatario">Destinatario (nombre y cargo)</label><input type="text" id="f-destinatario" placeholder="Departamento de Recursos Humanos"></div>
+<div class="field"><label for="f-nombre">Tu nombre completo</label><input type="text" id="f-nombre" placeholder=""></div>
+<div class="field"><label for="f-dni">DNI / NIE</label><input type="text" id="f-dni" placeholder=""></div>
+<div class="field"><label for="f-cargo">Tu cargo</label><input type="text" id="f-cargo" placeholder=""></div>
+<div class="field"><label for="f-inicio">Fecha de inicio</label><input type="date" id="f-inicio" placeholder=""></div>
+<div class="field"><label for="f-fin">Fecha de término</label><input type="date" id="f-fin" placeholder=""></div>
+<div class="field"><label for="f-justificante">Justificante que aportarás</label><textarea id="f-justificante" rows="3" placeholder="Libro de familia / certificado…"></textarea></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+<h2>Antes de entregarla</h2>
+<p>Los permisos del artículo 37 exigen previo aviso y justificación: avisa en cuanto conozcas la causa y entrega el justificante (libro de familia, certificado de hospitalización o de defunción, contrato de alquiler o empadronamiento para la mudanza). Tu convenio colectivo puede mejorar estos días, nunca empeorarlos; revísalo porque también regula cómo se cuentan.</p>
+<p>Además de los permisos clásicos, la ley reconoce horas retribuidas por fuerza mayor familiar urgente (hasta el equivalente a 4 días al año) y permisos por imposibilidad de acudir al trabajo por fenómenos climáticos en ciertos casos. Si tu caso no encaja, mira primero tu convenio.</p>
+<p class="source-note">Base legal: Estatuto de los Trabajadores, art. 37.3 y 37.9, texto en el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430" rel="noopener">BOE</a>. Modelo orientativo, no es asesoría legal. Última revisión: 14 de diciembre de 2026.</p>
+    <p>Cartas relacionadas: <a href="/es/carta-de-renuncia-espana">renuncia España</a> · <a href="/es/carta-de-cobro-espana">reclamar factura impagada</a> · <a href="/es/solicitud-permiso-laboral-peru">permiso Perú</a> · <a href="/es/solicitud-permiso-laboral-colombia">permiso Colombia</a> · <a href="/es/factura">factura</a> · <a href="/es/recibo">recibo</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const fmtDate=(iso)=>{ if(!iso) return '[fecha]'; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}); };
+  const MOTIVOS={
+    matrimonio:'solicito el permiso retribuido de quince (15) días naturales por matrimonio / registro de pareja de hecho, previsto en el artículo 37.3 del Estatuto de los Trabajadores',
+    grave:'solicito el permiso retribuido de cinco (5) días por enfermedad grave / hospitalización de familiar, previsto en el artículo 37.3 del Estatuto de los Trabajadores',
+    fallecimiento:'solicito el permiso retribuido por fallecimiento de familiar previsto en el artículo 37.3 del Estatuto de los Trabajadores (dos días, ampliables en dos más por desplazamiento)',
+    mudanza:'solicito el permiso retribuido de un (1) día por traslado de mi domicilio habitual, previsto en el artículo 37.3 del Estatuto de los Trabajadores',
+    fuerza:'solicito el permiso retribuido por causa de fuerza mayor familiar urgente, previsto en el artículo 37.9 del Estatuto de los Trabajadores',
+    otro:'solicito el permiso retribuido previsto en mi convenio colectivo que detallo a continuación'};
+  function render(){ const m=$('f-motivo').value;
+    $('preview').textContent=`${val('f-empresa','[Nombre de la empresa]')}\nA la atención de: ${val('f-destinatario','[destinatario]')}\n\nYo, ${val('f-nombre','[nombre completo]')}, con DNI/NIE ${val('f-dni','[DNI/NIE]')}, que presto servicios como ${val('f-cargo','[cargo]')}, ${MOTIVOS[m]}, desde el ${fmtDate($('f-inicio').value)} hasta el ${fmtDate($('f-fin').value)}.\n\nAportaré como justificación: ${val('f-justificante','[justificante]')}\n\nLes ruego me confirmen la concesión del permiso.\n\nAtentamente,\n\n_________________________\n${val('f-nombre','[Nombre completo]')}\nDNI/NIE ${val('f-dni','[DNI/NIE]')}`; }
+  document.querySelectorAll('#f input, #f select, #f textarea').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/solicitud-permiso-laboral-peru';
+const faq = [["¿Cuántos días me corresponden si fallece un familiar?", "Cinco días calendario con goce de haber si fallece tu cónyuge, padre, madre, hijo o hermano (Ley 31602). Si el fallecimiento es en un lugar distinto, puede ampliarse por el término de la distancia."], ["¿Qué documentos debo presentar?", "Comunica a tu empleador el inicio y la duración de la licencia y, al reincorporarte, acredita el parentesco con la documentación correspondiente. Para familiar grave se requiere sustento médico."], ["¿Cuántos días de vacaciones tengo?", "Treinta días calendario por cada año completo de servicios en el régimen privado general (15 días en la microempresa), cumpliendo el récord de asistencia que exige la ley."], ["¿Me pueden descontar el sueldo por un permiso personal?", "Si el permiso no es una licencia legal, depende del acuerdo: puede ser con goce, sin goce, compensando horas o descontando vacaciones. Déjalo por escrito antes de ausentarte."], ["¿Qué hago si me niegan una licencia legal?", "Pide la negativa por escrito y busca orientación en la autoridad de trabajo (SUNAFIL) o con un abogado laboralista, llevando tu carta con cargo de recepción."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Solicitud de permiso laboral — Perú", url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: "Solicitud de permiso laboral — Perú", item: url }] },
+];
+---
+<BaseLayout lang="es" title="Solicitud de permiso laboral en Perú: modelo con licencia por fallecimiento y vacaciones" description="Modelo de solicitud de permiso laboral para Perú: 5 días por fallecimiento de familiar (Ley 31602), vacaciones de 30 días y permiso personal negociado. Completa tus datos y descarga la carta." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Solicitud de permiso laboral — Perú</nav>
+    <p class="eyebrow">Español · Cartas laborales y de cobro</p>
+    <h1>Solicitud de permiso laboral — Perú</h1>
+    <p class="subtitle">Por fallecimiento de tu cónyuge, padres, hijos o hermanos tienes 5 días calendario de licencia con goce de haber (Ley N.º 31602). Las vacaciones son 30 días calendario por año completo. El resto de permisos personales se negocian con tu empleador: esta carta distingue cada caso.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+<div class="field"><label for="f-motivo">Motivo</label><select id="f-motivo"><option value="fallecimiento">Fallecimiento de familiar (5 días, Ley 31602)</option><option value="grave">Familiar grave / accidente (hasta 7 días, Ley 30012)</option><option value="vacaciones">Vacaciones (30 días calendario)</option><option value="con-goce">Permiso personal con goce (negociado)</option><option value="sin-goce">Permiso personal sin goce (negociado)</option><option value="otro">Otro motivo</option></select></div>
+<div class="field"><label for="f-empresa">Empresa</label><input type="text" id="f-empresa" placeholder="Nombre de la empresa"></div>
+<div class="field"><label for="f-destinatario">Destinatario (nombre y cargo)</label><input type="text" id="f-destinatario" placeholder="Jefe de Recursos Humanos"></div>
+<div class="field"><label for="f-nombre">Tu nombre completo</label><input type="text" id="f-nombre" placeholder=""></div>
+<div class="field"><label for="f-dni">DNI</label><input type="text" id="f-dni" placeholder=""></div>
+<div class="field"><label for="f-cargo">Tu cargo</label><input type="text" id="f-cargo" placeholder=""></div>
+<div class="field"><label for="f-area">Área</label><input type="text" id="f-area" placeholder=""></div>
+<div class="field"><label for="f-inicio">Fecha de inicio</label><input type="date" id="f-inicio" placeholder=""></div>
+<div class="field"><label for="f-fin">Fecha de término</label><input type="date" id="f-fin" placeholder=""></div>
+<div class="field"><label for="f-detalle">Detalle del motivo</label><textarea id="f-detalle" rows="3" placeholder=""></textarea></div>
+<div class="field"><label for="f-compromiso">Entrega de funciones / compensación</label><textarea id="f-compromiso" rows="3" placeholder="Dejaré mis tareas encargadas a…"></textarea></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+<h2>Antes de entregarla</h2>
+<p>Distingue la licencia legal del permiso negociado. El fallecimiento de cónyuge, padres, hijos o hermanos da derecho a 5 días calendario pagados; si el fallecimiento ocurre en otra provincia, el plazo puede ampliarse por el término de la distancia. Debes comunicar a tu empleador el inicio y la duración, y al volver acreditar el parentesco. La licencia por familiar grave (Ley 30012) llega hasta 7 días calendario con sustento médico.</p>
+<p>Para trámites personales no existe una licencia general pagada: se acuerda con el empleador con goce, sin goce, compensando horas o a cuenta de vacaciones. Entrégala en dos copias y pide sello de recepción con fecha.</p>
+<p class="source-note">Base legal: Ley N.º 31602 y D.S. N.º 013-2023-TR (licencia por fallecimiento), Ley N.º 30012 (familiar grave), D. Leg. N.º 713 (vacaciones). Modelo orientativo, no es asesoría legal. Última revisión: 14 de diciembre de 2026.</p>
+    <p>Cartas relacionadas: <a href="/es/carta-de-renuncia-peru">renuncia Perú</a> · <a href="/es/carta-de-recomendacion-peru">certificado y recomendación Perú</a> · <a href="/es/carta-de-cobro-peru">carta de cobro Perú</a> · <a href="/es/solicitud-permiso-laboral-colombia">permiso Colombia</a> · <a href="/es/solicitud-permiso-laboral-espana">permiso España</a> · <a href="/es/factura">factura</a> · <a href="/es/recibo">recibo</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const fmtDate=(iso)=>{ if(!iso) return '[fecha]'; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}); };
+  const MOTIVOS={
+    fallecimiento:'solicito la licencia con goce de haber por fallecimiento de familiar directo prevista en la Ley N.º 31602 y su Reglamento (D.S. N.º 013-2023-TR), por cinco (5) días calendario',
+    grave:'solicito la licencia por familiar directo en estado grave prevista en la Ley N.º 30012, por el periodo indicado, adjuntando la documentación médica correspondiente',
+    vacaciones:'solicito el goce de mi descanso vacacional anual de treinta (30) días calendario, conforme al Decreto Legislativo N.º 713',
+    'con-goce':'solicito un permiso personal con goce de haber, a cuenta de acuerdo con la empresa (compensación de horas o descuento de vacaciones, según se convenga)',
+    'sin-goce':'solicito un permiso personal sin goce de haber por el periodo indicado',
+    otro:'solicito permiso por el motivo que detallo a continuación'};
+  function render(){ const m=$('f-motivo').value;
+    $('preview').textContent=`Señores\n${val('f-empresa','[Nombre de la empresa]')}\nAtención: ${val('f-destinatario','[Nombre y cargo]')}\nPresente.—\n\nYo, ${val('f-nombre','[nombre completo]')}, identificado(a) con DNI N.º ${val('f-dni','[DNI]')}, trabajador(a) del área de ${val('f-area','[área]')} en el cargo de ${val('f-cargo','[cargo]')}, ${MOTIVOS[m]}, desde el ${fmtDate($('f-inicio').value)} hasta el ${fmtDate($('f-fin').value)}.\n\nDetalle: ${val('f-detalle','[detalle del motivo]')}\n\n${val('f-compromiso','Me comprometo a dejar encargadas mis funciones durante mi ausencia y a reincorporarme en la fecha indicada.')}\n\nAgradezco de antemano la atención a la presente y quedo atento(a) a su respuesta.\n\nAtentamente,\n\n_________________________\n${val('f-nombre','[Nombre completo]')}\nDNI N.º ${val('f-dni','[DNI]')}`; }
+  document.querySelectorAll('#f input, #f select, #f textarea').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

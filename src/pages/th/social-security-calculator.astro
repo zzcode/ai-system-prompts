@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/th/social-security-calculator';
+const faq = [
+["เงินสมทบประกันสังคมมาตรา 33 คิดอย่างไร?", "ลูกจ้างและนายจ้างจ่ายฝ่ายละ 5% ของค่าจ้าง โดยฐานค่าจ้างขั้นต่ำ 1,650 บาท และสูงสุด 17,500 บาทต่อเดือน (ตั้งแต่ 1 มกราคม 2026) ดังนั้นแต่ละฝ่ายจ่ายสูงสุด 875 บาทต่อเดือน รัฐบาลสมทบอีก 2.75% ซึ่งไม่ใชต้นทุนของนายจ้าง"],
+["เพดาน 15,000 บาท / 750 บาท ยังใช้อยู่ไหม?", "ไม่ใช้แล้ว เพดานฐานค่าจ้างปรับเป็น 17,500 บาทตั้งแต่ปี 2026 ทำให้เงินสมทบสูงสุดเป็นฝ่ายละ 875 บาท เว็บไซต์เก่าจำนวนมากยังเขียน 750 บาทอยู่ โปรดใช้ตัวเลขใหม่ในการทำเงินเดือน"],
+["ลูกจ้างเงินเดือน 20,000 บาท จ่ายเท่าไร?", "ฐานค่าจ้างถูกจำกัดที่ 17,500 บาท ลูกจ้างถูกหัก 875 บาท นายจ้างสมทบอีก 875 บาท รวม 1,750 บาท ต้นทุนนายจ้างรวมเงินเดือนคือ 20,875 บาท"],
+["ต้องนำส่งเงินสมทบเมื่อไร?", "โดยทั่วไปนายจ้างต้องยื่นแบบและนำส่งเงินสมทบภายในวันที่ 15 ของเดือนถัดไป โปรดยืนยันกำหนดและช่องทางล่าสุดกับสำนักงานประกันสังคม (สายด่วน 1506)"],
+["มาตรา 39 และ 40 คำนวณที่นี่ได้ไหม?", "หน้านี้คำนวณเฉพาะมาตรา 33 (ลูกจ้างในสถานประกอบการ) สำหรับผู้ประกันตนมาตรา 39 และ 40 โปรดดูอัตราที่สำนักงานประกันสังคมโดยตรง"],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'คำนวณเงินสมทบประกันสังคม มาตรา 33', url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เครื่องมือภาษาไทย', item: 'https://www.kodatools.com/th' }, { '@type': 'ListItem', position: 2, name: 'คำนวณเงินสมทบประกันสังคม', item: url }] },
+];
+---
+<BaseLayout lang="th" title="คำนวณเงินสมทบประกันสังคม มาตรา 33 — ลูกจ้างและนายจ้าง (เพดาน 17,500 บาท)" description="คำนวณเงินสมทบประกันสังคมมาตรา 33 สำหรับนายจ้าง: ฝ่ายละ 5% ฐานค่าจ้าง 1,650–17,500 บาท สูงสุดฝ่ายละ 875 บาทต่อเดือน ใส่เงินเดือนหลายคน สรุปต้นทุนรวม คัดลอกส่งนักบัญชีได้" schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>คำนวณเงินสมทบประกันสังคม</nav>
+    <p class="eyebrow">ประเทศไทย · นายจ้างและร้านค้า</p>
+    <h1>คำนวณเงินสมทบประกันสังคม</h1>
+    <p class="subtitle">มาตรา 33: ลูกจ้างและนายจ้างจ่ายฝ่ายละ 5% ของค่าจ้าง ฐานขั้นต่ำ 1,650 บาท สูงสุด <strong>17,500 บาท</strong> (เพดานใหม่ตั้งแต่ปี 2026 ไม่ใช่ 15,000 บาทแบบเดิม) จึงจ่ายสูงสุดฝ่ายละ <strong>875 บาทต่อเดือน</strong> ใส่เงินเดือนของทีมแล้วเห็นยอดหัก ยอดสมทบ และต้นทุนรวมของนายจ้างทันที</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div id="wages"></div>
+        <button type="button" class="btn btn-ghost" id="add-wage">+ เพิ่มลูกจ้าง</button>
+        <p class="hint">ใส่ค่าจ้างรายเดือนก่อนหักประกันสังคมของแต่ละคน ระบบจะจำกัดฐานค่าจ้างที่ 1,650–17,500 บาทให้อัตโนมัติ</p>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">ต้นทุนนายจ้างรวม / เดือน</div><div class="result-value" id="r-cost">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows" id="r-rows"></div>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">คัดลอกสรุปส่งนักบัญชี / LINE</button>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>แชร์เครื่องมือนี้:</span><a id="line-share" href="#" target="_blank" rel="noopener">LINE</a><a id="copy-link" href="#">คัดลอกลิงก์</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>ตารางตัวอย่าง (ต่อคน ต่อเดือน)</h2>
+      <table class="ref-table"><thead><tr><th>ค่าจ้าง</th><th>ฐานค่าจ้าง</th><th>ลูกจ้างจ่าย</th><th>นายจ้างจ่าย</th><th>รวม</th></tr></thead><tbody>
+      <tr><td>1,000 บาท</td><td>1,650 บาท (ขั้นต่ำ)</td><td>82.50</td><td>82.50</td><td>165</td></tr>
+      <tr><td>12,000 บาท</td><td>12,000 บาท</td><td>600</td><td>600</td><td>1,200</td></tr>
+      <tr><td>17,500 บาท</td><td>17,500 บาท (เพดาน)</td><td>875</td><td>875</td><td>1,750</td></tr>
+      <tr><td>20,000 บาท</td><td>17,500 บาท (เพดาน)</td><td>875</td><td>875</td><td>1,750</td></tr>
+      </tbody></table>
+      <p>เพดานฐานค่าจ้างจะปรับเป็น 20,000 บาทในช่วงปี 2029–2031 และ 23,000 บาทตั้งแต่ปี 2032 ตามกฎกระทรวงที่ประกาศไว้ เงินสมทบส่วนของลูกจ้างนำไปลดหย่อนภาษีเงินได้บุคคลธรรมดาได้ ดูผลต่อเงินเดือนสุทธิที่ <a href="/th/salary-withholding-calculator">เครื่องคำนวณภาษีหัก ณ ที่จ่ายเงินเดือน</a> และออกเอกสารเก็บเงินลูกค้าด้วย <a href="/th/invoice-generator">เครื่องมือสร้างใบแจ้งหนี้ / ใบกำกับภาษี</a></p>
+      <p class="source-note">อัตราและเพดานฐานค่าจ้าง 17,500 บาทตั้งแต่ 1 มกราคม 2026 ตรวจทาน 14 ธันวาคม 2026 อ้างอิงกฎกระทรวงว่าด้วยเงินสมทบประกันสังคมและ <a href="https://www.sso.go.th" rel="noopener">สำนักงานประกันสังคม</a> (สายด่วน 1506) ผลลัพธ์เป็นค่าประมาณเพื่อวางแผน โปรดยืนยันกำหนดนำส่งและแบบ สปส.1-10 กับสำนักงานประกันสังคมหรือนักบัญชีก่อนยื่นจริง</p>
+      <p>เครื่องมืออื่น: <a href="/th/vat-withholding-calculator">คำนวณ VAT และภาษีหัก ณ ที่จ่าย</a> · <a href="/th/promptpay-qr">สร้าง QR พร้อมเพย์</a> · <a href="/th">เครื่องมือภาษาไทยทั้งหมด</a></p>
+    </div>
+    <div class="content-section">
+      <h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { socialSecurityEmployer } from '../../lib/th-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const fmt=(n)=>n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})+' บาท';
+  function addWage(value=''){
+    const n=document.querySelectorAll('.wage-row').length+1;
+    const wrap=document.createElement('div'); wrap.className='field wage-row';
+    wrap.innerHTML='<label>ค่าจ้างลูกจ้างคนที่ '+n+' (บาท/เดือน)</label><input type="number" class="wage" min="0" step="any" inputmode="decimal" placeholder="เช่น 15000">';
+    wrap.querySelector('.wage').value=value;
+    $('wages').appendChild(wrap);
+    wrap.querySelector('.wage').addEventListener('input',render);
+  }
+  function render(){
+    const wages=[...document.querySelectorAll('.wage')].map(i=>parseFloat(i.value)||0);
+    const r=socialSecurityEmployer(wages);
+    $('r-cost').textContent=fmt(r.employerCost);
+    $('r-sub').textContent='เงินเดือนรวม '+fmt(r.wages)+' + สมทบนายจ้าง '+fmt(r.employer)+' · ทั้งปี ≈ '+fmt(r.annualEmployerCost);
+    $('r-rows').innerHTML=r.rows.map((row,i)=>'<div class="result-row"><span class="rr-label">คนที่ '+(i+1)+' (ฐาน '+fmt(row.base)+')</span><span class="rr-value">หัก '+fmt(row.employee)+' · สมทบ '+fmt(row.employer)+'</span></div>').join('')
+      +'<div class="result-row"><span class="rr-label">รวมหักจากลูกจ้าง</span><span class="rr-value">'+fmt(r.employee)+'</span></div>'
+      +'<div class="result-row"><span class="rr-label">รวมนำส่งประกันสังคม</span><span class="rr-value">'+fmt(r.total)+'</span></div>';
+    $('copy-btn').dataset.summary='สรุปประกันสังคมมาตรา 33\n'+r.rows.map((row,i)=>'คนที่ '+(i+1)+': ค่าจ้าง '+fmt(row.wage)+' ฐาน '+fmt(row.base)+' หักลูกจ้าง '+fmt(row.employee)+' นายจ้างสมทบ '+fmt(row.employer)).join('\n')+'\nรวมนำส่ง '+fmt(r.total)+' · ต้นทุนนายจ้างรวม '+fmt(r.employerCost)+'/เดือน';
+  }
+  addWage(20000); addWage(12000); addWage(15000);
+  $('add-wage').addEventListener('click',()=>{addWage();render();});
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('copy-btn').dataset.summary||'');$('copy-btn').textContent='คัดลอกแล้ว';setTimeout(()=>$('copy-btn').textContent='คัดลอกสรุปส่งนักบัญชี / LINE',1400);});
+  const u=encodeURIComponent(location.href);
+  $('line-share').href='https://social-plugins.line.me/lineit/share?url='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='คัดลอกลิงก์แล้ว';});
+  render();
+</script>

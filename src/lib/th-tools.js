@@ -92,3 +92,32 @@ export function salaryWithholding(monthlySalary, { otherAllowances = 0, ssoRate 
     netMonthly: salary - ssoMonthly - monthlyTax,
   };
 }
+
+// Thai small-merchant invoice + employer social security (2026).
+// SSO Section 33: 5% each side, wage base clamped 1,650-17,500 baht
+// from 2026-01-01, so each side caps at 875 baht/month.
+export function thaiInvoiceTotals({ items = [], discount = 0, vatRegistered = true, vatInclusive = false, whtRate = 0 } = {}) {
+  const subtotal = items.reduce((sum, it) => sum + Math.max(0, Number(it.qty) || 0) * Math.max(0, Number(it.price) || 0), 0);
+  const disc = Math.min(subtotal, Math.max(0, Number(discount) || 0));
+  const afterDiscount = subtotal - disc;
+  let base, vat, total;
+  if (vatRegistered && vatInclusive) { total = afterDiscount; base = total / 1.07; vat = total - base; }
+  else if (vatRegistered) { base = afterDiscount; vat = base * 0.07; total = base + vat; }
+  else { base = afterDiscount; vat = 0; total = base; }
+  const wht = base * Math.max(0, Number(whtRate) || 0) / 100; // on pre-VAT base
+  const r = (n) => Math.round(n * 100) / 100;
+  return { subtotal: r(subtotal), discount: r(disc), base: r(base), vat: r(vat), total: r(total), wht: r(wht), netReceived: r(total - wht) };
+}
+export const SSO_WAGE_FLOOR = 1650, SSO_WAGE_CEILING = 17500, SSO_RATE = 0.05;
+export function socialSecurityForWage(monthlyWage) {
+  const wage = Math.max(0, Number(monthlyWage) || 0);
+  if (!wage) return { wage: 0, base: 0, employee: 0, employer: 0, total: 0, employerCost: 0 };
+  const base = Math.min(SSO_WAGE_CEILING, Math.max(SSO_WAGE_FLOOR, wage));
+  const each = Math.round(base * SSO_RATE * 100) / 100;
+  return { wage, base, employee: each, employer: each, total: each * 2, employerCost: wage + each };
+}
+export function socialSecurityEmployer(wages = []) {
+  const rows = wages.map(socialSecurityForWage);
+  const sum = (k) => Math.round(rows.reduce((s, r) => s + r[k], 0) * 100) / 100;
+  return { rows, wages: sum('wage'), employee: sum('employee'), employer: sum('employer'), total: sum('total'), employerCost: sum('employerCost'), annualEmployerCost: sum('employerCost') * 12 };
+}

@@ -1,0 +1,77 @@
+---
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+const faqs=[
+{q:"How many bags of mulch do I need for 200 square feet at 3 inches?",a:"200 sq ft × 3 in ÷ 12 = 50 cubic feet, about 1.85 cubic yards. That is 25 bags of 2 cu ft mulch before allowance, or 28 bags with 10% extra for settling and uneven beds."},
+{q:"Is bagged or bulk mulch cheaper?",a:"Compare the break-even bag price this calculator shows: bulk cost for the same volume divided by the number of bags. If a bag costs less than that figure, bags win before delivery fees; bulk usually wins on large beds if delivery is cheap or free."},
+{q:"How deep should mulch be?",a:"Two to four inches suits most beds; 3 inches is a common target. Keep mulch pulled back from trunks and stems — piling it against a tree (volcano mulching) traps moisture against the bark."},
+{q:"How do I measure a round or irregular bed?",a:"For a circle, area = 3.14 × radius × radius. For irregular beds, split the shape into rectangles and circles, add the areas, and enter the total square feet here. Use the square footage calculator for the pieces."}
+];
+const related=[
+{href:"/construction/gravel-calculator",icon:"🪨",title:"Gravel Calculator",desc:"Tons and cubic yards for paths and driveways"},
+{href:"/construction/square-footage-calculator",icon:"📏",title:"Square Footage",desc:"Measure bed area first"},
+{href:"/construction/material-planner",icon:"📋",title:"Material Planner",desc:"Combine a whole project shopping list"},
+{href:"/construction/deck-board-calculator",icon:"🪵",title:"Deck Board Calculator",desc:"Boards and screws for a deck"},
+{href:"/construction/concrete-calculator",icon:"🧱",title:"Concrete Calculator",desc:"Slabs, bags and fence posts"},
+{href:"/construction/tile-calculator",icon:"▦",title:"Tile Calculator",desc:"Tiles and whole boxes"}
+];
+---
+<CalculatorLayout title="How Much Mulch Do I Need? Mulch Calculator — Bags & Cubic Yards" h1="How Much Mulch Do I Need?" description="Mulch calculator: enter bed size and depth for cubic feet, cubic yards and 1.5/2/3 cu ft bags, with a bagged-vs-bulk cost comparison. 200 sq ft at 3 inches needs 25 bags." subtitle="Direct answer: a 200 sq ft bed at 3 inches deep needs 50 cu ft (1.85 cu yd) — 25 bags of 2 cu ft mulch, or 28 bags with 10% extra for settling." category="Construction" categoryHref="/construction" appCategory="UtilitiesApplication" faqs={faqs} relatedTools={related}>
+<div slot="calculator">
+<div class="calc-grid">
+<div>
+<div class="input-row">
+<div class="field"><label for="mu-len">Bed length (ft)</label><input type="number" id="mu-len" value="20" min="0" step="any"></div>
+<div class="field"><label for="mu-wid">Bed width (ft)</label><input type="number" id="mu-wid" value="10" min="0" step="any"></div>
+</div>
+<div class="field"><label for="mu-area">…or total area (sq ft, overrides length × width)</label><input type="number" id="mu-area" min="0" step="any" placeholder="Leave blank to use length × width"></div>
+<div class="input-row">
+<div class="field"><label for="mu-depth">Depth (inches)</label><select id="mu-depth"><option value="2">2 in — light refresh</option><option value="3" selected>3 in — standard</option><option value="4">4 in — heavy cover</option></select></div>
+<div class="field"><label for="mu-bag">Bag size (cu ft)</label><select id="mu-bag"><option value="1.5">1.5 cu ft</option><option value="2" selected>2 cu ft</option><option value="3">3 cu ft</option></select></div>
+</div>
+<div class="field"><label for="mu-waste">Extra for settling / uneven beds (%)</label><input type="number" id="mu-waste" value="10" min="0" max="100" step="any"></div>
+<div class="input-row">
+<div class="field"><label for="mu-bagprice">Price per bag (USD, optional)</label><input type="number" id="mu-bagprice" min="0" step="any" placeholder="Your store price"></div>
+<div class="field"><label for="mu-bulkprice">Bulk price per cu yd (USD, optional)</label><input type="number" id="mu-bulkprice" min="0" step="any" placeholder="Delivered quote"></div>
+</div>
+</div>
+<div class="result-panel" aria-live="polite">
+<div class="result-main"><div class="result-label">Bags to buy</div><div class="result-value" id="mu-bags">—</div><div class="result-sub" id="mu-sub"></div></div>
+<div class="result-rows" id="mu-rows"></div>
+</div>
+</div>
+</div>
+<script>
+import { mulchEstimate } from '../../lib/materials.js';
+const $=(id)=>document.getElementById(id);
+const row=(l,v)=>'<div class="result-row"><span class="rr-label">'+l+'</span><span class="rr-value">'+v+'</span></div>';
+const money=(n)=>'$'+n.toFixed(2);
+function calc(){
+  const area=$('mu-area').value.trim();
+  const r=mulchEstimate({areaSqFt:area===''?null:Number(area),lengthFt:Number($('mu-len').value),widthFt:Number($('mu-wid').value),depthIn:Number($('mu-depth').value),bagCuFt:Number($('mu-bag').value),wastePercent:Number($('mu-waste').value),bagPrice:$('mu-bagprice').value.trim()===''?null:Number($('mu-bagprice').value),bulkPricePerCuYd:$('mu-bulkprice').value.trim()===''?null:Number($('mu-bulkprice').value)});
+  if(!r){$('mu-bags').textContent='—';$('mu-sub').textContent='Enter a positive area, depth and bag size';$('mu-rows').innerHTML='';return;}
+  $('mu-bags').textContent=r.bags+' bags';
+  $('mu-sub').textContent=r.cubicFeet.toFixed(1)+' cu ft · '+r.cubicYards.toFixed(2)+' cu yd net';
+  let html=row('Bed area',r.area.toFixed(1)+' sq ft')+row('Net volume',r.cubicFeet.toFixed(1)+' cu ft ('+r.cubicYards.toFixed(2)+' cu yd)')+row('Bags before extra',r.netBags)+row('Bags with extra',r.bags)+row('Bulk equivalent (with extra)',r.bulkCubicYards.toFixed(2)+' cu yd');
+  if(r.bagCost!==null)html+=row('Bagged cost',money(r.bagCost));
+  if(r.bulkCost!==null)html+=row('Bulk cost (same volume)',money(r.bulkCost))+row('Break-even price per bag',money(r.breakEvenBagPrice));
+  if(r.bagCost!==null&&r.bulkCost!==null)html+=row('Cheaper option',r.bagCost<=r.bulkCost?'Bagged':'Bulk (before delivery fees)');
+  $('mu-rows').innerHTML=html;
+}
+['mu-len','mu-wid','mu-area','mu-depth','mu-bag','mu-waste','mu-bagprice','mu-bulkprice'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+<section class="content-section">
+<h2>Mulch coverage chart</h2>
+<div class="formula-box">Cubic feet = sq ft × depth (in) ÷ 12<br>Cubic yards = sq ft × depth (in) ÷ 324<br>Bags = round up [cubic feet × (1 + extra %) ÷ bag size]</div>
+<table class="ref-table"><thead><tr><th>Depth</th><th>1 cu yd covers</th><th>One 2 cu ft bag covers</th></tr></thead><tbody>
+<tr><td>1 inch</td><td>324 sq ft</td><td>24 sq ft</td></tr>
+<tr><td>2 inches</td><td>162 sq ft</td><td>12 sq ft</td></tr>
+<tr><td>3 inches</td><td>108 sq ft</td><td>8 sq ft</td></tr>
+<tr><td>4 inches</td><td>81 sq ft</td><td>6 sq ft</td></tr>
+</tbody></table>
+<p>One cubic yard equals 13.5 bags of 2 cu ft mulch, so buy 14 bags to match a yard. The coverage figures are pure volume geometry — the same identity extension services publish (1 cu yd covers 324 sq ft at 1 inch) — so they hold for bark, wood chips and straw alike. What changes is settling: fluffy bark compresses more than dense shredded hardwood, which is why the extra allowance defaults to 10%.</p>
+<h2>Bagged vs bulk: the break-even test</h2>
+<p>Enter both prices and the calculator divides the bulk cost of your volume by the bag count. If your store's bag price is below that break-even figure, bags are cheaper even before delivery fees; above it, bulk wins on material and you only need to check the delivery charge. Small beds usually favor bags because a delivery fee swamps the material saving.</p>
+<p>Measure the bed with the <a href="/construction/square-footage-calculator">square footage calculator</a>, price stone for paths with the <a href="/construction/gravel-calculator">gravel calculator</a>, or combine everything in the <a href="/construction/material-planner">material planner</a>.</p>
+<p class="source-note">Coverage formulas are volume identities, reviewed December 14, 2026. Prices are yours to enter — this page uses no national price estimate. Confirm bag volume on the label; nominal sizes vary by brand.</p>
+</section>
+</CalculatorLayout>
