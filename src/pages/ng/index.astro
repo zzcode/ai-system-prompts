@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const tools = [
+  ['/ng/jamb-aggregate-calculator', 'JAMB Aggregate Score Calculator', 'UTME + Post-UTME aggregate with custom weights, any Post-UTME maximum and optional O\'Level points.'],
+  ['/ng/post-utme-score-needed', 'What Post-UTME Score Do I Need?', 'Work backwards from a target aggregate to the exact Post-UTME score required — and whether it is reachable.'],
+  ['/ng/ui-aggregate-calculator', 'UI Aggregate Calculator (Ibadan)', 'University of Ibadan 50/50 model: (UTME ÷ 8) + (Post-UTME ÷ 2).'],
+  ['/ng/olevel-points-calculator', 'O\'Level Points Calculator', 'Best five WAEC/NECO grades to points on the 20- or 40-point scale your school publishes.'],
+  ['/ng/paye-salary-calculator', 'PAYE Salary Calculator 2026', 'Net pay under the Nigeria Tax Act 2025: ₦800,000 tax-free, pension, NHF and rent relief.'],
+];
+const faq = [
+  ["Which aggregate formula does my school use?", "There is no national formula. Common models are 50/50 (UTME + Post-UTME), 50/40/10 and 50/30/20 (adding O'Level points). Confirm the weights in your institution's screening notice on its admission portal, then enter them in the JAMB aggregate calculator."],
+  ["How is PAYE calculated under the 2026 tax law?", "The first ₦800,000 of annual chargeable income is tax-free, then 15% to 25% bands apply after pension, NHF/NHIS and rent-relief deductions. The PAYE calculator shows every line so you can check your payslip."],
+  ["Are these tools official?", "No. KodaTools is not affiliated with JAMB, any university, or any revenue service. Formulas are checked against published sources and dated on each page; the official portal or assessment always prevails."],
+  ["Do you predict admission or publish cut-off marks?", "No. Cut-offs change every session with applicant numbers and slots, so we do not publish rumoured figures or admission chances. Use the target calculator with a cut-off your institution has actually published."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Nigeria Admission Aggregate & PAYE Calculators', url: 'https://www.kodatools.com/ng', inLanguage: 'en-NG' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Nigeria tools', item: 'https://www.kodatools.com/ng' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
+];
+---
+<BaseLayout lang="en-NG" title="Nigeria Admission Aggregate Calculators — JAMB & Post-UTME, PAYE 2026 | KodaTools" description="Free Nigeria tools: JAMB aggregate and Post-UTME target calculators, UI aggregate, O'Level points, and PAYE net salary under the 2026 Nigeria Tax Act. No sign-up; runs on your phone." schema={schema} alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
+  <section class="hero-band">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Nigeria tools</span></nav>
+      <p class="eyebrow">Nigeria · Free · No sign-up</p>
+      <h1>Nigeria admission &amp; salary numbers, checked properly</h1>
+      <p class="intro">First confirm which formula your institution uses — there is no national JAMB aggregate formula — then calculate. Plus net pay under the 2026 Nigeria Tax Act, line by line against your payslip.</p>
+      <div class="trust-row"><span>Works on any phone</span><span>Formulas shown, dated</span><span>Nothing uploaded</span></div>
+    </div>
+  </section>
+  <section class="container section-pad" aria-labelledby="ng-tools">
+    <p class="eyebrow">Nigeria tools</p>
+    <h2 class="section-title" id="ng-tools">Pick your calculation</h2>
+    <div class="feature-grid">
+      {tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Open tool →</a></article>)}
+    </div>
+    <AdSlot />
+  </section>
+  <section class="container" style="padding-bottom:56px">
+    <div class="content-section">
+      <h2>Three aggregate models — pick yours first</h2>
+      <table class="ref-table"><thead><tr><th>Model</th><th>Weights</th><th>Start here</th></tr></thead><tbody>
+      <tr><td>50/50</td><td>UTME 50 + Post-UTME 50</td><td><a href="/ng/jamb-aggregate-calculator">JAMB aggregate calculator</a> or <a href="/ng/ui-aggregate-calculator">UI calculator</a></td></tr>
+      <tr><td>50/40/10</td><td>UTME 50 + Post-UTME 40 + O'Level 10</td><td><a href="/ng/olevel-points-calculator">O'Level points</a>, then aggregate</td></tr>
+      <tr><td>50/30/20</td><td>UTME 50 + Post-UTME 30 + O'Level 20</td><td><a href="/ng/olevel-points-calculator">O'Level points</a>, then aggregate</td></tr>
+      </tbody></table>
+      <p>Not affiliated with JAMB or any university. Always confirm the formula on your institution's admission portal. Formulas checked December 14, 2026.</p>
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .hero-band .breadcrumb, .hero-band .breadcrumb a { color: rgba(255, 255, 255, 0.85); }
+  .hero-band .breadcrumb a:hover { color: #fff; text-decoration: underline; }
+</style>

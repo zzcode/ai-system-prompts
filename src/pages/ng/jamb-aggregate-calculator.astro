@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ng/jamb-aggregate-calculator';
+const faq = [["How is JAMB aggregate score calculated?", "There is no single national formula. Each institution sets its own weights: a common model is 50/50 — (UTME ÷ 8) + (Post-UTME ÷ 2) — while others add O'Level points (for example 50/40/10 or 50/30/20). Confirm your institution's published formula on its admission portal, then enter those weights here."], ["What is a good aggregate score?", "It depends on the institution and course: your aggregate is compared with that course's cut-off for the session, which changes with the number of applicants and available slots. Use the Post-UTME score needed calculator to work backwards from a target instead of relying on rumoured cut-offs."], ["How do I convert my JAMB score to 50?", "Divide by 8. The UTME is scored out of 400, so 400 ÷ 8 = 50, 280 ÷ 8 = 35 and 200 ÷ 8 = 25."], ["My Post-UTME was not over 100. How do I calculate?", "Scale it by its maximum: Post-UTME part = (your score ÷ maximum) × weight. For example 136 out of 200 at weight 50 gives 34 points, exactly like 68 out of 100. Enter the maximum in this calculator and it scales for you."], ["Does O'Level count in the aggregate?", "At some institutions yes (they award points for your best five relevant grades), at others O'Level is only an eligibility requirement. Check your institution's screening notice, and use the O'Level points calculator with the scale your school publishes."], ["Is this calculator official?", "No. KodaTools is not affiliated with JAMB or any university. This page does the arithmetic for the formula you select; the institution's portal result is the official one."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "JAMB Aggregate Score Calculator", url, applicationCategory: 'EducationApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NGN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Nigeria tools', item: 'https://www.kodatools.com/ng' }, { '@type': 'ListItem', position: 2, name: "JAMB Aggregate Score Calculator", item: url }] },
+];
+---
+<BaseLayout lang="en-NG" title="JAMB Aggregate Score Calculator 2026/2027 \u2014 UTME + Post-UTME Formula" description="Calculate your JAMB aggregate score: (UTME \u00f7 8) + (Post-UTME \u00f7 2) for the common 50/50 model, with custom weights, any Post-UTME maximum and optional O'Level points. Free, no sign-up." schema={schema} alternates={[{ hreflang: 'en-NG', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/ng' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ng">Nigeria tools</a><span class="sep">/</span>JAMB Aggregate Score Calculator</nav>
+    <p class="eyebrow">Nigeria · Free · No sign-up</p>
+    <h1>JAMB Aggregate Score Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> For the common 50/50 model, Aggregate = (UTME ÷ 8) + (Post-UTME ÷ 2). UTME 280 and Post-UTME 68 gives 35 + 34 = <strong>69.00</strong>. If your school uses different weights or a different Post-UTME maximum, change them below.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="utme">UTME (JAMB) score / 400</label><input type="number" id="utme" min="0" max="400" step="1" value="280" inputmode="numeric"></div>
+        <div class="field"><label for="post">Post-UTME score</label><input type="number" id="post" min="0" step="0.5" value="68" inputmode="decimal"></div>
+        <div class="field"><label for="postmax">Post-UTME maximum</label><input type="number" id="postmax" min="1" step="1" value="100" inputmode="numeric"><p class="hint">Not always 100 — enter the maximum your school used.</p></div>
+        <div class="field"><label for="wutme">UTME weight</label><input type="number" id="wutme" min="0" step="1" value="50" inputmode="numeric"></div>
+        <div class="field"><label for="wpost">Post-UTME weight</label><input type="number" id="wpost" min="0" step="1" value="50" inputmode="numeric"></div>
+        <div class="field"><label for="olevel">O'Level points (optional)</label><input type="number" id="olevel" min="0" step="0.1" value="0" inputmode="decimal"><p class="hint">Only if your school awards O'Level points. <a href="/ng/olevel-points-calculator">Compute them here</a>.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Your aggregate</div><div class="result-value" id="r-agg">—</div><div class="result-sub" id="r-err"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">UTME part</span><span class="rr-value" id="r-utme">—</span></div>
+          <div class="result-row"><span class="rr-label">Post-UTME part</span><span class="rr-value" id="r-post">—</span></div>
+          <div class="result-row"><span class="rr-label">O'Level points</span><span class="rr-value" id="r-olevel">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Which formula does your school use?</h2>
+      <p>JAMB does not publish one national aggregate formula. Institutions choose their own weights, and the same UTME and Post-UTME scores can produce different aggregates at different schools. Three patterns cover most screening exercises:</p>
+      <table class="ref-table"><thead><tr><th>Model</th><th>Formula</th><th>Example</th></tr></thead><tbody>
+      <tr><td>50/50</td><td>(UTME ÷ 8) + (Post-UTME ÷ 2)</td><td>280 + 68 → 69.00</td></tr>
+      <tr><td>50/40/10</td><td>UTME/400×50 + Post/max×40 + O'Level points (max 10)</td><td>280 + 68 + 8.5 → 70.70</td></tr>
+      <tr><td>50/30/20</td><td>UTME/400×50 + Post/max×30 + O'Level points (max 20)</td><td>280 + 68 + 16 → 71.40</td></tr>
+      </tbody></table>
+      <p>Worked example: UTME 250 and Post-UTME 60 under 50/50 gives 31.25 + 30 = <strong>61.25</strong>. If your Post-UTME was scored out of 200, 136/200 scales to the same 34 points as 68/100. Planning backwards? Use <a href="/ng/post-utme-score-needed">what Post-UTME score do I need?</a> For the University of Ibadan model see the <a href="/ng/ui-aggregate-calculator">UI aggregate calculator</a>.</p>
+    </div>
+    <div class="share-row no-print"><span>Share:</span><a id="wa-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p class="source-note">Not affiliated with JAMB or any university. Always confirm the formula on your institution's admission portal. Formula checked: December 14, 2026.</p>
+      <p>More Nigeria tools: <a href="/ng">Nigeria hub</a> · <a href="/ng/jamb-aggregate-calculator">JAMB aggregate calculator</a> · <a href="/ng/ui-aggregate-calculator">UI aggregate calculator</a> · <a href="/ng/post-utme-score-needed">Post-UTME score needed</a> · <a href="/ng/olevel-points-calculator">O'Level points calculator</a> · <a href="/ng/paye-salary-calculator">PAYE salary calculator 2026</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { jambAggregate } from '../../lib/ng-tools.js';
+const $=(id)=>document.getElementById(id);
+function render(){try{const r=jambAggregate({utme:$('utme').value,post:$('post').value,postMax:$('postmax').value,wUtme:$('wutme').value,wPost:$('wpost').value,olevelPoints:$('olevel').value});
+$('r-agg').textContent=r.aggregate.toFixed(2);$('r-utme').textContent=r.utmePart.toFixed(2);$('r-post').textContent=r.postPart.toFixed(2);$('r-olevel').textContent=r.olevelPoints.toFixed(2);$('r-err').textContent='';
+}catch(e){$('r-agg').textContent='—';$('r-err').textContent=e.message;}}
+['utme','post','postmax','wutme','wpost','olevel'].forEach(id=>$(id).addEventListener('input',render));render();
+const u=encodeURIComponent(location.href);document.getElementById('wa-share').href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href);document.getElementById('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);e.target.textContent='Link copied';});
+</script>

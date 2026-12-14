@@ -373,6 +373,12 @@
 | /math/percentage-calculator | Percentage Calculator | Percentage Calculator - Free Online Percent Calculator — KodaTools |
 | /math/ratio-calculator | Ratio Calculator | Ratio Calculator - Simplify and Solve Ratios — KodaTools |
 | /math/scientific-calculator | Scientific Calculator | Scientific Calculator - Trig, Logs & Powers — KodaTools |
+| /ng | Nigeria admission & salary numbers, checked properly | Nigeria Admission Aggregate Calculators — JAMB & Post-UTME, PAYE 2026 — KodaTools |
+| /ng/jamb-aggregate-calculator | JAMB Aggregate Score Calculator | JAMB Aggregate Score Calculator 2026/2027 — UTME + Post-UTME Formula — KodaTools |
+| /ng/olevel-points-calculator | O'Level Points Calculator | O'Level Points Calculator for Admission Aggregate (WAEC/NECO Grades) — KodaTools |
+| /ng/paye-salary-calculator | Nigeria PAYE Salary Calculator 2026 | Nigeria PAYE Salary Calculator 2026 — New Tax Act Bands, Pension & Rent Relief — KodaTools |
+| /ng/post-utme-score-needed | What Post-UTME Score Do I Need? | What Post-UTME Score Do I Need? Target Aggregate Calculator — KodaTools |
+| /ng/ui-aggregate-calculator | University of Ibadan (UI) Aggregate Score Calculator | UI Aggregate Score Calculator — University of Ibadan UTME ÷ 8 + Post-UTME ÷ 2 — KodaTools |
 | /ph/13th-month-pay-calculator | 13th Month Pay Calculator | 13th Month Pay Calculator Philippines 2026 — Pro-Rated & Tax-Free Limit — KodaTools |
 | /ph/amount-in-words-pesos | Amount in Words — Philippine Pesos | Amount in Words Philippines: Pesos & Centavos Converter — KodaTools |
 | /ph/contributions-calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026 — Employee vs Employer — KodaTools |

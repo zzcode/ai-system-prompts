@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ng/olevel-points-calculator';
+const faq = [["How are O'Level points calculated for admission?", "Your best five relevant subject grades are converted to points on the institution's published scale and added. Two reported scales are A1=4.0 down to C6=2.0 (maximum 20) and A1=8 down to F9=0 (maximum 40, then rescaled). There is no single national table, so always match your school's scale."], ["Which five subjects count?", "The five subjects relevant to your course, usually including English Language and Mathematics. Use the combination in your institution's screening notice, not simply your five best grades overall."], ["How do I convert points to my school's weight?", "Divide your points by the scale maximum and multiply by the weight: 34 out of 40 at weight 10 becomes 8.5 points. This calculator shows the rescaled value for the weight you enter."], ["Do all schools count O'Level points?", "No. Some use O'Level only as an eligibility requirement (five credits) and decide by UTME and Post-UTME alone. Confirm in the screening notice before adding points to your aggregate."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "O'Level Points Calculator", url, applicationCategory: 'EducationApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NGN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Nigeria tools', item: 'https://www.kodatools.com/ng' }, { '@type': 'ListItem', position: 2, name: "O'Level Points Calculator", item: url }] },
+];
+---
+<BaseLayout lang="en-NG" title="O'Level Points Calculator for Admission Aggregate (WAEC/NECO Grades)" description="Convert your best five WAEC/NECO grades to O'Level points on the scale your school publishes (20-point or 40-point), then rescale to its aggregate weight." schema={schema} alternates={[{ hreflang: 'en-NG', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/ng' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ng">Nigeria tools</a><span class="sep">/</span>O'Level Points Calculator</nav>
+    <p class="eyebrow">Nigeria · Free · No sign-up</p>
+    <h1>O'Level Points Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> On the common 20-point scale (A1 = 4.0, B2 = 3.6, B3 = 3.2, C4 = 2.8, C5 = 2.4, C6 = 2.0), five A1s give <strong>20 points</strong>. Schools publish different scales — select the one your institution uses.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="scale">Grade scale your school publishes</label><select id="scale"><option value="scale20">20-point scale (A1 = 4.0)</option><option value="scale40">40-point scale (A1 = 8)</option></select></div>
+        <div class="field"><label for="g1">Subject 1 grade</label><select id="g1"><option>A1</option><option>B2</option><option>B3</option><option>C4</option><option>C5</option><option>C6</option><option>D7</option><option>E8</option><option>F9</option></select></div><div class="field"><label for="g2">Subject 2 grade</label><select id="g2"><option>A1</option><option>B2</option><option>B3</option><option>C4</option><option>C5</option><option>C6</option><option>D7</option><option>E8</option><option>F9</option></select></div><div class="field"><label for="g3">Subject 3 grade</label><select id="g3"><option>A1</option><option>B2</option><option>B3</option><option>C4</option><option>C5</option><option>C6</option><option>D7</option><option>E8</option><option>F9</option></select></div><div class="field"><label for="g4">Subject 4 grade</label><select id="g4"><option>A1</option><option>B2</option><option>B3</option><option>C4</option><option>C5</option><option>C6</option><option>D7</option><option>E8</option><option>F9</option></select></div><div class="field"><label for="g5">Subject 5 grade</label><select id="g5"><option>A1</option><option>B2</option><option>B3</option><option>C4</option><option>C5</option><option>C6</option><option>D7</option><option>E8</option><option>F9</option></select></div>
+        <div class="field"><label for="weight">Rescale to aggregate weight</label><input type="number" id="weight" min="0" step="1" value="10" inputmode="numeric"><p class="hint">For example 10 in a 50/40/10 model, 20 in a 50/30/20 model.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">O'Level points</div><div class="result-value" id="r-total">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Per subject</span><span class="rr-value" id="r-per">—</span></div>
+          <div class="result-row"><span class="rr-label">Rescaled to weight</span><span class="rr-value" id="r-rescaled">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Grade scales compared</h2>
+      <table class="ref-table"><thead><tr><th>Grade</th><th>20-point scale</th><th>40-point scale</th></tr></thead><tbody>
+      <tr><td>A1</td><td>4.0</td><td>8</td></tr><tr><td>B2</td><td>3.6</td><td>7</td></tr><tr><td>B3</td><td>3.2</td><td>6</td></tr>
+      <tr><td>C4</td><td>2.8</td><td>5</td></tr><tr><td>C5</td><td>2.4</td><td>4</td></tr><tr><td>C6</td><td>2.0</td><td>3</td></tr>
+      </tbody></table>
+      <p>Example: A1, B2, B3, C4, C5 on the 20-point scale gives 4.0 + 3.6 + 3.2 + 2.8 + 2.4 = <strong>16.00</strong>. Add the rescaled points in the <a href="/ng/jamb-aggregate-calculator">JAMB aggregate calculator</a> or the <a href="/ng/post-utme-score-needed">target calculator</a>.</p>
+      <p class="source-note">Scales as publicly reported; institutions publish their own table and it can change by session — confirm on your admission portal. Checked December 14, 2026.</p>
+    </div>
+    <div class="share-row no-print"><span>Share:</span><a id="wa-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p class="source-note">Not affiliated with JAMB or any university. Always confirm the formula on your institution's admission portal. Formula checked: December 14, 2026.</p>
+      <p>More Nigeria tools: <a href="/ng">Nigeria hub</a> · <a href="/ng/jamb-aggregate-calculator">JAMB aggregate calculator</a> · <a href="/ng/ui-aggregate-calculator">UI aggregate calculator</a> · <a href="/ng/post-utme-score-needed">Post-UTME score needed</a> · <a href="/ng/olevel-points-calculator">O'Level points calculator</a> · <a href="/ng/paye-salary-calculator">PAYE salary calculator 2026</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { olevelPoints, rescalePoints } from '../../lib/ng-tools.js';
+const $=(id)=>document.getElementById(id);
+function render(){try{const grades=[1,2,3,4,5].map(i=>$('g'+i).value);const r=olevelPoints(grades,$('scale').value);
+$('r-total').textContent=r.total.toFixed(2);$('r-sub').textContent='out of '+r.max;
+$('r-per').textContent=r.perSubject.map(n=>n.toFixed(1)).join(' + ');
+$('r-rescaled').textContent=rescalePoints(r.total,r.max,Number($('weight').value)||0).toFixed(2);
+}catch(e){$('r-total').textContent='—';$('r-sub').textContent=e.message;}}
+['scale','g1','g2','g3','g4','g5','weight'].forEach(id=>$(id).addEventListener('input',render));render();
+const u=encodeURIComponent(location.href);document.getElementById('wa-share').href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href);document.getElementById('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);e.target.textContent='Link copied';});
+</script>
