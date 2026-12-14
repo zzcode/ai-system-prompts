@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout lang="th" title="แปลงหน่วยที่ดิน ไร่ งาน ตารางวา เป็นตารางเมตร" description="แปลงหน่วยที่ดินไทย: ไร่ งาน ตารางวา เป็นตารางเมตร ตารางกิโลเมตร และเอเคอร์ กรอกขนาดที่ดินแล้วเห็นผลทันที สำหรับเช็กโฉนดก่อนซื้อขาย" schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'แปลงหน่วยที่ดินไทย', url: 'https://www.kodatools.com/th/land-unit-converter', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } }}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>แปลงหน่วยที่ดิน</nav>
+    <h1>แปลงหน่วยที่ดินไทย</h1>
+    <p class="subtitle">1 ไร่ = 4 งาน = 400 ตารางวา = 1,600 ตารางเมตร กรอกขนาดตามโฉนด จะแปลงเป็นตารางเมตรและเอเคอร์ให้ทันที</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell">
+      <div class="calc-grid">
+        <div>
+          <div class="input-row">
+            <div class="field"><label for="rai">ไร่</label><input type="number" id="rai" inputmode="decimal" min="0" step="any" value="1" /></div>
+            <div class="field"><label for="ngan">งาน</label><input type="number" id="ngan" inputmode="decimal" min="0" step="any" value="0" /></div>
+          </div>
+          <div class="field"><label for="wah">ตารางวา</label><input type="number" id="wah" inputmode="decimal" min="0" step="any" value="0" /></div>
+          <p>ตัวเลขนี้ใช้เทียบขนาดเบื้องต้นเท่านั้น เนื้อที่จริงยึดตามโฉนดและการรังวัดของสำนักงานที่ดิน</p>
+        </div>
+        <div class="result-panel">
+          <div class="result-main"><div class="result-label">ตารางเมตร</div><div class="result-value" id="sqm">1,600</div></div>
+          <div class="result-rows">
+            <div class="result-row"><span class="rr-label">ตารางวา</span><span class="rr-value" id="total-wah">—</span></div>
+            <div class="result-row"><span class="rr-label">เอเคอร์</span><span class="rr-value" id="acre">—</span></div>
+            <div class="result-row"><span class="rr-label">เฮกตาร์</span><span class="rr-value" id="hectare">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p>เครื่องมืออื่น: <a href="/th/promptpay-qr">สร้าง QR พร้อมเพย์</a> · <a href="/th/buddhist-year-converter">แปลงปี พ.ศ.</a></p>
+  </section>
+</BaseLayout>
+<script>
+  const ids = ['rai', 'ngan', 'wah'].map((id) => document.getElementById(id));
+  const fmt = (n, d = 2) => n.toLocaleString('th-TH', { maximumFractionDigits: d });
+  function calc() {
+    const [rai, ngan, wah] = ids.map((el) => parseFloat(el.value) || 0);
+    const totalWah = rai * 400 + ngan * 100 + wah;
+    const sqm = totalWah * 4;
+    document.getElementById('sqm').textContent = fmt(sqm);
+    document.getElementById('total-wah').textContent = fmt(totalWah) + ' ตารางวา';
+    document.getElementById('acre').textContent = fmt(sqm / 4046.8564224, 4) + ' เอเคอร์';
+    document.getElementById('hectare').textContent = fmt(sqm / 10000, 4) + ' เฮกตาร์';
+  }
+  ids.forEach((el) => el.addEventListener('input', calc));
+  calc();
+</script>

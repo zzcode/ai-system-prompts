@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const tools = [
+  ['/th/promptpay-qr', 'สร้าง QR พร้อมเพย์', 'สร้าง QR รับเงินพร้อมเพย์จากเบอร์มือถือหรือเลขบัตรประชาชน ระบุยอดเงินได้ ดาวน์โหลดเป็นรูปภาพไปแปะหน้าร้าน'],
+  ['/th/vat-withholding-calculator', 'คำนวณ VAT และภาษีหัก ณ ที่จ่าย', 'แยก VAT 7% ออกจากยอดรวม คำนวณภาษีหัก ณ ที่จ่าย 3% และยอดรับสุทธิ สำหรับฟรีแลนซ์และร้านค้า'],
+  ['/th/buddhist-year-converter', 'แปลงปี พ.ศ. ↔ ค.ศ.', 'แปลงปีพุทธศักราชเป็นคริสต์ศักราชและกลับกัน พร้อมคำนวณอายุจากปีเกิด'],
+  ['/th/land-unit-converter', 'แปลงหน่วยที่ดินไทย', 'แปลงไร่ งาน ตารางวา เป็นตารางเมตรและเอเคอร์ สำหรับเช็กขนาดที่ดินก่อนซื้อขาย'],
+];
+---
+<BaseLayout lang="th" title="เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย" description="เครื่องมือออนไลน์ฟรีภาษาไทย: สร้าง QR พร้อมเพย์ คำนวณ VAT และภาษีหัก ณ ที่จ่าย แปลงปี พ.ศ. และหน่วยที่ดิน คำนวณในเบราว์เซอร์ ไม่เก็บข้อมูล" alternates={[{ hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
+  <section class="container page-head">
+    <p class="eyebrow">ฟรี · ไม่ต้องสมัคร · คำนวณในเครื่องของคุณ</p>
+    <h1>เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย</h1>
+    <p class="subtitle">เครื่องมือเล็ก ๆ ที่ใช้บ่อยในงานขายและงานเอกสาร ทุกอย่างคำนวณในเบราว์เซอร์ของคุณ ข้อมูลไม่ถูกส่งไปเก็บที่ไหน</p>
+  </section>
+  <section class="container tools">
+    {tools.map(([href, title, desc]) => <a class="card tool" href={href}><strong>{title}</strong><span>{desc}</span></a>)}
+  </section>
+</BaseLayout>
+<style>
+  .eyebrow { font-size:.75rem; font-weight:750; letter-spacing:.1em; color:var(--primary-dark); }
+  .tools { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:16px; padding-bottom:48px; }
+  .tool { display:grid; gap:6px; padding:22px; text-decoration:none; color:var(--text); }
+  .tool strong { font-size:1.1rem; color:var(--primary-dark); }
+  .tool span { color:var(--text-secondary); }
+</style>

@@ -1,5 +1,4 @@
 import { reviewedPages } from '../data/search-focus.js';
-import { allConversionPages } from '../data/conversions.js';
 
 const SITE = 'https://www.kodatools.com';
 
@@ -85,6 +84,12 @@ const staticPages = [
   { url: '/guides/how-much-car-can-i-afford', priority: '0.8', changefreq: 'monthly' },
   { url: '/guides/what-is-inflation', priority: '0.8', changefreq: 'monthly' },
   { url: '/guides/how-much-will-my-savings-grow', priority: '0.8', changefreq: 'monthly' },
+  // Thai pilot (small-merchant tools, native Thai content)
+  { url: '/th', priority: '0.8', changefreq: 'weekly' },
+  { url: '/th/promptpay-qr', priority: '0.8', changefreq: 'monthly' },
+  { url: '/th/vat-withholding-calculator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/th/buddhist-year-converter', priority: '0.7', changefreq: 'monthly' },
+  { url: '/th/land-unit-converter', priority: '0.7', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },
@@ -93,14 +98,11 @@ const staticPages = [
 ];
 
 export function GET() {
-  const allPages = [
-    ...staticPages,
-    ...allConversionPages().map((p) => ({
-      url: `/convert/${p.slug}`,
-      priority: '0.7',
-      changefreq: 'monthly'
-    }))
-  ];
+  // Phase 1 focus (2026-12-14): the 205 numeric /convert/ pages stay live and
+  // reachable from the converters directory, but leave the main sitemap so
+  // crawl and quality signals concentrate on core tools and guides. They are
+  // NOT noindexed; revisit with Search Console data before any removal.
+  const allPages = staticPages;
 
   const urls = allPages
     .map(
