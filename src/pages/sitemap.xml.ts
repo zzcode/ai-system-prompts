@@ -12,6 +12,9 @@ const staticPages = [
   { url: '/everyday', priority: '0.8', changefreq: 'weekly' },
   { url: '/construction', priority: '0.8', changefreq: 'weekly' },
   { url: '/finance/amazon-promotion-profit-calculator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/finance/quarterly-estimated-tax-calculator', priority: '0.9', changefreq: 'monthly' },
+  { url: '/finance/mileage-deduction-calculator', priority: '0.9', changefreq: 'monthly' },
+  { url: '/finance/gig-driver-tax-calculator', priority: '0.9', changefreq: 'monthly' },
   // Finance
   { url: '/finance/escrow-analysis-checker', priority: '0.9', changefreq: 'monthly' },
   { url: '/finance/unemployment-benefits-by-state', priority: '0.9', changefreq: 'monthly' },
@@ -97,6 +100,9 @@ const staticPages = [
   { url: '/ph/quotation-template', priority: '0.8', changefreq: 'monthly' },
   { url: '/ph/payslip-generator', priority: '0.8', changefreq: 'monthly' },
   { url: '/ph/amount-in-words-pesos', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ph/holidays-2026', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ph/sss-contribution-table', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ph/minimum-wage', priority: '0.8', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },

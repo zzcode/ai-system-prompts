@@ -50,6 +50,7 @@ const navItems = focusedHome ? [
 ];
 
 const currentPath = Astro.url.pathname;
+const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/th') ? 'th' : currentPath.startsWith('/es') ? 'es' : 'us';
 ---
 
 <!DOCTYPE html>
@@ -97,7 +98,7 @@ const currentPath = Astro.url.pathname;
     gtag('config', 'G-4PKY9KBW0E');
   </script>}
 </head>
-<body>
+<body data-market={market}>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">

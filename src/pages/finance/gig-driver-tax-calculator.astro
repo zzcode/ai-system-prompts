@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/finance/gig-driver-tax-calculator';
+const faq = [
+  ['How much tax do gig drivers pay?', 'Gig drivers pay self-employment tax (15.3% on 92.35% of net profit) plus federal income tax. Mileage is usually the biggest deduction: at the 2026 rates of 72.5¢ and 76¢ per mile, 10,000 business miles deduct about $7,425 from profit before tax is figured.'],
+  ['Do I owe tax if I did not get a 1099?', 'Yes. Gig income is taxable whether or not a 1099-NEC or 1099-K arrives. Report gross platform pay, then subtract mileage and other business expenses on Schedule C.'],
+  ['When should gig drivers pay estimated tax?', 'Quarterly: April 15, June 15 and September 15, 2026, and January 15, 2027, if you expect to owe $1,000 or more after withholding.'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Gig Driver Tax Calculator 2026', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Finance', item: 'https://www.kodatools.com/finance' }, { '@type': 'ListItem', position: 2, name: 'Gig Driver Tax Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-US" title="Gig Driver Tax Calculator 2026: DoorDash, Uber, Instacart" description="Estimate 2026 taxes for gig drivers: platform gross pay minus the split 72.5¢/76¢ mileage deduction, then self-employment and federal income tax with quarterly amounts." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/finance">Finance</a><span class="sep">/</span>Gig Driver Tax</nav>
+    <p class="eyebrow">United States · Delivery &amp; rideshare drivers</p>
+    <h1>Gig Driver Tax Calculator 2026</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> drivers are taxed on profit, not gross pay — and mileage is the deduction that matters. Enter platform pay and business miles to see profit, total tax and the quarterly amount to set aside.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="gig-form">
+        <div class="field"><label for="gross">Total platform pay 2026 ($)</label><input type="number" id="gross" min="0" step="100" value="40000" inputmode="decimal"><p class="hint">DoorDash, Uber, Lyft, Instacart, Amazon Flex — all platforms combined, before expenses.</p></div>
+        <div class="input-row">
+          <div class="field"><label for="h1">Business miles Jan–Jun</label><input type="number" id="h1" min="0" step="10" value="5000" inputmode="decimal"></div>
+          <div class="field"><label for="h2">Business miles Jul–Dec</label><input type="number" id="h2" min="0" step="10" value="5000" inputmode="decimal"></div>
+        </div>
+        <div class="field"><label for="other">Other expenses ($)</label><input type="number" id="other" min="0" step="10" value="500" inputmode="decimal"><p class="hint">Phone, hot bags, parking, tolls. Not fuel — mileage already covers car costs.</p></div>
+        <div class="field"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="married_joint">Married filing jointly</option><option value="head_household">Head of household</option></select></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Set aside each quarter</div><div class="result-value" id="r-quarterly">—</div><div class="result-sub" id="r-profit"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Mileage deduction</span><span class="rr-value" id="r-mileage">—</span></div>
+          <div class="result-row"><span class="rr-label">Self-employment tax</span><span class="rr-value" id="r-se">—</span></div>
+          <div class="result-row"><span class="rr-label">Federal income tax</span><span class="rr-value" id="r-income">—</span></div>
+          <div class="result-row"><span class="rr-label">Total estimated tax</span><span class="rr-value" id="r-total">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>How driver taxes work</h2>
+      <p>Platforms do not withhold tax, so drivers pay both halves of Social Security and Medicare through self-employment tax: 15.3% on 92.35% of net profit. Profit is gross pay minus deductions. For most drivers the standard mileage deduction is largest — 72.5¢ per business mile in January–June 2026 and 76¢ from July 1, 2026. Count miles driven for work (including driving to pickups and between deliveries), not commuting from home to a regular workplace, and keep a dated log.</p>
+      <p>After mileage, federal income tax uses the 2026 standard deduction ($16,100 single) and 2026 brackets (IRS Rev. Proc. 2025-32). State tax, credits and the qualified business income deduction are not included, so treat this as a set-aside planning figure.</p>
+      <p class="source-note">Sources: IRS Notice 2026-10; Announcement 2026-11 (mileage); Rev. Proc. 2025-32 (brackets/deduction); Form 1040-ES due dates Apr 15, Jun 15, Sep 15, 2026 and Jan 15, 2027. Reviewed December 14, 2026. Not tax advice.</p>
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Related: <a href="/finance/quarterly-estimated-tax-calculator">quarterly estimated tax calculator</a> · <a href="/finance/mileage-deduction-calculator">mileage deduction calculator</a> · <a href="/finance/amazon-promotion-profit-calculator">Amazon seller profit calculator</a> · <a href="/finance/escrow-analysis-checker">escrow analysis checker</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { gigDriverTax } from '../../lib/us-tax.js';
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  function render() {
+    const r = gigDriverTax({ gross: parseFloat($('gross').value) || 0, milesH1: parseFloat($('h1').value) || 0, milesH2: parseFloat($('h2').value) || 0, otherExpenses: parseFloat($('other').value) || 0, filingStatus: $('status').value });
+    $('r-quarterly').textContent = fmt(r.quarterly);
+    $('r-profit').textContent = 'Taxable profit after deductions: ' + fmt(r.profit);
+    $('r-mileage').textContent = fmt(r.mileageDeduction); $('r-se').textContent = fmt(r.seTax);
+    $('r-income').textContent = fmt(r.incomeTax); $('r-total').textContent = fmt(r.totalTax);
+  }
+  $('gig-form').addEventListener('input', render); render();
+</script>

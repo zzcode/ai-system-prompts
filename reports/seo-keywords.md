@@ -238,13 +238,16 @@
 | /finance/credit-card-payoff-calculator | Credit Card Payoff Calculator | Credit Card Payoff Calculator - When Will I Be Debt Free? — KodaTools |
 | /finance/discount-calculator | Discount Calculator | Discount Calculator - Sale Price & Savings Calculator — KodaTools |
 | /finance/escrow-analysis-checker | Escrow Analysis Calculator | Escrow Analysis Calculator: Check Your Payment Increase — KodaTools |
+| /finance/gig-driver-tax-calculator | Gig Driver Tax Calculator 2026 | Gig Driver Tax Calculator 2026: DoorDash, Uber, Instacart — KodaTools |
 | /finance/hourly-to-salary-calculator | Hourly to Salary Calculator | Hourly to Salary Calculator - Annual Pay — KodaTools |
 | /finance | Finance Calculators | Finance Calculators - Mortgage, Loan, Interest & More — KodaTools |
 | /finance/inflation-calculator | Inflation Calculator | Inflation Calculator - How Much Is Your Money Worth? — KodaTools |
 | /finance/investment-calculator | Investment Calculator | Investment Calculator - Project Portfolio Growth — KodaTools |
 | /finance/loan-calculator | Loan Calculator | Loan Payment Calculator - Monthly Payment & Total Interest — KodaTools |
+| /finance/mileage-deduction-calculator | Mileage Deduction Calculator 2026 | Mileage Deduction Calculator 2026: 72.5¢ / 76¢ IRS Rates — KodaTools |
 | /finance/mortgage-calculator | Mortgage Calculator | Mortgage Calculator - Monthly Payment & Amortization — KodaTools |
 | /finance/net-worth-calculator | Net Worth Calculator | Net Worth Calculator - Calculate Your Net Worth — KodaTools |
+| /finance/quarterly-estimated-tax-calculator | Quarterly Estimated Tax Calculator 2026 | Quarterly Estimated Tax Calculator 2026 for 1099 & Self-Employed — KodaTools |
 | /finance/retirement-calculator | Retirement Calculator | Retirement Calculator - Project Your Retirement Savings — KodaTools |
 | /finance/salary-calculator | Salary Calculator | Salary Calculator - Convert Annual, Monthly, Hourly Pay — KodaTools |
 | /finance/sales-tax-calculator | Sales Tax Calculator | Sales Tax Calculator - Add or Remove Tax from Price — KodaTools |
@@ -283,11 +286,14 @@
 | /math/ratio-calculator | Ratio Calculator | Ratio Calculator - Simplify and Solve Ratios — KodaTools |
 | /math/scientific-calculator | Scientific Calculator | Scientific Calculator - Trig, Logs & Powers — KodaTools |
 | /ph/amount-in-words-pesos | Amount in Words — Philippine Pesos | Amount in Words Philippines: Pesos & Centavos Converter — KodaTools |
+| /ph/holidays-2026 | Philippines Holidays 2026 | Philippines Holidays 2026: Regular & Special Non-Working Days — KodaTools |
 | /ph | Business documents, done right | Free Philippines Business Tools: Invoice, Receipt, Payslip — KodaTools |
 | /ph/invoice-generator | Invoice Generator Philippines | Invoice Generator Philippines: TIN & 12% VAT, Free PDF — KodaTools |
+| /ph/minimum-wage | Minimum Wage in Metro Manila 2026 | Minimum Wage Philippines 2026: NCR ₱755 / ₱718 per Day — KodaTools |
 | /ph/official-receipt-template | Official Receipt Template | Official Receipt Template Philippines: Free OR Layout — KodaTools |
 | /ph/payslip-generator | Payslip Generator Philippines | Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG — KodaTools |
 | /ph/quotation-template | Quotation Template | Quotation Template Philippines: Free Price Quote PDF — KodaTools |
+| /ph/sss-contribution-table | SSS Contribution Table 2026 | SSS Contribution Table 2026 & Calculator (15% Rate) — KodaTools |
 | /privacy-policy | Privacy Policy | Privacy Policy — KodaTools |
 | /terms | Terms of Service | Terms of Service — KodaTools |
 | /th/buddhist-year-converter | แปลงปี พ.ศ. ↔ ค.ศ. | แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. — KodaTools |

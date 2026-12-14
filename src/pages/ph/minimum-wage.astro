@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { NCR_MINIMUM_WAGE_2026 as W } from '../../lib/ph-data.js';
+const url = 'https://www.kodatools.com/ph/minimum-wage';
+const faq = [
+  ['What is the minimum wage in Metro Manila in 2026?', '₱755 per day for non-agriculture workers and ₱718 per day for agriculture and small establishments, under Wage Order No. NCR-28 effective September 26, 2026. Domestic workers (kasambahay) in NCR receive at least ₱7,800 per month.'],
+  ['Is the ₱780 rate in January 2027 confirmed?', 'No. The ₱780 figure came from Wage Order NCR-27, which never took effect and is subject to court cases. The order in force, NCR-28, has no second tranche. Do not budget ₱780 as scheduled until NWPC confirms.'],
+  ['Do other regions have the same minimum wage?', 'No. Each of the 17 Regional Tripartite Wages and Productivity Boards sets its own rates by wage order, and provincial rates are lower than NCR. Check the NWPC regional page for your region.'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Minimum Wage Philippines 2026 (NCR)', url, inLanguage: 'en-PH' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Minimum Wage 2026', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title="Minimum Wage Philippines 2026: NCR ₱755 / ₱718 per Day" description="Metro Manila minimum wage in 2026 under Wage Order NCR-28: ₱755/day non-agriculture, ₱718/day agriculture and small establishments, kasambahay ₱7,800/month. Source and effectivity included." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Minimum Wage 2026</nav>
+    <p class="eyebrow">Philippines · DOLE / NWPC</p>
+    <h1>Minimum Wage in Metro Manila 2026</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> ₱755 per day for non-agriculture workers in NCR, ₱718 for agriculture and small establishments — Wage Order No. NCR-28, effective September 26, 2026.</p>
+  </section>
+  <section class="container">
+    <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Sector (NCR)</th><th>Daily minimum wage</th><th>Monthly equivalent*</th></tr></thead><tbody>
+      <tr><td>Non-agriculture</td><td>₱{W.nonAgriculture}</td><td>₱{Math.round(W.nonAgriculture * 313 / 12).toLocaleString('en-PH')}</td></tr>
+      <tr><td>Agriculture; service/retail with 15 workers or less; manufacturing with fewer than 10 workers</td><td>₱{W.agricultureAndSmall}</td><td>₱{Math.round(W.agricultureAndSmall * 313 / 12).toLocaleString('en-PH')}</td></tr>
+      <tr><td>Domestic workers (kasambahay)</td><td>—</td><td>₱{W.kasambahayMonthly.toLocaleString('en-PH')} / month</td></tr>
+    </tbody></table></div>
+    <p class="source-note">*Monthly equivalent uses the DOLE 313 factor for a 6-day work week (daily × 313 ÷ 12); use 261 for a 5-day week. Sources: NWPC NCR page, Wage Order No. {W.order} effective {W.effective}; kasambahay Wage Order NCR-DW-06 effective February 7, 2026. Reviewed December 14, 2026. Confirm at <a href="https://nwpc.dole.gov.ph/ncr/" rel="noopener">nwpc.dole.gov.ph</a>.</p>
+    <AdSlot />
+    <div class="content-section">
+      <h2>What employers and workers should know</h2>
+      <p>NCR-28 raised both rates by ₱60 from the NCR-26 baseline (₱695 / ₱658). It covers all private-sector minimum wage earners in the 16 NCR cities and Pateros, whatever their position or pay arrangement, for a normal workday of not more than eight hours. An earlier order, NCR-27, would have added a second tranche to ₱780 in January 2027, but it never took effect and remains in litigation — payroll should follow NCR-28 until NWPC says otherwise.</p>
+      <p>Minimum wage is the floor before deductions: SSS, PhilHealth and Pag-IBIG employee shares still apply. Use the <a href="/ph/sss-contribution-table">SSS contribution table</a> to see the deduction at minimum-wage levels, and the <a href="/ph/payslip-generator">payslip generator</a> to produce the document.</p>
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Related: <a href="/ph/holidays-2026">Philippines holidays 2026</a> · <a href="/ph/invoice-generator">invoice generator</a> · <a href="/ph">all Philippines tools</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>

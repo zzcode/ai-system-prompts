@@ -526,5 +526,65 @@
     "description": "Convert peso amounts to words for cheques and receipts.",
     "desc": "Convert peso amounts to words for cheques and receipts.",
     "title": "Amount in Words (Pesos)"
+  },
+  {
+    "name": "Quarterly Estimated Tax Calculator 2026",
+    "href": "/finance/quarterly-estimated-tax-calculator",
+    "icon": "%",
+    "category": "Finance",
+    "categoryHref": "/finance",
+    "description": "1099 quarterly taxes: SE tax plus 2026 federal brackets and due dates.",
+    "desc": "1099 quarterly taxes: SE tax plus 2026 federal brackets and due dates.",
+    "title": "Quarterly Estimated Tax Calculator 2026"
+  },
+  {
+    "name": "Mileage Deduction Calculator 2026",
+    "href": "/finance/mileage-deduction-calculator",
+    "icon": "🚗",
+    "category": "Finance",
+    "categoryHref": "/finance",
+    "description": "2026 split IRS mileage rates: 72.5c Jan-Jun, 76c Jul-Dec.",
+    "desc": "2026 split IRS mileage rates: 72.5c Jan-Jun, 76c Jul-Dec.",
+    "title": "Mileage Deduction Calculator 2026"
+  },
+  {
+    "name": "Gig Driver Tax Calculator 2026",
+    "href": "/finance/gig-driver-tax-calculator",
+    "icon": "🛵",
+    "category": "Finance",
+    "categoryHref": "/finance",
+    "description": "DoorDash/Uber driver taxes after the mileage deduction.",
+    "desc": "DoorDash/Uber driver taxes after the mileage deduction.",
+    "title": "Gig Driver Tax Calculator 2026"
+  },
+  {
+    "name": "Philippines Holidays 2026",
+    "href": "/ph/holidays-2026",
+    "icon": "📅",
+    "category": "Philippines",
+    "categoryHref": "/ph",
+    "description": "12 regular holidays and special non-working days for 2026.",
+    "desc": "12 regular holidays and special non-working days for 2026.",
+    "title": "Philippines Holidays 2026"
+  },
+  {
+    "name": "SSS Contribution Table 2026",
+    "href": "/ph/sss-contribution-table",
+    "icon": "🏦",
+    "category": "Philippines",
+    "categoryHref": "/ph",
+    "description": "15% SSS rate: calculator plus all 61 MSC brackets.",
+    "desc": "15% SSS rate: calculator plus all 61 MSC brackets.",
+    "title": "SSS Contribution Table 2026"
+  },
+  {
+    "name": "Minimum Wage NCR 2026",
+    "href": "/ph/minimum-wage",
+    "icon": "₱",
+    "category": "Philippines",
+    "categoryHref": "/ph",
+    "description": "Metro Manila minimum wage ₱755/₱718 under Wage Order NCR-28.",
+    "desc": "Metro Manila minimum wage ₱755/₱718 under Wage Order NCR-28.",
+    "title": "Minimum Wage NCR 2026"
   }
 ]

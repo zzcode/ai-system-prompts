@@ -1,0 +1,98 @@
+// U.S. self-employment tax helpers (tax year 2026).
+// Sources reviewed 2026-12-14:
+// - Standard deduction & brackets: IRS Rev. Proc. 2025-32 (IR-2025-103).
+// - SE tax: 15.3% on 92.35% of net profit; Social Security part capped at the
+//   2026 wage base of $184,500 (SSA). IRS Topic No. 554 / Schedule SE.
+// - Standard mileage 2026 is split: 72.5c Jan-Jun (Notice 2026-10),
+//   76c Jul-Dec (Announcement 2026-11); charity 14c all year.
+
+export const TAX_YEAR = 2026;
+export const SS_WAGE_BASE_2026 = 184500;
+export const SE_NET_FACTOR = 0.9235;
+
+export const STANDARD_DEDUCTION_2026 = {
+  single: 16100,
+  married_joint: 32200,
+  head_household: 24150,
+};
+
+// [upper bound of taxable income, rate] — Rev. Proc. 2025-32 §4.01.
+export const BRACKETS_2026 = {
+  single: [[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
+  married_joint: [[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],
+  head_household: [[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]],
+};
+
+const clamp = (n) => Math.max(0, Number.isFinite(+n) ? +n : 0);
+
+export function federalIncomeTax(taxableIncome, filingStatus = 'single') {
+  const brackets = BRACKETS_2026[filingStatus] || BRACKETS_2026.single;
+  let income = clamp(taxableIncome), tax = 0, prev = 0;
+  for (const [cap, rate] of brackets) {
+    if (income <= prev) break;
+    tax += (Math.min(income, cap) - prev) * rate;
+    prev = cap;
+  }
+  return tax;
+}
+
+export function selfEmploymentTax(netProfit, w2Wages = 0) {
+  const netEarnings = clamp(netProfit) * SE_NET_FACTOR;
+  const ssRoom = Math.max(0, SS_WAGE_BASE_2026 - clamp(w2Wages));
+  const ssPart = Math.min(netEarnings, ssRoom) * 0.124;
+  const medicarePart = netEarnings * 0.029;
+  return { netEarnings, ssPart, medicarePart, total: ssPart + medicarePart };
+}
+
+// Simplified federal estimate for a 1099 worker: SE tax + income tax on
+// (profit - half of SE tax - standard deduction). Excludes QBI, credits,
+// state tax (optional flat rate on profit) and additional Medicare tax.
+export function estimatedTax({ netProfit = 0, filingStatus = 'single', w2Wages = 0, withholding = 0, stateRate = 0 } = {}) {
+  const profit = clamp(netProfit);
+  const se = selfEmploymentTax(profit, w2Wages);
+  const deduction = STANDARD_DEDUCTION_2026[filingStatus] ?? STANDARD_DEDUCTION_2026.single;
+  const taxable = Math.max(0, profit - se.total / 2 - deduction);
+  const incomeTax = federalIncomeTax(taxable, filingStatus);
+  const stateTax = profit * clamp(stateRate);
+  const total = se.total + incomeTax + stateTax;
+  const due = Math.max(0, total - clamp(withholding));
+  return {
+    profit, seTax: se.total, netEarnings: se.netEarnings,
+    halfSeDeduction: se.total / 2, standardDeduction: deduction,
+    taxableIncome: taxable, incomeTax, stateTax, totalTax: total,
+    amountDue: due, quarterly: due / 4,
+    setAsideRate: profit > 0 ? total / profit : 0,
+  };
+}
+
+export const MILEAGE_RATES_2026 = {
+  businessH1: 0.725, businessH2: 0.76,
+  medicalH1: 0.205, medicalH2: 0.235,
+  charity: 0.14,
+};
+
+export function mileageDeduction({ milesH1 = 0, milesH2 = 0, purpose = 'business', marginalRate = 0 } = {}) {
+  const r = purpose === 'charity'
+    ? { h1: MILEAGE_RATES_2026.charity, h2: MILEAGE_RATES_2026.charity }
+    : purpose === 'medical'
+      ? { h1: MILEAGE_RATES_2026.medicalH1, h2: MILEAGE_RATES_2026.medicalH2 }
+      : { h1: MILEAGE_RATES_2026.businessH1, h2: MILEAGE_RATES_2026.businessH2 };
+  const deduction = clamp(milesH1) * r.h1 + clamp(milesH2) * r.h2;
+  return { deduction, rateH1: r.h1, rateH2: r.h2, taxSaved: deduction * clamp(marginalRate) };
+}
+
+// Gig driver: platform gross - mileage deduction - other expenses = profit,
+// then the same federal estimate. Mileage uses the split 2026 business rates.
+export function gigDriverTax({ gross = 0, milesH1 = 0, milesH2 = 0, otherExpenses = 0, filingStatus = 'single' } = {}) {
+  const mileage = mileageDeduction({ milesH1, milesH2, purpose: 'business' });
+  const profit = Math.max(0, clamp(gross) - mileage.deduction - clamp(otherExpenses));
+  const est = estimatedTax({ netProfit: profit, filingStatus });
+  return { mileageDeduction: mileage.deduction, profit, ...est };
+}
+
+export const QUARTERLY_DUE_DATES_2026 = [
+  { label: 'Q1 (Jan 1 – Mar 31)', due: 'April 15, 2026' },
+  { label: 'Q2 (Apr 1 – May 31)', due: 'June 15, 2026' },
+  { label: 'Q3 (Jun 1 – Aug 31)', due: 'September 15, 2026' },
+  { label: 'Q4 (Sep 1 – Dec 31)', due: 'January 15, 2027' },
+];
