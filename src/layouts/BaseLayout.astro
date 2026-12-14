@@ -64,7 +64,7 @@ const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/t
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 
   {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#146356" />
   <!-- Open Graph -->
   <meta property="og:type" content={ogType} />
   <meta property="og:title" content={fullTitle} />
@@ -134,30 +134,33 @@ const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/t
           </a>
           <p>{focusedHome ? 'Free tools for practical decisions. No sign-up required.' : 'Free online calculators and everyday tools. Fast, accurate, and always free. No sign-up required.'}</p>
         </div>
-        {!focusedHome ? <>
         <div class="footer-col">
-          <h4>Finance</h4>
-          <a href="/finance/mortgage-calculator">Mortgage Calculator</a>
-          <a href="/finance/loan-calculator">Loan Calculator</a>
-          <a href="/finance/compound-interest-calculator">Compound Interest</a>
-          <a href="/finance/tip-calculator">Tip Calculator</a>
+          <h4>United States</h4>
+          <a href="/finance/escrow-analysis-checker">Escrow Checker</a>
+          <a href="/finance/unemployment-benefits-by-state">Unemployment by State</a>
+          <a href="/finance/quarterly-estimated-tax-calculator">1099 Quarterly Tax</a>
+          <a href="/construction/material-planner">Material Planner</a>
         </div>
         <div class="footer-col">
-          <h4>Popular</h4>
-          <a href="/math/percentage-calculator">Percentage Calculator</a>
-          <a href="/health/bmi-calculator">BMI Calculator</a>
-          <a href="/date-time/age-calculator">Age Calculator</a>
-          <a href="/health/calorie-calculator">Calorie Calculator</a>
+          <h4>Philippines</h4>
+          <a href="/ph/invoice-generator">Invoice Generator</a>
+          <a href="/ph/payslip-generator">Payslip Generator</a>
+          <a href="/ph/sss-contribution-table">SSS Contribution Table</a>
+          <a href="/ph/holidays-2026">Holidays 2026</a>
         </div>
-        </> : null}
+        <div class="footer-col">
+          <h4>ประเทศไทย</h4>
+          <a href="/th/promptpay-qr">สร้าง QR พร้อมเพย์</a>
+          <a href="/th/vat-withholding-calculator">คำนวณ VAT / หัก ณ ที่จ่าย</a>
+          <a href="/th/buddhist-year-converter">แปลงปี พ.ศ.</a>
+          <a href="/th/land-unit-converter">แปลงหน่วยที่ดิน</a>
+        </div>
         <div class="footer-col">
           <h4>Company</h4>
           <a href="/about">About</a>
           <a href="/contact">Contact</a>
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms">Terms of Service</a>
-          <a href="/ph">Philippines tools</a>
-          <a href="/th">เครื่องมือภาษาไทย</a>
         </div>
       </div>
       <div class="footer-bottom">

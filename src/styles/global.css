@@ -885,3 +885,160 @@ body[data-market="es"] { --market: #c2410c; --market-soft: #fdeee6; }
 .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--market-soft); color: var(--text); font-size: .78rem; font-weight: 700; white-space: nowrap; }
 .source-note { font-size: .88rem; color: var(--text-muted); margin-top: 14px; }
 .source-note a { color: var(--primary-dark); text-underline-offset: 3px; }
+
+/* ============================================================
+   Design System v4 (2026-12-14): whole-site unified language.
+   Positioning: "the calm, exact tool for a big decision" —
+   product-grade clarity (Linear/Stripe restraint), tool-first
+   speed (Smallpdf/iLovePDF single-task focus), trustworthy
+   numbers (Wise-style tabular figures + source notes).
+   One token set for every page type and market; market accent
+   is the only per-market variable. System font stack: zero
+   download, native Thai rendering, tabular numbers.
+   ============================================================ */
+:root {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Thai", "Thonburi", sans-serif;
+  --font-display: var(--font-sans);
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px;
+  --text-xs: .8rem; --text-sm: .9rem; --text-base: 1rem; --text-lg: 1.125rem;
+  --text-xl: 1.375rem; --text-2xl: clamp(1.6rem, 3vw, 2.1rem);
+  --text-3xl: clamp(2.1rem, 4.6vw, 3.1rem); --text-hero: clamp(2.4rem, 6vw, 4.4rem);
+  --measure: 72ch; --container: 1200px;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+html { text-rendering: optimizeLegibility; }
+body { font-size: var(--text-base); }
+.container, .header-inner, .footer-inner { max-width: var(--container); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+p { text-wrap: pretty; }
+.result-value, .rr-value, .data-table td, .ref-table td, .doc-preview .num,
+input[type="number"] { font-variant-numeric: tabular-nums; }
+
+/* Header: quiet, one row, market-aware */
+.site-header { box-shadow: none; }
+.header-inner { height: 66px; }
+.logo { font-size: 1.22rem; }
+.main-nav a { font-size: var(--text-sm); min-height: 44px; display: inline-flex; align-items: center; }
+.main-nav a.active { background: var(--market-soft); color: var(--text); }
+
+/* Page head: breadcrumb → eyebrow → H1 → answer-first subtitle */
+.page-head { padding: var(--space-7) 0 var(--space-5); }
+.page-head h1 { font-size: var(--text-3xl); }
+.page-head .subtitle { font-size: var(--text-lg); max-width: var(--measure); line-height: 1.55; }
+.breadcrumb { font-size: var(--text-xs); letter-spacing: .01em; }
+
+/* Surfaces: one elevation language everywhere */
+.card, .calc-shell, .content-section, .doc-form, .feature-card, .tool-card, .related-card {
+  border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); background: var(--surface);
+}
+.calc-shell, .content-section { padding: clamp(22px, 3.4vw, 36px); margin-bottom: var(--space-5); }
+.content-section h2 { font-size: var(--text-xl); letter-spacing: -.02em; }
+.content-section p, .content-section li { max-width: var(--measure); line-height: 1.7; }
+
+/* Forms: 48px targets, clear focus, market ring */
+.field label { font-size: var(--text-sm); color: var(--text); }
+.field input[type="number"], .field input[type="text"], .field input[type="date"],
+.field select, .field textarea { min-height: 50px; border: 1.5px solid var(--border); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--primary); box-shadow: var(--ring); outline: none;
+}
+.btn { min-height: 50px; font-size: var(--text-base); letter-spacing: -.01em; }
+.btn:active { transform: translateY(1px); }
+.segmented { border-radius: 999px; padding: 4px; }
+.segmented button { border-radius: 999px; min-height: 40px; padding: 8px 18px; }
+
+/* Result: the answer is the hero of a tool page */
+.result-panel { border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 32px); }
+.result-main .result-value { font-size: clamp(2.2rem, 5vw, 3rem); letter-spacing: -.03em; }
+
+/* Tables & FAQ: data-page language */
+.ref-table th, .data-table th { background: var(--market-soft); }
+.faq-item summary { min-height: 48px; font-size: var(--text-base); }
+.faq-item .faq-answer { max-width: var(--measure); line-height: 1.7; }
+
+/* Cards & grids */
+.tool-card, .related-card, .feature-card { transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+.tool-card:hover, .related-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--market); }
+.tool-card .tc-icon, .related-card .rc-icon {
+  width: 46px; height: 46px; border-radius: 14px; display: flex;
+  align-items: center; justify-content: center; font-size: 1.35rem;
+  background: var(--market-soft) !important; color: var(--text) !important;
+}
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--space-4); }
+.topic-grid a {
+  display: grid; gap: 4px; padding: var(--space-5); border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light); background: var(--surface);
+  color: var(--text); text-decoration: none; box-shadow: var(--shadow-sm);
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.topic-grid a:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--market); }
+.topic-grid span { color: var(--text-secondary); font-size: var(--text-sm); }
+
+/* Hero: calmer, more air, one message */
+.hero-band { padding: clamp(56px, 9vw, 104px) 0 clamp(64px, 8vw, 92px); }
+.hero-band h1 { font-size: var(--text-hero); }
+.market-grid { margin-top: -44px; }
+.market-card { padding: clamp(24px, 3vw, 32px); }
+
+/* Footer: full IA, market columns */
+.site-footer { background: var(--ink); margin-top: var(--space-8); padding: var(--space-8) 0 var(--space-6); }
+.footer-grid { grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr; gap: var(--space-6); }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+.footer-col a { min-height: 36px; display: flex; align-items: center; }
+.footer-col a:hover { color: #99e9d9; }
+
+/* Guides: reading measure */
+.guide-body, .content-section.prose { max-width: 820px; }
+
+/* Ad slots: clearly separated from tools, labelled, never sticky over actions */
+.display-placement { margin: var(--space-6) auto; }
+
+@media (max-width: 720px) {
+  .page-head { padding-top: var(--space-6); }
+  .header-inner { height: auto; }
+  .market-grid { margin-top: -28px; }
+  .btn { width: auto; }
+  .doc-actions .btn, .share-row .btn { flex: 1 1 100%; }
+}
+@media print {
+  .hero-band, .market-grid, .topic-grid, .related-grid { display: none !important; }
+}
+
+/* v4 palette refinement (from successful-site research):
+   warm-white canvas, deep ink-green single action color,
+   amber only as small brand moment, market color only in
+   eyebrows/icon tints. Avoids competitor signature colors. */
+:root {
+  --primary: #146356; --primary-dark: #0e4f44; --primary-light: #1a7a68;
+  --accent: #f2b705; --bg: #fafaf7; --surface: #ffffff; --surface-alt: #f1f3f0;
+  --border: rgba(23,33,28,.14); --border-light: rgba(23,33,28,.09);
+  --text: #17211c; --text-secondary: #44534b; --text-muted: #5f6f66;
+  --gradient-brand: linear-gradient(120deg, #0c2b26 0%, #146356 58%, #1a7a68 100%);
+  --shadow-sm: 0 1px 2px rgba(23,33,28,.05);
+  --shadow: 0 6px 24px rgba(23,33,28,.07);
+  --shadow-lg: 0 18px 48px rgba(23,33,28,.12);
+}
+body[data-market="us"] { --market: #2563eb; --market-soft: #e8effd; }
+body[data-market="ph"] { --market: #b45309; --market-soft: #fdf0e0; }
+body[data-market="th"] { --market: #7c3aed; --market-soft: #f1eafd; }
+body[data-market="es"] { --market: #c2410c; --market-soft: #fdeee6; }
+.hero-band .eyebrow { color: #f2b705; }
+.hero-band .trust-row span::before { color: #f2b705; }
+html[lang="th"] body, body[data-market="th"] { line-height: 1.75; }
+html[lang="th"] h1, html[lang="th"] h2, body[data-market="th"] h1, body[data-market="th"] h2 { letter-spacing: 0; line-height: 1.35; }
+html[lang="th"] .eyebrow, body[data-market="th"] .eyebrow { letter-spacing: .04em; text-transform: none; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #3ec6a7; --primary-dark: #6fd8c0; --primary-light: #3ec6a7;
+    --bg: #0e1513; --surface: #16201d; --surface-alt: #1c2823;
+    --border: rgba(237,243,240,.16); --border-light: rgba(237,243,240,.10);
+    --text: #edf3f0; --text-secondary: #b9c9c0; --text-muted: #93a79c;
+  }
+  body[data-market="us"] { --market: #7aa5ff; --market-soft: #1b2a52; }
+  body[data-market="ph"] { --market: #f5b04c; --market-soft: #3a2a10; }
+  body[data-market="th"] { --market: #b794f6; --market-soft: #2c1a4d; }
+  body[data-market="es"] { --market: #ffa94d; --market-soft: #3d2410; }
+  .btn-primary { color: #0b1714; }
+}
