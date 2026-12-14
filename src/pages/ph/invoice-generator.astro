@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout lang="en-PH" title="Invoice Generator Philippines: TIN & 12% VAT, Free PDF | KodaTools" description="Free Philippine invoice generator with seller and buyer TIN, 12% VAT options, itemised totals and amount in words. Print or save as PDF. No sign-up, data stays on your device." schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Invoice Generator Philippines', url: 'https://www.kodatools.com/ph/invoice-generator', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } }}>
+
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Invoice Generator</nav>
+    <p class="eyebrow">Philippines · Sales invoice</p>
+    <h1>Invoice Generator Philippines</h1>
+    <p class="subtitle">Create a clean sales invoice with TIN and 12% VAT fields. Add your items, check the total and amount in words, then print or save as PDF to send to your client.</p>
+  </section>
+  <section class="container">
+    <div class="doc-shell">
+      <form class="doc-form" id="inv-form">
+        <h2>Your business</h2>
+        <div class="field"><label for="seller">Business / seller name</label><input type="text" id="seller" placeholder="e.g. Juan Dela Cruz Trading" autocomplete="organization"></div>
+        <div class="input-row">
+          <div class="field"><label for="seller-tin">Your TIN</label><input type="text" id="seller-tin" placeholder="123-456-789-000" inputmode="numeric"></div>
+          <div class="field"><label for="inv-no">Invoice no.</label><input type="text" id="inv-no" placeholder="INV-001"></div>
+        </div>
+        <div class="field"><label for="seller-addr">Business address</label><input type="text" id="seller-addr" placeholder="Street, barangay, city"></div>
+        <h2>Bill to</h2>
+        <div class="field"><label for="buyer">Client / buyer name</label><input type="text" id="buyer" placeholder="Client name or company"></div>
+        <div class="input-row">
+          <div class="field"><label for="buyer-tin">Client TIN (optional)</label><input type="text" id="buyer-tin" placeholder="123-456-789-000" inputmode="numeric"></div>
+          <div class="field"><label for="buyer-addr">Client address</label><input type="text" id="buyer-addr" placeholder="City, province"></div>
+        </div>
+        <div class="input-row">
+          <div class="field"><label for="inv-date">Invoice date</label><input type="date" id="inv-date"></div>
+          <div class="field"><label for="due-date">Due date</label><input type="date" id="due-date"></div>
+        </div>
+        <h2>Items</h2>
+        <div id="items"></div>
+        <button type="button" class="btn btn-ghost" id="add-item">+ Add item</button> <button type="button" class="btn btn-ghost" id="load-example">Load example</button>
+        <h2>Tax &amp; discount</h2>
+        <div class="field"><label for="vat-mode">VAT treatment</label>
+          <select id="vat-mode">
+            <option value="exclusive">Prices exclude VAT — add 12% VAT</option>
+            <option value="inclusive">Prices include 12% VAT — show VAT portion</option>
+            <option value="none">No VAT (non-VAT / exempt)</option>
+          </select>
+          <p class="hint">VAT-registered sellers generally charge 12% VAT. If you are non-VAT, choose “No VAT”.</p>
+        </div>
+        <div class="field"><label for="discount">Discount (₱)</label><input type="number" id="discount" min="0" step="0.01" value="0" inputmode="decimal"></div>
+        <div class="field"><label for="notes">Notes / payment terms</label><textarea id="notes" rows="2" placeholder="e.g. Pay via GCash or bank transfer within 15 days."></textarea></div>
+      </form>
+      <div class="doc-preview-wrap">
+        <div class="doc-preview" id="preview" aria-live="polite"></div>
+        <div class="doc-actions no-print">
+          <button type="button" class="btn btn-primary" id="print-btn">Print / Save PDF</button>
+          <button type="button" class="btn btn-ghost" id="copy-summary">Copy summary</button>
+        </div>
+
+    <div class="share-row no-print">
+      <span>Share this tool:</span>
+      <a id="fb-share" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+      <a id="copy-link" href="#">Copy link</a>
+    </div>
+
+      </div>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>How to fill in a Philippine sales invoice</h2>
+      <p>A sales invoice documents what you sold, to whom, and how much is due. For Philippine businesses the fields clients and accountants look for are: seller name and TIN, buyer name (and TIN for business buyers), invoice number and date, itemised description with quantity and unit price, VAT treatment, and the total amount due — often also written in words to prevent alteration.</p>
+      <h3>VAT: exclusive vs inclusive</h3>
+      <p>If your quoted prices do not yet include VAT, choose “add 12% VAT”: the tool computes VAT on the subtotal after discount. If your shelf or quoted price already includes VAT, choose “include 12% VAT”: the tool backs out the VAT portion (total × 12/112) and shows the net-of-VAT amount. Non-VAT registered sellers should not charge VAT — choose “No VAT” and, where applicable, note your non-VAT status on the document.</p>
+      <h3>Invoice vs official receipt</h3>
+      <p>An invoice bills the client; an official receipt acknowledges payment received. Many service businesses issue an invoice first, then an <a href="/ph/official-receipt-template">official receipt</a> once paid. Keep numbering consistent and file copies with your books.</p>
+      <h3>Important BIR note</h3>
+      <p>This generator creates a clean document layout. It is <strong>not</strong> a BIR-registered invoice: registered taxpayers must use invoices covered by their Authority to Print (ATP) and registered series, with all required printed details. Confirm requirements with the <a href="https://www.bir.gov.ph" rel="noopener">Bureau of Internal Revenue</a> or your accountant. Reviewed December 14, 2026.</p>
+      <h2>Frequently asked questions</h2>
+      <details class="faq-item"><summary>Is this invoice generator free?</summary><p class="faq-answer">Yes. No sign-up, no watermark, and everything is generated in your browser — your client details are never uploaded.</p></details>
+      <details class="faq-item"><summary>How do I send the invoice to my client?</summary><p class="faq-answer">Tap “Print / Save PDF”, choose “Save as PDF”, then send the file through Messenger, Viber or email. On a phone, the share sheet usually offers the same option.</p></details>
+      <details class="faq-item"><summary>Do I need to write the amount in words?</summary><p class="faq-answer">It is not always required, but it is common Philippine practice on invoices, receipts and cheques because words are harder to alter than figures. This tool fills it in automatically; you can also use the <a href="/ph/amount-in-words-pesos">amount in words converter</a> on its own.</p></details>
+    </div>
+    <AdSlot />
+<p class="no-print">More Philippines tools: <a href="/ph/official-receipt-template">Official Receipt Template</a> · <a href="/ph/quotation-template">Quotation Template</a> · <a href="/ph/payslip-generator">Payslip Generator</a> · <a href="/ph/amount-in-words-pesos">Amount in Words (Pesos)</a> · <a href="/ph">All Philippines tools</a></p>
+  </section>
+</BaseLayout>
+<script>
+  import { pesoWords, formatPeso } from '../../lib/amount-words.js';
+  import { computeTotals } from '../../lib/ph-documents.js';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const itemsEl = $('items');
+  function addItem(desc = '', qty = 1, price = '') {
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML = '<div class="field" style="margin:0"><label>Description</label><input type="text" class="it-desc" placeholder="Item or service"></div>'
+      + '<div class="field" style="margin:0"><label>Qty</label><input type="number" class="it-qty" min="0" step="any" inputmode="decimal"></div>'
+      + '<div class="field" style="margin:0"><label>Unit price ₱</label><input type="number" class="it-price" min="0" step="0.01" inputmode="decimal"></div>';
+    row.querySelector('.it-desc').value = desc;
+    row.querySelector('.it-qty').value = qty;
+    row.querySelector('.it-price').value = price;
+    itemsEl.appendChild(row);
+    row.addEventListener('input', render);
+  }
+  addItem('', 1, '');
+  addItem('', 1, '');
+  $('add-item').addEventListener('click', () => { addItem(); render(); });
+  const today = new Date();
+  $('inv-date').value = today.toISOString().slice(0, 10);
+  const due = new Date(today.getTime() + 15 * 864e5);
+  $('due-date').value = due.toISOString().slice(0, 10);
+  function totals() {
+    const items = [...itemsEl.querySelectorAll('.item-row')].map((row) => ({
+      desc: row.querySelector('.it-desc').value,
+      qty: parseFloat(row.querySelector('.it-qty').value) || 0,
+      price: parseFloat(row.querySelector('.it-price').value) || 0,
+    }));
+    return computeTotals(items, { discount: parseFloat($('discount').value) || 0, vatMode: $('vat-mode').value });
+  }
+  function render() {
+    const t = totals();
+    const rowsHtml = t.rows.length ? t.rows.map((r) => '<tr><td>' + esc(r.desc) + '</td><td class="num">' + r.qty + '</td><td class="num">' + formatPeso(r.price) + '</td><td class="num">' + formatPeso(r.amount) + '</td></tr>').join('')
+      : '<tr><td colspan="4" style="color:#6b7f95">Add items on the left — your invoice preview appears here.</td></tr>';
+    $('preview').innerHTML =
+      '<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><div class="doc-title">Sales Invoice</div>'
+      + '<div class="doc-meta"><strong>' + esc($('seller').value || 'Your business name') + '</strong>'
+      + ($('seller-addr').value ? '<br>' + esc($('seller-addr').value) : '')
+      + ($('seller-tin').value ? '<br>TIN: ' + esc($('seller-tin').value) : '') + '</div></div>'
+      + '<div class="doc-meta" style="text-align:right">Invoice no.: <strong>' + esc($('inv-no').value || '—') + '</strong><br>Date: ' + esc($('inv-date').value || '—') + '<br>Due: ' + esc($('due-date').value || '—') + '</div></div>'
+      + '<p class="doc-meta" style="margin-top:18px">Bill to:<br><strong>' + esc($('buyer').value || 'Client name') + '</strong>'
+      + ($('buyer-addr').value ? '<br>' + esc($('buyer-addr').value) : '')
+      + ($('buyer-tin').value ? '<br>TIN: ' + esc($('buyer-tin').value) : '') + '</p>'
+      + '<table><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>'
+      + '<div class="totals"><div class="row"><span>Subtotal</span><span>' + formatPeso(t.subtotal) + '</span></div>'
+      + (t.discount ? '<div class="row"><span>Discount</span><span>−' + formatPeso(t.discount) + '</span></div>' : '')
+      + (t.mode !== 'none' ? '<div class="row"><span>' + (t.mode === 'inclusive' ? 'Net of VAT' : 'Net amount') + '</span><span>' + formatPeso(t.net) + '</span></div><div class="row"><span>VAT (12%)</span><span>' + formatPeso(t.vat) + '</span></div>' : '')
+      + '<div class="row grand"><span>Total due</span><span>' + formatPeso(t.total) + '</span></div></div>'
+      + '<p class="words">Amount in words: ' + esc(pesoWords(t.total)) + '</p>'
+      + ($('notes').value ? '<p class="doc-meta">' + esc($('notes').value) + '</p>' : '');
+  }
+  $('load-example').addEventListener('click', () => {
+    $('seller').value = 'Juan Dela Cruz Trading'; $('seller-tin').value = '123-456-789-000';
+    $('seller-addr').value = '123 Mabini St., Brgy. San Isidro, Makati City';
+    $('buyer').value = 'ABC Corporation'; $('buyer-tin').value = '987-654-321-000'; $('buyer-addr').value = 'Ortigas Center, Pasig City';
+    $('inv-no').value = 'INV-2026-001';
+    const rows = itemsEl.querySelectorAll('.item-row');
+    const sample = [['Website design service', 1, 25000], ['Monthly maintenance', 1, 5000]];
+    sample.forEach(([d, q, pr], i) => { if (rows[i]) { rows[i].querySelector('.it-desc').value = d; rows[i].querySelector('.it-qty').value = q; rows[i].querySelector('.it-price').value = pr; } });
+    $('notes').value = 'Pay via GCash or bank transfer within 15 days.';
+    render();
+  });
+  $('inv-form').addEventListener('input', render);
+  render();
+  $('print-btn').addEventListener('click', () => window.print());
+  $('copy-summary').addEventListener('click', () => {
+    const t = totals();
+    const text = 'Invoice ' + ($('inv-no').value || '') + ' — Total due: ' + formatPeso(t.total) + ' (' + pesoWords(t.total) + ')';
+    if (navigator.clipboard) navigator.clipboard.writeText(text);
+    $('copy-summary').textContent = 'Copied';
+    setTimeout(() => { $('copy-summary').textContent = 'Copy summary'; }, 1600);
+  });
+
+  const shareUrl = encodeURIComponent(location.href);
+  const fb = document.getElementById('fb-share');
+  if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl;
+  const copyLink = document.getElementById('copy-link');
+  if (copyLink) copyLink.addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); copyLink.textContent = 'Link copied'; });
+
+</script>

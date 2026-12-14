@@ -273,7 +273,7 @@
 | /health/sleep-calculator | Sleep Calculator | Sleep Calculator - Best Time to Sleep & Wake Up — KodaTools |
 | /health/tdee-calculator | TDEE Calculator | TDEE Calculator - Total Daily Energy Expenditure — KodaTools |
 | /health/water-intake-calculator | Water Intake Calculator | Water Intake Calculator - Daily Hydration Goal — KodaTools |
-| / | Check the numbers behind big decisions | Free Calculators for Finance, Construction & Everyday Use — KodaTools |
+| / | Check the numbers behind big decisions | Free Tools for Finance, Business Documents & Everyday Decisions — KodaTools |
 | /math/average-calculator | Average Calculator | Average Calculator - Mean, Median, Mode of Numbers — KodaTools |
 | /math/fraction-calculator | Fraction Calculator | Fraction Calculator - Add, Subtract, Multiply & Divide — KodaTools |
 | /math/gpa-calculator | GPA Calculator | GPA Calculator - Calculate Your Grade Point Average — KodaTools |
@@ -282,6 +282,12 @@
 | /math/percentage-calculator | Percentage Calculator | Percentage Calculator - Free Online Percent Calculator — KodaTools |
 | /math/ratio-calculator | Ratio Calculator | Ratio Calculator - Simplify and Solve Ratios — KodaTools |
 | /math/scientific-calculator | Scientific Calculator | Scientific Calculator - Trig, Logs & Powers — KodaTools |
+| /ph/amount-in-words-pesos | Amount in Words — Philippine Pesos | Amount in Words Philippines: Pesos & Centavos Converter — KodaTools |
+| /ph | Business documents, done right | Free Philippines Business Tools: Invoice, Receipt, Payslip — KodaTools |
+| /ph/invoice-generator | Invoice Generator Philippines | Invoice Generator Philippines: TIN & 12% VAT, Free PDF — KodaTools |
+| /ph/official-receipt-template | Official Receipt Template | Official Receipt Template Philippines: Free OR Layout — KodaTools |
+| /ph/payslip-generator | Payslip Generator Philippines | Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG — KodaTools |
+| /ph/quotation-template | Quotation Template | Quotation Template Philippines: Free Price Quote PDF — KodaTools |
 | /privacy-policy | Privacy Policy | Privacy Policy — KodaTools |
 | /terms | Terms of Service | Terms of Service — KodaTools |
 | /th/buddhist-year-converter | แปลงปี พ.ศ. ↔ ค.ศ. | แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. — KodaTools |

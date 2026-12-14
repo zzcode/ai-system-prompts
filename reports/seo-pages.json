@@ -3178,8 +3178,8 @@
   {
     "route": "/",
     "primaryTopic": "Check the numbers behind big decisions",
-    "title": "Free Calculators for Finance, Construction & Everyday Use | KodaTools",
-    "description": "Use free calculators for escrow payments, state unemployment benefits, Amazon seller margins and construction materials. Browse tools by topic.",
+    "title": "Free Tools for Finance, Business Documents & Everyday Decisions | KodaTools",
+    "description": "Free tools for big decisions: U.S. escrow and unemployment, Philippine invoices, receipts and payslips, Thai small-business tools, construction materials and Amazon margins. No sign-up.",
     "structuredData": [
       "WebSite"
     ],
@@ -3274,6 +3274,64 @@
       "WebApplication",
       "FAQPage",
       "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/amount-in-words-pesos",
+    "primaryTopic": "Amount in Words — Philippine Pesos",
+    "title": "Amount in Words Philippines: Pesos & Centavos Converter | KodaTools",
+    "description": "Convert Philippine peso amounts to words for cheques, official receipts and contracts — including centavos. Free, instant, copy-ready, no sign-up.",
+    "structuredData": [
+      "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph",
+    "primaryTopic": "Business documents, done right",
+    "title": "Free Philippines Business Tools: Invoice, Receipt, Payslip | KodaTools",
+    "description": "Free tools made for the Philippines: invoice generator with TIN and VAT, official receipt and quotation templates, payslip generator and peso amount-in-words. No sign-up, data stays on your device.",
+    "structuredData": [],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/invoice-generator",
+    "primaryTopic": "Invoice Generator Philippines",
+    "title": "Invoice Generator Philippines: TIN & 12% VAT, Free PDF | KodaTools",
+    "description": "Free Philippine invoice generator with seller and buyer TIN, 12% VAT options, itemised totals and amount in words. Print or save as PDF. No sign-up, data stays on your device.",
+    "structuredData": [
+      "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/official-receipt-template",
+    "primaryTopic": "Official Receipt Template",
+    "title": "Official Receipt Template Philippines: Free OR Layout | KodaTools",
+    "description": "Free official receipt template for the Philippines with amount in words, payment method, TIN fields and signature lines. Print or save as PDF, no sign-up.",
+    "structuredData": [
+      "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/payslip-generator",
+    "primaryTopic": "Payslip Generator Philippines",
+    "title": "Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG | KodaTools",
+    "description": "Free Philippine payslip generator with earnings and SSS, PhilHealth, Pag-IBIG and withholding tax deduction lines. Print or save as PDF, no sign-up.",
+    "structuredData": [
+      "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/quotation-template",
+    "primaryTopic": "Quotation Template",
+    "title": "Quotation Template Philippines: Free Price Quote PDF | KodaTools",
+    "description": "Free quotation template for Philippine freelancers and shops: itemised prices, VAT option, validity date and terms. Print or save as PDF, no sign-up.",
+    "structuredData": [
+      "WebApplication"
     ],
     "technicalSEO": "pass"
   },

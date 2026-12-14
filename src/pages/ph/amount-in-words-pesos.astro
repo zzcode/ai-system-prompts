@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout lang="en-PH" title="Amount in Words Philippines: Pesos & Centavos Converter | KodaTools" description="Convert Philippine peso amounts to words for cheques, official receipts and contracts — including centavos. Free, instant, copy-ready, no sign-up." schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Amount in Words Pesos', url: 'https://www.kodatools.com/ph/amount-in-words-pesos', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } }}>
+
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Amount in Words</nav>
+    <p class="eyebrow">Philippines · Cheques &amp; receipts</p>
+    <h1>Amount in Words — Philippine Pesos</h1>
+    <p class="subtitle">Type any peso amount and get the exact words for a cheque, official receipt or contract — centavos included, ready to copy.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell">
+      <div class="calc-grid">
+        <div>
+          <div class="field"><label for="amount">Amount (₱)</label>
+            <input type="number" id="amount" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 12500.50">
+            <p class="hint">Try common amounts:</p>
+          </div>
+          <div class="share-row" id="quick">
+            <button type="button" class="btn btn-ghost" data-amt="1000">₱1,000</button>
+            <button type="button" class="btn btn-ghost" data-amt="5000">₱5,000</button>
+            <button type="button" class="btn btn-ghost" data-amt="10000">₱10,000</button>
+            <button type="button" class="btn btn-ghost" data-amt="50000">₱50,000</button>
+            <button type="button" class="btn btn-ghost" data-amt="100000">₱100,000</button>
+          </div>
+        </div>
+        <div class="result-panel">
+          <div class="result-main">
+            <p class="result-label">Amount in words</p>
+            <p class="result-value" id="words" style="font-size:1.5rem">—</p>
+            <p class="result-sub" id="figures"></p>
+          </div>
+          <button type="button" class="btn btn-primary" id="copy-btn" style="width:100%">Copy words</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="share-row no-print">
+      <span>Share this tool:</span>
+      <a id="fb-share" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+      <a id="copy-link" href="#">Copy link</a>
+    </div>
+
+    <AdSlot />
+    <div class="content-section">
+      <h2>How to write peso amounts in words</h2>
+      <p>On Philippine cheques, official receipts and contracts, the amount is written twice: in figures and in words. The words protect both sides — they are much harder to alter than digits, and banks generally honour the amount in words when the two disagree. Write the peso part first, then centavos, and end with “only” so nothing can be added after your amount.</p>
+      <table class="ref-table">
+        <thead><tr><th>Figures</th><th>Amount in words</th></tr></thead>
+        <tbody>
+          <tr><td>₱500.00</td><td>Five hundred pesos only</td></tr>
+          <tr><td>₱1,250.75</td><td>One thousand two hundred fifty pesos and seventy-five centavos only</td></tr>
+          <tr><td>₱15,000.00</td><td>Fifteen thousand pesos only</td></tr>
+          <tr><td>₱123,456.00</td><td>One hundred twenty-three thousand four hundred fifty-six pesos only</td></tr>
+          <tr><td>₱1,000,000.00</td><td>One million pesos only</td></tr>
+        </tbody>
+      </table>
+      <h3>Cheque-writing tips</h3>
+      <ul>
+        <li>Start the words at the far left of the line and draw a line through any remaining space.</li>
+        <li>Keep figures and words identical, including centavos — mismatches are a common reason cheques are returned.</li>
+        <li>Use the same wording on the matching <a href="/ph/official-receipt-template">official receipt</a> or <a href="/ph/invoice-generator">invoice</a>; both tools here fill the words automatically.</li>
+      </ul>
+      <h2>Frequently asked questions</h2>
+      <details class="faq-item"><summary>Do I write “pesos” or “peso”?</summary><p class="faq-answer">Use “peso” only for exactly one peso; every other amount takes “pesos”. The same rule applies to “centavo” versus “centavos”. This converter handles both automatically.</p></details>
+      <details class="faq-item"><summary>What about amounts with no centavos?</summary><p class="faq-answer">End with “pesos only” — for example, “Ten thousand pesos only”. The word “only” closes the amount so extra words cannot be inserted.</p></details>
+    </div>
+    <AdSlot />
+<p class="no-print">More Philippines tools: <a href="/ph/invoice-generator">Invoice Generator</a> · <a href="/ph/official-receipt-template">Official Receipt Template</a> · <a href="/ph/quotation-template">Quotation Template</a> · <a href="/ph/payslip-generator">Payslip Generator</a> · <a href="/ph">All Philippines tools</a></p>
+  </section>
+</BaseLayout>
+<script>
+  import { pesoWords, formatPeso } from '../../lib/amount-words.js';
+  const $ = (id) => document.getElementById(id);
+  function render() {
+    const value = parseFloat($('amount').value);
+    if (isNaN(value)) { $('words').textContent = '—'; $('figures').textContent = 'Enter an amount to see it in words.'; return; }
+    $('words').textContent = pesoWords(value);
+    $('figures').textContent = formatPeso(value);
+  }
+  $('amount').addEventListener('input', render);
+  document.querySelectorAll('#quick button').forEach((btn) => btn.addEventListener('click', () => { $('amount').value = btn.dataset.amt; render(); }));
+  $('copy-btn').addEventListener('click', () => {
+    if (navigator.clipboard && $('words').textContent !== '—') navigator.clipboard.writeText($('words').textContent);
+    $('copy-btn').textContent = 'Copied';
+    setTimeout(() => { $('copy-btn').textContent = 'Copy words'; }, 1600);
+  });
+  render();
+
+  const shareUrl = encodeURIComponent(location.href);
+  const fb = document.getElementById('fb-share');
+  if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl;
+  const copyLink = document.getElementById('copy-link');
+  if (copyLink) copyLink.addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); copyLink.textContent = 'Link copied'; });
+
+</script>

@@ -8,12 +8,15 @@ const tools = [
 ];
 ---
 <BaseLayout lang="th" title="เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย" description="เครื่องมือออนไลน์ฟรีภาษาไทย: สร้าง QR พร้อมเพย์ คำนวณ VAT และภาษีหัก ณ ที่จ่าย แปลงปี พ.ศ. และหน่วยที่ดิน คำนวณในเบราว์เซอร์ ไม่เก็บข้อมูล" alternates={[{ hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
-  <section class="container page-head">
-    <p class="eyebrow">ฟรี · ไม่ต้องสมัคร · คำนวณในเครื่องของคุณ</p>
-    <h1>เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย</h1>
-    <p class="subtitle">เครื่องมือเล็ก ๆ ที่ใช้บ่อยในงานขายและงานเอกสาร ทุกอย่างคำนวณในเบราว์เซอร์ของคุณ ข้อมูลไม่ถูกส่งไปเก็บที่ไหน</p>
+  <section class="hero-band">
+    <div class="container">
+      <p class="eyebrow">ฟรี · ไม่ต้องสมัคร · คำนวณในเครื่องของคุณ</p>
+      <h1>เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย</h1>
+      <p class="intro">เครื่องมือเล็ก ๆ ที่ใช้บ่อยในงานขายและงานเอกสาร ทุกอย่างคำนวณในเบราว์เซอร์ของคุณ ข้อมูลไม่ถูกส่งไปเก็บที่ไหน</p>
+      <div class="trust-row"><span>ไม่ต้องสมัคร</span><span>ข้อมูลอยู่ในเครื่องของคุณ</span><span>ใช้บนมือถือได้</span></div>
+    </div>
   </section>
-  <section class="container tools">
+  <section class="container tools" style="margin-top:36px">
     {tools.map(([href, title, desc]) => <a class="card tool" href={href}><strong>{title}</strong><span>{desc}</span></a>)}
   </section>
 </BaseLayout>

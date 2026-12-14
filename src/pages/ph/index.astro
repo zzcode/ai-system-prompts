@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const tools = [
+  ['/ph/invoice-generator', 'Invoice Generator', 'Create a Philippine sales invoice with TIN and 12% VAT fields. Add items, see totals and amount in words, then print or save as PDF.'],
+  ['/ph/official-receipt-template', 'Official Receipt Template', 'A clean official receipt (OR) layout for payments received — amount in words, payment method and signature lines included.'],
+  ['/ph/quotation-template', 'Quotation Template', 'Send a professional price quotation with validity date, itemised totals and terms your client can approve.'],
+  ['/ph/payslip-generator', 'Payslip Generator', 'Build an employee payslip with earnings and SSS, PhilHealth, Pag-IBIG and withholding tax deduction lines.'],
+  ['/ph/amount-in-words-pesos', 'Amount in Words (Pesos)', 'Convert any peso amount to words for cheques, receipts and contracts — with centavos, ready to copy.'],
+];
+---
+<BaseLayout lang="en-PH" title="Free Philippines Business Tools: Invoice, Receipt, Payslip | KodaTools" description="Free tools made for the Philippines: invoice generator with TIN and VAT, official receipt and quotation templates, payslip generator and peso amount-in-words. No sign-up, data stays on your device." alternates={[{ hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
+  <section class="hero-band">
+    <div class="container">
+      <p class="eyebrow">Philippines · Free · No sign-up</p>
+      <h1>Business documents, done right</h1>
+      <p class="intro">Invoices, official receipts, quotations and payslips with the fields Philippine businesses actually use — TIN, 12% VAT, SSS, PhilHealth and Pag-IBIG. Everything runs in your browser; nothing you type is uploaded.</p>
+      <div class="trust-row"><span>Print or save as PDF</span><span>₱ peso formatting</span><span>Works on any phone</span></div>
+    </div>
+  </section>
+  <section class="container section-pad" aria-labelledby="ph-tools">
+    <p class="eyebrow">Document tools</p>
+    <h2 class="section-title" id="ph-tools">Pick the document you need</h2>
+    <p class="section-sub">Made for freelancers, online sellers, sari-sari and small shops, and small teams who need clean paperwork without accounting software.</p>
+    <div class="feature-grid">
+      {tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Open tool →</a></article>)}
+    </div>
+  </section>
+  <section class="container" style="padding-bottom:56px">
+    <div class="content-section">
+      <h2>How these tools work</h2>
+      <p>Fill in the form and the document preview updates instantly. Use <strong>Print / Save PDF</strong> to produce a file you can send through Messenger, Viber or email, or print for signing. Amounts are formatted in Philippine pesos (₱) and converted to words automatically where it matters.</p>
+      <p>These are document templates, not BIR-registered official receipts or invoices. If you are a registered taxpayer, your printed invoices and receipts must follow your BIR Authority to Print and registered series. When in doubt, check the <a href="https://www.bir.gov.ph" rel="noopener">Bureau of Internal Revenue</a> guidance or ask your accountant. Content reviewed December 14, 2026.</p>
+    </div>
+  </section>
+</BaseLayout>
