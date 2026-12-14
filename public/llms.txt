@@ -66,3 +66,11 @@ Sitemap: https://www.kodatools.com/sitemap.xml
 - Take-home pay and Maternity Allowance calculators: /uk/take-home-pay-calculator, /uk/maternity-allowance-calculator
 - Student loan repayment (Plans 1/2/4/5 + postgraduate): /uk/student-loan-repayment-calculator
 - High Income Child Benefit Charge (£60k–£80k): /uk/child-benefit-tax-charge-calculator
+
+## Nigeria (en-NG)
+- Hub: /ng
+- JAMB aggregate calculator (50/50 + custom weights): /ng/jamb-aggregate-calculator
+- Post-UTME score needed (reverse target): /ng/post-utme-score-needed
+- UI (Ibadan) aggregate calculator: /ng/ui-aggregate-calculator
+- O'Level points calculator: /ng/olevel-points-calculator
+- PAYE salary calculator 2026 (Nigeria Tax Act 2025): /ng/paye-salary-calculator

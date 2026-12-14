@@ -43,6 +43,7 @@ const marketItems = [
   { href: '/es', label: 'Español', prefixes: ['/es'] },
   { href: '/ar', label: 'العربية', prefixes: ['/ar'] },
   { href: '/uk', label: 'UK', prefixes: ['/uk'] },
+  { href: '/ng', label: 'Nigeria', prefixes: ['/ng'] },
 ];
 const topicItems = [
   { href: '/finance', label: 'Finance' },
@@ -56,7 +57,7 @@ const topicItems = [
 ];
 
 const currentPath = Astro.url.pathname;
-const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/th') ? 'th' : currentPath.startsWith('/es') ? 'es' : currentPath.startsWith('/ar') ? 'ar' : currentPath.startsWith('/uk') ? 'uk' : 'us';
+const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/th') ? 'th' : currentPath.startsWith('/es') ? 'es' : currentPath.startsWith('/ar') ? 'ar' : currentPath.startsWith('/uk') ? 'uk' : currentPath.startsWith('/ng') ? 'ng' : 'us';
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
 ---
 
@@ -224,6 +225,8 @@ const dir = lang === 'ar' ? 'rtl' : 'ltr';
           <a href="/ar/hasibat-al-zakat">حاسبة الزكاة</a>
           <a href="/uk/amount-in-words">UK Amount in Words</a>
           <a href="/uk/statutory-maternity-pay-calculator">UK Maternity Pay</a>
+          <a href="/ng/jamb-aggregate-calculator">Nigeria JAMB Aggregate</a>
+          <a href="/ng/paye-salary-calculator">Nigeria PAYE 2026</a>
         </div>
         <div class="footer-col">
           <h4>Company</h4>

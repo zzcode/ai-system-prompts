@@ -4408,6 +4408,79 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ng",
+    "primaryTopic": "Nigeria admission & salary numbers, checked properly",
+    "title": "Nigeria Admission Aggregate Calculators — JAMB & Post-UTME, PAYE 2026 | KodaTools",
+    "description": "Free Nigeria tools: JAMB aggregate and Post-UTME target calculators, UI aggregate, O'Level points, and PAYE net salary under the 2026 Nigeria Tax Act. No sign-up; runs on your phone.",
+    "structuredData": [
+      "CollectionPage",
+      "FAQPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ng/jamb-aggregate-calculator",
+    "primaryTopic": "JAMB Aggregate Score Calculator",
+    "title": "JAMB Aggregate Score Calculator 2026/2027 — UTME + Post-UTME Formula | KodaTools",
+    "description": "Calculate your JAMB aggregate score: (UTME ÷ 8) + (Post-UTME ÷ 2) for the common 50/50 model, with custom weights, any Post-UTME maximum and optional O'Level points. Free, no sign-up.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ng/olevel-points-calculator",
+    "primaryTopic": "O'Level Points Calculator",
+    "title": "O'Level Points Calculator for Admission Aggregate (WAEC/NECO Grades) | KodaTools",
+    "description": "Convert your best five WAEC/NECO grades to O'Level points on the scale your school publishes (20-point or 40-point), then rescale to its aggregate weight.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ng/paye-salary-calculator",
+    "primaryTopic": "Nigeria PAYE Salary Calculator 2026",
+    "title": "Nigeria PAYE Salary Calculator 2026 — New Tax Act Bands, Pension & Rent Relief | KodaTools",
+    "description": "Net salary under the Nigeria Tax Act 2025 (from 1 Jan 2026): first ₦800,000 tax-free, 15–25% bands, 8% pension on basic+housing+transport, NHF and 20% rent relief capped at ₦500,000.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ng/post-utme-score-needed",
+    "primaryTopic": "What Post-UTME Score Do I Need?",
+    "title": "What Post-UTME Score Do I Need? Target Aggregate Calculator | KodaTools",
+    "description": "Work backwards: enter your UTME score and target aggregate to see the exact Post-UTME score you need under 50/50 or custom weights — and whether the target is reachable at all.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ng/ui-aggregate-calculator",
+    "primaryTopic": "University of Ibadan (UI) Aggregate Score Calculator",
+    "title": "UI Aggregate Score Calculator — University of Ibadan UTME ÷ 8 + Post-UTME ÷ 2 | KodaTools",
+    "description": "University of Ibadan (UI) aggregate calculator: (UTME ÷ 8) + (Post-UTME ÷ 2), the 50/50 model where O'Level grades are an eligibility requirement, not points. Free, no sign-up.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ph/13th-month-pay-calculator",
     "primaryTopic": "13th Month Pay Calculator",
     "title": "13th Month Pay Calculator Philippines 2026 — Pro-Rated & Tax-Free Limit | KodaTools",

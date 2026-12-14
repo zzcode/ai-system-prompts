@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ng/ui-aggregate-calculator';
+const faq = [["How does UI calculate aggregate score?", "The widely reported UI model is a simple average of the two examinations: UTME percentage and Post-UTME percentage each carry half, which is (UTME ÷ 8) + (Post-UTME ÷ 2) when Post-UTME is scored out of 100. Confirm the current session's notice on the UI admission portal."], ["Does UI use O'Level points?", "In the 50/50 model, no: your five relevant O'Level credits are an eligibility requirement, and selection is decided by the two examination scores. If a future session changes this, the portal notice will say so."], ["What aggregate do I need for my course at UI?", "Course cut-offs are published per session and depend on applicants and slots; we do not publish rumoured cut-offs. Use the Post-UTME score needed calculator to see what score reaches a target aggregate you set."], ["Is this the official UI calculator?", "No. KodaTools is not affiliated with the University of Ibadan or JAMB. Based on the publicly reported formula — confirm on the UI admission portal; its result is official."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "University of Ibadan (UI) Aggregate Score Calculator", url, applicationCategory: 'EducationApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NGN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Nigeria tools', item: 'https://www.kodatools.com/ng' }, { '@type': 'ListItem', position: 2, name: "University of Ibadan (UI) Aggregate Score Calculator", item: url }] },
+];
+---
+<BaseLayout lang="en-NG" title="UI Aggregate Score Calculator \u2014 University of Ibadan UTME \u00f7 8 + Post-UTME \u00f7 2" description="University of Ibadan (UI) aggregate calculator: (UTME \u00f7 8) + (Post-UTME \u00f7 2), the 50/50 model where O'Level grades are an eligibility requirement, not points. Free, no sign-up." schema={schema} alternates={[{ hreflang: 'en-NG', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/ng' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ng">Nigeria tools</a><span class="sep">/</span>University of Ibadan (UI) Aggregate Score Calculator</nav>
+    <p class="eyebrow">Nigeria · Free · No sign-up</p>
+    <h1>University of Ibadan (UI) Aggregate Score Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> UI aggregate = (UTME ÷ 8) + (Post-UTME ÷ 2). UTME 280 and Post-UTME 70 gives 35 + 35 = <strong>70.00</strong>. O'Level credits qualify you; they do not add points in this model.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="utme">UTME (JAMB) score / 400</label><input type="number" id="utme" min="0" max="400" step="1" value="280" inputmode="numeric"></div>
+        <div class="field"><label for="post">UI Post-UTME score / 100</label><input type="number" id="post" min="0" max="100" step="0.5" value="70" inputmode="decimal"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">UI aggregate</div><div class="result-value" id="r-agg">—</div><div class="result-sub" id="r-err"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">UTME ÷ 8</span><span class="rr-value" id="r-utme">—</span></div>
+          <div class="result-row"><span class="rr-label">Post-UTME ÷ 2</span><span class="rr-value" id="r-post">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Worked examples</h2>
+      <table class="ref-table"><thead><tr><th>UTME</th><th>Post-UTME</th><th>UTME ÷ 8</th><th>Post ÷ 2</th><th>Aggregate</th></tr></thead><tbody>
+      <tr><td>280</td><td>70</td><td>35.00</td><td>35.00</td><td>70.00</td></tr>
+      <tr><td>230</td><td>75</td><td>28.75</td><td>37.50</td><td>66.25</td></tr>
+      <tr><td>320</td><td>55</td><td>40.00</td><td>27.50</td><td>67.50</td></tr>
+      </tbody></table>
+      <p>Notice the leverage: one Post-UTME mark is worth 0.5 aggregate points, while one UTME mark is worth 0.125 — four UTME marks equal one Post-UTME mark. Once UTME results are out, the Post-UTME is the part you can still move. Work backwards with <a href="/ng/post-utme-score-needed">what Post-UTME score do I need?</a> or compare other schools' weights in the <a href="/ng/jamb-aggregate-calculator">JAMB aggregate calculator</a>.</p>
+      <p class="source-note">Based on publicly reported formula (simple average of UTME and Post-UTME percentages) — confirm on the UI admission portal. Checked December 14, 2026.</p>
+    </div>
+    <div class="share-row no-print"><span>Share:</span><a id="wa-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p class="source-note">Not affiliated with JAMB or any university. Always confirm the formula on your institution's admission portal. Formula checked: December 14, 2026.</p>
+      <p>More Nigeria tools: <a href="/ng">Nigeria hub</a> · <a href="/ng/jamb-aggregate-calculator">JAMB aggregate calculator</a> · <a href="/ng/ui-aggregate-calculator">UI aggregate calculator</a> · <a href="/ng/post-utme-score-needed">Post-UTME score needed</a> · <a href="/ng/olevel-points-calculator">O'Level points calculator</a> · <a href="/ng/paye-salary-calculator">PAYE salary calculator 2026</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { jambAggregate } from '../../lib/ng-tools.js';
+const $=(id)=>document.getElementById(id);
+function render(){try{const r=jambAggregate({utme:$('utme').value,post:$('post').value});
+$('r-agg').textContent=r.aggregate.toFixed(2);$('r-utme').textContent=r.utmePart.toFixed(2);$('r-post').textContent=r.postPart.toFixed(2);$('r-err').textContent='';
+}catch(e){$('r-agg').textContent='—';$('r-err').textContent=e.message;}}
+['utme','post'].forEach(id=>$(id).addEventListener('input',render));render();
+const u=encodeURIComponent(location.href);document.getElementById('wa-share').href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href);document.getElementById('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);e.target.textContent='Link copied';});
+</script>

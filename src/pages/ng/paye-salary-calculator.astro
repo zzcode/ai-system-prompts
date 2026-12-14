@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ng/paye-salary-calculator';
+const faq = [["How is PAYE calculated in Nigeria in 2026?", "Annualise your pay, subtract section 30 deductions — employee pension (8% of basic + housing + transport), NHF and NHIS if deducted, and rent relief of 20% of rent paid capped at ₦500,000 — then apply the bands to chargeable income: 0% on the first ₦800,000, then 15%, 18%, 21%, 23% and 25% above ₦50 million. Divide by 12 for monthly PAYE."], ["Is pension calculated on my full gross salary?", "No. Employee pension is 8% of basic salary plus housing and transport allowances, not total gross. Other allowances such as meal or leave allowance are outside the pension base unless your contract says otherwise. Check the basic/housing/transport split on your payslip."], ["What is rent relief and how do I claim it?", "From 2026 you can deduct 20% of the annual rent you actually pay, up to ₦500,000, replacing the old Consolidated Relief Allowance. Declare your real rent to your employer or state internal revenue service and keep your rent receipts; relief is a tax deduction, not extra cash in your pay."], ["Why does my payslip differ from this calculator?", "Common reasons: your employer has not updated to the 2026 bands, pension was computed on gross instead of basic+housing+transport, NHF or NHIS is deducted on your payslip but not ticked here, or rent relief was not declared. Compare line by line, then ask payroll which figures they used."], ["Do minimum-wage earners pay PAYE?", "Employment income at or below the national minimum wage (₦70,000/month) is exempt from income tax under the Nigeria Tax Act 2025. Pension and other deductions may still apply depending on your employer."], ["Is NHF compulsory?", "NHF is 2.5% of basic salary where it applies and is deductible for tax. Practice varies, especially in the private sector, so this calculator leaves it off by default — tick it only if your payslip shows an NHF deduction."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Nigeria PAYE Salary Calculator 2026", url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NGN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Nigeria tools', item: 'https://www.kodatools.com/ng' }, { '@type': 'ListItem', position: 2, name: "Nigeria PAYE Salary Calculator 2026", item: url }] },
+];
+---
+<BaseLayout lang="en-NG" title="Nigeria PAYE Salary Calculator 2026 \u2014 New Tax Act Bands, Pension & Rent Relief" description="Net salary under the Nigeria Tax Act 2025 (from 1 Jan 2026): first \u20a6800,000 tax-free, 15\u201325% bands, 8% pension on basic+housing+transport, NHF and 20% rent relief capped at \u20a6500,000." schema={schema} alternates={[{ hreflang: 'en-NG', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/ng' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ng">Nigeria tools</a><span class="sep">/</span>Nigeria PAYE Salary Calculator 2026</nav>
+    <p class="eyebrow">Nigeria · Free · No sign-up</p>
+    <h1>Nigeria PAYE Salary Calculator 2026</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> On ₦500,000/month gross (basic+housing+transport ₦400,000, rent ₦2.5m/year), PAYE is ₦59,240/month and net pay is <strong>₦408,760</strong> after ₦32,000 pension. The first ₦800,000 of annual chargeable income is tax-free under the Nigeria Tax Act 2025.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="gross">Gross monthly pay (₦)</label><input type="number" id="gross" min="0" step="1000" value="500000" inputmode="numeric"></div>
+        <div class="field"><label for="bht">Basic + housing + transport / month (₦)</label><input type="number" id="bht" min="0" step="1000" value="400000" inputmode="numeric"><p class="hint">The pension base. If your pay has no split, use gross.</p></div>
+        <div class="field"><label for="basic">Basic salary / month (₦)</label><input type="number" id="basic" min="0" step="1000" value="250000" inputmode="numeric"><p class="hint">The NHF base.</p></div>
+        <div class="field"><label for="rent">Annual rent you pay (₦)</label><input type="number" id="rent" min="0" step="10000" value="2500000" inputmode="numeric"><p class="hint">Rent relief = 20% of rent, capped at ₦500,000. Enter 0 if you do not pay rent.</p></div>
+        <div class="field"><label for="nhis">NHIS deducted / month (₦, if any)</label><input type="number" id="nhis" min="0" step="500" value="0" inputmode="numeric"></div>
+        <div class="field"><label><input type="checkbox" id="nhf"> NHF deducted on my payslip (2.5% of basic)</label></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Net pay / month</div><div class="result-value" id="r-net">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">PAYE tax / month</span><span class="rr-value" id="r-tax">—</span></div>
+          <div class="result-row"><span class="rr-label">Pension (employee 8% of BHT)</span><span class="rr-value" id="r-pension">—</span></div>
+          <div class="result-row"><span class="rr-label">NHF / month</span><span class="rr-value" id="r-nhf">—</span></div>
+          <div class="result-row"><span class="rr-label">Rent relief / year</span><span class="rr-value" id="r-rent">—</span></div>
+          <div class="result-row"><span class="rr-label">Chargeable income / year</span><span class="rr-value" id="r-chargeable">—</span></div>
+          <div class="result-row"><span class="rr-label">Effective tax rate on gross</span><span class="rr-value" id="r-rate">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>2026 PAYE bands (Nigeria Tax Act 2025)</h2>
+      <table class="ref-table"><thead><tr><th>Annual chargeable income</th><th>Rate</th><th>Tax on full band</th></tr></thead><tbody>
+      <tr><td>First ₦800,000</td><td>0%</td><td>₦0</td></tr>
+      <tr><td>Next ₦2,200,000 (to ₦3,000,000)</td><td>15%</td><td>₦330,000</td></tr>
+      <tr><td>Next ₦9,000,000 (to ₦12,000,000)</td><td>18%</td><td>₦1,620,000</td></tr>
+      <tr><td>Next ₦13,000,000 (to ₦25,000,000)</td><td>21%</td><td>₦2,730,000</td></tr>
+      <tr><td>Next ₦25,000,000 (to ₦50,000,000)</td><td>23%</td><td>₦5,750,000</td></tr>
+      <tr><td>Above ₦50,000,000</td><td>25%</td><td>25% of the excess</td></tr>
+      </tbody></table>
+      <p>Payslip check, line by line: pension should be 8% of basic+housing+transport (your employer's 10% is paid on top, never deducted from you); NHF, if present, is 2.5% of basic; rent relief only reduces tax if you declared your rent. If your employer still uses the old Consolidated Relief Allowance or the old 7–24% bands, your PAYE is out of date — ask payroll to recompute under the Nigeria Tax Act 2025, in force from 1 January 2026.</p>
+      <p class="source-note">Bands and deductions checked December 14, 2026 against the Nigeria Tax Act 2025 (Fourth Schedule; section 30 deductions) as published in the Official Gazette and state internal revenue guidance. Estimate for planning only — not tax advice; your state internal revenue service assessment prevails.</p>
+    </div>
+    <div class="share-row no-print"><span>Share:</span><a id="wa-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p class="source-note">Not affiliated with JAMB or any university. Always confirm the formula on your institution's admission portal. Formula checked: December 14, 2026.</p>
+      <p>More Nigeria tools: <a href="/ng">Nigeria hub</a> · <a href="/ng/jamb-aggregate-calculator">JAMB aggregate calculator</a> · <a href="/ng/ui-aggregate-calculator">UI aggregate calculator</a> · <a href="/ng/post-utme-score-needed">Post-UTME score needed</a> · <a href="/ng/olevel-points-calculator">O'Level points calculator</a> · <a href="/ng/paye-salary-calculator">PAYE salary calculator 2026</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { nigeriaPaye } from '../../lib/ng-tools.js';
+const $=(id)=>document.getElementById(id);
+const naira=(n)=>'\u20a6'+n.toLocaleString('en-NG',{maximumFractionDigits:0});
+function render(){try{const r=nigeriaPaye({grossMonthly:Number($('gross').value)||0,pensionableMonthly:Number($('bht').value)||0,basicMonthly:Number($('basic').value)||0,annualRent:Number($('rent').value)||0,nhisMonthly:Number($('nhis').value)||0,nhf:$('nhf').checked});
+$('r-net').textContent=naira(r.netMonthly);
+$('r-sub').textContent=r.exempt?'At or below minimum wage: PAYE exempt.':'Annual tax '+naira(r.annualTax);
+$('r-tax').textContent='\u2212'+naira(r.taxMonthly);$('r-pension').textContent='\u2212'+naira(r.pensionMonthly);
+$('r-nhf').textContent='\u2212'+naira(r.nhfMonthly);$('r-rent').textContent=naira(r.rentRelief);
+$('r-chargeable').textContent=naira(r.chargeable);$('r-rate').textContent=r.effectiveRate.toFixed(2)+'%';
+}catch(e){$('r-net').textContent='—';$('r-sub').textContent=e.message;}}
+['gross','bht','basic','rent','nhis','nhf'].forEach(id=>$(id).addEventListener('input',render));render();
+const u=encodeURIComponent(location.href);document.getElementById('wa-share').href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href);document.getElementById('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);e.target.textContent='Link copied';});
+</script>

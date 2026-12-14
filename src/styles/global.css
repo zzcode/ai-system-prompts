@@ -974,6 +974,7 @@ body[data-market="th"] { --market: #7c3aed; --market-soft: #f1eafd; }
 body[data-market="es"] { --market: #c2410c; --market-soft: #fdeee6; }
 body[data-market="ar"] { --market: #0f766e; --market-soft: #e0f2f1; }
 body[data-market="uk"] { --market: #1d4ed8; --market-soft: #e3ebfd; }
+body[data-market="ng"] { --market: #15803d; --market-soft: #e2f2e6; }
 .hero-band .eyebrow { color: #f2b705; }
 .hero-band .trust-row span::before { color: #f2b705; }
 html[lang="th"] body, body[data-market="th"] { line-height: 1.75; }
@@ -992,6 +993,7 @@ html[lang="th"] .eyebrow, body[data-market="th"] .eyebrow { letter-spacing: .04e
   body[data-market="es"] { --market: #ffa94d; --market-soft: #3d2410; }
   body[data-market="ar"] { --market: #5eead4; --market-soft: #123b36; }
   body[data-market="uk"] { --market: #93c5fd; --market-soft: #1e2c52; }
+  body[data-market="ng"] { --market: #4ade80; --market-soft: #123524; }
   .btn-primary { color: #0b1714; }
 }
 

@@ -213,6 +213,13 @@ const staticPages = [
   { url: '/es/carta-de-cobro-peru', priority: '0.8', changefreq: 'monthly' },
   { url: '/es/carta-de-cobro-colombia', priority: '0.8', changefreq: 'monthly' },
   { url: '/es/carta-de-cobro-espana', priority: '0.8', changefreq: 'monthly' },
+  // Phase 8 round 4b: Nigeria cluster (JAMB aggregate + PAYE 2026)
+  { url: '/ng', priority: '0.8', changefreq: 'weekly' },
+  { url: '/ng/jamb-aggregate-calculator', priority: '0.9', changefreq: 'monthly' },
+  { url: '/ng/post-utme-score-needed', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ng/ui-aggregate-calculator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ng/olevel-points-calculator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ng/paye-salary-calculator', priority: '0.9', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },
