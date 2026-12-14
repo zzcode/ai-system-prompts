@@ -5,6 +5,8 @@ const tools = [
   ['/uk/amount-in-words', 'Amount in Words (Pounds & Pence)', 'Cheque-ready British English: £342.50 becomes “Three hundred and forty-two pounds and fifty pence only”.'],
   ['/uk/take-home-pay-calculator', 'Take-Home Pay Calculator 2026/27', 'Salary after income tax, National Insurance, pension and student loan — England, Wales & NI rates.'],
   ['/uk/maternity-allowance-calculator', 'Maternity Allowance Calculator', 'SMP vs Maternity Allowance vs occupational pay, plus savings planning.'],
+  ['/uk/student-loan-repayment-calculator', 'Student Loan Repayment Calculator 2026/27', 'Plan 1, 2, 4, 5 and postgraduate repayments, plus pay-it-off vs write-off projection.'],
+  ['/uk/child-benefit-tax-charge-calculator', 'Child Benefit Tax Charge Calculator', 'High Income Child Benefit Charge between £60,000 and £80,000, with pension scenario.'],
   ['/uk/statutory-maternity-pay-calculator', 'Statutory Maternity Pay Calculator', '2026/27 SMP: 90% of average weekly earnings for 6 weeks, then £194.32 a week for 33 weeks.'],
 ];
 const schema = [
@@ -13,12 +15,12 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
 ];
 ---
-<BaseLayout lang="en-GB" title="Free UK Tools: Amount in Words & Maternity Pay | KodaTools" description="Free tools for the UK: pounds-and-pence amount in words for cheques, and a Statutory Maternity Pay calculator for 2026/27. No sign-up, official sources cited." alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={schema}>
+<BaseLayout lang="en-GB" title="Free UK Tools: Amount in Words & Maternity Pay | KodaTools" description="Free tools for the UK: take-home pay, student loan repayments, Child Benefit tax charge, maternity pay and pounds-and-pence amount in words for 2026/27. No sign-up, official sources cited." alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={schema}>
   <section class="hero-band"><div class="container">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>UK tools</span></nav>
     <p class="eyebrow">United Kingdom · Free · No sign-up</p>
     <h1>UK numbers, checked properly</h1>
-    <p class="intro">Small tools for British paperwork and pay — cheque wording in proper British English and statutory maternity pay at current GOV.UK rates. Everything runs in your browser.</p>
+    <p class="intro">Small tools for British paperwork and pay — take-home pay, student loan repayments, the Child Benefit tax charge, maternity pay and cheque wording at current GOV.UK rates. Everything runs in your browser.</p>
     <div class="trust-row"><span>Official sources cited</span><span>£ pounds &amp; pence</span><span>Works on any phone</span></div>
   </div></section>
   <section class="container section-pad"><p class="eyebrow">UK tools</p><h2 class="section-title">Pick a tool</h2>

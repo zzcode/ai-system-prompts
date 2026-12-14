@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/carta-de-recomendacion-colombia';
+const faq = [["¿La empresa está obligada a darme la certificación laboral?", "Sí, si la solicitas al terminar el contrato: debe indicar tiempo de servicio, naturaleza de la labor y salario (art. 57 CST). La ley no fija plazo, así que pídela por escrito con radicado."], ["¿La certificación debe incluir mi salario?", "Sí, es uno de los tres datos que exige la ley. El modelo lo incluye por defecto; solo ocúltalo si la empresa y tú acuerdan otra cosa."], ["¿Y la carta de recomendación?", "Es voluntaria: tu jefe o la empresa pueden negarse. No confundas ambos documentos al pedirlos."], ["¿Pueden dar una mala referencia de mí?", "La ley prohíbe al empleador expedir certificaciones o referencias destinadas a impedirte conseguir empleo. Si ocurre, busca orientación en la Inspección de Trabajo."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Carta de recomendación y certificación laboral — Colombia", url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: "Carta de recomendación y certificación laboral — Colombia", item: url }] },
+];
+---
+<BaseLayout lang="es" title="Carta de recomendación laboral y certificación laboral Colombia: modelos" description="Modelos para Colombia: certificación laboral obligatoria (tiempo de servicio, labor y salario, art. 57 CST) y carta de recomendación voluntaria. Dos modos en una herramienta." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Carta de recomendación y certificación laboral — Colombia</nav>
+    <p class="eyebrow">Español · Cartas laborales y de cobro</p>
+    <h1>Carta de recomendación y certificación laboral — Colombia</h1>
+    <p class="subtitle">Al terminar tu contrato puedes exigir la certificación laboral: tiempo de servicio, naturaleza de la labor y salario (art. 57 del CST). La carta de recomendación es voluntaria. Elige el documento que necesitas.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+<div class="field"><label for="f-modo">Documento</label><select id="f-modo"><option value="certificado">Certificación laboral (obligatoria)</option><option value="recomendacion">Carta de recomendación (voluntaria)</option></select></div>
+<div class="field"><label for="f-empresa">Empresa</label><input type="text" id="f-empresa" placeholder="Nombre de la empresa"></div>
+<div class="field"><label for="f-nit">NIT (opcional)</label><input type="text" id="f-nit" placeholder=""></div>
+<div class="field"><label for="f-nombre">Nombre del trabajador</label><input type="text" id="f-nombre" placeholder=""></div>
+<div class="field"><label for="f-cedula">Cédula del trabajador</label><input type="text" id="f-cedula" placeholder=""></div>
+<div class="field"><label for="f-cargo">Cargo desempeñado</label><input type="text" id="f-cargo" placeholder=""></div>
+<div class="field"><label for="f-ingreso">Fecha de ingreso</label><input type="text" id="f-ingreso" placeholder="1 de marzo de 2024"></div>
+<div class="field"><label for="f-cese">Fecha de retiro</label><input type="text" id="f-cese" placeholder="14 de diciembre de 2026"></div>
+<div class="field"><label for="f-funciones">Funciones principales</label><textarea id="f-funciones" rows="3" placeholder=""></textarea></div>
+<div class="field"><label for="f-salario">Salario mensual (COP)</label><input type="text" id="f-salario" placeholder=""></div>
+<div class="field"><label for="f-mostrar-salario">Incluir salario en la certificación</label><select id="f-mostrar-salario"><option value="si">Sí (la ley lo exige)</option><option value="no">No mostrarlo</option></select></div>
+<div class="field"><label for="f-cualidades">Cualidades (recomendación)</label><textarea id="f-cualidades" rows="3" placeholder="Responsable, puntual, trabajo en equipo…"></textarea></div>
+<div class="field"><label for="f-firmante">Nombre de quien firma</label><input type="text" id="f-firmante" placeholder=""></div>
+<div class="field"><label for="f-firmante-cargo">Cargo de quien firma</label><input type="text" id="f-firmante-cargo" placeholder="Jefe de Recursos Humanos"></div>
+<div class="field"><label for="f-contacto">Contacto para referencias</label><input type="text" id="f-contacto" placeholder=""></div>
+<div class="field"><label for="f-ciudad">Ciudad y fecha</label><input type="text" id="f-ciudad" placeholder="Bogotá, 14 de diciembre de 2026"></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+<h2>Certificación obligatoria, recomendación voluntaria</h2>
+<p>El numeral 7 del artículo 57 del Código Sustantivo del Trabajo obliga al empleador, cuando el trabajador la solicita al terminar el contrato, a expedir una certificación con el tiempo de servicio, la naturaleza de la labor y el salario. La ley no fija un plazo de entrega: pídela por escrito y guarda el radicado. La carta de recomendación, en cambio, es voluntaria y el empleador puede negarse a darla.</p>
+<p>Ninguno de los dos documentos debe usarse para perjudicarte: la ley prohíbe al empleador expedir certificaciones o referencias que te impidan conseguir otro empleo. Pide la certificación junto con tu <a href="/es/carta-de-renuncia-colombia">carta de renuncia</a>.</p>
+<p class="source-note">Base legal: Código Sustantivo del Trabajo, art. 57 numeral 7 (certificación) y art. 59 (prohibiciones al empleador). Modelo orientativo, no es asesoría legal. Última revisión: 14 de diciembre de 2026.</p>
+    <p>Cartas relacionadas: <a href="/es/carta-de-renuncia-colombia">renuncia Colombia</a> · <a href="/es/solicitud-permiso-laboral-colombia">permiso Colombia</a> · <a href="/es/carta-de-cobro-colombia">carta de cobro Colombia</a> · <a href="/es/carta-de-recomendacion-peru">certificado Perú</a> · <a href="/es/factura">factura</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const fmtDate=(iso)=>{ if(!iso) return '[fecha]'; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}); };
+  function render(){ const cert=$('f-modo').value==='certificado';
+    const nit=$('f-nit').value.trim()?' (NIT '+$('f-nit').value.trim()+')':'';
+    let doc;
+    if(cert){ doc=`CERTIFICACIÓN LABORAL\n\n${val('f-empresa','[Nombre de la empresa]')}${nit} certifica que:\n\n${val('f-nombre','[Nombre del trabajador]')}, identificado(a) con cédula de ciudadanía N.º ${val('f-cedula','[cédula]')}, laboró en esta empresa desde el ${val('f-ingreso','[fecha de ingreso]')} hasta el ${val('f-cese','[fecha de retiro]')}, desempeñando el cargo de ${val('f-cargo','[cargo]')}.\n\nNaturaleza de la labor: ${val('f-funciones','[funciones principales]')}`;
+      if($('f-mostrar-salario').value==='si')doc+=`\n\nSalario mensual devengado: ${val('f-salario','[salario]')} COP.`;
+      doc+=`\n\nLa presente certificación se expide a solicitud del interesado.\n\n${val('f-ciudad','[Ciudad, fecha]')}\n\n_________________________\n${val('f-firmante','[Nombre de quien firma]')}\n${val('f-firmante-cargo','[Cargo]')}`;
+    } else { doc=`CARTA DE RECOMENDACIÓN\n\n${val('f-ciudad','[Ciudad, fecha]')}\n\nA quien corresponda:\n\nPor medio de la presente recomiendo a ${val('f-nombre','[Nombre del trabajador]')}, identificado(a) con cédula de ciudadanía N.º ${val('f-cedula','[cédula]')}, quien laboró en ${val('f-empresa','[Nombre de la empresa]')}${nit} desde el ${val('f-ingreso','[fecha de ingreso]')} hasta el ${val('f-cese','[fecha de retiro]')}, en el cargo de ${val('f-cargo','[cargo]')}.\n\nEntre sus funciones estuvieron: ${val('f-funciones','[funciones principales]')}\n\nDurante su permanencia demostró: ${val('f-cualidades','[cualidades]')}\n\nQuedo a disposición para ampliar esta referencia${$('f-contacto').value.trim()?' en '+$('f-contacto').value.trim():''}.\n\nCordialmente,\n\n_________________________\n${val('f-firmante','[Nombre de quien firma]')}\n${val('f-firmante-cargo','[Cargo]')}`; }
+    $('preview').textContent=doc; }
+  document.querySelectorAll('#f input, #f select, #f textarea').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

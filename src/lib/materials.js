@@ -45,3 +45,50 @@ export function postHoleEstimate(diameter, fillDepth, postWidth, count, waste, r
   if (!positive([perHole, cubicFeet])) return null;
   return {perHole, cubicFeet, area: holeArea * count / 144};
 }
+
+// Round 3 (2026-12-14): mulch / gravel / deck-board estimates.
+// Densities and compaction are planning values, editable on the pages.
+const pct = (n) => Number.isFinite(n) && n >= 0 && n <= 100;
+const optPrice = (n) => n === null || n === undefined || (Number.isFinite(n) && n >= 0);
+export function mulchEstimate({ areaSqFt = null, lengthFt = null, widthFt = null, depthIn = 3, bagCuFt = 2, wastePercent = 10, bagPrice = null, bulkPricePerCuYd = null } = {}) {
+  const area = areaSqFt != null && areaSqFt !== '' ? Number(areaSqFt)
+    : (lengthFt != null && widthFt != null ? Number(lengthFt) * Number(widthFt) : NaN);
+  if (!positive([area, depthIn, bagCuFt]) || !pct(wastePercent) || !optPrice(bagPrice) || !optPrice(bulkPricePerCuYd)) return null;
+  const cubicFeet = area * depthIn / 12;
+  const cubicYards = cubicFeet / 27;
+  const orderCubicFeet = cubicFeet * (1 + wastePercent / 100);
+  const netBags = roundUp(cubicFeet / bagCuFt);
+  const bags = roundUp(orderCubicFeet / bagCuFt);
+  const bagCost = bagPrice == null ? null : bags * bagPrice;
+  const bulkCubicYards = orderCubicFeet / 27;
+  const bulkCost = bulkPricePerCuYd == null ? null : bulkCubicYards * bulkPricePerCuYd;
+  const breakEvenBagPrice = bulkPricePerCuYd == null ? null : bulkCost / bags;
+  if (![netBags, bags].every(Number.isSafeInteger)) return null;
+  return { area, cubicFeet, cubicYards, orderCubicFeet, bulkCubicYards, netBags, bags, bagCost, bulkCost, breakEvenBagPrice };
+}
+export function gravelEstimate({ lengthFt, widthFt, depthIn = 4, densityTonsPerCuYd = 1.4, wastePercent = 5, compactionPercent = 10, pricePerTon = null } = {}) {
+  if (!positive([lengthFt, widthFt, depthIn, densityTonsPerCuYd]) || !pct(wastePercent) || !pct(compactionPercent) || !optPrice(pricePerTon)) return null;
+  const area = lengthFt * widthFt;
+  const netCubicYards = area * depthIn / 324;
+  // Waste and compaction stack multiplicatively, not additively.
+  const orderCubicYards = netCubicYards * (1 + wastePercent / 100) * (1 + compactionPercent / 100);
+  const tons = orderCubicYards * densityTonsPerCuYd;
+  const netTons = netCubicYards * densityTonsPerCuYd;
+  const cost = pricePerTon == null ? null : tons * pricePerTon;
+  return { area, netCubicYards, orderCubicYards, tons, netTons, cost };
+}
+export function deckEstimate({ deckLengthFt, deckWidthFt, runAlong = 'length', boardWidthIn = 5.5, gapIn = 0.125, boardLengthFt = 16, wastePercent = 10, joistSpacingIn = 16, pricePerBoard = null } = {}) {
+  if (!positive([deckLengthFt, deckWidthFt, boardWidthIn, boardLengthFt, joistSpacingIn]) || !Number.isFinite(gapIn) || gapIn < 0 || gapIn > 1 || !pct(wastePercent) || !optPrice(pricePerBoard)) return null;
+  const runFt = runAlong === 'width' ? deckWidthFt : deckLengthFt;
+  const acrossFt = runAlong === 'width' ? deckLengthFt : deckWidthFt;
+  const rows = roundUp((acrossFt * 12 + gapIn) / (boardWidthIn + gapIn));
+  const boardsPerRow = roundUp(runFt / boardLengthFt);
+  const netBoards = rows * boardsPerRow;
+  const boards = roundUp(netBoards * (1 + wastePercent / 100));
+  const joists = Math.floor(runFt * 12 / joistSpacingIn) + 1;
+  const screws = rows * joists * 2;
+  const screwsWithWaste = roundUp(screws * (1 + wastePercent / 100));
+  const cost = pricePerBoard == null ? null : boards * pricePerBoard;
+  if (![rows, boardsPerRow, netBoards, boards, screws].every(Number.isSafeInteger)) return null;
+  return { runFt, acrossFt, rows, boardsPerRow, netBoards, boards, joists, screws, screwsWithWaste, cost, seamsPerRow: boardsPerRow - 1, offcutFt: boardsPerRow * boardLengthFt - runFt };
+}

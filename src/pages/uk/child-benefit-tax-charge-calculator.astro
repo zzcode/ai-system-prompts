@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/uk/child-benefit-tax-charge-calculator';
+const faq = [
+["How much Child Benefit do I pay back on £70,000 with two children?", "Half of it. Adjusted net income of £70,000 is £10,000 over the £60,000 threshold, so the charge is 50%. Two children bring about £2,337.40 a year at 2026/27 rates (52 weeks), so you repay about £1,168.70."],
+["Is the charge based on household income?", "No — it is based on the higher earner's individual adjusted net income. Two partners earning £60,000 each pay no charge; one partner earning £80,000 repays everything."],
+["What counts as adjusted net income?", "Total taxable income — salary, self-employment, rental, savings interest and dividends — minus gross pension contributions and grossed-up Gift Aid donations. Pension contributions are the usual lever for bringing income back toward £60,000."],
+["How do I pay the charge?", "Through Self Assessment, or by asking HMRC to collect it through your PAYE tax code where eligible. GOV.UK explains both routes and the registration deadlines."],
+["Can I stop receiving Child Benefit to avoid the charge?", "You can opt out of payments while keeping your claim, which can protect National Insurance credits toward State Pension. Check the current GOV.UK guidance before opting out, as the credit rules matter for the parent not working."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'High Income Child Benefit Charge Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'Child Benefit Tax Charge Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-GB" title="High Income Child Benefit Charge Calculator 2026/27 — £60,000 to £80,000" description="Work out the High Income Child Benefit Charge for 2026/27: 1% repaid per £200 of adjusted net income over £60,000, full repayment at £80,000, with a pension scenario." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>Child Benefit Tax Charge Calculator</nav>
+    <p class="eyebrow">United Kingdom · Family & tax</p>
+    <h1>How Much Child Benefit Will I Pay Back?</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> At £70,000 adjusted net income with two children you repay 50% — about £1,169 of the £2,337.40 a year. Below £60,000 the charge is £0; at £80,000 or more you repay it all. It is the higher earner's income that counts, not the household's.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="input-row">
+          <div class="field"><label for="income">Your income (£ a year)</label><input type="number" id="income" min="0" step="500" value="70000" inputmode="decimal"></div>
+          <div class="field"><label for="partner">Partner's income (£ a year)</label><input type="number" id="partner" min="0" step="500" value="0" inputmode="decimal"></div>
+        </div>
+        <div class="input-row">
+          <div class="field"><label for="pension">Higher earner's gross pension contributions (£)</label><input type="number" id="pension" min="0" step="100" value="0" inputmode="decimal"><p class="hint">Gross = including tax relief. £8,000 paid from net pay is £10,000 gross.</p></div>
+          <div class="field"><label for="giftaid">Grossed-up Gift Aid (£)</label><input type="number" id="giftaid" min="0" step="50" value="0" inputmode="decimal"></div>
+        </div>
+        <div class="input-row">
+          <div class="field"><label for="children">Children claimed for</label><input type="number" id="children" min="0" max="12" step="1" value="2" inputmode="numeric"></div>
+          <div class="field"><label for="benefit">Child Benefit received (£ a year, optional)</label><input type="number" id="benefit" min="0" step="0.01" placeholder="52-week estimate" inputmode="decimal"><p class="hint">Leave blank for the 52-week estimate at £27.05 + £17.90 per extra child. Enter your actual amount for an exact charge.</p></div>
+        </div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Charge to repay / year</div><div class="result-value" id="r-charge">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Adjusted net income (higher earner)</span><span class="rr-value" id="r-ani">—</span></div>
+          <div class="result-row"><span class="rr-label">Percentage repaid</span><span class="rr-value" id="r-pct">—</span></div>
+          <div class="result-row"><span class="rr-label">Child Benefit in the year</span><span class="rr-value" id="r-benefit">—</span></div>
+          <div class="result-row"><span class="rr-label">Extra pension to reach £60,000</span><span class="rr-value" id="r-pension">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>How the charge works in 2026/27</h2>
+      <p>For every full £200 of adjusted net income above £60,000, you repay 1% of the Child Benefit received in the tax year. At £60,199 the charge is still £0; at £80,000 it reaches 100%. Child Benefit for 2026/27 is £27.05 a week for the eldest or only child and £17.90 for each additional child. The annual total depends on how many weekly payments fall in the tax year, which is why the calculator lets you override the 52-week estimate with the amount you actually received — HMRC's year-end figure is the one that counts.</p>
+      <table class="ref-table"><thead><tr><th>Adjusted net income</th><th>Repaid</th><th>1 child</th><th>2 children</th><th>3 children</th></tr></thead><tbody>
+      <tr><td>£60,000</td><td>0%</td><td>£0</td><td>£0</td><td>£0</td></tr>
+      <tr><td>£65,000</td><td>25%</td><td>£351.65</td><td>£584.35</td><td>£817.05</td></tr>
+      <tr><td>£70,000</td><td>50%</td><td>£703.30</td><td>£1,168.70</td><td>£1,634.10</td></tr>
+      <tr><td>£75,000</td><td>75%</td><td>£1,054.95</td><td>£1,753.05</td><td>£2,451.15</td></tr>
+      <tr><td>£80,000+</td><td>100%</td><td>£1,406.60</td><td>£2,337.40</td><td>£3,268.20</td></tr>
+      </tbody></table>
+      <p>Inside the £60,000–£80,000 band the charge stacks on 40% income tax and 2% National Insurance (England, Wales and Northern Ireland). With two children the charge alone adds roughly 11.7 percentage points to the marginal rate, which is why pension contributions that pull adjusted net income back to £60,000 are so effective: the calculator shows the gross amount needed.</p>
+      <p class="source-note">Rules and 2026/27 rates checked December 14, 2026 against <a href="https://www.gov.uk/child-benefit-tax-charge" rel="noopener">GOV.UK — High Income Child Benefit Charge</a> and the <a href="https://www.gov.uk/government/publications/rates-and-allowances-tax-credits-child-benefit-and-guardians-allowance/tax-credits-child-benefit-and-guardians-allowance" rel="noopener">GOV.UK Child Benefit rates table</a>. Table uses a 52-week year. Estimate only.</p>
+      <p>Related: <a href="/uk/take-home-pay-calculator">take-home pay calculator</a> · <a href="/uk/student-loan-repayment-calculator">student loan repayments</a> · <a href="/uk/statutory-maternity-pay-calculator">Statutory Maternity Pay</a> · <a href="/uk/maternity-allowance-calculator">Maternity Allowance</a> · <a href="/uk">all UK tools</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { hicbc } from '../../lib/uk-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const gbp=(n)=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function render(){
+    const ben=$('benefit').value.trim();
+    const r=hicbc({income:parseFloat($('income').value)||0,partnerIncome:parseFloat($('partner').value)||0,pensionGross:parseFloat($('pension').value)||0,giftAidGross:parseFloat($('giftaid').value)||0,children:parseFloat($('children').value)||0,benefitReceived:ben===''?null:parseFloat(ben)});
+    $('r-charge').textContent=gbp(r.charge);
+    $('r-sub').textContent=r.percent+'% of '+gbp(r.benefit)+' repaid';
+    $('r-ani').textContent=gbp(r.ani); $('r-pct').textContent=r.percent+'%'; $('r-benefit').textContent=gbp(r.benefit);
+    $('r-pension').textContent=r.pensionToReach60000>0?gbp(r.pensionToReach60000)+' gross':'Already at or below £60,000';
+  }
+  ['income','partner','pension','giftaid','children','benefit'].forEach(id=>$(id).addEventListener('input',render)); render();
+</script>

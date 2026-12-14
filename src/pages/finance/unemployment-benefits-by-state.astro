@@ -5,7 +5,7 @@ import { states, directory, federalGuide, dolSnapshot, checkedOn } from '../../d
 import { unemploymentStatePages } from '../../data/unemployment-state-pages.js';
 
 const title = 'U.S. Unemployment Benefits by State';
-const description = 'Find the official unemployment insurance program for any U.S. state or D.C. Compare verified weekly benefit limits and durations for selected states.';
+const description = 'Find the official unemployment insurance program for any U.S. state or D.C. Compare verified weekly benefit limits and durations for all 50 states and D.C.';
 const directoryUrl = (code: string) => `${directory}?location=${code}`;
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const confirmed = states.filter(state => state.weekly != null || state.weeks != null);
@@ -22,7 +22,7 @@ const confirmed = states.filter(state => state.weekly != null || state.weeks != 
     <nav aria-label="Breadcrumb" class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Unemployment benefits</span></nav>
     <p class="kicker">U.S. ONLY · REGULAR UNEMPLOYMENT INSURANCE</p>
     <h1>{title}</h1>
-    <p class="intro">Find the official filing information for the state where you worked. The table compares published limits for selected states; it does not estimate your eligibility, benefit amount, or how long you will receive payments.</p>
+    <p class="intro">Find the official filing information for the state where you worked. The table compares published limits for every state and D.C.; it does not estimate your eligibility, benefit amount, or how long you will receive payments.</p>
 
     <section class="card panel" aria-labelledby="lookup-title">
       <h2 id="lookup-title">Find your state’s unemployment program</h2>
@@ -46,7 +46,7 @@ const confirmed = states.filter(state => state.weekly != null || state.weeks != 
 
     <section class="card panel" aria-labelledby="detailed-title">
       <h2 id="detailed-title">Detailed 2026 state guides</h2>
-      <p>These ten guides state the maximum, duration rule, calculation formula, part-time earnings disregard where verified, official application route, and review date. Reviewed <time datetime="2026-12-14">December 14, 2026</time>.</p>
+      <p>These 51 guides — every state plus D.C. — state the maximum, duration rule, calculation formula, part-time earnings disregard where verified, official application route, and review date. Reviewed <time datetime="2026-12-14">December 14, 2026</time>.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Detailed unemployment guides">
         <table><thead><tr><th scope="col">State</th><th scope="col">Maximum weekly amount</th><th scope="col">Duration</th><th scope="col">Guide</th></tr></thead>
         <tbody>{unemploymentStatePages.map(state => <tr><th scope="row">{state.name}</th><td>{state.maxLabel}</td><td>{state.weeks}</td><td><a href={`/finance/unemployment-benefits/${state.slug}`}>{state.name} unemployment benefits</a></td></tr>)}</tbody></table>

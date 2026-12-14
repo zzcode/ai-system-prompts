@@ -1,0 +1,77 @@
+---
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+const faqs=[
+{q:"How many tons of gravel do I need for a 40×10 driveway at 4 inches?",a:"Net volume is 40 × 10 × 4 ÷ 324 = 4.94 cubic yards. With 5% waste and 10% compaction you order 5.70 cubic yards, about 7.99 tons of #57 crushed stone at 1.4 tons per cubic yard."},
+{q:"How do I convert cubic yards of gravel to tons?",a:"Multiply cubic yards by the material density: about 1.35 t/cu yd for pea gravel, 1.40 for #57 crushed stone and 1.45–1.50 for crusher run. Density varies ±10% with source and moisture, so use your supplier's figure when you have it."},
+{q:"Why is the order quantity bigger than the net volume?",a:"Loose gravel compacts when placed and rolled, and some is lost to edges and uneven subgrade. Waste and compaction stack multiplicatively here: net × 1.05 × 1.10, not net + 15%."},
+{q:"How deep should gravel be?",a:"Common planning depths: 2–3 inches for paths and French drains around pipe, 4 inches for a driveway surface layer over a compacted base, more for a full base build. Your soil, load and local practice decide — this tool only estimates quantity."}
+];
+const related=[
+{href:"/construction/mulch-calculator",icon:"🌿",title:"Mulch Calculator",desc:"Bags and cubic yards for beds"},
+{href:"/construction/concrete-calculator",icon:"🧱",title:"Concrete Calculator",desc:"Slabs over a gravel base"},
+{href:"/construction/material-planner",icon:"📋",title:"Material Planner",desc:"One shopping list for the project"},
+{href:"/construction/square-footage-calculator",icon:"📏",title:"Square Footage",desc:"Measure the area first"},
+{href:"/construction/deck-board-calculator",icon:"🪵",title:"Deck Board Calculator",desc:"Boards, rows and screws"},
+{href:"/guides/how-many-bags-of-concrete-per-fence-post",icon:"🕳️",title:"Concrete per Fence Post",desc:"Bag chart for post holes"}
+];
+---
+<CalculatorLayout title="How Many Tons of Gravel Do I Need? Gravel Calculator — Tons & Cubic Yards" h1="How Many Tons of Gravel Do I Need?" description="Gravel calculator with compaction and waste: cubic yards and tons for driveways, paths and French drains. 40×10 ft at 4 inches orders 5.70 cu yd, about 7.99 tons." subtitle="Direct answer: a 40×10 ft driveway at 4 inches is 4.94 cu yd net; with 5% waste and 10% compaction, order 5.70 cu yd — about 7.99 tons of #57 stone." category="Construction" categoryHref="/construction" appCategory="UtilitiesApplication" faqs={faqs} relatedTools={related}>
+<div slot="calculator">
+<div class="calc-grid">
+<div>
+<div class="input-row">
+<div class="field"><label for="gr-len">Length (ft)</label><input type="number" id="gr-len" value="40" min="0" step="any"></div>
+<div class="field"><label for="gr-wid">Width (ft)</label><input type="number" id="gr-wid" value="10" min="0" step="any"></div>
+</div>
+<div class="input-row">
+<div class="field"><label for="gr-depth">Depth (inches)</label><input type="number" id="gr-depth" value="4" min="0" step="any"></div>
+<div class="field"><label for="gr-material">Material</label><select id="gr-material">
+<option value="1.35">Pea gravel (≈1.35 t/cu yd)</option>
+<option value="1.4" selected>#57 crushed stone (≈1.40 t/cu yd)</option>
+<option value="1.48">Crusher run / road base (≈1.48 t/cu yd)</option>
+</select></div>
+</div>
+<div class="field"><label for="gr-density">Density (tons per cu yd, editable)</label><input type="number" id="gr-density" value="1.4" min="0" step="0.01"><div class="hint">Planning value — replace with your supplier's density if quoted.</div></div>
+<div class="input-row">
+<div class="field"><label for="gr-waste">Waste (%)</label><input type="number" id="gr-waste" value="5" min="0" max="100" step="any"></div>
+<div class="field"><label for="gr-compact">Compaction (%)</label><input type="number" id="gr-compact" value="10" min="0" max="100" step="any"><div class="hint">Clean stone 5–10%; crusher run often 15–25%.</div></div>
+</div>
+<div class="field"><label for="gr-price">Price per ton (USD, optional)</label><input type="number" id="gr-price" min="0" step="any" placeholder="Delivered quote"></div>
+</div>
+<div class="result-panel" aria-live="polite">
+<div class="result-main"><div class="result-label">Tons to order</div><div class="result-value" id="gr-tons">—</div><div class="result-sub" id="gr-sub"></div></div>
+<div class="result-rows" id="gr-rows"></div>
+</div>
+</div>
+</div>
+<script>
+import { gravelEstimate } from '../../lib/materials.js';
+const $=(id)=>document.getElementById(id);
+const row=(l,v)=>'<div class="result-row"><span class="rr-label">'+l+'</span><span class="rr-value">'+v+'</span></div>';
+function calc(){
+  const r=gravelEstimate({lengthFt:Number($('gr-len').value),widthFt:Number($('gr-wid').value),depthIn:Number($('gr-depth').value),densityTonsPerCuYd:Number($('gr-density').value),wastePercent:Number($('gr-waste').value),compactionPercent:Number($('gr-compact').value),pricePerTon:$('gr-price').value.trim()===''?null:Number($('gr-price').value)});
+  if(!r){$('gr-tons').textContent='—';$('gr-sub').textContent='Enter positive dimensions and density';$('gr-rows').innerHTML='';return;}
+  $('gr-tons').textContent=r.tons.toFixed(2)+' tons';
+  $('gr-sub').textContent='order '+r.orderCubicYards.toFixed(2)+' cu yd · net '+r.netCubicYards.toFixed(2)+' cu yd';
+  let html=row('Area',r.area.toFixed(1)+' sq ft')+row('Net volume',r.netCubicYards.toFixed(2)+' cu yd ('+r.netTons.toFixed(2)+' tons)')+row('Order volume (waste × compaction)',r.orderCubicYards.toFixed(2)+' cu yd')+row('Order weight',r.tons.toFixed(2)+' tons')+row('Bagged equivalent (0.5 cu ft bags)',Math.ceil(r.orderCubicYards*27/0.5)+' bags');
+  if(r.cost!==null)html+=row('Material cost','$'+r.cost.toFixed(2));
+  $('gr-rows').innerHTML=html;
+}
+$('gr-material').addEventListener('input',()=>{$('gr-density').value=$('gr-material').value;$('gr-compact').value=$('gr-material').value==='1.48'?20:10;calc();});
+['gr-len','gr-wid','gr-depth','gr-density','gr-waste','gr-compact','gr-price'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+<section class="content-section">
+<h2>Gravel coverage and density chart</h2>
+<div class="formula-box">Net cu yd = length × width × depth (in) ÷ 324<br>Order cu yd = net × (1 + waste %) × (1 + compaction %)<br>Tons = order cu yd × density (t/cu yd)</div>
+<table class="ref-table"><thead><tr><th>Material</th><th>Planning density</th><th>1 ton covers at 4 in*</th></tr></thead><tbody>
+<tr><td>Pea gravel</td><td>≈1.35 t/cu yd</td><td>≈60 sq ft</td></tr>
+<tr><td>#57 crushed stone</td><td>≈1.40 t/cu yd</td><td>≈58 sq ft</td></tr>
+<tr><td>Crusher run / road base</td><td>≈1.45–1.50 t/cu yd</td><td>≈55 sq ft</td></tr>
+</tbody></table>
+<p>*Before waste and compaction. At 1.4 t/cu yd one ton covers about 115 sq ft at 2 inches, 77 sq ft at 3 inches and 58 sq ft at 4 inches. Densities are supplier-typical planning values, not an official standard: they move ±10% with rock source and moisture, so the density field is editable and your delivery ticket is the final word.</p>
+<h2>Compaction is the step people skip</h2>
+<p>A driveway layer measured at 4 inches loose will not stay 4 inches after rolling and traffic. Clean, single-size stone like #57 compacts modestly (plan 5–10%); crusher run with fines packs much tighter (15–25%). Ordering only the net volume is the classic reason a second delivery — and a second delivery fee — becomes necessary.</p>
+<p>Pair this with the <a href="/construction/concrete-calculator">concrete calculator</a> for a slab over a stone base, the <a href="/construction/mulch-calculator">mulch calculator</a> for beds, or the <a href="/construction/material-planner">material planner</a> for the whole project.</p>
+<p class="source-note">Formulas and planning densities reviewed December 14, 2026. Estimate only — confirm density, depth and base design with your supplier or contractor.</p>
+</section>
+</CalculatorLayout>

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/uk/student-loan-repayment-calculator';
+const faq = [
+["How much student loan do I repay on £45,000 (Plan 2)?", "£1,405.35 a year, about £117 a month: 9% of income above the £29,385 Plan 2 threshold. A postgraduate loan on top adds £1,440 a year (6% above £21,000), for £2,845.35 in total."],
+["Does my loan balance change my monthly repayment?", "No. Repayments depend only on income above your plan threshold. The balance matters only for whether you clear the loan before it is written off — use the optional projection above."],
+["Why did my payslip deduct more in a bonus month?", "Student loans are calculated per pay period against monthly or weekly thresholds, not averaged over the year. A bonus month can trigger a deduction that is generally not refunded even if annual income ends below the threshold."],
+["When is my student loan written off?", "Plan 1 after 25 years, Plan 2 and postgraduate after 30 years, Plan 5 after 40 years, counted from the April after you leave your course. Anything left at that point is cancelled."],
+["Should I make voluntary overpayments?", "That depends on whether you are on track to clear the balance before write-off and on your other debts and savings. The projection shows the trajectory at your assumed pay rises; it is information, not financial advice."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'UK Student Loan Repayment Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'Student Loan Repayment Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-GB" title="UK Student Loan Repayment Calculator 2026/27 — Plan 1, 2, 4, 5 & Postgraduate" description="How much student loan you repay in 2026/27 by plan: 9% above the threshold (Plan 2 £29,385), postgraduate 6% above £21,000, plus a pay-it-off vs write-off projection." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>Student Loan Repayment Calculator</nav>
+    <p class="eyebrow">United Kingdom · Student finance</p>
+    <h1>How Much Student Loan Will I Repay?</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> On £45,000 with Plan 2 you repay £1,405.35 a year (about £117 a month). Add a postgraduate loan and it is £2,845.35 a year. Repayments are 9% of income above your plan threshold — the balance does not change the monthly amount.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Annual salary before tax (£)</label><input type="number" id="salary" min="0" step="500" value="45000" inputmode="decimal"></div>
+        <div class="field"><label for="plan">Undergraduate plan</label><select id="plan">
+          <option value="none">None</option>
+          <option value="plan1">Plan 1 — threshold £26,900</option>
+          <option value="plan2" selected>Plan 2 — threshold £29,385</option>
+          <option value="plan4">Plan 4 (Scotland) — threshold £33,795</option>
+          <option value="plan5">Plan 5 — threshold £25,000</option>
+        </select><p class="hint">If you have more than one undergraduate plan, you repay 9% above the lowest threshold only — pick that plan.</p></div>
+        <div class="field"><label for="pg">Postgraduate loan (6% over £21,000)</label><select id="pg"><option value="no">No</option><option value="yes">Yes — repaid on top</option></select></div>
+        <div class="field"><label for="balance">Current balance (£, optional — for projection)</label><input type="number" id="balance" min="0" step="100" placeholder="e.g. 42000" inputmode="decimal"></div>
+        <div class="input-row">
+          <div class="field"><label for="raise">Assumed pay rise (% a year)</label><input type="number" id="raise" step="0.5" value="3" inputmode="decimal"></div>
+          <div class="field"><label for="years">Years until write-off</label><input type="number" id="years" min="1" max="45" step="1" placeholder="Plan default" inputmode="numeric"></div>
+        </div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Repayment / month</div><div class="result-value" id="r-month">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Undergraduate plan / year</span><span class="rr-value" id="r-ug">—</span></div>
+          <div class="result-row"><span class="rr-label">Postgraduate / year</span><span class="rr-value" id="r-pg">—</span></div>
+          <div class="result-row"><span class="rr-label">Total / year</span><span class="rr-value" id="r-year">—</span></div>
+          <div class="result-row"><span class="rr-label">Projection</span><span class="rr-value" id="r-proj">Enter a balance to project</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>2026/27 thresholds, rates and interest</h2>
+      <p>Plan 1 repays 9% over £26,900, Plan 2 over £29,385, Plan 4 over £33,795 and Plan 5 over £25,000. A postgraduate loan adds 6% over £21,000 on top of any undergraduate plan. Interest from 1 September 2026 to 31 August 2027 is 4.1% for Plans 1, 4 and 5; Plan 2 interest slides from 4.1% at the threshold to 6% at £52,885 and above; postgraduate interest is 6%. Write-off comes after 25 years (Plan 1), 30 years (Plan 2, Plan 4 and postgraduate) or 40 years (Plan 5).</p>
+      <table class="ref-table"><thead><tr><th>Annual salary</th><th>Plan 1 /mo</th><th>Plan 2 /mo</th><th>Plan 4 /mo</th><th>Plan 5 /mo</th><th>Postgraduate /mo</th></tr></thead><tbody>
+      <tr><td>£30,000</td><td>£23.25</td><td>£4.61</td><td>£0</td><td>£37.50</td><td>£45.00</td></tr>
+      <tr><td>£40,000</td><td>£98.25</td><td>£79.61</td><td>£46.54</td><td>£112.50</td><td>£95.00</td></tr>
+      <tr><td>£50,000</td><td>£173.25</td><td>£154.61</td><td>£121.54</td><td>£187.50</td><td>£145.00</td></tr>
+      <tr><td>£60,000</td><td>£248.25</td><td>£229.61</td><td>£196.54</td><td>£262.50</td><td>£195.00</td></tr>
+      </tbody></table>
+      <p>The projection freezes thresholds and interest at 2026/27 levels and grows your salary at the rate you enter. Thresholds are normally reviewed each 6 April, so treat the result as a scenario — "at this pace, cleared in year X" or "written off with £Y left" — not a forecast.</p>
+      <p class="source-note">2026/27 thresholds and interest checked December 14, 2026 against <a href="https://www.gov.uk/repaying-your-student-loan/what-you-pay" rel="noopener">GOV.UK — repaying your student loan</a> and the <a href="https://www.gov.uk/government/publications/student-loans-a-guide-to-terms-and-conditions/student-loans-a-guide-to-terms-and-conditions-2026-to-2027" rel="noopener">GOV.UK student loan terms guide 2026 to 2027</a>. Deductions are per pay period; even pay assumed. Estimate only.</p>
+      <p>Related: <a href="/uk/take-home-pay-calculator">take-home pay calculator</a> · <a href="/uk/child-benefit-tax-charge-calculator">child benefit tax charge</a> · <a href="/uk">all UK tools</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { studentLoanRepayment } from '../../lib/uk-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const gbp=(n)=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function render(){
+    const bal=$('balance').value.trim(), yrs=$('years').value.trim();
+    const r=studentLoanRepayment({annualSalary:parseFloat($('salary').value)||0,plan:$('plan').value,postgraduate:$('pg').value==='yes',balance:bal===''?null:parseFloat(bal),annualRaisePercent:parseFloat($('raise').value)||0,yearsToWriteOff:yrs===''?null:parseFloat(yrs)});
+    $('r-month').textContent=gbp(r.monthly);
+    $('r-sub').textContent=gbp(r.annual)+' a year at this salary';
+    $('r-ug').textContent=gbp(r.undergraduate); $('r-pg').textContent=gbp(r.postgraduate); $('r-year').textContent=gbp(r.annual);
+    $('r-proj').textContent=r.projection?(r.projection.paidOff?('Cleared in ~'+r.projection.years+' years · total repaid '+gbp(r.projection.totalPaid)):('Written off after '+r.projection.limit+' years with '+gbp(r.projection.remainingAtWriteOff)+' left · repaid '+gbp(r.projection.totalPaid))):'Enter a balance to project';
+  }
+  ['salary','plan','pg','balance','raise','years'].forEach(id=>$(id).addEventListener('input',render)); render();
+</script>

@@ -11,8 +11,11 @@
 | /ar/invoice-amount-in-words | مبلغ الفاتورة بالحروف وضريبة القيمة المضافة | مبلغ الفاتورة بالحروف مع ضريبة القيمة المضافة 15٪ — تفقيط الإجمالي — KodaTools |
 | /ar/tafqit | تفقيط المبلغ بالحروف | تفقيط المبلغ: كتابة المبلغ بالحروف بالريال والهللة — KodaTools |
 | /construction/concrete-calculator | Concrete Bag Calculator | Concrete Bag Calculator for Slabs & Fence Post Holes — KodaTools |
+| /construction/deck-board-calculator | How Many Deck Boards Do I Need? | How Many Deck Boards Do I Need for a 12×16 Deck? Deck Board Calculator — KodaTools |
+| /construction/gravel-calculator | How Many Tons of Gravel Do I Need? | How Many Tons of Gravel Do I Need? Gravel Calculator — Tons & Cubic Yards — KodaTools |
 | /construction | Construction Calculators | Construction Calculators - Area & Materials — KodaTools |
 | /construction/material-planner | Material Planner | Material Planner: Multi-Room Shopping List — KodaTools |
+| /construction/mulch-calculator | How Much Mulch Do I Need? | How Much Mulch Do I Need? Mulch Calculator — Bags & Cubic Yards — KodaTools |
 | /construction/paint-calculator | Paint Calculator | Paint Calculator: Room Walls, Ceiling & Two Coats — KodaTools |
 | /construction/square-footage-calculator | Square Footage Calculator | Square Footage Calculator - Calculate Area for Any Space — KodaTools |
 | /construction/tile-calculator | Tile Calculator | Tile Calculator: Tiles, Boxes & Material Cost — KodaTools |
@@ -231,15 +234,24 @@
 | /date-time/time-calculator | Time Calculator | Time Calculator - Hours Between Times & Duration — KodaTools |
 | /es/calculadora-aguinaldo | Calculadora de aguinaldo — México | Calculadora de aguinaldo México — 15 días y parte proporcional — KodaTools |
 | /es/calculadora-finiquito | Calculadora de finiquito — México | Calculadora de finiquito México — renuncia y despido (LFT) — KodaTools |
+| /es/carta-de-cobro-colombia | Carta de cobro — Colombia | Carta de cobro en Colombia: modelo para factura vencida (Ley 2024 de 2020) — KodaTools |
+| /es/carta-de-cobro-espana | Carta de reclamación de deuda — España | Carta de reclamación de deuda en España: reclamar factura impagada (Ley 3/2004) — KodaTools |
+| /es/carta-de-cobro-peru | Carta de cobranza — Perú | Carta de cobranza en Perú: modelo para factura vencida (amable, formal y notarial) — KodaTools |
+| /es/carta-de-recomendacion-colombia | Carta de recomendación y certificación laboral — Colombia | Carta de recomendación laboral y certificación laboral Colombia: modelos — KodaTools |
+| /es/carta-de-recomendacion-peru | Carta de recomendación y certificado de trabajo — Perú | Carta de recomendación laboral y certificado de trabajo Perú: modelos — KodaTools |
 | /es/carta-de-renuncia-argentina | Carta de renuncia — Argentina | Carta de renuncia Argentina — texto para telegrama laboral gratuito — KodaTools |
 | /es/carta-de-renuncia-chile | Carta de renuncia — Chile | Carta de renuncia Chile — modelo con aviso de 30 días y ratificación — KodaTools |
 | /es/carta-de-renuncia-colombia | Carta de renuncia — Colombia | Carta de renuncia Colombia: modelo con preaviso de 30 días — KodaTools |
+| /es/carta-de-renuncia-espana | Carta de renuncia en España (dimisión / baja voluntaria) | Carta de renuncia en España (dimisión / baja voluntaria): modelo con preaviso — KodaTools |
 | /es/carta-de-renuncia-mexico | Carta de renuncia — México | Carta de renuncia México: formato breve para imprimir — KodaTools |
 | /es/carta-de-renuncia-peru | Carta de renuncia — Perú | Carta de renuncia Perú: modelo con preaviso de 30 días — KodaTools |
 | /es/convertir-numero-a-letra | Convertir número a letra | Convertir número a letra: cantidad en letra para cheques y facturas — KodaTools |
 | /es/factura | Generador de facturas | Generador de facturas gratis en PDF, con IVA o IGV — KodaTools |
 | /es | Herramientas gratuitas en español, listas en un minuto | Herramientas gratuitas en español: facturas, cartas y conversores — KodaTools |
 | /es/recibo | Generador de recibos de pago | Generador de recibos de pago gratis, con cantidad en letra — KodaTools |
+| /es/solicitud-permiso-laboral-colombia | Solicitud de permiso laboral — Colombia | Carta de permiso laboral en Colombia: modelo de licencia remunerada — KodaTools |
+| /es/solicitud-permiso-laboral-espana | Solicitud de permiso retribuido — España | Solicitud de permiso retribuido en España: modelo con días por motivo — KodaTools |
+| /es/solicitud-permiso-laboral-peru | Solicitud de permiso laboral — Perú | Solicitud de permiso laboral en Perú: modelo con licencia por fallecimiento y vacaciones — KodaTools |
 | /es/validar-clabe | Validar CLABE | Validar CLABE interbancaria: dígito verificador y código de institución — KodaTools |
 | /es/validar-curp | Validar CURP | Validar CURP: comprueba los 18 caracteres y el dígito verificador — KodaTools |
 | /everyday/case-converter | Case Converter | Case Converter - Uppercase, Lowercase & Title Case — KodaTools |
@@ -273,26 +285,57 @@
 | /finance/sales-tax-calculator | Sales Tax Calculator | Sales Tax Calculator - Add or Remove Tax from Price — KodaTools |
 | /finance/savings-calculator | Savings Calculator | Savings Calculator - Reach Your Savings Goal — KodaTools |
 | /finance/tip-calculator | Tip Calculator | Tip Calculator - Calculate Tip & Split the Bill — KodaTools |
+| /finance/unemployment-benefits/alabama | Alabama Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Alabama Unemployment Benefits 2026: Max $275/Week for 14 Weeks — KodaTools |
+| /finance/unemployment-benefits/alaska | Alaska Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Alaska Unemployment Benefits 2026: Max $370/Week for 16–26 Weeks — KodaTools |
 | /finance/unemployment-benefits/arizona | Arizona Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Arizona Unemployment Benefits 2026: Max $320/Week for 24 Weeks — KodaTools |
+| /finance/unemployment-benefits/arkansas | Arkansas Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Arkansas Unemployment Benefits 2026: Max $451/Week for 12 Weeks — KodaTools |
 | /finance/unemployment-benefits/california | California Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | California Unemployment Benefits 2026: Max $450/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/colorado | Colorado Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Colorado Unemployment Benefits 2026: Max $884/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/connecticut | Connecticut Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Connecticut Unemployment Benefits 2026: Max $721/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/delaware | Delaware Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Delaware Unemployment Benefits 2026: Max $450/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/district-of-columbia | District of Columbia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | District of Columbia Unemployment Benefits 2026: Max $444/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/florida | Florida Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Florida Unemployment Benefits 2026: Max $275/Week for 12 Weeks — KodaTools |
 | /finance/unemployment-benefits/georgia | Georgia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Georgia Unemployment Benefits 2026: Max $365/Week for 14 Weeks — KodaTools |
+| /finance/unemployment-benefits/hawaii | Hawaii Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Hawaii Unemployment Benefits 2026: Max $868/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/idaho | Idaho Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Idaho Unemployment Benefits 2026: Max $624/Week for 21 Weeks — KodaTools |
 | /finance/unemployment-benefits/illinois | Illinois Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Illinois Unemployment Benefits 2026: Max $628/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/indiana | Indiana Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Indiana Unemployment Benefits 2026: Max $390/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/iowa | Iowa Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Iowa Unemployment Benefits 2026: Max $644/Week for 16 Weeks — KodaTools |
+| /finance/unemployment-benefits/kansas | Kansas Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Kansas Unemployment Benefits 2026: Max $663/Week for 16 Weeks — KodaTools |
+| /finance/unemployment-benefits/kentucky | Kentucky Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Kentucky Unemployment Benefits 2026: Max $746/Week for 16 Weeks — KodaTools |
+| /finance/unemployment-benefits/louisiana | Louisiana Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Louisiana Unemployment Benefits 2026: Max $282/Week for 12 Weeks — KodaTools |
+| /finance/unemployment-benefits/maine | Maine Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Maine Unemployment Benefits 2026: Max $649/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/maryland | Maryland Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Maryland Unemployment Benefits 2026: Max $430/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/massachusetts | Massachusetts Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Massachusetts Unemployment Benefits 2026: Max $1154/Week for 30 Weeks — KodaTools |
 | /finance/unemployment-benefits/michigan | Michigan Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Michigan Unemployment Benefits 2026: Max $530/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/minnesota | Minnesota Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Minnesota Unemployment Benefits 2026: Max $983/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/mississippi | Mississippi Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Mississippi Unemployment Benefits 2026: Max $235/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/missouri | Missouri Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Missouri Unemployment Benefits 2026: Max $320/Week for 20 Weeks — KodaTools |
+| /finance/unemployment-benefits/montana | Montana Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Montana Unemployment Benefits 2026: Max $805/Week for 8–24 Weeks — KodaTools |
+| /finance/unemployment-benefits/nebraska | Nebraska Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Nebraska Unemployment Benefits 2026: Max $582/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/nevada | Nevada Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Nevada Unemployment Benefits 2026: Max $657/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/new-hampshire | New Hampshire Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | New Hampshire Unemployment Benefits 2026: Max $427/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/new-jersey | New Jersey Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | New Jersey Unemployment Benefits 2026: Max $905/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/new-mexico | New Mexico Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | New Mexico Unemployment Benefits 2026: Max $624/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/new-york | New York Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | New York Unemployment Benefits 2026: Max $869/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/north-carolina | North Carolina Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | North Carolina Unemployment Benefits 2026: Max $350/Week for 12 Weeks — KodaTools |
+| /finance/unemployment-benefits/north-dakota | North Dakota Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | North Dakota Unemployment Benefits 2026: Max $800/Week for 12–26 Weeks — KodaTools |
 | /finance/unemployment-benefits/ohio | Ohio Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Ohio Unemployment Benefits 2026: Max $624–$842/Week — KodaTools |
+| /finance/unemployment-benefits/oklahoma | Oklahoma Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Oklahoma Unemployment Benefits 2026: Max $649/Week for 16 Weeks — KodaTools |
+| /finance/unemployment-benefits/oregon | Oregon Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Oregon Unemployment Benefits 2026: Max $902/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/pennsylvania | Pennsylvania Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Pennsylvania Unemployment Benefits 2026: Max $605/Week for 18–26 Weeks — KodaTools |
+| /finance/unemployment-benefits/rhode-island | Rhode Island Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Rhode Island Unemployment Benefits 2026: Max $777/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/south-carolina | South Carolina Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | South Carolina Unemployment Benefits 2026: Max $350/Week for 20 Weeks — KodaTools |
+| /finance/unemployment-benefits/south-dakota | South Dakota Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | South Dakota Unemployment Benefits 2026: Max $575/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/tennessee | Tennessee Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Tennessee Unemployment Benefits 2026: Max $325/Week for 12 Weeks — KodaTools |
 | /finance/unemployment-benefits/texas | Texas Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Texas Unemployment Benefits 2026: Max $619/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/utah | Utah Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Utah Unemployment Benefits 2026: Max $806/Week for 10–26 Weeks — KodaTools |
+| /finance/unemployment-benefits/vermont | Vermont Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Vermont Unemployment Benefits 2026: Max $751/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/virginia | Virginia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Virginia Unemployment Benefits 2026: Max $478/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/washington | Washington Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Washington Unemployment Benefits 2026: Max $1208/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/west-virginia | West Virginia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | West Virginia Unemployment Benefits 2026: Max $662/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits/wisconsin | Wisconsin Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Wisconsin Unemployment Benefits 2026: Max $370/Week for 26 Weeks — KodaTools |
+| /finance/unemployment-benefits/wyoming | Wyoming Unemployment Benefits: Maximum Weekly Amount & Weeks (2026) | Wyoming Unemployment Benefits 2026: Max $671/Week for 26 Weeks — KodaTools |
 | /finance/unemployment-benefits-by-state | U.S. Unemployment Benefits by State | U.S. Unemployment Benefits by State — KodaTools |
 | /guides/escrow-shortage-lump-sum-vs-spread | Escrow Shortage: Lump Sum vs. Spreading It Over 12 Months | Escrow Shortage: Pay Lump Sum or Spread Over 12 Months? — KodaTools |
 | /guides/escrow-shortage-vs-deficiency | Escrow Shortage vs. Deficiency: The Difference That Changes Your Repayment Timeline | Escrow Shortage vs. Deficiency: What's the Difference? — KodaTools |
@@ -335,11 +378,12 @@
 | /ph/contributions-calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026 — Employee vs Employer — KodaTools |
 | /ph/final-pay-calculator | Philippines Final Pay Calculator | Final Pay Calculator Philippines — Last Pay, 13th Month & SIL Conversion — KodaTools |
 | /ph/freelancer-contributions-tax-calculator | Freelancer Contributions & Tax Calculator | Freelancer SSS, PhilHealth, Pag-IBIG & Tax Calculator Philippines 2026 — KodaTools |
+| /ph/holiday-pay-calculator | Holiday Pay Calculator Philippines | Holiday Pay Calculator Philippines: Regular & Special Day Rates — KodaTools |
 | /ph/holidays-2026 | Philippines Holidays 2026 | Philippines Holidays 2026: Regular & Special Non-Working Days — KodaTools |
 | /ph/income-tax-calculator | Philippines Income Tax Calculator | Philippines Income Tax Calculator 2026 — TRAIN Law Rates — KodaTools |
 | /ph | Business documents, done right | Free Philippines Business Tools: Invoice, Receipt, Payslip — KodaTools |
 | /ph/invoice-generator | Invoice Generator Philippines | Invoice Generator Philippines: TIN & 12% VAT, Free PDF — KodaTools |
-| /ph/minimum-wage | Minimum Wage in Metro Manila 2026 | Minimum Wage Philippines 2026: NCR ₱755 / ₱718 per Day — KodaTools |
+| /ph/minimum-wage | Minimum Wage Philippines 2026 by Region | Minimum Wage Philippines 2026 by Region: NCR ₱755, All 17 Wage Boards — KodaTools |
 | /ph/official-receipt-template | Official Receipt Template | Official Receipt Template Philippines: Free OR Layout — KodaTools |
 | /ph/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator — Chase Overdue Invoices Politely — KodaTools |
 | /ph/payslip-generator | Payslip Generator Philippines | Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG — KodaTools |
@@ -353,13 +397,17 @@
 | /th/baht-amount-in-words | เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน) | เขียนจำนวนเงินเป็นตัวอักษร บาทถ้วน สตางค์ — แปลงตัวเลขเป็นคำอ่านไทย — KodaTools |
 | /th/buddhist-year-converter | แปลงปี พ.ศ. ↔ ค.ศ. | แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. — KodaTools |
 | /th | เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย | เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย — KodaTools |
+| /th/invoice-generator | สร้างใบแจ้งหนี้และใบกำกับภาษี | สร้างใบแจ้งหนี้ / ใบกำกับภาษีออนไลน์ ฟรี — มี VAT และหัก ณ ที่จ่าย — KodaTools |
 | /th/land-unit-converter | แปลงหน่วยที่ดินไทย | แปลงหน่วยที่ดิน ไร่ งาน ตารางวา เป็นตารางเมตร — KodaTools |
 | /th/promptpay-qr | สร้าง QR พร้อมเพย์ | สร้าง QR พร้อมเพย์ ฟรี ระบุยอดเงินได้ — KodaTools |
 | /th/salary-withholding-calculator | คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน | คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน — ภาษีเงินได้บุคคลธรรมดาและประกันสังคม — KodaTools |
+| /th/social-security-calculator | คำนวณเงินสมทบประกันสังคม | คำนวณเงินสมทบประกันสังคม มาตรา 33 — ลูกจ้างและนายจ้าง (เพดาน 17,500 บาท) — KodaTools |
 | /th/vat-withholding-calculator | คำนวณ VAT และภาษีหัก ณ ที่จ่าย | คำนวณ VAT 7% และภาษีหัก ณ ที่จ่าย 3% — KodaTools |
 | /tools/excel-to-json | Excel to JSON Converter | Excel to JSON Converter: XLSX & CSV, No Upload — KodaTools |
 | /uk/amount-in-words | Amount in Words (Pounds & Pence) | Amount in Words — Pounds and Pence Converter for Cheques — KodaTools |
+| /uk/child-benefit-tax-charge-calculator | How Much Child Benefit Will I Pay Back? | High Income Child Benefit Charge Calculator 2026/27 — £60,000 to £80,000 — KodaTools |
 | /uk | UK numbers, checked properly | Free UK Tools: Amount in Words & Maternity Pay — KodaTools |
 | /uk/maternity-allowance-calculator | Maternity Allowance Calculator 2026/27 | Maternity Allowance Calculator 2026/27 — SMP vs MA vs Occupational Pay — KodaTools |
 | /uk/statutory-maternity-pay-calculator | Statutory Maternity Pay Calculator | Statutory Maternity Pay Calculator 2026/27 — SMP at 90% Then £194.32 — KodaTools |
+| /uk/student-loan-repayment-calculator | How Much Student Loan Will I Repay? | UK Student Loan Repayment Calculator 2026/27 — Plan 1, 2, 4, 5 & Postgraduate — KodaTools |
 | /uk/take-home-pay-calculator | UK Take-Home Pay Calculator 2026/27 | UK Take-Home Pay Calculator 2026/27 — Salary After Tax, NI, Pension & Student Loan — KodaTools |

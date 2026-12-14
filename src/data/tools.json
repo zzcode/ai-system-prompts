@@ -586,5 +586,158 @@
     "description": "Metro Manila minimum wage ₱755/₱718 under Wage Order NCR-28.",
     "desc": "Metro Manila minimum wage ₱755/₱718 under Wage Order NCR-28.",
     "title": "Minimum Wage NCR 2026"
+  },
+  {
+    "href": "/construction/mulch-calculator",
+    "title": "Mulch Calculator",
+    "description": "Bags and cubic yards for beds, with bagged-vs-bulk cost comparison.",
+    "category": "Construction",
+    "name": "Mulch Calculator",
+    "desc": "Bags and cubic yards for beds, with bagged-vs-bulk cost comparison.",
+    "icon": "🌿"
+  },
+  {
+    "href": "/construction/gravel-calculator",
+    "title": "Gravel Calculator",
+    "description": "Tons and cubic yards with waste and compaction for driveways and paths.",
+    "category": "Construction",
+    "name": "Gravel Calculator",
+    "desc": "Tons and cubic yards with waste and compaction for driveways and paths.",
+    "icon": "🪨"
+  },
+  {
+    "href": "/construction/deck-board-calculator",
+    "title": "Deck Board Calculator",
+    "description": "Rows, boards by length, waste and screws for a deck.",
+    "category": "Construction",
+    "name": "Deck Board Calculator",
+    "desc": "Rows, boards by length, waste and screws for a deck.",
+    "icon": "🪵"
+  },
+  {
+    "href": "/uk/student-loan-repayment-calculator",
+    "title": "UK Student Loan Repayment Calculator",
+    "description": "Plan 1, 2, 4, 5 and postgraduate repayments 2026/27 with write-off projection.",
+    "category": "United Kingdom",
+    "name": "UK Student Loan Repayment Calculator",
+    "desc": "Plan 1, 2, 4, 5 and postgraduate repayments 2026/27 with write-off projection.",
+    "icon": "🎓"
+  },
+  {
+    "href": "/uk/child-benefit-tax-charge-calculator",
+    "title": "Child Benefit Tax Charge Calculator",
+    "description": "High Income Child Benefit Charge between £60,000 and £80,000, with pension scenario.",
+    "category": "United Kingdom",
+    "name": "Child Benefit Tax Charge Calculator",
+    "desc": "High Income Child Benefit Charge between £60,000 and £80,000, with pension scenario.",
+    "icon": "👶"
+  },
+  {
+    "href": "/th/invoice-generator",
+    "title": "สร้างใบแจ้งหนี้ / ใบกำกับภาษี",
+    "description": "ใบแจ้งหนี้และใบกำกับภาษีเต็มรูป VAT 7% หัก ณ ที่จ่าย จำนวนเงินตัวอักษร",
+    "category": "ประเทศไทย",
+    "name": "สร้างใบแจ้งหนี้ / ใบกำกับภาษี",
+    "desc": "ใบแจ้งหนี้และใบกำกับภาษีเต็มรูป VAT 7% หัก ณ ที่จ่าย จำนวนเงินตัวอักษร",
+    "icon": "🧾"
+  },
+  {
+    "href": "/th/social-security-calculator",
+    "title": "คำนวณเงินสมทบประกันสังคม (นายจ้าง)",
+    "description": "มาตรา 33 ฝ่ายละ 5% เพดาน 17,500 บาท สูงสุดฝ่ายละ 875 บาท",
+    "category": "ประเทศไทย",
+    "name": "คำนวณเงินสมทบประกันสังคม (นายจ้าง)",
+    "desc": "มาตรา 33 ฝ่ายละ 5% เพดาน 17,500 บาท สูงสุดฝ่ายละ 875 บาท",
+    "icon": "🛡️"
+  },
+  {
+    "href": "/ph/holiday-pay-calculator",
+    "title": "Holiday Pay Calculator Philippines",
+    "description": "Regular holiday 200%, special day 130%, rest-day, overtime and night premiums.",
+    "category": "Philippines",
+    "name": "Holiday Pay Calculator Philippines",
+    "desc": "Regular holiday 200%, special day 130%, rest-day, overtime and night premiums.",
+    "icon": "🎉"
+  },
+  {
+    "href": "/es/carta-de-renuncia-espana",
+    "title": "Carta de renuncia España",
+    "description": "Dimisión / baja voluntaria con el preaviso de tu convenio (art. 49.1.d).",
+    "category": "Español",
+    "name": "Carta de renuncia España",
+    "desc": "Dimisión / baja voluntaria con el preaviso de tu convenio (art. 49.1.d).",
+    "icon": "✉️"
+  },
+  {
+    "href": "/es/solicitud-permiso-laboral-peru",
+    "title": "Solicitud de permiso laboral Perú",
+    "description": "Licencia por fallecimiento 5 días, vacaciones y permiso personal.",
+    "category": "Español",
+    "name": "Solicitud de permiso laboral Perú",
+    "desc": "Licencia por fallecimiento 5 días, vacaciones y permiso personal.",
+    "icon": "✉️"
+  },
+  {
+    "href": "/es/solicitud-permiso-laboral-colombia",
+    "title": "Solicitud de permiso laboral Colombia",
+    "description": "Licencia por luto 5 días hábiles y licencias remuneradas del art. 57 CST.",
+    "category": "Español",
+    "name": "Solicitud de permiso laboral Colombia",
+    "desc": "Licencia por luto 5 días hábiles y licencias remuneradas del art. 57 CST.",
+    "icon": "✉️"
+  },
+  {
+    "href": "/es/solicitud-permiso-laboral-espana",
+    "title": "Solicitud de permiso retribuido España",
+    "description": "Matrimonio 15 días, familiar grave 5, fallecimiento 2+2, mudanza 1.",
+    "category": "Español",
+    "name": "Solicitud de permiso retribuido España",
+    "desc": "Matrimonio 15 días, familiar grave 5, fallecimiento 2+2, mudanza 1.",
+    "icon": "✉️"
+  },
+  {
+    "href": "/es/carta-de-recomendacion-peru",
+    "title": "Carta de recomendación y certificado Perú",
+    "description": "Certificado de trabajo en 48 horas y carta de recomendación laboral.",
+    "category": "Español",
+    "name": "Carta de recomendación y certificado Perú",
+    "desc": "Certificado de trabajo en 48 horas y carta de recomendación laboral.",
+    "icon": "✉️"
+  },
+  {
+    "href": "/es/carta-de-recomendacion-colombia",
+    "title": "Carta de recomendación y certificación Colombia",
+    "description": "Certificación laboral obligatoria y carta de recomendación.",
+    "category": "Español",
+    "name": "Carta de recomendación y certificación Colombia",
+    "desc": "Certificación laboral obligatoria y carta de recomendación.",
+    "icon": "✉️"
+  },
+  {
+    "href": "/es/carta-de-cobro-peru",
+    "title": "Carta de cobranza Perú",
+    "description": "Cobro de factura vencida: amable, formal o previa a carta notarial.",
+    "category": "Español",
+    "name": "Carta de cobranza Perú",
+    "desc": "Cobro de factura vencida: amable, formal o previa a carta notarial.",
+    "icon": "✉️"
+  },
+  {
+    "href": "/es/carta-de-cobro-colombia",
+    "title": "Carta de cobro Colombia",
+    "description": "Cobro de factura vencida con plazos justos de 45 días (Ley 2024).",
+    "category": "Español",
+    "name": "Carta de cobro Colombia",
+    "desc": "Cobro de factura vencida con plazos justos de 45 días (Ley 2024).",
+    "icon": "✉️"
+  },
+  {
+    "href": "/es/carta-de-cobro-espana",
+    "title": "Carta de reclamación de deuda España",
+    "description": "Reclamar factura impagada: mora automática, intereses y 40 € (Ley 3/2004).",
+    "category": "Español",
+    "name": "Carta de reclamación de deuda España",
+    "desc": "Reclamar factura impagada: mora automática, intereses y 40 € (Ley 3/2004).",
+    "icon": "✉️"
   }
 ]

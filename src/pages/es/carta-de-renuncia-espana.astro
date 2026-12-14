@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/carta-de-renuncia-espana';
+const faq = [["¿El preaviso en España es de 15 días por ley?", "No. La ley (art. 49.1.d) remite al convenio colectivo o a la costumbre. Quince días es lo más habitual en los convenios, pero debes comprobar el tuyo: puede exigir más, sobre todo en puestos técnicos o de dirección."], ["¿Qué pasa si no doy el preaviso completo?", "Depende de tu convenio: lo habitual es que la empresa pueda descontar de tu finiquito el salario de los días de preaviso incumplidos. Revisa la cláusula de tu convenio antes de fijar la fecha."], ["¿Tengo derecho a paro si dimito?", "No. La baja voluntaria no es situación legal de desempleo, así que no genera prestación ni indemnización. Sí tienes derecho a tu finiquito y al certificado de empresa."], ["¿Puedo irme sin preaviso en periodo de prueba?", "Durante el periodo de prueba cualquiera de las partes puede resolver el contrato sin preaviso ni indemnización, salvo pacto en contrario. Aun así, comunícalo por escrito y guarda copia."], ["¿Puedo echarme atrás después de entregar la carta?", "La jurisprudencia ha admitido la retractación mientras el contrato sigue vigente y no se ha causado un perjuicio grave a la empresa, pero no es un derecho garantizado: comunícalo cuanto antes y por escrito."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Carta de renuncia en España (dimisión / baja voluntaria)", url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: "Carta de renuncia en España (dimisión / baja voluntaria)", item: url }] },
+];
+---
+<BaseLayout lang="es" title="Carta de renuncia en España (dimisión / baja voluntaria): modelo con preaviso" description="Modelo de carta de dimisión para España: el preaviso lo fija tu convenio colectivo (art. 49.1.d del Estatuto de los Trabajadores), no una ley de 15 días. Calcula tu último día y descarga la carta." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Carta de renuncia en España (dimisión / baja voluntaria)</nav>
+    <p class="eyebrow">Español · Cartas laborales y de cobro</p>
+    <h1>Carta de renuncia en España (dimisión / baja voluntaria)</h1>
+    <p class="subtitle">En España la ley no fija un preaviso único: el artículo 49.1.d del Estatuto de los Trabajadores remite al convenio colectivo o a la costumbre del lugar. Muchos convenios piden 15 días. Indica los de tu convenio y la carta calcula tu último día.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+<div class="field"><label for="f-ciudad">Ciudad</label><input type="text" id="f-ciudad" placeholder="Madrid"></div>
+<div class="field"><label for="f-fecha">Fecha de entrega</label><input type="date" id="f-fecha" placeholder=""></div>
+<div class="field"><label for="f-empresa">Empresa</label><input type="text" id="f-empresa" placeholder="Nombre de la empresa"></div>
+<div class="field"><label for="f-destinatario">Destinatario (nombre y cargo)</label><input type="text" id="f-destinatario" placeholder="Departamento de Recursos Humanos"></div>
+<div class="field"><label for="f-nombre">Tu nombre completo</label><input type="text" id="f-nombre" placeholder=""></div>
+<div class="field"><label for="f-dni">DNI / NIE</label><input type="text" id="f-dni" placeholder=""></div>
+<div class="field"><label for="f-cargo">Tu cargo</label><input type="text" id="f-cargo" placeholder=""></div>
+<div class="field"><label for="f-ingreso">Fecha de ingreso</label><input type="text" id="f-ingreso" placeholder="1 de marzo de 2024"></div>
+<div class="field"><label for="f-preaviso">Días de preaviso según tu convenio</label><input type="number" id="f-preaviso" placeholder="15" value="15" min="0"></div>
+<div class="field"><label for="f-ultimo">Último día (opcional, sustituye el cálculo)</label><input type="date" id="f-ultimo" placeholder=""></div>
+<div class="field"><label for="f-convenio">Convenio colectivo (opcional)</label><input type="text" id="f-convenio" placeholder=""></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+<h2>Antes de entregarla</h2>
+<p>Busca tu convenio colectivo: suele constar en tu contrato o en tu nómina, y se publica en el BOE o en el boletín provincial. Ahí verás el preaviso exacto — 15 días es frecuente, pero los puestos técnicos o de dirección pueden exigir más, y algunos convenios cuentan días naturales y otros laborables. Si no respetas el preaviso, el convenio suele permitir a la empresa descontar del finiquito los días que falten.</p>
+<p>Entrega la carta por escrito y guarda una copia firmada o sellada por la empresa con la fecha. Si se niegan a recibirla, envíala por burofax con certificación de texto y acuse de recibo. La baja voluntaria no genera derecho a prestación por desempleo (paro) ni a indemnización. No confundas la dimisión con el preaviso de 15 días que la empresa debe darte al terminar un contrato temporal de más de un año (art. 49.1.c): son cosas distintas.</p>
+<p class="source-note">Base legal: Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015), art. 49.1.d y 49.2, texto en el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430" rel="noopener">BOE</a>. Modelo orientativo, no es asesoría legal. Última revisión: 14 de diciembre de 2026.</p>
+    <p>Cartas relacionadas: <a href="/es/carta-de-renuncia-peru">renuncia Perú</a> · <a href="/es/carta-de-renuncia-mexico">renuncia México</a> · <a href="/es/carta-de-renuncia-colombia">renuncia Colombia</a> · <a href="/es/carta-de-renuncia-argentina">renuncia Argentina</a> · <a href="/es/carta-de-renuncia-chile">renuncia Chile</a> · <a href="/es/solicitud-permiso-laboral-espana">permiso retribuido España</a> · <a href="/es/carta-de-cobro-espana">reclamar una factura impagada</a> · <a href="/es/factura">factura para tu etapa como autónomo</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { addDaysISO } from '../../lib/es-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const fmtDate=(iso)=>{ if(!iso) return '[fecha]'; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}); };
+  function render(){ const entrega=$('f-fecha').value; const dias=parseInt($('f-preaviso').value)||0;
+    const ultimo=$('f-ultimo').value?fmtDate($('f-ultimo').value):(entrega?fmtDate(addDaysISO(entrega,dias)):'[último día]');
+    const conv=$('f-convenio').value.trim();
+    $('preview').textContent=`${val('f-ciudad','[Ciudad]')}, ${fmtDate(entrega)}\n\n${val('f-empresa','[Nombre de la empresa]')}\nA la atención de: ${val('f-destinatario','[destinatario]')}\n\nEstimados señores:\n\nYo, ${val('f-nombre','[nombre completo]')}, con DNI/NIE ${val('f-dni','[DNI/NIE]')}, que vengo prestando servicios en esta empresa como ${val('f-cargo','[cargo]')} desde el ${val('f-ingreso','[fecha de ingreso]')}, les comunico mi dimisión voluntaria, conforme al artículo 49.1.d del Estatuto de los Trabajadores${conv?', en el plazo de preaviso previsto en el convenio colectivo de '+conv:''}.\n\nMi último día de trabajo será el ${ultimo}, respetando un preaviso de ${dias} días.\n\nLes ruego que me faciliten la propuesta de liquidación (finiquito) prevista en el artículo 49.2 del Estatuto de los Trabajadores y el certificado de empresa. Quedo a su disposición para facilitar la entrega y transición de mis tareas.\n\nAtentamente,\n\n_________________________\n${val('f-nombre','[Nombre completo]')}\nDNI/NIE ${val('f-dni','[DNI/NIE]')}`; }
+  document.querySelectorAll('#f input, #f select, #f textarea').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

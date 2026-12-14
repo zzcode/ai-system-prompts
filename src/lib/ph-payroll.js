@@ -96,3 +96,33 @@ export function latePayment({ amount = 0, daysOverdue = 0, monthlyRatePercent = 
   const interest = principal * clamp(monthlyRatePercent) / 100 * clamp(daysOverdue) / 30;
   return { principal, interest, total: principal + interest };
 }
+
+// Holiday pay (Labor Code art. 86/87/93/94 + DOLE handbook matrix,
+// reviewed 2026-12-14). Multipliers of the basic daily wage for the
+// first 8 hours; overtime/night are multipliers of the hourly rate.
+export const HOLIDAY_PAY_RATES = {
+  'regular':            { notWorked: 1,   worked: 2,   workedRest: 2.6,  overtime: 2.6,  overtimeRest: 3.38, night: 2.2,  nightRest: 2.86 },
+  'special-non-working':{ notWorked: 0,   worked: 1.3, workedRest: 1.5,  overtime: 1.69, overtimeRest: 1.95, night: 1.43, nightRest: 1.65 },
+  'special-working':    { notWorked: 0,   worked: 1,   workedRest: 1.3,  overtime: 1.25, overtimeRest: 1.69, night: 1.1,  nightRest: 1.43 },
+  'double-regular':     { notWorked: 2,   worked: 3,   workedRest: 3.9,  overtime: 3.9,  overtimeRest: 5.07, night: 3.3,  nightRest: 4.29 },
+};
+export function holidayPay({ dailyWage = null, monthlySalary = null, factor = 313, payBasis = 'daily', dayType = 'regular', worked = true, restDay = false, priorDay = 'present', overtimeHours = 0, nightHours = 0 } = {}) {
+  const daily = dailyWage != null && dailyWage !== '' ? clamp(dailyWage)
+    : (factor > 0 ? clamp(monthlySalary) * 12 / factor : 0);
+  const rates = HOLIDAY_PAY_RATES[dayType] || HOLIDAY_PAY_RATES.regular;
+  const hourly = daily / 8;
+  const eligibleUnworked = priorDay === 'present' || priorDay === 'paid-leave';
+  let baseMultiplier;
+  if (!worked) baseMultiplier = (dayType === 'regular' || dayType === 'double-regular') && !eligibleUnworked ? 0 : rates.notWorked;
+  else baseMultiplier = restDay ? rates.workedRest : rates.worked;
+  const basePay = daily * baseMultiplier;
+  const otHours = worked ? clamp(overtimeHours) : 0;
+  const nHours = worked ? clamp(nightHours) : 0;
+  const overtimePay = hourly * (restDay ? rates.overtimeRest : rates.overtime) * otHours;
+  const nightPay = hourly * (restDay ? rates.nightRest : rates.night) * nHours;
+  const total = basePay + overtimePay + nightPay;
+  // Monthly-paid staff already have the ordinary day in their salary,
+  // so the extra cash due is the premium above 100% of the daily rate.
+  const incremental = Math.max(0, total - daily);
+  return { dailyWage: daily, hourly, baseMultiplier, basePay, overtimePay, nightPay, total, incremental, due: payBasis === 'monthly' ? incremental : total, eligibleUnworked };
+}

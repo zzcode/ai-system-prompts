@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/carta-de-recomendacion-peru';
+const faq = [["¿La empresa está obligada a darme el certificado de trabajo?", "Sí. Al terminar el contrato debe entregártelo en 48 horas, con tu tiempo de servicios y la naturaleza de tus labores."], ["¿El certificado debe decir por qué me fui?", "No. Solo tiempo de servicios y labores; la apreciación de conducta o rendimiento se incluye únicamente si tú la solicitas."], ["¿Y la carta de recomendación es obligatoria?", "No, es voluntaria. La emite tu jefe o la empresa si acepta recomendarte; no tiene formato legal obligatorio."], ["¿Qué hago si no me entregan el certificado?", "Reitera el pedido por escrito con cargo de recepción y, si persiste la negativa, acude a la autoridad de trabajo (SUNAFIL) o a un abogado laboralista."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Carta de recomendación y certificado de trabajo — Perú", url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: "Carta de recomendación y certificado de trabajo — Perú", item: url }] },
+];
+---
+<BaseLayout lang="es" title="Carta de recomendación laboral y certificado de trabajo Perú: modelos" description="Modelos para Perú: certificado de trabajo (obligatorio, 48 horas tras el cese) y carta de recomendación laboral. Dos modos en una herramienta, lista para imprimir." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Carta de recomendación y certificado de trabajo — Perú</nav>
+    <p class="eyebrow">Español · Cartas laborales y de cobro</p>
+    <h1>Carta de recomendación y certificado de trabajo — Perú</h1>
+    <p class="subtitle">Al terminar tu contrato, la empresa debe entregarte el certificado de trabajo en 48 horas, con tu tiempo de servicios y la naturaleza de tus labores. La carta de recomendación, en cambio, es voluntaria. Elige el documento que necesitas.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+<div class="field"><label for="f-modo">Documento</label><select id="f-modo"><option value="certificado">Certificado de trabajo (lo emite la empresa)</option><option value="recomendacion">Carta de recomendación (la firma tu jefe)</option></select></div>
+<div class="field"><label for="f-empresa">Empresa</label><input type="text" id="f-empresa" placeholder="Nombre de la empresa"></div>
+<div class="field"><label for="f-ruc">RUC (opcional)</label><input type="text" id="f-ruc" placeholder=""></div>
+<div class="field"><label for="f-nombre">Nombre del trabajador</label><input type="text" id="f-nombre" placeholder=""></div>
+<div class="field"><label for="f-dni">DNI del trabajador</label><input type="text" id="f-dni" placeholder=""></div>
+<div class="field"><label for="f-cargo">Cargo desempeñado</label><input type="text" id="f-cargo" placeholder=""></div>
+<div class="field"><label for="f-ingreso">Fecha de ingreso</label><input type="text" id="f-ingreso" placeholder="1 de marzo de 2024"></div>
+<div class="field"><label for="f-cese">Fecha de cese</label><input type="text" id="f-cese" placeholder="14 de diciembre de 2026"></div>
+<div class="field"><label for="f-funciones">Funciones principales</label><textarea id="f-funciones" rows="3" placeholder=""></textarea></div>
+<div class="field"><label for="f-apreciacion">Incluir apreciación de conducta/rendimiento</label><select id="f-apreciacion"><option value="no">No (solo si el trabajador lo pide)</option><option value="si">Sí, incluirla</option></select></div>
+<div class="field"><label for="f-cualidades">Cualidades (si incluyes apreciación)</label><textarea id="f-cualidades" rows="3" placeholder="Responsable, puntual, trabajo en equipo…"></textarea></div>
+<div class="field"><label for="f-firmante">Nombre de quien firma</label><input type="text" id="f-firmante" placeholder=""></div>
+<div class="field"><label for="f-firmante-cargo">Cargo de quien firma</label><input type="text" id="f-firmante-cargo" placeholder="Gerente de Recursos Humanos"></div>
+<div class="field"><label for="f-contacto">Contacto para referencias</label><input type="text" id="f-contacto" placeholder=""></div>
+<div class="field"><label for="f-ciudad">Ciudad y fecha</label><input type="text" id="f-ciudad" placeholder="Lima, 14 de diciembre de 2026"></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+<h2>Certificado obligatorio, recomendación voluntaria</h2>
+<p>El certificado de trabajo es un derecho: al extinguirse el contrato, el empleador debe entregarlo en un plazo de 48 horas, indicando el tiempo de servicios y la naturaleza de las labores. La apreciación sobre conducta o rendimiento solo se incluye si tú la pides — por eso el modelo la trae desactivada. La carta de recomendación no es obligatoria ni tiene formato legal: la firma quien te supervisó y sirve para tus postulaciones.</p>
+<p>Si renuncias, pide el certificado en la misma <a href="/es/carta-de-renuncia-peru">carta de renuncia</a> y guarda el cargo. Si la empresa no lo entrega, reitera el pedido por escrito y busca orientación en la autoridad de trabajo.</p>
+<p class="source-note">Base legal: D.S. N.º 001-96-TR, tercera disposición complementaria (certificado de trabajo en 48 horas). Modelo orientativo, no es asesoría legal. Última revisión: 14 de diciembre de 2026.</p>
+    <p>Cartas relacionadas: <a href="/es/carta-de-renuncia-peru">renuncia Perú</a> · <a href="/es/solicitud-permiso-laboral-peru">permiso Perú</a> · <a href="/es/carta-de-cobro-peru">carta de cobro Perú</a> · <a href="/es/carta-de-recomendacion-colombia">certificación Colombia</a> · <a href="/es/factura">factura</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const fmtDate=(iso)=>{ if(!iso) return '[fecha]'; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}); };
+  function render(){ const cert=$('f-modo').value==='certificado'; const apr=$('f-apreciacion').value==='si';
+    const ruc=$('f-ruc').value.trim()?' (RUC N.º '+$('f-ruc').value.trim()+')':'';
+    let doc;
+    if(cert){ doc=`CERTIFICADO DE TRABAJO\n\n${val('f-empresa','[Nombre de la empresa]')}${ruc} certifica que:\n\n${val('f-nombre','[Nombre del trabajador]')}, identificado(a) con DNI N.º ${val('f-dni','[DNI]')}, laboró en nuestra empresa desde el ${val('f-ingreso','[fecha de ingreso]')} hasta el ${val('f-cese','[fecha de cese]')}, desempeñando el cargo de ${val('f-cargo','[cargo]')}.\n\nFunciones desempeñadas: ${val('f-funciones','[funciones principales]')}`;
+      if(apr)doc+=`\n\nA solicitud del trabajador, dejamos constancia de su conducta y rendimiento: ${val('f-cualidades','[cualidades]')}`;
+      doc+=`\n\nSe expide el presente certificado a solicitud del interesado para los fines que estime convenientes.\n\n${val('f-ciudad','[Ciudad, fecha]')}\n\n_________________________\n${val('f-firmante','[Nombre de quien firma]')}\n${val('f-firmante-cargo','[Cargo]')}`;
+    } else { doc=`CARTA DE RECOMENDACIÓN\n\n${val('f-ciudad','[Ciudad, fecha]')}\n\nA quien corresponda:\n\nPor medio de la presente recomiendo a ${val('f-nombre','[Nombre del trabajador]')}, identificado(a) con DNI N.º ${val('f-dni','[DNI]')}, quien laboró en ${val('f-empresa','[Nombre de la empresa]')}${ruc} desde el ${val('f-ingreso','[fecha de ingreso]')} hasta el ${val('f-cese','[fecha de cese]')}, en el cargo de ${val('f-cargo','[cargo]')}.\n\nEntre sus funciones estuvieron: ${val('f-funciones','[funciones principales]')}\n\nDurante su permanencia demostró: ${val('f-cualidades','[cualidades: responsabilidad, puntualidad, trabajo en equipo…]')}\n\nQuedo a disposición para ampliar esta referencia${$('f-contacto').value.trim()?' en '+$('f-contacto').value.trim():''}.\n\nAtentamente,\n\n_________________________\n${val('f-firmante','[Nombre de quien firma]')}\n${val('f-firmante-cargo','[Cargo]')}`; }
+    $('preview').textContent=doc; }
+  document.querySelectorAll('#f input, #f select, #f textarea').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

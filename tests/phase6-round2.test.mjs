@@ -94,7 +94,7 @@ test('Saudi GOSI and VAT', () => {
 });
 test('US gig set-aside and state pages', () => {
   near(estimatedTax({ netProfit: 40000 }).setAsideRate, 0.1983);
-  assert.equal(unemploymentStatePages.length, 20);
+  assert.equal(unemploymentStatePages.length, 51);
   const wa = unemploymentStatePages.find((s) => s.slug === 'washington');
   assert.equal(wa.max, 1208);
   for (const s of unemploymentStatePages) {

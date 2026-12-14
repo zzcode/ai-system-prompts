@@ -90,10 +90,34 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/construction/deck-board-calculator",
+    "primaryTopic": "How Many Deck Boards Do I Need?",
+    "title": "How Many Deck Boards Do I Need for a 12×16 Deck? Deck Board Calculator | KodaTools",
+    "description": "Deck board calculator: rows, boards by length, waste and screws. A 12×16 deck with 5/4×6 boards needs 26 rows — 29 boards of 16 ft with 10% waste.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/construction/gravel-calculator",
+    "primaryTopic": "How Many Tons of Gravel Do I Need?",
+    "title": "How Many Tons of Gravel Do I Need? Gravel Calculator — Tons & Cubic Yards | KodaTools",
+    "description": "Gravel calculator with compaction and waste: cubic yards and tons for driveways, paths and French drains. 40×10 ft at 4 inches orders 5.70 cu yd, about 7.99 tons.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/construction",
     "primaryTopic": "Construction Calculators",
     "title": "Construction Calculators - Area & Materials | KodaTools",
-    "description": "Free construction calculators: square footage, concrete, paint, tile, and more. Estimate materials and costs for DIY and construction projects. No sign-up.",
+    "description": "Free construction calculators: square footage, concrete, paint, tile, mulch, gravel and deck boards. Estimate materials and costs for DIY and construction projects. No sign-up.",
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
@@ -106,6 +130,18 @@
     "primaryTopic": "Material Planner",
     "title": "Material Planner: Multi-Room Shopping List | KodaTools",
     "description": "Combine tile, concrete and paint estimates across areas. Round matching products once, add supplier prices, save on your browser and export a shopping list.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/construction/mulch-calculator",
+    "primaryTopic": "How Much Mulch Do I Need?",
+    "title": "How Much Mulch Do I Need? Mulch Calculator — Bags & Cubic Yards | KodaTools",
+    "description": "Mulch calculator: enter bed size and depth for cubic feet, cubic yards and 1.5/2/3 cu ft bags, with a bagged-vs-bulk cost comparison. 200 sq ft at 3 inches needs 25 bags.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2728,6 +2764,66 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/es/carta-de-cobro-colombia",
+    "primaryTopic": "Carta de cobro — Colombia",
+    "title": "Carta de cobro en Colombia: modelo para factura vencida (Ley 2024 de 2020) | KodaTools",
+    "description": "Modelo de carta de cobranza para Colombia con la Ley de plazos justos: pago máximo a 45 días calendario en operaciones comerciales y costos de cobranza. Monto en letras en pesos.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/carta-de-cobro-espana",
+    "primaryTopic": "Carta de reclamación de deuda — España",
+    "title": "Carta de reclamación de deuda en España: reclamar factura impagada (Ley 3/2004) | KodaTools",
+    "description": "Modelo para reclamar una factura impagada entre empresas o autónomos en España: plazo de 30/60 días, mora automática, interés legal y 40 € de costes de cobro (Ley 3/2004).",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/carta-de-cobro-peru",
+    "primaryTopic": "Carta de cobranza — Perú",
+    "title": "Carta de cobranza en Perú: modelo para factura vencida (amable, formal y notarial) | KodaTools",
+    "description": "Modelo de carta de cobro para Perú en tres tonos: recordatorio amable, carta formal y texto previo a carta notarial. Calcula días de mora y monto en letras en soles.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/carta-de-recomendacion-colombia",
+    "primaryTopic": "Carta de recomendación y certificación laboral — Colombia",
+    "title": "Carta de recomendación laboral y certificación laboral Colombia: modelos | KodaTools",
+    "description": "Modelos para Colombia: certificación laboral obligatoria (tiempo de servicio, labor y salario, art. 57 CST) y carta de recomendación voluntaria. Dos modos en una herramienta.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/carta-de-recomendacion-peru",
+    "primaryTopic": "Carta de recomendación y certificado de trabajo — Perú",
+    "title": "Carta de recomendación laboral y certificado de trabajo Perú: modelos | KodaTools",
+    "description": "Modelos para Perú: certificado de trabajo (obligatorio, 48 horas tras el cese) y carta de recomendación laboral. Dos modos en una herramienta, lista para imprimir.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/es/carta-de-renuncia-argentina",
     "primaryTopic": "Carta de renuncia — Argentina",
     "title": "Carta de renuncia Argentina — texto para telegrama laboral gratuito | KodaTools",
@@ -2756,6 +2852,18 @@
     "primaryTopic": "Carta de renuncia — Colombia",
     "title": "Carta de renuncia Colombia: modelo con preaviso de 30 días | KodaTools",
     "description": "Modelo de carta de renuncia para Colombia con el preaviso de 30 días calendario del artículo 47 del CST, más formato de solicitud de permiso. Completa y descarga.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/carta-de-renuncia-espana",
+    "primaryTopic": "Carta de renuncia en España (dimisión / baja voluntaria)",
+    "title": "Carta de renuncia en España (dimisión / baja voluntaria): modelo con preaviso | KodaTools",
+    "description": "Modelo de carta de dimisión para España: el preaviso lo fija tu convenio colectivo (art. 49.1.d del Estatuto de los Trabajadores), no una ley de 15 días. Calcula tu último día y descarga la carta.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2815,7 +2923,7 @@
     "route": "/es",
     "primaryTopic": "Herramientas gratuitas en español, listas en un minuto",
     "title": "Herramientas gratuitas en español: facturas, cartas y conversores | KodaTools",
-    "description": "Crea facturas y recibos, convierte números a letra, redacta tu carta de renuncia y valida tu CURP o CLABE. Gratis, sin registro y sin subir tus datos.",
+    "description": "Crea facturas y recibos, convierte números a letra, redacta cartas de renuncia, permiso, recomendación y cobro para Perú, Colombia y España, y valida tu CURP o CLABE. Gratis y sin subir tus datos.",
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
@@ -2828,6 +2936,42 @@
     "primaryTopic": "Generador de recibos de pago",
     "title": "Generador de recibos de pago gratis, con cantidad en letra | KodaTools",
     "description": "Crea un recibo de pago con la cantidad en número y en letra, concepto, fecha y firma. Listo para imprimir o guardar en PDF, sin registro.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/solicitud-permiso-laboral-colombia",
+    "primaryTopic": "Solicitud de permiso laboral — Colombia",
+    "title": "Carta de permiso laboral en Colombia: modelo de licencia remunerada | KodaTools",
+    "description": "Modelo de solicitud de permiso laboral para Colombia: licencia por luto de 5 días hábiles y demás licencias remuneradas del art. 57 del Código Sustantivo del Trabajo. Completa y descarga.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/solicitud-permiso-laboral-espana",
+    "primaryTopic": "Solicitud de permiso retribuido — España",
+    "title": "Solicitud de permiso retribuido en España: modelo con días por motivo | KodaTools",
+    "description": "Modelo para pedir un permiso retribuido en España: matrimonio 15 días, enfermedad grave de familiar 5, fallecimiento 2 (+2 por desplazamiento), mudanza 1. Art. 37 del Estatuto de los Trabajadores.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/solicitud-permiso-laboral-peru",
+    "primaryTopic": "Solicitud de permiso laboral — Perú",
+    "title": "Solicitud de permiso laboral en Perú: modelo con licencia por fallecimiento y vacaciones | KodaTools",
+    "description": "Modelo de solicitud de permiso laboral para Perú: 5 días por fallecimiento de familiar (Ley 31602), vacaciones de 30 días y permiso personal negociado. Completa tus datos y descarga la carta.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3229,10 +3373,46 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/unemployment-benefits/alabama",
+    "primaryTopic": "Alabama Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Alabama Unemployment Benefits 2026: Max $275/Week for 14 Weeks | KodaTools",
+    "description": "Alabama's maximum weekly unemployment benefit is $275 for currently up to 14 weeks in 2026. See how ADOW calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/alaska",
+    "primaryTopic": "Alaska Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Alaska Unemployment Benefits 2026: Max $370/Week for 16–26 Weeks | KodaTools",
+    "description": "Alaska's maximum weekly unemployment benefit is $370 for 16–26 weeks in 2026. See how DOLWD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/unemployment-benefits/arizona",
     "primaryTopic": "Arizona Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Arizona Unemployment Benefits 2026: Max $320/Week for 24 Weeks | KodaTools",
     "description": "Arizona's maximum weekly unemployment benefit is $320 for up to 24 weeks at the current trigger in 2026. See how DES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/arkansas",
+    "primaryTopic": "Arkansas Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Arkansas Unemployment Benefits 2026: Max $451/Week for 12 Weeks | KodaTools",
+    "description": "Arkansas's maximum weekly unemployment benefit is $451 for up to 12 weeks in 2026. See how ADWS calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3265,6 +3445,42 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/unemployment-benefits/connecticut",
+    "primaryTopic": "Connecticut Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Connecticut Unemployment Benefits 2026: Max $721/Week for 26 Weeks | KodaTools",
+    "description": "Connecticut's maximum weekly unemployment benefit is $721 for up to 26 weeks in 2026. See how CTDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/delaware",
+    "primaryTopic": "Delaware Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Delaware Unemployment Benefits 2026: Max $450/Week for 26 Weeks | KodaTools",
+    "description": "Delaware's maximum weekly unemployment benefit is $450 for up to 26 weeks in 2026. See how DUI calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/district-of-columbia",
+    "primaryTopic": "District of Columbia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "District of Columbia Unemployment Benefits 2026: Max $444/Week for 26 Weeks | KodaTools",
+    "description": "District of Columbia's maximum weekly unemployment benefit is $444 for up to 26 weeks in 2026. See how DOES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/unemployment-benefits/florida",
     "primaryTopic": "Florida Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Florida Unemployment Benefits 2026: Max $275/Week for 12 Weeks | KodaTools",
@@ -3281,6 +3497,30 @@
     "primaryTopic": "Georgia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Georgia Unemployment Benefits 2026: Max $365/Week for 14 Weeks | KodaTools",
     "description": "Georgia's maximum weekly unemployment benefit is $365 for currently up to 14 weeks in 2026. See how GDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/hawaii",
+    "primaryTopic": "Hawaii Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Hawaii Unemployment Benefits 2026: Max $868/Week for 26 Weeks | KodaTools",
+    "description": "Hawaii's maximum weekly unemployment benefit is $868 for up to 26 weeks in 2026. See how DLIR calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/idaho",
+    "primaryTopic": "Idaho Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Idaho Unemployment Benefits 2026: Max $624/Week for 21 Weeks | KodaTools",
+    "description": "Idaho's maximum weekly unemployment benefit is $624 for currently 10–21 weeks in 2026. See how Idaho Labor calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3313,6 +3553,78 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/unemployment-benefits/iowa",
+    "primaryTopic": "Iowa Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Iowa Unemployment Benefits 2026: Max $644/Week for 16 Weeks | KodaTools",
+    "description": "Iowa's maximum weekly unemployment benefit is $644 for up to 16 weeks in 2026. See how IWD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/kansas",
+    "primaryTopic": "Kansas Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Kansas Unemployment Benefits 2026: Max $663/Week for 16 Weeks | KodaTools",
+    "description": "Kansas's maximum weekly unemployment benefit is $663 for currently up to 16 weeks in 2026. See how KDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/kentucky",
+    "primaryTopic": "Kentucky Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Kentucky Unemployment Benefits 2026: Max $746/Week for 16 Weeks | KodaTools",
+    "description": "Kentucky's maximum weekly unemployment benefit is $746 for currently up to 16 weeks in 2026. See how OUI calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/louisiana",
+    "primaryTopic": "Louisiana Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Louisiana Unemployment Benefits 2026: Max $282/Week for 12 Weeks | KodaTools",
+    "description": "Louisiana's maximum weekly unemployment benefit is $282 for currently up to 12 weeks in 2026. See how LWC calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/maine",
+    "primaryTopic": "Maine Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Maine Unemployment Benefits 2026: Max $649/Week for 26 Weeks | KodaTools",
+    "description": "Maine's maximum weekly unemployment benefit is $649 for up to 26 weeks in 2026. See how MDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/maryland",
+    "primaryTopic": "Maryland Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Maryland Unemployment Benefits 2026: Max $430/Week for 26 Weeks | KodaTools",
+    "description": "Maryland's maximum weekly unemployment benefit is $430 for up to 26 weeks in 2026. See how MD Labor calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/unemployment-benefits/massachusetts",
     "primaryTopic": "Massachusetts Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Massachusetts Unemployment Benefits 2026: Max $1154/Week for 30 Weeks | KodaTools",
@@ -3337,6 +3649,30 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/unemployment-benefits/minnesota",
+    "primaryTopic": "Minnesota Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Minnesota Unemployment Benefits 2026: Max $983/Week for 26 Weeks | KodaTools",
+    "description": "Minnesota's maximum weekly unemployment benefit is $983 for up to 26 weeks in 2026. See how DEED calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/mississippi",
+    "primaryTopic": "Mississippi Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Mississippi Unemployment Benefits 2026: Max $235/Week for 26 Weeks | KodaTools",
+    "description": "Mississippi's maximum weekly unemployment benefit is $235 for up to 26 weeks in 2026. See how MDES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/unemployment-benefits/missouri",
     "primaryTopic": "Missouri Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Missouri Unemployment Benefits 2026: Max $320/Week for 20 Weeks | KodaTools",
@@ -3349,10 +3685,70 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/unemployment-benefits/montana",
+    "primaryTopic": "Montana Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Montana Unemployment Benefits 2026: Max $805/Week for 8–24 Weeks | KodaTools",
+    "description": "Montana's maximum weekly unemployment benefit is $805 for 8–24 weeks in 2026. See how DLI calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/nebraska",
+    "primaryTopic": "Nebraska Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Nebraska Unemployment Benefits 2026: Max $582/Week for 26 Weeks | KodaTools",
+    "description": "Nebraska's maximum weekly unemployment benefit is $582 for up to 26 weeks in 2026. See how NDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/nevada",
+    "primaryTopic": "Nevada Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Nevada Unemployment Benefits 2026: Max $657/Week for 26 Weeks | KodaTools",
+    "description": "Nevada's maximum weekly unemployment benefit is $657 for up to 26 weeks in 2026. See how DETR calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/new-hampshire",
+    "primaryTopic": "New Hampshire Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "New Hampshire Unemployment Benefits 2026: Max $427/Week for 26 Weeks | KodaTools",
+    "description": "New Hampshire's maximum weekly unemployment benefit is $427 for up to 26 weeks in 2026. See how NHES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/unemployment-benefits/new-jersey",
     "primaryTopic": "New Jersey Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "New Jersey Unemployment Benefits 2026: Max $905/Week for 26 Weeks | KodaTools",
     "description": "New Jersey's maximum weekly unemployment benefit is $905 for up to 26 weeks in 2026. See how NJDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/new-mexico",
+    "primaryTopic": "New Mexico Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "New Mexico Unemployment Benefits 2026: Max $624/Week for 26 Weeks | KodaTools",
+    "description": "New Mexico's maximum weekly unemployment benefit is $624 for up to 26 weeks in 2026. See how NMDWS calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3385,6 +3781,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/unemployment-benefits/north-dakota",
+    "primaryTopic": "North Dakota Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "North Dakota Unemployment Benefits 2026: Max $800/Week for 12–26 Weeks | KodaTools",
+    "description": "North Dakota's maximum weekly unemployment benefit is $800 for 12–26 weeks in 2026. See how JSND calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/unemployment-benefits/ohio",
     "primaryTopic": "Ohio Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Ohio Unemployment Benefits 2026: Max $624–$842/Week | KodaTools",
@@ -3397,10 +3805,70 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/unemployment-benefits/oklahoma",
+    "primaryTopic": "Oklahoma Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Oklahoma Unemployment Benefits 2026: Max $649/Week for 16 Weeks | KodaTools",
+    "description": "Oklahoma's maximum weekly unemployment benefit is $649 for currently up to 16 weeks in 2026. See how OESC calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/oregon",
+    "primaryTopic": "Oregon Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Oregon Unemployment Benefits 2026: Max $902/Week for 26 Weeks | KodaTools",
+    "description": "Oregon's maximum weekly unemployment benefit is $902 for up to 26 weeks in 2026. See how OED calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/unemployment-benefits/pennsylvania",
     "primaryTopic": "Pennsylvania Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Pennsylvania Unemployment Benefits 2026: Max $605/Week for 18–26 Weeks | KodaTools",
     "description": "Pennsylvania's maximum weekly unemployment benefit is $605 for 18–26 weeks in 2026. See how PA L&I calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/rhode-island",
+    "primaryTopic": "Rhode Island Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Rhode Island Unemployment Benefits 2026: Max $777/Week for 26 Weeks | KodaTools",
+    "description": "Rhode Island's maximum weekly unemployment benefit is $777 for up to 26 weeks in 2026. See how DLT calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/south-carolina",
+    "primaryTopic": "South Carolina Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "South Carolina Unemployment Benefits 2026: Max $350/Week for 20 Weeks | KodaTools",
+    "description": "South Carolina's maximum weekly unemployment benefit is $350 for up to 20 weeks in 2026. See how DEW calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/south-dakota",
+    "primaryTopic": "South Dakota Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "South Dakota Unemployment Benefits 2026: Max $575/Week for 26 Weeks | KodaTools",
+    "description": "South Dakota's maximum weekly unemployment benefit is $575 for up to 26 weeks in 2026. See how DLR calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3433,6 +3901,30 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/unemployment-benefits/utah",
+    "primaryTopic": "Utah Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Utah Unemployment Benefits 2026: Max $806/Week for 10–26 Weeks | KodaTools",
+    "description": "Utah's maximum weekly unemployment benefit is $806 for 10–26 weeks in 2026. See how DWS calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/vermont",
+    "primaryTopic": "Vermont Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Vermont Unemployment Benefits 2026: Max $751/Week for 26 Weeks | KodaTools",
+    "description": "Vermont's maximum weekly unemployment benefit is $751 for up to 26 weeks in 2026. See how VDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/unemployment-benefits/virginia",
     "primaryTopic": "Virginia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Virginia Unemployment Benefits 2026: Max $478/Week for 26 Weeks | KodaTools",
@@ -3457,6 +3949,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/unemployment-benefits/west-virginia",
+    "primaryTopic": "West Virginia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "West Virginia Unemployment Benefits 2026: Max $662/Week for 26 Weeks | KodaTools",
+    "description": "West Virginia's maximum weekly unemployment benefit is $662 for up to 26 weeks in 2026. See how WFWV calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/unemployment-benefits/wisconsin",
     "primaryTopic": "Wisconsin Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Wisconsin Unemployment Benefits 2026: Max $370/Week for 26 Weeks | KodaTools",
@@ -3469,10 +3973,22 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/unemployment-benefits/wyoming",
+    "primaryTopic": "Wyoming Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Wyoming Unemployment Benefits 2026: Max $671/Week for 26 Weeks | KodaTools",
+    "description": "Wyoming's maximum weekly unemployment benefit is $671 for up to 26 weeks in 2026. See how DWS calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/unemployment-benefits-by-state",
     "primaryTopic": "U.S. Unemployment Benefits by State",
     "title": "U.S. Unemployment Benefits by State | KodaTools",
-    "description": "Find the official unemployment insurance program for any U.S. state or D.C. Compare verified weekly benefit limits and durations for selected states.",
+    "description": "Find the official unemployment insurance program for any U.S. state or D.C. Compare verified weekly benefit limits and durations for all 50 states and D.C.",
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList"
@@ -3946,6 +4462,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ph/holiday-pay-calculator",
+    "primaryTopic": "Holiday Pay Calculator Philippines",
+    "title": "Holiday Pay Calculator Philippines: Regular & Special Day Rates | KodaTools",
+    "description": "Compute Philippine holiday pay: regular holiday 200% worked / 100% unworked, special non-working 130%, rest-day and overtime premiums, daily-paid or monthly-paid. DOLE rules.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ph/holidays-2026",
     "primaryTopic": "Philippines Holidays 2026",
     "title": "Philippines Holidays 2026: Regular & Special Non-Working Days | KodaTools",
@@ -3993,9 +4521,9 @@
   },
   {
     "route": "/ph/minimum-wage",
-    "primaryTopic": "Minimum Wage in Metro Manila 2026",
-    "title": "Minimum Wage Philippines 2026: NCR ₱755 / ₱718 per Day | KodaTools",
-    "description": "Metro Manila minimum wage in 2026 under Wage Order NCR-28: ₱755/day non-agriculture, ₱718/day agriculture and small establishments, kasambahay ₱7,800/month. Source and effectivity included.",
+    "primaryTopic": "Minimum Wage Philippines 2026 by Region",
+    "title": "Minimum Wage Philippines 2026 by Region: NCR ₱755, All 17 Wage Boards | KodaTools",
+    "description": "Philippine minimum wage by region in 2026: NCR ₱755/day, all 17 wage boards from ₱426 to ₱755, kasambahay monthly rates, wage orders, effectivity dates and upcoming tranches. NWPC sources.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4144,6 +4672,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/th/invoice-generator",
+    "primaryTopic": "สร้างใบแจ้งหนี้และใบกำกับภาษี",
+    "title": "สร้างใบแจ้งหนี้ / ใบกำกับภาษีออนไลน์ ฟรี — มี VAT และหัก ณ ที่จ่าย | KodaTools",
+    "description": "สร้างใบแจ้งหนี้และใบกำกับภาษีเต็มรูปออนไลน์ฟรี คำนวณ VAT 7% ภาษีหัก ณ ที่จ่าย ยอดรับสุทธิ และจำนวนเงินตัวอักษรอัตโนมัติ พิมพ์หรือบันทึก PDF ได้ ข้อมูลอยู่ในเครื่องของคุณ",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/th/land-unit-converter",
     "primaryTopic": "แปลงหน่วยที่ดินไทย",
     "title": "แปลงหน่วยที่ดิน ไร่ งาน ตารางวา เป็นตารางเมตร | KodaTools",
@@ -4168,6 +4708,18 @@
     "primaryTopic": "คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน",
     "title": "คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน — ภาษีเงินได้บุคคลธรรมดาและประกันสังคม | KodaTools",
     "description": "คำนวณภาษีเงินเดือนที่ถูกหัก ณ ที่จ่ายรายเดือน หลังหักค่าใช้จ่าย ค่าลดหย่อนส่วนตัว และประกันสังคม ตามอัตราภาษีเงินได้บุคคลธรรมดา ฟรี ไม่ต้องสมัคร",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/social-security-calculator",
+    "primaryTopic": "คำนวณเงินสมทบประกันสังคม",
+    "title": "คำนวณเงินสมทบประกันสังคม มาตรา 33 — ลูกจ้างและนายจ้าง (เพดาน 17,500 บาท) | KodaTools",
+    "description": "คำนวณเงินสมทบประกันสังคมมาตรา 33 สำหรับนายจ้าง: ฝ่ายละ 5% ฐานค่าจ้าง 1,650–17,500 บาท สูงสุดฝ่ายละ 875 บาทต่อเดือน ใส่เงินเดือนหลายคน สรุปต้นทุนรวม คัดลอกส่งนักบัญชีได้",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4210,10 +4762,22 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/uk/child-benefit-tax-charge-calculator",
+    "primaryTopic": "How Much Child Benefit Will I Pay Back?",
+    "title": "High Income Child Benefit Charge Calculator 2026/27 — £60,000 to £80,000 | KodaTools",
+    "description": "Work out the High Income Child Benefit Charge for 2026/27: 1% repaid per £200 of adjusted net income over £60,000, full repayment at £80,000, with a pension scenario.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/uk",
     "primaryTopic": "UK numbers, checked properly",
     "title": "Free UK Tools: Amount in Words & Maternity Pay | KodaTools",
-    "description": "Free tools for the UK: pounds-and-pence amount in words for cheques, and a Statutory Maternity Pay calculator for 2026/27. No sign-up, official sources cited.",
+    "description": "Free tools for the UK: take-home pay, student loan repayments, Child Benefit tax charge, maternity pay and pounds-and-pence amount in words for 2026/27. No sign-up, official sources cited.",
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
@@ -4238,6 +4802,18 @@
     "primaryTopic": "Statutory Maternity Pay Calculator",
     "title": "Statutory Maternity Pay Calculator 2026/27 — SMP at 90% Then £194.32 | KodaTools",
     "description": "Work out Statutory Maternity Pay for 2026/27: 90% of average weekly earnings for 6 weeks, then £194.32 a week (or 90% if lower) for 33 weeks. 39-week total before tax.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk/student-loan-repayment-calculator",
+    "primaryTopic": "How Much Student Loan Will I Repay?",
+    "title": "UK Student Loan Repayment Calculator 2026/27 — Plan 1, 2, 4, 5 & Postgraduate | KodaTools",
+    "description": "How much student loan you repay in 2026/27 by plan: 9% above the threshold (Plan 2 £29,385), postgraduate 6% above £21,000, plus a pay-it-off vs write-off projection.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

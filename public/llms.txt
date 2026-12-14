@@ -10,8 +10,9 @@ Free browser tools at https://www.kodatools.com. No sign-up; calculations run on
 - Gig driver tax calculator 2026: /finance/gig-driver-tax-calculator
 - Amazon promotion profit calculator: /finance/amazon-promotion-profit-calculator
 - Construction material planner: /construction/material-planner
+- Mulch, gravel and deck board calculators: /construction/mulch-calculator, /construction/gravel-calculator, /construction/deck-board-calculator
 - 1099 tax deadlines 2026 and gig set-aside: /finance/1099-tax-deadlines-2026, /finance/gig-tax-set-aside-calculator
-- Detailed unemployment guides (20 states): /finance/unemployment-benefits-by-state
+- Detailed unemployment guides (all 50 states + D.C., 51 guides): /finance/unemployment-benefits-by-state
 - Detailed unemployment guides CA/TX/NY/FL/PA/IL/OH/GA/NC/MI: /finance/unemployment-benefits/california, /finance/unemployment-benefits/texas, /finance/unemployment-benefits/new-york, /finance/unemployment-benefits/florida, /finance/unemployment-benefits/pennsylvania, /finance/unemployment-benefits/illinois, /finance/unemployment-benefits/ohio, /finance/unemployment-benefits/georgia, /finance/unemployment-benefits/north-carolina, /finance/unemployment-benefits/michigan
 - Escrow shortage lump sum vs spread: /guides/escrow-shortage-lump-sum-vs-spread
 - Escrow shortage vs deficiency: /guides/escrow-shortage-vs-deficiency
@@ -25,12 +26,15 @@ Free browser tools at https://www.kodatools.com. No sign-up; calculations run on
 - Amount in words (pesos): /ph/amount-in-words-pesos
 - Holidays 2026: /ph/holidays-2026
 - SSS contribution table 2026: /ph/sss-contribution-table
-- Minimum wage NCR 2026: /ph/minimum-wage
+- Minimum wage by region 2026 (all 17 wage boards, NCR ₱755): /ph/minimum-wage
+- Holiday pay calculator (regular 200%, special 130%): /ph/holiday-pay-calculator
 - Contributions split, final pay, freelancer contributions+tax, payment reminders: /ph/contributions-calculator, /ph/final-pay-calculator, /ph/freelancer-contributions-tax-calculator, /ph/payment-reminder-generator
 - Salary calculator, 13th month pay, income tax, ZIP codes: /ph/salary-calculator, /ph/13th-month-pay-calculator, /ph/income-tax-calculator, /ph/zip-code
 
 ## Thailand (th)
 - Hub: /th (PromptPay QR, VAT/withholding, Buddhist year, land units, baht amount in words, salary withholding)
+- Invoice / tax invoice generator (VAT modes, WHT, baht words): /th/invoice-generator
+- Employer social security calculator (Section 33, 17,500 baht ceiling): /th/social-security-calculator
 
 ## Guides
 - Hub: /guides (escrow increases, unemployment, concrete/paint quantities, money basics)
@@ -42,7 +46,10 @@ Sitemap: https://www.kodatools.com/sitemap.xml
 - Hub: /es
 - Amount in words: /es/convertir-numero-a-letra
 - Invoice and receipt generators: /es/factura, /es/recibo
-- Resignation letters Peru/Mexico/Colombia/Argentina/Chile: /es/carta-de-renuncia-peru, /es/carta-de-renuncia-mexico, /es/carta-de-renuncia-colombia, /es/carta-de-renuncia-argentina, /es/carta-de-renuncia-chile
+- Resignation letters Peru/Mexico/Colombia/Argentina/Chile/Spain: /es/carta-de-renuncia-peru, /es/carta-de-renuncia-mexico, /es/carta-de-renuncia-colombia, /es/carta-de-renuncia-argentina, /es/carta-de-renuncia-chile, /es/carta-de-renuncia-espana
+- Leave requests Peru/Colombia/Spain: /es/solicitud-permiso-laboral-peru, /es/solicitud-permiso-laboral-colombia, /es/solicitud-permiso-laboral-espana
+- Recommendation letters & work certificates Peru/Colombia: /es/carta-de-recomendacion-peru, /es/carta-de-recomendacion-colombia
+- Debt collection letters Peru/Colombia/Spain: /es/carta-de-cobro-peru, /es/carta-de-cobro-colombia, /es/carta-de-cobro-espana
 - Mexico finiquito and aguinaldo calculators: /es/calculadora-finiquito, /es/calculadora-aguinaldo
 - Mexico CURP and CLABE validators (local only): /es/validar-curp, /es/validar-clabe
 
@@ -57,3 +64,5 @@ Sitemap: https://www.kodatools.com/sitemap.xml
 - Amount in words (pounds and pence): /uk/amount-in-words
 - Statutory Maternity Pay calculator: /uk/statutory-maternity-pay-calculator
 - Take-home pay and Maternity Allowance calculators: /uk/take-home-pay-calculator, /uk/maternity-allowance-calculator
+- Student loan repayment (Plans 1/2/4/5 + postgraduate): /uk/student-loan-repayment-calculator
+- High Income Child Benefit Charge (£60k–£80k): /uk/child-benefit-tax-charge-calculator

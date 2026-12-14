@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/carta-de-cobro-espana';
+const faq = [["¿Cuándo vence una factura si no pactamos plazo?", "A los 30 días naturales desde la entrega del bien o servicio o desde la factura, según la Ley 3/2004. El plazo pactado no puede superar 60 días."], ["¿Tengo que avisar para que corran intereses?", "No. Vencido el plazo, el deudor entra en mora automáticamente y los intereses de demora corren sin requerimiento previo."], ["¿Qué interés puedo reclamar?", "El tipo legal de demora: referencia del BCE más 8 puntos, publicado cada semestre en el BOE. Verifica el tipo de tu semestre y súmale los 40 € fijos de costes de cobro."], ["¿Sirve esta ley si mi cliente es un particular?", "No. La Ley 3/2004 cubre operaciones entre empresas y autónomos. Frente a consumidores rigen otras reglas; busca asesoría."], ["¿Qué es el procedimiento monitorio?", "Un procedimiento judicial rápido para reclamar deudas dinerarias vencidas y exigibles documentadas con facturas. La solicitud inicial no requiere abogado ni procurador."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Carta de reclamación de deuda — España", url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: "Carta de reclamación de deuda — España", item: url }] },
+];
+---
+<BaseLayout lang="es" title="Carta de reclamación de deuda en España: reclamar factura impagada (Ley 3/2004)" description="Modelo para reclamar una factura impagada entre empresas o autónomos en España: plazo de 30/60 días, mora automática, interés legal y 40 € de costes de cobro (Ley 3/2004)." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Carta de reclamación de deuda — España</nav>
+    <p class="eyebrow">Español · Cartas laborales y de cobro</p>
+    <h1>Carta de reclamación de deuda — España</h1>
+    <p class="subtitle">Entre empresas y autónomos, si no pactasteis plazo, la factura vence a los 30 días naturales (máximo pactado: 60). Vencido el plazo, el deudor entra en mora automáticamente, sin necesidad de aviso, y debes poder reclamar intereses y 40 € de costes de cobro.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+<div class="field"><label for="f-tono">Tono</label><select id="f-tono"><option value="amable">Recordatorio amable</option><option value="formal">Reclamación formal</option><option value="final">Previa a burofax / monitorio</option></select></div>
+<div class="field"><label for="f-acreedor">Tu nombre / empresa acreedora</label><input type="text" id="f-acreedor" placeholder=""></div>
+<div class="field"><label for="f-nif">Tu NIF (opcional)</label><input type="text" id="f-nif" placeholder=""></div>
+<div class="field"><label for="f-deudor">Cliente deudor</label><input type="text" id="f-deudor" placeholder=""></div>
+<div class="field"><label for="f-factura">N.º de factura</label><input type="text" id="f-factura" placeholder="2026-123"></div>
+<div class="field"><label for="f-monto">Monto adeudado (€)</label><input type="number" id="f-monto" placeholder="" min="0" step="0.01"></div>
+<div class="field"><label for="f-emision">Fecha de emisión / entrega</label><input type="date" id="f-emision" placeholder=""></div>
+<div class="field"><label for="f-vencimiento">Fecha de vencimiento</label><input type="date" id="f-vencimiento" placeholder=""></div>
+<div class="field"><label for="f-fecha">Fecha de esta carta</label><input type="date" id="f-fecha" placeholder=""></div>
+<div class="field"><label for="f-tasa">Interés de demora aplicable (% anual, opcional)</label><input type="number" id="f-tasa" placeholder="" min="0" step="0.01"></div>
+<div class="field"><label for="f-plazo">Plazo para pagar (días)</label><input type="number" id="f-plazo" placeholder="7" value="7" min="0"></div>
+<div class="field"><label for="f-cuenta">IBAN / medio de pago</label><input type="text" id="f-cuenta" placeholder=""></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+<h2>Cómo reclamar una factura impagada en España</h2>
+<p>La Ley 3/2004 se aplica a operaciones comerciales entre empresas y autónomos, no a deudas de consumidores. Sin pacto, el plazo de pago es de 30 días naturales desde la entrega o la factura; pactado, no puede pasar de 60. Vencido el plazo, la mora es automática: no necesitas haber avisado para que corran los intereses de demora.</p>
+<p>El interés legal de demora es el tipo de referencia del Banco Central Europeo más 8 puntos porcentuales, y se publica semestralmente en el BOE: consulta el tipo vigente para tu semestre antes de liquidar (por eso el campo viene vacío). Además puedes reclamar una cantidad fija de 40 € por costes de cobro. La escalera habitual: recordatorio, reclamación formal, burofax con certificación de texto (que además interrumpe la prescripción) y procedimiento monitorio, cuya solicitud inicial no requiere abogado.</p>
+<p class="source-note">Base legal: Ley 3/2004, de medidas de lucha contra la morosidad en operaciones comerciales (arts. 4, 5 y 8). Modelo orientativo, no es asesoría legal. Última revisión: 14 de diciembre de 2026.</p>
+    <p>Cartas relacionadas: <a href="/es/factura">generador de facturas</a> · <a href="/es/recibo">generador de recibos</a> · <a href="/es/convertir-numero-a-letra">número a letra</a> · <a href="/es/carta-de-renuncia-espana">renuncia España</a> · <a href="/es/carta-de-cobro-peru">cobro Perú</a> · <a href="/es/carta-de-cobro-colombia">cobro Colombia</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { amountInWordsEs, cobroTotals, daysBetweenISO } from '../../lib/es-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const fmtDate=(iso)=>{ if(!iso) return '[fecha]'; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}); };
+  function render(){ const monto=parseFloat($('f-monto').value)||0; const tasa=parseFloat($('f-tasa').value)||0;
+    const dias=$('f-vencimiento').value&&$('f-fecha').value?Math.max(0,daysBetweenISO($('f-vencimiento').value,$('f-fecha').value)):0;
+    const t=cobroTotals({amount:monto,annualRatePercent:tasa,daysOverdue:dias});
+    const tono=$('f-tono').value;
+    const apertura={amable:'Espero que esté bien. Le escribo como recordatorio amistoso de una factura pendiente de pago.',
+      formal:'Por medio de la presente le requiero formalmente el pago de la factura vencida que detallo a continuación, conforme a la Ley 3/2004 de medidas de lucha contra la morosidad.',
+      final:'Por medio de la presente le requiero, con carácter previo al envío de burofax y, en su caso, a la interposición de procedimiento monitorio, el pago de la factura vencida que detallo, conforme a la Ley 3/2004.'}[tono];
+    let doc=`${val('f-deudor','[Cliente]')}\n\n${apertura}\n\nFactura: ${val('f-factura','[N.º de factura]')}, emitida el ${fmtDate($('f-emision').value)} y vencida el ${fmtDate($('f-vencimiento').value)} (${dias} días de mora).\nImporte adeudado: ${monto.toLocaleString('es-ES',{minimumFractionDigits:2})} € (${amountInWordsEs(monto,'euros')}).`;
+    if(tasa>0)doc+=`\nIntereses de demora (${tasa}% anual): ${t.interest.toLocaleString('es-ES',{minimumFractionDigits:2})} €. Costes de cobro (art. 8 Ley 3/2004): 40,00 €. Total a la fecha: ${(t.total+40).toLocaleString('es-ES',{minimumFractionDigits:2})} €.`;
+    doc+=`\n\nLe ruego efectúe el pago en un plazo máximo de ${val('f-plazo','7')} días${$('f-cuenta').value.trim()?' mediante transferencia a '+$('f-cuenta').value.trim():''}. Si ya ha realizado el pago, por favor remítanos el justificante.\n\nAtentamente,\n\n_________________________\n${val('f-acreedor','[Tu nombre / empresa]')}${$('f-nif').value.trim()?'\nNIF '+$('f-nif').value.trim():''}\n${fmtDate($('f-fecha').value)}`;
+    $('preview').textContent=doc; }
+  document.querySelectorAll('#f input, #f select, #f textarea').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

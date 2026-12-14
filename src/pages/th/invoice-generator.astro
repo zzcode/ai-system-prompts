@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/th/invoice-generator';
+const faq = [
+["ไม่ได้จด VAT ออกใบกำกับภาษีได้ไหม?", "ไม่ได้ ผู้ที่ไม่ได้จดทะเบียนภาษีมูลค่าเพิ่มออกได้เฉพาะใบแจ้งหนี้หรือใบเสร็จรับเงิน และต้องไม่ใช้คำว่าใบกำกับภาษีหรือแสดง VAT แยกต่างหาก เครื่องมือนี้จะซ่อนบรรทัด VAT และเปลี่ยนชื่อเอกสารให้อัตโนมัติเมื่อเลือกโหมดไม่ได้จด VAT"],
+["รายได้เกินเท่าไรต้องจด VAT?", "เมื่อมูลค่าฐานภาษีเกิน 1.8 ล้านบาทต่อปี ต้องจดทะเบียนภาษีมูลค่าเพิ่มภายใน 30 วันนับแต่วันที่เกิน ควรยืนยันเกณฑ์และขั้นตอนล่าสุดกับกรมสรรพากรหรือนักบัญชี"],
+["ใบกำกับภาษีเต็มรูปต้องมีอะไรบ้าง?", "ตามมาตรา 86/4 แห่งประมวลรัษฎากร ต้องมีคำว่าใบกำกับภาษีในที่เห็นเด่นชัด ชื่อ ที่อยู่ และเลขประจำตัวผู้เสียภาษีของผู้ขาย ชื่อและที่อยู่ของผู้ซื้อ เล่มที่/เลขที่ รายการสินค้าหรือบริการ จำนวนและมูลค่า จำนวน VAT แยกต่างหาก และวันเดือนปีที่ออก หากผู้ซื้อจด VAT ต้องระบุเลขประจำตัวผู้เสียภาษีและสำนักงานใหญ่หรือสาขาของผู้ซื้อด้วย"],
+["ภาษีหัก ณ ที่จ่ายคิดจากยอดไหน?", "คิดจากมูลค่าก่อน VAT ไม่ใช่ยอดรวม และไม่ทำให้ฐาน VAT ลดลง ตัวอย่าง ค่าบริการ 15,000 บาท VAT 7% = 1,050 บาท หัก ณ ที่จ่าย 3% คิดจาก 15,000 = 450 บาท ยอดรับสุทธิ 15,600 บาท"],
+["เอกสารจากเครื่องมือนี้เป็น e-Tax Invoice หรือไม่?", "ไม่ใช่ เป็นเอกสารกระดาษสำหรับพิมพ์หรือบันทึก PDF เท่านั้น ใบกำกับภาษีอิเล็กทรอนิกส์ (e-Tax Invoice) ต้องจัดทำผ่านระบบที่กรมสรรพากรกำหนด"],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'สร้างใบแจ้งหนี้ / ใบกำกับภาษีออนไลน์', url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เครื่องมือภาษาไทย', item: 'https://www.kodatools.com/th' }, { '@type': 'ListItem', position: 2, name: 'สร้างใบแจ้งหนี้ / ใบกำกับภาษี', item: url }] },
+];
+---
+<BaseLayout lang="th" title="สร้างใบแจ้งหนี้ / ใบกำกับภาษีออนไลน์ ฟรี — มี VAT และหัก ณ ที่จ่าย" description="สร้างใบแจ้งหนี้และใบกำกับภาษีเต็มรูปออนไลน์ฟรี คำนวณ VAT 7% ภาษีหัก ณ ที่จ่าย ยอดรับสุทธิ และจำนวนเงินตัวอักษรอัตโนมัติ พิมพ์หรือบันทึก PDF ได้ ข้อมูลอยู่ในเครื่องของคุณ" schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>สร้างใบแจ้งหนี้ / ใบกำกับภาษี</nav>
+    <p class="eyebrow">ประเทศไทย · เอกสารร้านค้าและฟรีแลนซ์</p>
+    <h1>สร้างใบแจ้งหนี้และใบกำกับภาษี</h1>
+    <p class="subtitle">เลือกก่อนว่าจด VAT หรือไม่: ถ้ายังไม่จด จะได้ใบแจ้งหนี้ที่ไม่มี VAT และไม่มีคำว่าใบกำกับภาษี ถ้าจดแล้ว จะได้ใบกำกับภาษีเต็มรูปตามมาตรา 86/4 พร้อม VAT 7% ภาษีหัก ณ ที่จ่าย และจำนวนเงินตัวอักษรอัตโนมัติ</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="mode">สถานะ VAT ของผู้ขาย</label><select id="mode">
+          <option value="novat">ไม่ได้จด VAT — ออกใบแจ้งหนี้ / ใบเสร็จรับเงิน</option>
+          <option value="vat" selected>จด VAT แล้ว — ออกใบกำกับภาษีเต็มรูป</option>
+        </select><p class="hint" id="mode-hint"></p></div>
+        <div class="input-row">
+          <div class="field"><label for="seller">ชื่อผู้ขาย / บริษัท</label><input type="text" id="seller" placeholder="ร้านหรือบริษัทของคุณ"></div>
+          <div class="field"><label for="seller-tax">เลขประจำตัวผู้เสียภาษีผู้ขาย (13 หลัก)</label><input type="text" id="seller-tax" inputmode="numeric" placeholder="0105xxxxxxxxx"></div>
+        </div>
+        <div class="input-row">
+          <div class="field"><label for="seller-addr">ที่อยู่ผู้ขาย</label><input type="text" id="seller-addr" placeholder="ที่อยู่ตามทะเบียน"></div>
+          <div class="field"><label for="seller-branch">สำนักงานใหญ่ / สาขา</label><input type="text" id="seller-branch" placeholder="สำนักงานใหญ่"></div>
+        </div>
+        <div class="input-row">
+          <div class="field"><label for="buyer">ชื่อผู้ซื้อ</label><input type="text" id="buyer" placeholder="ลูกค้า"></div>
+          <div class="field"><label for="buyer-tax">เลขผู้เสียภาษีผู้ซื้อ (ถ้าจด VAT)</label><input type="text" id="buyer-tax" inputmode="numeric" placeholder=""></div>
+        </div>
+        <div class="input-row">
+          <div class="field"><label for="buyer-addr">ที่อยู่ผู้ซื้อ</label><input type="text" id="buyer-addr" placeholder=""></div>
+          <div class="field"><label for="buyer-branch">สำนักงานใหญ่ / สาขาผู้ซื้อ</label><input type="text" id="buyer-branch" placeholder=""></div>
+        </div>
+        <div class="input-row">
+          <div class="field"><label for="docno">เลขที่เอกสาร</label><input type="text" id="docno" placeholder="INV-2026-001"></div>
+          <div class="field"><label for="docdate">วันที่ออกเอกสาร</label><input type="date" id="docdate"></div>
+        </div>
+        <div id="items"></div>
+        <button type="button" class="btn btn-ghost" id="add-item">+ เพิ่มรายการ</button>
+        <div class="input-row">
+          <div class="field"><label for="discount">ส่วนลด (บาท)</label><input type="number" id="discount" min="0" step="0.01" value="0" inputmode="decimal"></div>
+          <div class="field"><label for="vat-mode">ราคาที่กรอก</label><select id="vat-mode"><option value="excl">ยังไม่รวม VAT (บวกเพิ่ม)</option><option value="incl">รวม VAT แล้ว (แยกออก)</option></select></div>
+        </div>
+        <div class="input-row">
+          <div class="field"><label for="wht">ภาษีหัก ณ ที่จ่าย</label><select id="wht"><option value="0" selected>ไม่หัก</option><option value="1">1%</option><option value="2">2%</option><option value="3">3% (ค่าบริการทั่วไป)</option><option value="5">5%</option></select></div>
+          <div class="field"><label for="pay">ช่องทางชำระเงิน / พร้อมเพย์</label><input type="text" id="pay" placeholder="เช่น พร้อมเพย์ 081-xxx-xxxx"></div>
+        </div>
+        <p class="hint">ข้อมูลผู้ขายจะถูกจำไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น (localStorage) ไม่ส่งขึ้นเซิร์ฟเวอร์ <button type="button" id="clear-seller" class="btn btn-ghost">ล้างข้อมูลผู้ขายที่จำไว้</button></p>
+      </form>
+      <div class="result-panel doc-preview">
+        <div class="result-label">ตัวอย่างเอกสาร</div>
+        <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">คัดลอกข้อความ</button>
+        <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">พิมพ์ / บันทึก PDF</button>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>แชร์เครื่องมือนี้:</span><a id="line-share" href="#" target="_blank" rel="noopener">LINE</a><a id="copy-link" href="#">คัดลอกลิงก์</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>ก่อนส่งเอกสารให้ลูกค้า</h2>
+      <p>ตรวจเลขประจำตัวผู้เสียภาษี 13 หลักของทั้งสองฝ่าย ชื่อเอกสารให้ตรงกับสถานะ VAT และยอดรับสุทธิหลังหัก ณ ที่จ่าย หากลูกค้าจะโอนผ่านพร้อมเพย์ สร้าง QR ระบุยอดได้ที่ <a href="/th/promptpay-qr">เครื่องมือสร้าง QR พร้อมเพย์</a> และเช็กยอด VAT กับภาษีที่ถูกหักอีกครั้งที่ <a href="/th/vat-withholding-calculator">เครื่องคำนวณ VAT และภาษีหัก ณ ที่จ่าย</a> ส่วนจำนวนเงินตัวอักษรตรวจแยกได้ที่ <a href="/th/baht-amount-in-words">เขียนจำนวนเงินเป็นตัวอักษร</a></p>
+      <p>VAT ปัจจุบันจัดเก็บในอัตรา 7% (อัตราตามกฎหมาย 10% ลดลงโดยพระราชกฤษฎีกา) โปรดยืนยันอัตราที่ใช้บังคับในวันที่ออกเอกสารกับกรมสรรพากร เอกสารนี้ไม่ใช่ e-Tax Invoice</p>
+      <p class="source-note">รายการที่ต้องมีในใบกำกับภาษีเต็มรูปอ้างอิงมาตรา 86/4 แห่งประมวลรัษฎากร และ <a href="https://www.rd.go.th/3568.html" rel="noopener">คำสั่งกรมสรรพากร ป.86/2542</a> กับ <a href="https://www.rd.go.th/27982.html" rel="noopener">ประกาศอธิบดีกรมสรรพากร ฉบับที่ 199</a> ตรวจทาน 14 ธันวาคม 2026 เป็นเครื่องมือช่วยจัดทำเอกสาร ไม่ใช่คำแนะนำทางภาษี โปรดยืนยันกับนักบัญชีหรือกรมสรรพากร</p>
+      <p>เครื่องมืออื่น: <a href="/th/social-security-calculator">คำนวณเงินสมทบประกันสังคม (นายจ้าง)</a> · <a href="/th/salary-withholding-calculator">ภาษีหัก ณ ที่จ่ายเงินเดือน</a> · <a href="/th">เครื่องมือภาษาไทยทั้งหมด</a></p>
+    </div>
+    <div class="content-section">
+      <h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { thaiInvoiceTotals, bahtWords } from '../../lib/th-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const fmt=(n)=>n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  let itemCount=0;
+  function addItem(name='',qty=1,price=''){
+    itemCount++;
+    const wrap=document.createElement('div'); wrap.className='input-row item-row';
+    wrap.innerHTML='<div class="field"><label>รายการ</label><input type="text" class="it-name" placeholder="สินค้า / บริการ"></div><div class="field"><label>จำนวน</label><input type="number" class="it-qty" min="0" step="any" inputmode="decimal"></div><div class="field"><label>ราคา/หน่วย (บาท)</label><input type="number" class="it-price" min="0" step="0.01" inputmode="decimal"></div>';
+    wrap.querySelector('.it-name').value=name; wrap.querySelector('.it-qty').value=qty; wrap.querySelector('.it-price').value=price;
+    $('items').appendChild(wrap);
+    wrap.querySelectorAll('input').forEach(i=>i.addEventListener('input',render));
+  }
+  function thaiDate(iso){
+    if(!iso) return '[วันที่]';
+    const d=new Date(iso+'T00:00:00');
+    return d.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+  }
+  function render(){
+    const vat=$('mode').value==='vat';
+    $('mode-hint').textContent=vat?'เอกสารจะเป็นใบกำกับภาษีเต็มรูป แสดง VAT 7% แยกต่างหาก':'ผู้ไม่ได้จด VAT ห้ามใช้คำว่าใบกำกับภาษีและห้ามแสดง VAT — เอกสารจะเป็นใบแจ้งหนี้';
+    $('vat-mode').disabled=!vat;
+    const rows=[...document.querySelectorAll('.item-row')];
+    const items=rows.map(r=>({name:r.querySelector('.it-name').value.trim()||'[รายการ]',qty:parseFloat(r.querySelector('.it-qty').value)||0,price:parseFloat(r.querySelector('.it-price').value)||0}));
+    const t=thaiInvoiceTotals({items,discount:parseFloat($('discount').value)||0,vatRegistered:vat,vatInclusive:$('vat-mode').value==='incl',whtRate:parseFloat($('wht').value)||0});
+    const lines=items.map((it,i)=>(i+1)+'. '+it.name+'  '+it.qty+' × '+fmt(it.price)+' = '+fmt(it.qty*it.price)+' บาท').join('\n');
+    const title=vat?'ใบกำกับภาษี':'ใบแจ้งหนี้';
+    let doc=title+'\nเลขที่ '+val('docno','[เลขที่]')+'   วันที่ '+thaiDate($('docdate').value)+'\n\nผู้ขาย: '+val('seller','[ชื่อผู้ขาย]');
+    if(vat)doc+='\nเลขประจำตัวผู้เสียภาษี: '+val('seller-tax','[เลข 13 หลัก]')+'  ('+val('seller-branch','สำนักงานใหญ่')+')';
+    doc+='\nที่อยู่: '+val('seller-addr','[ที่อยู่ผู้ขาย]')+'\n\nผู้ซื้อ: '+val('buyer','[ชื่อผู้ซื้อ]');
+    if(vat&&$('buyer-tax').value.trim())doc+='\nเลขประจำตัวผู้เสียภาษี: '+$('buyer-tax').value.trim()+'  ('+val('buyer-branch','สำนักงานใหญ่')+')';
+    doc+='\nที่อยู่: '+val('buyer-addr','[ที่อยู่ผู้ซื้อ]')+'\n\n'+lines+'\n\nรวมเป็นเงิน '+fmt(t.subtotal)+' บาท';
+    if(t.discount>0)doc+='\nส่วนลด '+fmt(t.discount)+' บาท';
+    if(vat)doc+='\nมูลค่าสินค้า/บริการ '+fmt(t.base)+' บาท\nภาษีมูลค่าเพิ่ม 7% '+fmt(t.vat)+' บาท';
+    doc+='\nยอดรวมทั้งสิ้น '+fmt(t.total)+' บาท\n('+bahtWords(t.total)+')';
+    if(t.wht>0)doc+='\nหักภาษี ณ ที่จ่าย '+$('wht').value+'% (คิดจากมูลค่าก่อน VAT) '+fmt(t.wht)+' บาท\nยอดรับสุทธิ '+fmt(t.netReceived)+' บาท';
+    if($('pay').value.trim())doc+='\n\nชำระเงิน: '+$('pay').value.trim();
+    doc+='\n\nลงชื่อ _________________________ ผู้ออกเอกสาร';
+    $('preview').textContent=doc;
+    try{localStorage.setItem('koda-th-seller',JSON.stringify({seller:$('seller').value,tax:$('seller-tax').value,addr:$('seller-addr').value,branch:$('seller-branch').value}));}catch(e){}
+  }
+  try{const saved=JSON.parse(localStorage.getItem('koda-th-seller')||'null');if(saved){$('seller').value=saved.seller||'';$('seller-tax').value=saved.tax||'';$('seller-addr').value=saved.addr||'';$('seller-branch').value=saved.branch||'';}}catch(e){}
+  addItem('ค่าบริการ',1,10000); addItem('',2,2500);
+  document.querySelectorAll('#f input, #f select').forEach(i=>i.addEventListener('input',render));
+  $('add-item').addEventListener('click',()=>{addItem();render();});
+  $('clear-seller').addEventListener('click',()=>{try{localStorage.removeItem('koda-th-seller');}catch(e){}$('seller').value='';$('seller-tax').value='';$('seller-addr').value='';$('seller-branch').value='';render();});
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='คัดลอกแล้ว';setTimeout(()=>$('copy-btn').textContent='คัดลอกข้อความ',1400);});
+  const u=encodeURIComponent(location.href);
+  $('line-share').href='https://social-plugins.line.me/lineit/share?url='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='คัดลอกลิงก์แล้ว';});
+  render();
+</script>
