@@ -31,6 +31,20 @@ for (const f of files) {
   // Ad label only rendered when ads enabled in build env; check if present.
   if (html.includes('display-placement-label') && !html.includes(`>${rule.ad}<`)) problems.push(`${path}: ad label not "${rule.ad}"`);
   for (const bad of rule.forbid) if (html.includes(bad)) problems.push(`${path}: mixed-language chrome "${bad}"`);
+  // Footer labels (headings included) speak only the page language:
+  // no other market's own-language name may leak in. The switcher
+  // dropdown is the sole exception and lives outside <footer>.
+  const pageFooter = (html.match(/<footer[\s\S]*?<\/footer>/) || [''])[0];
+  const footerForeign = {
+    th: [/[\u0600-\u06FF]/, 'Español', 'Bahasa Indonesia'],
+    es: [/[\u0E00-\u0E7F\u0600-\u06FF]/, 'Bahasa Indonesia'],
+    ar: [/[\u0E00-\u0E7F]/, 'Español', 'Bahasa Indonesia'],
+    id: [/[\u0E00-\u0E7F\u0600-\u06FF]/, 'Español'],
+  }[rule.lang] || [/[\u0E00-\u0E7F\u0600-\u06FF]/, 'Español', 'Bahasa Indonesia'];
+  for (const bad of footerForeign) {
+    const hit = bad instanceof RegExp ? bad.test(pageFooter) : pageFooter.includes(bad);
+    if (hit) problems.push(`${path}: footer mixes foreign-language label ${bad}`);
+  }
   // Three-way consistency: page market = nav market = switcher locale.
   const market = marketOf(rule.prefix);
   const bodyMarket = (html.match(/<body data-market="([^"]+)"/) || [])[1];
@@ -48,24 +62,23 @@ for (const f of files) {
     if (other !== market && nav.includes(`data-locale-code="${other}"`)) problems.push(`${path}: foreign market "${other}" in primary nav`);
   }
 }
-// Market cards must speak the page language: card title/description/action
-// in the current page language; only the flag label may keep the market's
-// own-language name. Homepage (English) must carry all nine market cards.
+// Market cards speak only the page language, eyebrow/flag label included:
+// no own-language market names anywhere on the card. Homepage (English)
+// must carry all nine market cards.
 const home = readFileSync(join(dist, 'index.html'), 'utf8');
 const cards = [...home.matchAll(/<a class="market-card"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]);
 if (cards.length !== 9) problems.push(`/: expected 9 market cards, found ${cards.length}`);
 const foreignScript = /[\u0E00-\u0E7F\u0600-\u06FF]/; // Thai / Arabic
-const foreignPhrases = ['Facturas, cartas', 'Abrir herramientas', 'gratis y sin registro', 'sin registro'];
+const foreignPhrases = ['Facturas, cartas', 'Abrir herramientas', 'gratis y sin registro', 'sin registro', 'Español', 'Bahasa Indonesia'];
 for (const card of cards) {
-  const body = card.replace(/<span class="flag">[\s\S]*?<\/span>/, '');
+  const body = card;
   if (foreignScript.test(body)) problems.push(`/: market card body mixes foreign script: ${body.replace(/<[^>]+>/g, ' ').trim().slice(0, 80)}`);
   for (const p of foreignPhrases) if (body.includes(p)) problems.push(`/: market card body mixes foreign phrase "${p}"`);
 }
-// Footer cross-market link labels follow the page language too (headings
-// may keep the market's own-language name as a label).
-const footer = (home.match(/<footer[\s\S]*?<\/footer>/) || [''])[0].replace(/<h4[^>]*>[\s\S]*?<\/h4>/g, '');
+// Footer headings and link labels follow the page language too.
+const footer = (home.match(/<footer[\s\S]*?<\/footer>/) || [''])[0];
 if (foreignScript.test(footer)) problems.push('/: footer link labels mix foreign script');
-for (const p of ['Número a letra', 'Generador de facturas', 'Kalkulator Gaji Bersih', 'Terbilang Rupiah']) if (footer.includes(p)) problems.push(`/: footer link label mixes foreign phrase "${p}"`);
+for (const p of ['Número a letra', 'Generador de facturas', 'Kalkulator Gaji Bersih', 'Terbilang Rupiah', 'Español', 'Bahasa Indonesia']) if (footer.includes(p)) problems.push(`/: footer link label mixes foreign phrase "${p}"`);
 console.log(`audit:lang checked ${checked} market pages + ${cards.length} homepage market cards`);
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log('audit:lang OK — page language matches switcher language on every market page');
