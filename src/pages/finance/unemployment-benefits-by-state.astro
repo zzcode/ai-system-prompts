@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { states, directory, federalGuide, dolSnapshot, checkedOn } from '../../data/unemployment-states.js';
+import { unemploymentStatePages } from '../../data/unemployment-state-pages.js';
 
 const title = 'U.S. Unemployment Benefits by State';
 const description = 'Find the official unemployment insurance program for any U.S. state or D.C. Compare verified weekly benefit limits and durations for selected states.';
@@ -33,6 +34,16 @@ const confirmed = states.filter(state => state.weekly != null || state.weeks != 
           {states.map(state => <li><a href={directoryUrl(state.code)}>{state.name}</a></li>)}
         </ul>
       </details>
+    </section>
+
+    <section class="card panel" aria-labelledby="detailed-title">
+      <h2 id="detailed-title">Detailed 2026 state guides</h2>
+      <p>These ten guides state the maximum, duration rule, calculation formula, part-time earnings disregard where verified, official application route, and review date. Reviewed <time datetime="2026-12-14">December 14, 2026</time>.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Detailed unemployment guides">
+        <table><thead><tr><th scope="col">State</th><th scope="col">Maximum weekly amount</th><th scope="col">Duration</th><th scope="col">Guide</th></tr></thead>
+        <tbody>{unemploymentStatePages.map(state => <tr><th scope="row">{state.name}</th><td>{state.maxLabel}</td><td>{state.weeks}</td><td><a href={`/finance/unemployment-benefits/${state.slug}`}>{state.name} unemployment benefits</a></td></tr>)}</tbody></table>
+      </div>
+      <p>Start with <a href="/guides/how-much-unemployment-will-i-get">how unemployment amounts are calculated</a> if you are comparing states or worked in more than one state.</p>
     </section>
 
     <section class="card panel" aria-labelledby="compare-title">

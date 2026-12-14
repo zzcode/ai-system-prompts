@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const faq = [["Is an escrow deficiency worse than a shortage?", "It usually creates a faster repayment schedule because the balance is negative. A deficiency can be repaid in as few as two equal payments, while a shortage installment must be spread over at least 12 months."], ["What does a negative escrow balance mean?", "The servicer paid out more than the account held, often by advancing funds for taxes or insurance. It does not by itself prove the tax bill is unpaid or the mortgage is in default."], ["How fast do I have to repay an escrow deficiency?", "If it is less than one month of escrow, the servicer may require repayment within 30 days or at least two equal payments. If it is larger, it may leave it or require at least two equal payments, subject to loan status and documents."], ["Can a shortage become a deficiency?", "Yes. A large tax or insurance disbursement can push a below-target balance below zero before enough monthly deposits arrive."], ["Does a deficiency hurt my credit?", "A deficiency is an escrow account state, not a credit-reporting category by itself. Missing the new required mortgage payment can affect credit, so confirm the payment amount and reporting with your servicer."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Escrow Shortage vs. Deficiency: The Difference That Changes Your Repayment Timeline', dateModified: '2026-12-14', author: { '@type': 'Organization', name: 'KodaTools' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<BaseLayout lang="en-US" title="Escrow Shortage vs. Deficiency: What's the Difference?" description='A shortage means your escrow balance is below target; a deficiency means it went negative. See how Regulation X treats each, repayment timelines, and what to check.' {schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/finance">Finance</a><span class="sep">/</span><span aria-current="page">Escrow Shortage vs. Deficiency: The Difference That Changes Your Repayment Timeline</span></nav>
+    <p class="eyebrow">United States · Guide</p>
+    <h1>Escrow Shortage vs. Deficiency: The Difference That Changes Your Repayment Timeline</h1>
+    <p class="subtitle">A shortage means your escrow balance is below the target balance your servicer calculated — it can still be positive. A deficiency means the balance went negative, usually because the servicer advanced funds to pay a tax or insurance bill. The difference matters because Regulation X gives deficiencies a much shorter repayment window, as few as two monthly payments, than shortages, which are spread over at least 12.</p>
+  </section>
+  <section class="container">
+    <div class="content-section">
+      <h2>Shortage vs. deficiency at a glance</h2>
+      <table class="ref-table"><thead><tr><th>Question</th><th>Shortage</th><th>Deficiency</th></tr></thead><tbody>
+      <tr><td>Balance</td><td>Below target; may still be positive</td><td>Below zero</td></tr>
+      <tr><td>Typical cause</td><td>Taxes or insurance rose, or estimates were too low</td><td>Servicer advanced money for a bill, force-placed insurance, or timing mismatch</td></tr>
+      <tr><td>If at least one month of escrow</td><td>Leave it or spread over at least 12 equal payments</td><td>Leave it or repay in at least 2 equal payments</td></tr>
+      <tr><td>If less than one month of escrow</td><td>Leave it, repay within 30 days, or spread over at least 12 months</td><td>Leave it, repay within 30 days, or repay in at least 2 payments</td></tr>
+      </tbody></table>
+      <p>Example: if the target balance is $1,400 and the actual balance is $500, the shortage is $900. If the actual balance is −$900, the deficiency is $900. The same dollar amount can mean $75 a month over 12 months as a shortage, or as much as $450 a month over two months as a deficiency, depending on the servicer’s lawful election and your loan status.</p>
+      <p>Use the <a href="/finance/escrow-analysis-checker">Escrow Analysis Checker</a> for the shortage installment math, and read <a href="/guides/escrow-shortage-lump-sum-vs-spread">whether to pay a shortage in a lump sum or spread it</a>.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Can you have both at once?</h2>
+      <p>A negative balance is necessarily below target, but do not add a shortage figure and a deficiency figure together without a breakdown. Ask the servicer to identify the target balance, actual balance, each disbursement, and which amount it classified as shortage or deficiency.</p>
+      <h2>Negative escrow balance: what it means</h2>
+      <p>A negative escrow balance does not by itself mean you defaulted on the mortgage or that property taxes are unpaid. Often the servicer already paid the bill and advanced the difference. Verify the tax or insurance payment with the county or insurer, then review why the advance happened.</p>
+      <h2>Surplus, for contrast</h2>
+      <p>A surplus is the amount above target. If you are current on the loan and the surplus is $50 or more, Regulation X generally requires a refund within 30 days after the analysis. A smaller surplus may be refunded or credited to the next escrow year.</p>
+      <h2>What to check on your statement</h2>
+      <ul><li>Target balance and cushion; the federal cushion cap is generally one-sixth of estimated annual disbursements.</li><li>Each tax and insurance disbursement amount and date.</li><li>Whether the label says shortage, deficiency, or surplus.</li><li>The number of repayment installments and the month the temporary amount ends.</li></ul>
+      <p>If a disbursement is duplicated or a bill amount is wrong, send a written notice of error to the servicer’s designated address. Start with <a href="/guides/why-did-my-escrow-payment-go-up">why your escrow payment went up</a>.</p>
+      <p class="source-note">Sources: <a href="https://www.consumerfinance.gov/rules-policy/regulations/1024/17/" rel="noopener">Regulation X §1024.17</a>, <a href="https://www.consumerfinance.gov/compliance/compliance-resources/mortgage-resources/mortserv/mortgage-servicing-faqs/#escrow-accounts-deficiencies-shortages-and-surpluses" rel="noopener">CFPB mortgage servicing FAQs</a>, and <a href="https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-im-having-problems-with-my-escrow-or-impound-account-en-2082/" rel="noopener">CFPB escrow consumer FAQ</a>. Reviewed December 14, 2026.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>

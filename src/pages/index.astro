@@ -4,6 +4,9 @@ const markets = [
   { href: '/finance/escrow-analysis-checker', flag: 'United States', title: 'Home, job & money decisions', description: 'Escrow increases, unemployment benefits by state, material lists and Amazon seller margins — tools built for exact U.S. questions.', action: 'Start with escrow checker' },
   { href: '/ph', flag: 'Philippines', title: 'Invoices, receipts & payslips', description: 'Free document tools with Philippine fields: TIN, 12% VAT, SSS, PhilHealth, Pag-IBIG and peso amount-in-words. Print or save as PDF.', action: 'Open Philippines tools' },
   { href: '/th', flag: 'ประเทศไทย', title: 'เครื่องมือสำหรับร้านค้าไทย', description: 'สร้าง QR พร้อมเพย์ คำนวณ VAT และภาษีหัก ณ ที่จ่าย แปลงปี พ.ศ. และหน่วยที่ดิน — ฟรี ไม่ต้องสมัคร', action: 'ไปที่เครื่องมือภาษาไทย' },
+  { href: '/es', flag: 'Español', title: 'Facturas, cartas y números a letra', description: 'Crea facturas y recibos, redacta tu carta de renuncia para Perú, México o Colombia y valida CURP o CLABE — gratis y sin registro.', action: 'Abrir herramientas en español' },
+  { href: '/ar', flag: 'العربية · السعودية', title: 'تفقيط المبلغ وحاسبة الزكاة', description: 'اكتب المبلغ بالحروف للشيكات والسندات واحسب زكاة المال والذهب مع النصاب — مجانًا ودون تسجيل.', action: 'افتح الأدوات العربية' },
+  { href: '/uk', flag: 'United Kingdom', title: 'Amount in words & maternity pay', description: 'Write pounds and pence in words for cheques and documents, and estimate Statutory Maternity Pay from official 2026/27 rates.', action: 'Open UK tools' },
 ];
 const featured = [
   { href: '/finance/escrow-analysis-checker', category: 'U.S. HOMEOWNERS', title: 'Escrow Analysis Checker', description: 'Break down a mortgage escrow increase. See what changed in taxes and insurance, what is temporary, and what to verify on your statement.', action: 'Check an escrow statement' },
@@ -20,9 +23,9 @@ const topics = [
   ['/health', 'Health', 'Estimate daily calorie needs, pace and body measurements.'],
   ['/everyday', 'Everyday tools', 'Count words, generate QR codes and format text.'],
 ];
-const description = 'Free tools for big decisions: U.S. escrow and unemployment, Philippine invoices, receipts and payslips, Thai small-business tools, construction materials and Amazon margins. No sign-up.';
+const description = 'Free tools for big decisions: U.S. escrow and unemployment, Philippine invoices and payslips, Spanish invoices and letters, Arabic tafqit and zakat, Thai small-business tools, construction materials and Amazon margins. No sign-up.';
 ---
-<BaseLayout title="Free Tools for Finance, Business Documents & Everyday Decisions | KodaTools" description={description} focusedHome alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'KodaTools', url: 'https://www.kodatools.com', description }}>
+<BaseLayout title="Free Tools for Finance, Business Documents & Everyday Decisions | KodaTools" description={description} focusedHome alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'KodaTools', url: 'https://www.kodatools.com', description }}>
   <section class="hero-band">
     <div class="container">
       <p class="eyebrow">Free tools · No account · Runs in your browser</p>

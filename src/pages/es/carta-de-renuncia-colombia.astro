@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/carta-de-renuncia-colombia';
+const faq = [["¿Cuánto preaviso debo dar al renunciar?", "En contrato a término indefinido, 30 días calendario según el artículo 47 del Código Sustantivo del Trabajo (modificado por la Ley 2466 de 2025), para que el empleador provea tu reemplazo."], ["¿Me pueden sancionar si no doy el preaviso completo?", "La norma prohíbe pactar sanción por omitir ese preaviso. Aun así, avisar con tiempo facilita tu entrega y tu liquidación."], ["¿Qué incluye mi liquidación?", "Salarios pendientes, cesantías e intereses, prima de servicios y vacaciones proporcionales, según el tiempo laborado."], ["¿La empresa debe «aceptar» mi renuncia?", "La renuncia es tu decisión unilateral; la empresa la recibe y tramita tu liquidación y certificación laboral."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Carta de renuncia — Colombia', url: 'https://www.kodatools.com/es/carta-de-renuncia-colombia', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'MXN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Carta de renuncia — Colombia', item: url }] },
+];
+---
+<BaseLayout lang="es" title='Carta de renuncia Colombia: modelo con preaviso de 30 días' description='Modelo de carta de renuncia para Colombia con el preaviso de 30 días calendario del artículo 47 del CST, más formato de solicitud de permiso. Completa y descarga.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Carta de renuncia — Colombia</nav>
+    <p class="eyebrow">Español · Cartas laborales</p>
+    <h1>Carta de renuncia — Colombia</h1>
+    <p class="subtitle">En contrato a término indefinido, el artículo 47 del Código Sustantivo del Trabajo (modificado por la Ley 2466 de 2025) pide avisar tu renuncia con 30 días calendario para que la empresa provea tu reemplazo, sin sanción por omitir el preaviso.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f"><div class="field"><label for="f-ciudad">Ciudad</label><input type="text" id="f-ciudad" placeholder="Bogotá"></div>
+<div class="field"><label for="f-fecha">Fecha</label><input type="text" id="f-fecha" placeholder="14 de diciembre de 2026"></div>
+<div class="field"><label for="f-empresa">Empresa</label><input type="text" id="f-empresa" placeholder="Nombre de la empresa"></div>
+<div class="field"><label for="f-destinatario">Destinatario (nombre y cargo)</label><input type="text" id="f-destinatario" placeholder="Jefe de Talento Humano"></div>
+<div class="field"><label for="f-nombre">Tu nombre completo</label><input type="text" id="f-nombre" placeholder=""></div>
+<div class="field"><label for="f-cedula">Cédula de ciudadanía</label><input type="text" id="f-cedula" placeholder=""></div>
+<div class="field"><label for="f-cargo">Tu cargo</label><input type="text" id="f-cargo" placeholder=""></div>
+<div class="field"><label for="f-ingreso">Fecha de ingreso</label><input type="text" id="f-ingreso" placeholder="1 de marzo de 2024"></div>
+<div class="field"><label for="f-ultimo">Último día de trabajo</label><input type="text" id="f-ultimo" placeholder="13 de enero de 2027"></div></form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section"><h2>Antes de entregarla</h2><p>Entrega la carta con copia de recibido y fecha. Para pedir un permiso, adapta el asunto a «Solicitud de permiso» e indica fechas y motivo; si es remunerado o no depende de tu contrato y del reglamento interno. La reforma laboral de 2025 es reciente: verifica el texto vigente del CST si tu caso es especial.</p>
+    <p class="source-note">Modelo orientativo de uso general. No es asesoría legal; si tu caso es especial (despido, acoso, embarazo, fuero), consulta a un abogado o a la autoridad laboral de tu país. Última revisión: 14 de diciembre de 2026.</p>
+    <p>¿Renuncias en otro país? <a href="/es/carta-de-renuncia-peru">Perú</a> · <a href="/es/carta-de-renuncia-mexico">México</a> · <a href="/es/carta-de-renuncia-colombia">Colombia</a> · <a href="/es/factura">factura para tu etapa independiente</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  function render(){ $('preview').textContent=`${val('f-ciudad','[Ciudad]')}, ${val('f-fecha','[fecha]')}
+
+Señores
+${val('f-empresa','[Nombre de la empresa]')}
+Atención: ${val('f-destinatario','[Nombre y cargo del destinatario]')}
+Ciudad
+
+Asunto: Renuncia voluntaria
+
+Respetado(a) señor(a):
+
+Yo, ${val('f-nombre','[nombre completo]')}, identificado(a) con cédula de ciudadanía N.º ${val('f-cedula','[cédula]')}, me permito presentar mi renuncia voluntaria al cargo de ${val('f-cargo','[cargo]')}, el cual desempeño desde el ${val('f-ingreso','[fecha de ingreso]')}.
+
+Para dar cumplimiento al preaviso de treinta (30) días calendario previsto en el artículo 47 del Código Sustantivo del Trabajo, mi último día de trabajo será el ${val('f-ultimo','[último día]')}. Durante este tiempo realizaré la entrega de mi cargo y de los elementos de la empresa a mi cargo.
+
+Agradezco la confianza y las oportunidades de crecimiento brindadas durante mi permanencia en la compañía. Solicito el pago de mi liquidación definitiva y la expedición de mi certificación laboral.
+
+Cordialmente,
+
+_________________________
+${val('f-nombre','[Nombre completo]')}
+C.C. N.º ${val('f-cedula','[cédula]')}`; }
+  document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

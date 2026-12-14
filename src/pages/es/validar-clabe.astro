@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/validar-clabe';
+const faq = [["¿Qué es la CLABE?", "La Clave Bancaria Estandarizada de 18 dígitos para transferencias SPEI: institución, plaza, cuenta y dígito verificador."], ["¿Cómo se calcula el dígito verificador?", "Los primeros 17 dígitos se multiplican por pesos 3, 7 y 1 en ciclo, se toma la unidad de cada producto y el dígito es el complemento a 10 de la suma."], ["Si valida, ¿la cuenta existe?", "No necesariamente. Solo significa que está bien escrita. Confirma el beneficiario antes de transferir."], ["¿La CLABE es lo mismo que el número de tarjeta?", "No: la tarjeta tiene 16 dígitos; la CLABE tiene 18 y se usa para transferencias, nómina y domiciliaciones."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Validar CLABE', url: 'https://www.kodatools.com/es/validar-clabe', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'MXN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Validar CLABE', item: url }] },
+];
+---
+<BaseLayout lang="es" title='Validar CLABE interbancaria: dígito verificador y código de institución' description='Comprueba el dígito verificador de una CLABE de 18 dígitos y su código de institución antes de transferir. Gratis y sin enviar tus datos.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Validar CLABE</nav>
+    <p class="eyebrow">México · CLABE</p>
+    <h1>Validar CLABE</h1>
+    <p class="subtitle">Pega una CLABE interbancaria de 18 dígitos y verifica al instante que su dígito de control sea correcto antes de hacer una transferencia SPEI. Un dígito correcto solo indica que está bien escrita; no confirma que la cuenta exista ni a quién pertenece.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f"><div class="field"><label for="clabe">CLABE (18 dígitos)</label><input type="text" id="clabe" maxlength="24" placeholder="032180000118359719" inputmode="numeric" autocomplete="off"><p class="hint">Ejemplo público de formato. Tu CLABE no se envía a ningún servidor.</p></div></form>
+      <div class="result-panel" aria-live="polite"><div class="result-main"><div class="result-label">Resultado</div><div class="result-value" id="r-status" style="font-size:1.6rem">—</div><div class="result-sub" id="r-detail"></div></div></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Cómo se compone la CLABE</h2>
+      <p>Tres dígitos de institución, tres de plaza, once de cuenta y un dígito verificador calculado con pesos 3-7-1 módulo 10. Antes de transferir, confirma siempre el nombre del beneficiario con quien te compartió la CLABE.</p>
+      <p class="source-note">Estructura según la normativa de Banxico para la CLABE. Mostramos el código de institución sin nombre de banco hasta verificar la lista vigente de participantes SPEI. Última revisión: 14 de diciembre de 2026.</p>
+      <p>También: <a href="/es/validar-curp">validar CURP</a> · <a href="/es/factura">generador de facturas</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { validateClabe } from '../../lib/es-tools.js';
+  const $=(id)=>document.getElementById(id);
+  function render(){ const v=$('clabe').value.trim(); if(!v){$('r-status').textContent='—';$('r-detail').textContent='Escribe una CLABE para validarla.';return;}
+    const r=validateClabe(v);
+    $('r-status').textContent=r.valid?'CLABE bien formada ✓':'Revisa la CLABE';
+    $('r-detail').textContent=r.valid?('Institución: '+r.institution+' · Plaza: '+r.plaza+' · Cuenta: •••'+r.account.slice(-4)):r.errors.join(' '); }
+  $('clabe').addEventListener('input',render); render();
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

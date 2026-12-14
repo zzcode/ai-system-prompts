@@ -103,6 +103,39 @@ const staticPages = [
   { url: '/ph/holidays-2026', priority: '0.8', changefreq: 'monthly' },
   { url: '/ph/sss-contribution-table', priority: '0.8', changefreq: 'monthly' },
   { url: '/ph/minimum-wage', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ph/salary-calculator', priority: '0.9', changefreq: 'monthly' },
+  { url: '/ph/13th-month-pay-calculator', priority: '0.9', changefreq: 'monthly' },
+  { url: '/ph/income-tax-calculator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ph/zip-code', priority: '0.8', changefreq: 'monthly' },
+  { url: '/uk', priority: '0.7', changefreq: 'weekly' },
+  { url: '/uk/amount-in-words', priority: '0.8', changefreq: 'monthly' },
+  { url: '/uk/statutory-maternity-pay-calculator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/es', priority: '0.8', changefreq: 'monthly' },
+  { url: '/es/convertir-numero-a-letra', priority: '0.8', changefreq: 'monthly' },
+  { url: '/es/factura', priority: '0.8', changefreq: 'monthly' },
+  { url: '/es/recibo', priority: '0.8', changefreq: 'monthly' },
+  { url: '/es/carta-de-renuncia-peru', priority: '0.8', changefreq: 'monthly' },
+  { url: '/es/carta-de-renuncia-mexico', priority: '0.8', changefreq: 'monthly' },
+  { url: '/es/carta-de-renuncia-colombia', priority: '0.8', changefreq: 'monthly' },
+  { url: '/es/validar-curp', priority: '0.8', changefreq: 'monthly' },
+  { url: '/es/validar-clabe', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ar', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ar/tafqit', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ar/hasibat-al-zakat', priority: '0.8', changefreq: 'monthly' },
+  { url: '/finance/unemployment-benefits/california', priority: '0.8', changefreq: 'monthly' },
+  { url: '/finance/unemployment-benefits/texas', priority: '0.8', changefreq: 'monthly' },
+  { url: '/finance/unemployment-benefits/new-york', priority: '0.8', changefreq: 'monthly' },
+  { url: '/finance/unemployment-benefits/florida', priority: '0.8', changefreq: 'monthly' },
+  { url: '/finance/unemployment-benefits/pennsylvania', priority: '0.8', changefreq: 'monthly' },
+  { url: '/finance/unemployment-benefits/illinois', priority: '0.8', changefreq: 'monthly' },
+  { url: '/finance/unemployment-benefits/ohio', priority: '0.8', changefreq: 'monthly' },
+  { url: '/finance/unemployment-benefits/georgia', priority: '0.8', changefreq: 'monthly' },
+  { url: '/finance/unemployment-benefits/north-carolina', priority: '0.8', changefreq: 'monthly' },
+  { url: '/finance/unemployment-benefits/michigan', priority: '0.8', changefreq: 'monthly' },
+  { url: '/guides/escrow-shortage-lump-sum-vs-spread', priority: '0.8', changefreq: 'monthly' },
+  { url: '/guides/escrow-shortage-vs-deficiency', priority: '0.8', changefreq: 'monthly' },
+  { url: '/guides/how-many-bags-of-concrete-per-fence-post', priority: '0.8', changefreq: 'monthly' },
+  { url: '/guides/how-much-paint-for-12x12-room', priority: '0.8', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },
@@ -114,7 +147,7 @@ export function GET() {
   // Phase 1 focus (2026-12-14): the 205 numeric /convert/ pages stay live and
   // reachable from the converters directory, but leave the main sitemap so
   // crawl and quality signals concentrate on core tools and guides. They are
-  // NOT noindexed; revisit with Search Console data before any removal.
+  // GSC 2026-12-14: zero impressions across all 205, now noindexed (pages stay live).
   const allPages = staticPages;
 
   const urls = allPages

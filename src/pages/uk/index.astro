@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const tools = [
+  ['/uk/amount-in-words', 'Amount in Words (Pounds & Pence)', 'Cheque-ready British English: £342.50 becomes “Three hundred and forty-two pounds and fifty pence only”.'],
+  ['/uk/statutory-maternity-pay-calculator', 'Statutory Maternity Pay Calculator', '2026/27 SMP: 90% of average weekly earnings for 6 weeks, then £194.32 a week for 33 weeks.'],
+];
+---
+<BaseLayout lang="en-GB" title="Free UK Tools: Amount in Words & Maternity Pay | KodaTools" description="Free tools for the UK: pounds-and-pence amount in words for cheques, and a Statutory Maternity Pay calculator for 2026/27. No sign-up, official sources cited." alternates={[{ hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
+  <section class="hero-band"><div class="container">
+    <p class="eyebrow">United Kingdom · Free · No sign-up</p>
+    <h1>UK numbers, checked properly</h1>
+    <p class="intro">Small tools for British paperwork and pay — cheque wording in proper British English and statutory maternity pay at current GOV.UK rates. Everything runs in your browser.</p>
+    <div class="trust-row"><span>Official sources cited</span><span>£ pounds &amp; pence</span><span>Works on any phone</span></div>
+  </div></section>
+  <section class="container section-pad"><p class="eyebrow">UK tools</p><h2 class="section-title">Pick a tool</h2>
+    <div class="feature-grid">{tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Open tool →</a></article>)}</div>
+  </section>
+</BaseLayout>

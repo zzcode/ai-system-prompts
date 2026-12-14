@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/factura';
+const faq = [["¿Esta factura es válida ante el SAT, la SUNAT o la DIAN?", "Es un documento comercial sencillo. Si tu país exige factura electrónica oficial, debes emitirla en el sistema autorizado; esta herramienta sirve para cotizaciones, control interno o clientes que no requieren comprobante fiscal."], ["¿Qué tasa de impuesto debo usar?", "Depende de tu país y del producto o servicio. La herramienta sugiere la tasa general y puedes modificarla. Verifica siempre la tasa vigente."], ["¿Se guardan mis datos?", "No. Todo se genera en tu navegador."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Generador de facturas', url: 'https://www.kodatools.com/es/factura', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'MXN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Generador de facturas', item: url }] },
+];
+---
+<BaseLayout lang="es" title='Generador de facturas gratis en PDF, con IVA o IGV' description='Crea tu factura en minutos: datos del emisor y del cliente, impuesto según tu país (IVA, IGV), total en número y en letra. Descarga en PDF o imprime, sin registro.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Generador de facturas</nav>
+    <p class="eyebrow">Español · Facturas</p>
+    <h1>Generador de facturas</h1>
+    <p class="subtitle">Completa los datos de tu negocio y de tu cliente, agrega los productos o servicios y elige el impuesto de tu país. La factura se genera al instante con el total en número y en letra, lista para descargar en PDF, imprimir o enviar.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="emisor">Emisor (nombre o razón social)</label><input type="text" id="emisor" placeholder="Mi negocio S.A."></div>
+        <div class="field"><label for="cliente">Cliente</label><input type="text" id="cliente" placeholder="Nombre del cliente"></div>
+        <div class="field"><label for="concepto">Concepto</label><input type="text" id="concepto" placeholder="Servicios profesionales"></div>
+        <div class="field"><label for="subtotal">Subtotal</label><input type="number" id="subtotal" min="0" step="0.01" value="1000" inputmode="decimal"></div>
+        <div class="field"><label for="pais">País / impuesto</label><select id="pais">
+          <option value="16|IVA|pesos">México — IVA 16%</option><option value="19|IVA|pesos">Colombia — IVA 19%</option>
+          <option value="18|IGV|soles">Perú — IGV 18%</option><option value="21|IVA|euros">España — IVA 21%</option>
+          <option value="19|IVA|pesos">Chile — IVA 19%</option><option value="21|IVA|pesos">Argentina — IVA 21%</option>
+          <option value="0|Impuesto|pesos">Otro — tasa editable</option></select></div>
+        <div class="field"><label for="tasa">Tasa de impuesto (%)</label><input type="number" id="tasa" min="0" step="0.1" value="16" inputmode="decimal"><p class="hint">Verifica la tasa vigente en tu país; puedes modificarla.</p></div>
+      </form>
+      <div class="result-panel doc-preview" aria-live="polite">
+        <div class="result-main"><div class="result-label">Total</div><div class="result-value" id="r-total">—</div><div class="result-sub" id="r-words"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Subtotal</span><span class="rr-value" id="r-sub">—</span></div>
+          <div class="result-row"><span class="rr-label" id="r-taxlabel">IVA</span><span class="rr-value" id="r-tax">—</span></div>
+        </div>
+        <button type="button" class="btn btn-primary no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button>
+      </div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Qué incluye esta factura</h2>
+      <p>Emisor, cliente, concepto, subtotal, impuesto según tu país y total en número y en letra. Esta herramienta genera un documento comercial sencillo: no sustituye la factura electrónica oficial de tu país (CFDI en México, comprobante electrónico en Perú, factura electrónica en Colombia) ni es asesoría fiscal. Verifica la tasa y los requisitos vigentes con la autoridad tributaria de tu país.</p>
+      <p class="source-note">Tasas generales de referencia revisadas el 14 de diciembre de 2026; la tasa es editable porque varía por producto, servicio y región.</p>
+      <p>También: <a href="/es/recibo">generador de recibos</a> · <a href="/es/convertir-numero-a-letra">convertir número a letra</a> · <a href="/es/validar-clabe">validar CLABE</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { amountInWordsEs } from '../../lib/es-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const fmt=(n)=>n.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function render(){ const sub=Math.max(0,parseFloat($('subtotal').value)||0), rate=Math.max(0,parseFloat($('tasa').value)||0);
+    const tax=sub*rate/100, total=sub+tax, cur=$('pais').value.split('|')[2];
+    $('r-total').textContent=fmt(total); $('r-sub').textContent=fmt(sub); $('r-tax').textContent=fmt(tax);
+    $('r-words').textContent=amountInWordsEs(total,cur); }
+  $('pais').addEventListener('change',()=>{ const [rate,name]=$('pais').value.split('|'); $('tasa').value=rate; $('r-taxlabel').textContent=name; render(); });
+  ['subtotal','tasa'].forEach(id=>$(id).addEventListener('input',render)); render();
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

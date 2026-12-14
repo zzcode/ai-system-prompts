@@ -10,7 +10,7 @@ const checked = {
   MO: [320, 20, 'https://labor.mo.gov/faqs/knowledge-base/how-are-my-benefits-figured'],
   NC: [350, 12, 'https://www.des.nc.gov/apply-unemployment', null, 'Current duration listed by the agency at review; the state unemployment rate can change the limit.'],
   NJ: [905, 26, 'https://www.nj.gov/labor/myunemployment/before/about/calculator/', null, 'State agency lists this weekly cap for 2026.'],
-  NY: [869, null, 'https://dol.ny.gov/mbr', null, 'See the state agency for the limit that applies to your claim and for claim duration.'],
+  NY: [869, 26, 'https://dol.ny.gov/mbr', 'https://unemployment.labor.ny.gov', 'Maximum is 26 times the weekly benefit rate in the benefit year.'],
   SC: [350, 20, 'https://dew.sc.gov/individuals/how-unemployment-insurance-works/weekly-benefit-amount'],
   WA: [1208, null, 'https://esd.wa.gov/about-us/news-release/2026/new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-benefits', null, 'Weekly cap applies to new claims opened on or after July 5, 2026. Confirm duration with ESD.'],
 };

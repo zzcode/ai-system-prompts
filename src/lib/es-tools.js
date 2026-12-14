@@ -1,0 +1,62 @@
+
+// Spanish number-to-words (RAE rules) + Mexico CURP/CLABE validators.
+// Reviewed 2026-12-14. Pure frontend; sensitive inputs never leave the device.
+const U=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+const T=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+const H=['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+function under100(n){ if(n<30) return U[n]; const t=Math.floor(n/10),u=n%10; return T[t]+(u?' y '+U[u]:''); }
+function under1000(n){ if(n===100) return 'cien'; if(n<100) return under100(n);
+  const h=Math.floor(n/100),r=n%100; return H[h]+(r?' '+under100(r):''); }
+// apocope: uno -> un before masculine nouns / mil / millones
+function apocope(s){ return s.replace(/veintiuno$/,'veintiún').replace(/(^| )uno$/,'$1un'); }
+export function spanishWords(n){
+  n=Math.floor(Math.abs(+n||0)); if(n===0) return 'cero';
+  const parts=[]; const millions=Math.floor(n/1e6), thousands=Math.floor(n%1e6/1000), rest=n%1000;
+  if(millions) parts.push(millions===1?'un millón':apocope(under1000(millions))+' millones');
+  if(thousands) parts.push(thousands===1?'mil':apocope(under1000(thousands))+' mil');
+  if(rest) parts.push(under1000(rest));
+  return parts.join(' ');
+}
+export function amountInWordsEs(amount,currency='pesos'){
+  const v=Math.max(0,Number(amount)||0);
+  const whole=Math.floor(v), cents=Math.round((v-whole)*100);
+  const names={pesos:['peso','pesos','centavo','centavos'],euros:['euro','euros','céntimo','céntimos'],soles:['sol','soles','céntimo','céntimos'],dolares:['dólar','dólares','centavo','centavos'],none:['','','','']};
+  const [sing,plur,csing,cplur]=names[currency]||names.pesos;
+  let words=apocope(spanishWords(whole));
+  if(currency!=='none'){
+    const needsDe=whole>=1e6&&whole%1e6===0;
+    words+=' '+(needsDe?'de ':'')+(whole===1?sing:plur);
+  }
+  if(cents) words+=' con '+apocope(spanishWords(cents))+' '+(cents===1?csing:cplur);
+  return words;
+}
+
+const CURP_STATES={AS:'Aguascalientes',BC:'Baja California',BS:'Baja California Sur',CC:'Campeche',CL:'Coahuila',CM:'Colima',CS:'Chiapas',CH:'Chihuahua',DF:'Ciudad de México',DG:'Durango',GT:'Guanajuato',GR:'Guerrero',HG:'Hidalgo',JC:'Jalisco',MC:'México',MN:'Michoacán',MS:'Morelos',NT:'Nayarit',NL:'Nuevo León',OC:'Oaxaca',PL:'Puebla',QT:'Querétaro',QR:'Quintana Roo',SP:'San Luis Potosí',SL:'Sinaloa',SR:'Sonora',TC:'Tabasco',TS:'Tamaulipas',TL:'Tlaxcala',VZ:'Veracruz',YN:'Yucatán',ZS:'Zacatecas',NE:'Nacido en el Extranjero'};
+function curpCharValue(c){ if(c>='0'&&c<='9') return +c; if(c==='Ñ') return 24;
+  const code=c.charCodeAt(0)-64; return code+(c>'N'?1:0)+9; } // A=10..N=23, O=25..Z=36
+export function validateCurp(input){
+  const curp=String(input||'').toUpperCase().replace(/[\s-]/g,'');
+  const errors=[];
+  if(curp.length!==18) return {valid:false,errors:['La CURP debe tener 18 caracteres.']};
+  if(!/^[A-ZÑ]{4}\d{6}[HMX][A-Z]{2}[A-ZÑ]{3}[A-Z0-9]\d$/.test(curp)) errors.push('La estructura no coincide con el formato de la CURP.');
+  const yy=+curp.slice(4,6), mm=+curp.slice(6,8), dd=+curp.slice(8,10);
+  const leap=(yy%4===0);
+  const days=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+  if(mm<1||mm>12||dd<1||dd>days[mm-1]) errors.push('La fecha de nacimiento no es válida.');
+  const state=curp.slice(11,13);
+  if(!CURP_STATES[state]) errors.push('El código de entidad de nacimiento no es válido.');
+  let sum=0; for(let i=0;i<17;i++) sum+=curpCharValue(curp[i])*(18-i);
+  const digit=(10-(sum%10))%10;
+  if(digit!==+curp[17]) errors.push('El dígito verificador no coincide.');
+  return {valid:errors.length===0,errors,state:CURP_STATES[state]||null,sex:curp[10],birth:`${curp.slice(8,10)}/${curp.slice(6,8)}/${curp.slice(4,6)}`};
+}
+export function validateClabe(input){
+  const clabe=String(input||'').replace(/[\s-]/g,'');
+  const errors=[];
+  if(!/^\d{18}$/.test(clabe)) return {valid:false,errors:['La CLABE debe tener 18 dígitos.']};
+  const weights=[3,7,1]; let sum=0;
+  for(let i=0;i<17;i++) sum+=(+clabe[i]*weights[i%3])%10;
+  const digit=(10-(sum%10))%10;
+  if(digit!==+clabe[17]) errors.push('El dígito verificador no coincide.');
+  return {valid:errors.length===0,errors,institution:clabe.slice(0,3),plaza:clabe.slice(3,6),account:clabe.slice(6,17)};
+}

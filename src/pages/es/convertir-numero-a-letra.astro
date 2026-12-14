@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/convertir-numero-a-letra';
+const faq = [["¿Cómo se escribe 100: «cien» o «ciento»?", "Se escribe «cien» cuando es la cantidad exacta (cien pesos, cien mil). «Ciento» se usa cuando sigue otra cifra: ciento uno, ciento cincuenta."], ["¿Por qué «un millón de pesos» lleva «de»?", "Porque «millón» es un sustantivo. Lleva «de» cuando va seguido directamente de la moneda, pero no cuando sigue otra cifra: un millón quinientos pesos."], ["¿Cómo se escriben los centavos?", "Después de la cantidad entera se añade «con» y los centavos en letra: «veintiún pesos con veinte centavos». En euros se dice «céntimos»."], ["¿Un «billón» en español es lo mismo que un «billion» en inglés?", "No. En español un billón es un millón de millones; el «billion» inglés equivale a «mil millones»."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Convertir número a letra', url: 'https://www.kodatools.com/es/convertir-numero-a-letra', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'MXN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Convertir número a letra', item: url }] },
+];
+---
+<BaseLayout lang="es" title='Convertir número a letra: cantidad en letra para cheques y facturas' description='Pasa cualquier cantidad a letra en pesos, euros o soles, con centavos y según las reglas de la RAE. Gratis, al instante y listo para copiar en tu cheque, factura o contrato.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Convertir número a letra</nav>
+    <p class="eyebrow">Español · Cheques y facturas</p>
+    <h1>Convertir número a letra</h1>
+    <p class="subtitle">Escribe una cantidad y obtén al instante cómo se escribe en letra: 1,250.50 es «mil doscientos cincuenta pesos con cincuenta centavos». Elige la moneda, copia el resultado y pégalo en tu cheque, factura, recibo o contrato.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="amount">Cantidad</label><input type="number" id="amount" min="0" step="0.01" value="1250.50" inputmode="decimal"></div>
+        <div class="field"><label for="currency">Moneda</label><select id="currency"><option value="pesos">Pesos</option><option value="euros">Euros</option><option value="soles">Soles</option><option value="dolares">Dólares</option><option value="none">Sin moneda</option></select></div>
+      </form>
+      <div class="result-panel" aria-live="polite"><div class="result-main"><div class="result-label">Cantidad en letra</div><div class="result-value" id="r-words" style="font-size:1.5rem">—</div></div>
+      <button type="button" class="btn btn-primary" id="copy-btn" style="width:100%">Copiar</button></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Reglas que aplica el conversor</h2>
+      <p>Según la RAE: 100 exacto es «cien» y 101 es «ciento uno»; 500 es «quinientos» y 900 «novecientos»; la «y» solo une decenas y unidades (treinta y uno, nunca «ciento y cinco»); y «un millón de pesos» lleva «de» cuando sigue la moneda directamente.</p>
+      <table class="ref-table"><thead><tr><th>Número</th><th>En letra</th></tr></thead><tbody>
+      <tr><td>21</td><td>veintiún pesos</td></tr><tr><td>100</td><td>cien pesos</td></tr>
+      <tr><td>1,000</td><td>mil pesos</td></tr><tr><td>1,000,000</td><td>un millón de pesos</td></tr>
+      <tr><td>1.50</td><td>un peso con cincuenta centavos</td></tr></tbody></table>
+      <p class="source-note">Reglas según la RAE, <a href="https://www.rae.es/dpd/cardinales" rel="noopener">Diccionario panhispánico de dudas: cardinales</a>. Última revisión: 14 de diciembre de 2026.</p>
+      <p>También: <a href="/es/factura">generador de facturas</a> · <a href="/es/recibo">generador de recibos</a> · <a href="/es">todas las herramientas en español</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { amountInWordsEs } from '../../lib/es-tools.js';
+  const $=(id)=>document.getElementById(id);
+  function render(){ $('r-words').textContent=amountInWordsEs(parseFloat($('amount').value)||0,$('currency').value); }
+  ['amount','currency'].forEach(id=>$(id).addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('r-words').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>
