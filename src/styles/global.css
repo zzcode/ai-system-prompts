@@ -1228,3 +1228,46 @@ body.has-lang-banner { padding-bottom: 76px; }
   thead { display: table-header-group; }
   a { color: #17211c; text-decoration: none; }
 }
+
+/* ============================================================
+   Phase 9: top-right language/market switcher.
+   Globe + current locale pill, dropdown panel, same v4 tokens.
+   Logical properties keep it correct in RTL (Arabic).
+   ============================================================ */
+.lang-switcher { position: relative; flex: 0 0 auto; }
+.lang-switcher summary {
+  list-style: none; cursor: pointer; min-height: 44px;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border: 1.5px solid var(--border); border-radius: 999px;
+  font-weight: 650; font-size: var(--text-sm); background: var(--surface); color: var(--text);
+  white-space: nowrap;
+}
+.lang-switcher summary::-webkit-details-marker { display: none; }
+.lang-switcher summary:hover { background: var(--market-soft); }
+.lang-switcher summary:focus-visible { outline: none; box-shadow: var(--ring); border-color: var(--primary); }
+.lang-switcher .globe-icon { color: var(--primary); flex: 0 0 auto; }
+.lang-switcher .chevron-icon { color: var(--text-muted); transition: transform .16s ease; }
+.lang-switcher[open] .chevron-icon { transform: rotate(180deg); }
+.lang-switcher-panel {
+  position: absolute; inset-inline-end: 0; top: calc(100% + 10px); z-index: 130;
+  width: min(86vw, 300px); padding: var(--space-2);
+  background: var(--surface); border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+  display: grid; gap: 2px;
+}
+.lang-switcher-panel a, .mobile-menu-panel a.current {
+  display: flex; align-items: center; gap: 8px; min-height: 46px;
+  padding: 8px 12px; border-radius: 10px; color: var(--text); text-decoration: none;
+}
+.lang-switcher-panel a:hover, .lang-switcher-panel a:focus-visible { background: var(--market-soft); outline: none; }
+.lang-switcher-panel a.current, .mobile-menu-panel a.current { background: var(--market-soft); font-weight: 700; }
+.lang-switcher-label { font-weight: 650; }
+.lang-switcher-region { color: var(--text-muted); font-size: var(--text-sm); }
+.lang-switcher-check { margin-inline-start: auto; color: var(--primary); font-weight: 800; }
+.mobile-menu-panel .lang-switcher-region { font-size: var(--text-xs); }
+/* Header is crowded with seven markets + search: shrink search first,
+   then drop the switcher's text label, keeping the globe reachable. */
+@media (max-width: 1180px) { .header-search input { width: 120px; } }
+@media (max-width: 1020px) { .lang-switcher-current { display: none; } .lang-switcher summary { padding: 8px 12px; } }
+@media (max-width: 860px) { .lang-switcher { display: none; } }
+@media print { .lang-switcher { display: none !important; } }
