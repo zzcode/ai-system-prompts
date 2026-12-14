@@ -13,7 +13,9 @@
     "audit:seo": "node scripts/audit-seo.mjs",
     "audit:links": "node scripts/audit-links.mjs",
     "check:perf": "node scripts/check-perf.mjs",
-    "audit:lang": "node scripts/audit-lang.mjs"
+    "audit:lang": "node scripts/audit-lang.mjs",
+    "audit:release": "node scripts/audit-release.mjs",
+    "check:release": "npm run check:build && npm run audit:seo && npm run audit:links && npm run audit:lang && npm run check:perf && npm run audit:release"
   },
   "dependencies": {
     "astro": "7.4.12",
