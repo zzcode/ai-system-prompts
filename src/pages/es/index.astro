@@ -25,6 +25,9 @@ const groups = [
   ]],
   ['Calculadoras y validadores', [
     ['/es/calculadora-finiquito', 'Calculadora de finiquito — México', 'Salarios pendientes, aguinaldo y vacaciones proporcionales, prima e indemnización.'],
+    ['/es/calculadora-liquidacion-colombia', 'Calculadora de liquidación — Colombia', 'Cesantías, intereses, prima, vacaciones e indemnización con el SMMLV 2026.'],
+    ['/es/calculadora-indemnizacion-despido-colombia', 'Indemnización por despido — Colombia', 'Artículo 64: según tipo de contrato y salario.'],
+    ['/es/calculadora-prima-servicios-colombia', 'Prima de servicios — Colombia', 'Prima de junio y diciembre, proporcional a los días trabajados.'],
     ['/es/calculadora-aguinaldo', 'Calculadora de aguinaldo — México', '15 días de salario, parte proporcional y monto exento de ISR.'],
     ['/es/validar-curp', 'Validar CURP', 'Comprueba los 18 caracteres y el dígito verificador de tu CURP antes de un trámite.'],
     ['/es/validar-clabe', 'Validar CLABE', 'Verifica el dígito de control de una CLABE interbancaria antes de transferir.'],
@@ -38,7 +41,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: allTools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
 ];
 ---
-<BaseLayout lang="es" title="Herramientas gratuitas en español: facturas, cartas y conversores" description="Crea facturas y recibos, convierte números a letra, redacta cartas de renuncia, permiso, recomendación y cobro para Perú, Colombia y España, y valida tu CURP o CLABE. Gratis y sin subir tus datos." alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={schema}>
+<BaseLayout lang="es" title="Herramientas gratuitas en español: facturas, cartas y conversores" description="Crea facturas y recibos, convierte números a letra, redacta cartas de renuncia, permiso, recomendación y cobro para Perú, Colombia y España, y valida tu CURP o CLABE. Gratis y sin subir tus datos." alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'en-KE', href: 'https://www.kodatools.com/ke' }, { hreflang: 'id', href: 'https://www.kodatools.com/id' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={schema}>
   <section class="hero-band"><div class="container">
     <nav class="breadcrumb"><a href="/">Inicio</a><span class="sep">/</span><span>Herramientas en español</span></nav>
     <p class="eyebrow">Español · Gratis · Sin registro</p>

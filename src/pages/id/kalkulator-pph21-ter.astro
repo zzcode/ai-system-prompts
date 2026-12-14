@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { TABEL_TER, formatRupiah, formatPersenId } from '../../lib/id-tools.js';
+const url = 'https://www.kodatools.com/id/kalkulator-pph21-ter';
+const kategoriInfo = [
+  ['A', 'TK/0, TK/1, K/0', '44 lapisan'],
+  ['B', 'TK/2, TK/3, K/1, K/2', '40 lapisan'],
+  ['C', 'K/3', '41 lapisan'],
+];
+const faq = [
+  ["Apa itu TER PPh 21?", "TER adalah tarif efektif rata-rata: Januari sampai November, PPh 21 pegawai tetap cukup dihitung penghasilan bruto sebulan dikali tarif TER sesuai kategori PTKP (PP 58/2023 dan PMK 168/2023). Tidak ada lagi hitungan neto disetahunkan tiap bulan."],
+  ["Gaji berapa yang bebas potongan PPh 21?", "Tergantung kategori: bruto sampai Rp5.400.000 (A), Rp6.200.000 (B), atau Rp6.600.000 (C) tarifnya 0%. Ingat, bruto mencakup premi BPJS Kesehatan, JKK, dan JKM yang dibayar perusahaan, jadi gaji pokok Rp5.400.000 belum tentu brutonya Rp5.400.000."],
+  ["Apakah TER membuat pajak setahun lebih besar?", "Tidak. TER hanya mengubah pola potongan bulanan. Di Desember pajak setahun dihitung ulang dengan tarif Pasal 17 dan dikurangi potongan Januari-November, sehingga total setahun sama. Bulan Desember bisa jauh lebih besar atau justru ada pengembalian kelebihan potong."],
+  ["Status PTKP saya berubah di tengah tahun, kategori ikut berubah?", "Tidak untuk tahun berjalan. Kategori TER mengikuti status PTKP pada awal tahun pajak (atau awal bekerja); perubahan status karena menikah atau anak lahir berlaku mulai tahun berikutnya. Konfirmasikan status yang tercatat ke HRD."],
+  ["Kenapa tarif TER saya naik saat ada THR?", "THR ditambahkan ke bruto bulan diterimanya, sehingga bruto bisa masuk lapisan tarif yang lebih tinggi. Itu normal dalam skema TER dan disesuaikan pada hitungan Desember."],
+  ["Apakah perusahaan saya termasuk penerima PPh 21 DTP 2026?", "Cek ke HRD apakah sektor perusahaan Anda termasuk penerima insentif PPh 21 ditanggung pemerintah (DTP) 2026 dan apakah Anda memenuhi syaratnya. Kalkulator ini menampilkan tarif normal tanpa insentif tersebut."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Kalkulator PPh 21 TER & Tabel TER A B C', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: 'Kalkulator PPh 21 TER', item: url }] },
+];
+---
+<BaseLayout lang="id" title="Kalkulator PPh 21 TER 2026 — Tabel TER Kategori A, B, C" description="Cek tarif TER PPh 21 dari penghasilan bruto dan status PTKP: bruto Rp8.363.200 status TK/0 kena 1,5% = Rp125.448. Tabel lengkap 125 lapisan PP 58/2023 dan penjelasan hitungan Desember." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/id' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Kalkulator PPh 21 TER</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Kalkulator PPh 21 TER &amp; Tabel TER A, B, C</h1>
+    <p class="subtitle"><strong>Jawaban langsung:</strong> bruto Rp8.363.200/bulan status TK/0 (kategori A) kena TER <strong>1,5%</strong>, jadi PPh 21 Januari-November Rp125.448/bulan. Bruto sampai Rp5.400.000 (A), Rp6.200.000 (B), Rp6.600.000 (C) tarifnya 0%.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="bruto">Penghasilan bruto sebulan (Rp)</label><input type="number" id="bruto" min="0" step="50000" value="8363200" inputmode="numeric"><p class="hint">Gaji + semua tunjangan + THR/bonus bulan ini + premi Kesehatan/JKK/JKM perusahaan. Belum tahu bruto Anda? Pakai <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a>.</p></div>
+        <div class="field"><label for="status">Status PTKP (awal tahun)</label><select id="status">
+          <option value="TK/0" selected>TK/0 (TER A, PTKP Rp54.000.000)</option>
+          <option value="TK/1">TK/1 (TER A, PTKP Rp58.500.000)</option>
+          <option value="K/0">K/0 (TER A, PTKP Rp58.500.000)</option>
+          <option value="TK/2">TK/2 (TER B, PTKP Rp63.000.000)</option>
+          <option value="K/1">K/1 (TER B, PTKP Rp63.000.000)</option>
+          <option value="TK/3">TK/3 (TER B, PTKP Rp67.500.000)</option>
+          <option value="K/2">K/2 (TER B, PTKP Rp67.500.000)</option>
+          <option value="K/3">K/3 (TER C, PTKP Rp72.000.000)</option>
+        </select></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">PPh 21 bulan ini (Jan-Nov)</div><div class="result-value" id="r-pph">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Kategori TER</span><span class="rr-value" id="r-kategori">—</span></div>
+          <div class="result-row"><span class="rr-label">Tarif TER</span><span class="rr-value" id="r-tarif">—</span></div>
+          <div class="result-row"><span class="rr-label">Lapisan bruto</span><span class="rr-value" id="r-lapisan">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Cara membaca tabel TER</h2>
+      <p>Tentukan kategori dari status PTKP awal tahun, cari lapisan penghasilan bruto sebulan, lalu kalikan tarifnya dengan bruto. Contoh patokan: bruto Rp6.000.000 kena 0,75% (A) tetapi 0% (B dan C); bruto Rp15.000.000 kena 6% (A dan B) dan 5% (C); bruto Rp25.000.000 kena 10% (A) dan 9% (B dan C). Tarif tertinggi 34% untuk bruto di atas sekitar Rp1,4 miliar/bulan.</p>
+      {kategoriInfo.map(([kat, status, lapisan]) => (
+        <details class="faq-item">
+          <summary>Tabel TER kategori {kat} — {status} ({lapisan})</summary>
+          <table class="ref-table"><thead><tr><th>Penghasilan bruto sebulan</th><th>Tarif TER {kat}</th></tr></thead><tbody>
+          {TABEL_TER[kat].map(([batas, tarif], i) => (
+            <tr><td>{i === 0 ? `sampai ${formatRupiah(batas)}` : batas === Infinity ? `di atas ${formatRupiah(TABEL_TER[kat][i - 1][0])}` : `${formatRupiah(TABEL_TER[kat][i - 1][0] + 1)} – ${formatRupiah(batas)}`}</td><td>{formatPersenId(tarif)}</td></tr>
+          ))}
+          </tbody></table>
+        </details>
+      ))}
+      <h2>Desember: hitungan setahun Pasal 17</h2>
+      <p>TER hanya untuk Januari-November. Pada masa pajak terakhir (umumnya Desember), PPh setahun dihitung dari bruto setahun dikurangi biaya jabatan 5% (maksimum Rp500.000/bulan atau Rp6.000.000/tahun), iuran JHT+JP karyawan, dan PTKP. PKP dibulatkan ke bawah ke ribuan penuh, lalu dikenai tarif Pasal 17: 5% sampai Rp60.000.000, 15% sampai Rp250.000.000, 25% sampai Rp500.000.000, 30% sampai Rp5.000.000.000, 35% di atasnya. Potongan Desember adalah selisihnya terhadap total potongan Januari-November.</p>
+      <p>Contoh: gaji Rp8.000.000 TK/0, bruto TER Rp8.363.200/bulan. Potongan Januari-November Rp125.448 × 11 = Rp1.379.928. Bruto setahun Rp100.358.400, biaya jabatan Rp5.017.920, JHT+JP Rp2.880.000, PTKP Rp54.000.000, PKP Rp38.460.000, pajak setahun 5% = Rp1.923.000. Potongan Desember = Rp543.072. Lihat angka bersihnya di <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a>.</p>
+      <p class="source-note">Diperiksa 14 Desember 2026 berdasarkan lampiran PP 58/2023 dan PMK 168/2023 (lihat <a href="https://www.pajak.go.id" rel="noopener">DJP</a>). Halaman ini untuk pegawai tetap; pegawai harian/tidak tetap memakai TER harian yang berbeda. Angka resmi mengikuti bukti potong dari perusahaan Anda. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+    </div>
+    <div class="share-row no-print"><span>Bagikan:</span><a id="wa-share" href="#" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><a id="copy-link" href="#">Salin tautan</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Alat Indonesia lain: <a href="/id">pusat alat Indonesia</a> · <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> · <a href="/id/surat-lamaran-kerja">generator surat lamaran/resign/izin</a> · <a href="/id/terbilang-rupiah">terbilang rupiah</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { TABEL_TER, STATUS_PTKP, tarifTer, formatRupiah, formatPersenId } from '../../lib/id-tools.js';
+const $ = (id) => document.getElementById(id);
+function render() {
+  try {
+    const bruto = Number($('bruto').value) || 0;
+    const kategori = STATUS_PTKP[$('status').value].kategori;
+    const tarif = tarifTer(kategori, bruto);
+    const tabel = TABEL_TER[kategori];
+    const i = tabel.findIndex(([batas]) => bruto <= batas);
+    const lapisan = i === 0 ? `sampai ${formatRupiah(tabel[0][0])}`
+      : tabel[i][0] === Infinity ? `di atas ${formatRupiah(tabel[i - 1][0])}`
+      : `${formatRupiah(tabel[i - 1][0] + 1)} – ${formatRupiah(tabel[i][0])}`;
+    $('r-pph').textContent = formatRupiah(Math.round(bruto * tarif / 100));
+    $('r-sub').textContent = tarif === 0 ? 'Masih di lapisan 0%: tidak ada potongan PPh 21 bulan ini.' : `${formatPersenId(tarif)} × ${formatRupiah(bruto)}`;
+    $('r-kategori').textContent = kategori;
+    $('r-tarif').textContent = formatPersenId(tarif);
+    $('r-lapisan').textContent = lapisan;
+  } catch (e) { $('r-pph').textContent = '—'; $('r-sub').textContent = e.message; }
+}
+['bruto', 'status'].forEach((id) => $(id).addEventListener('input', render));
+render();
+document.getElementById('wa-share').href = 'https://wa.me/?text=' + encodeURIComponent(document.title + ' ' + location.href);
+document.getElementById('copy-link').addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); e.target.textContent = 'Tautan tersalin'; });
+</script>

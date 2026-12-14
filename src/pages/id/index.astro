@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const tools = [
+  ['/id/kalkulator-gaji-bersih', 'Kalkulator Gaji Bersih 2026', 'Take home pay pegawai tetap: PPh 21 TER, potongan BPJS 4%, THR/bonus, dan pratinjau hitungan Desember.'],
+  ['/id/kalkulator-pph21-ter', 'Kalkulator PPh 21 TER & Tabel TER', 'Cek tarif TER kategori A, B, C dari penghasilan bruto dan status PTKP, plus tabel lengkap PP 58/2023.'],
+  ['/id/surat-lamaran-kerja', 'Generator Surat Lamaran, Resign & Izin', 'Buat surat lamaran kerja, surat resign, dan surat izin sakit siap salin, kirim WhatsApp, atau cetak.'],
+  ['/id/terbilang-rupiah', 'Terbilang Rupiah Online', 'Ubah angka menjadi huruf untuk kwitansi dan cek: seratus ribu, satu juta seribu, lengkap dengan sen.'],
+];
+const faq = [
+  ["Berapa potongan BPJS karyawan setiap bulan?", "Totalnya 4% dari upah (gaji pokok + tunjangan tetap) bila belum menyentuh batas upah: BPJS Kesehatan 1%, JHT 2%, dan JP 1%. Iuran perusahaan dibayar terpisah dan tidak memotong gaji Anda."],
+  ["Apa bedanya TER dan tarif Pasal 17?", "Januari sampai November, PPh 21 pegawai tetap dipotong dengan tarif efektif rata-rata (TER) dikali penghasilan bruto bulan itu. Di Desember, pajak setahun dihitung ulang dengan tarif progresif Pasal 17, lalu dikurangi potongan Januari-November. TER hanya cara memotong, bukan pajak tambahan."],
+  ["Apakah data yang saya isi dikirim ke server?", "Tidak. Semua kalkulator dan generator surat di halaman ini berjalan di browser Anda; angka gaji dan isi surat tidak dikirim ke server."],
+  ["Apakah alat ini resmi dari DJP atau BPJS?", "Tidak. KodaTools tidak berafiliasi dengan DJP, BPJS Kesehatan, atau BPJS Ketenagakerjaan. Rumus diperiksa terhadap peraturan yang diterbitkan dan diberi tanggal di setiap halaman; slip gaji dan bukti potong dari perusahaan Anda yang berlaku resmi."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Alat Hitung Indonesia: Gaji Bersih, PPh 21 TER, Surat, Terbilang', url: 'https://www.kodatools.com/id', inLanguage: 'id' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Beranda', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
+];
+---
+<BaseLayout lang="id" title="Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah" description="Alat gratis Bahasa Indonesia: kalkulator gaji bersih (PPh 21 TER + BPJS), tabel TER A/B/C, generator surat lamaran/resign/izin, dan terbilang rupiah. Tanpa daftar, jalan di ponsel." schema={schema} alternates={[{ hreflang: 'id', href: 'https://www.kodatools.com/id' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
+  <section class="hero-band">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Beranda</a><span class="sep">/</span><span>Alat Indonesia</span></nav>
+      <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+      <h1>Berapa gaji yang benar-benar masuk ke rekening?</h1>
+      <p class="intro">Hitung gaji bersih pegawai tetap dengan PPh 21 TER dan potongan BPJS, cek tarif TER dari status PTKP Anda, lalu buat surat lamaran, resign, atau izin dan terbilang rupiah — semuanya di ponsel, tanpa mengirim data ke server.</p>
+      <div class="trust-row"><span>Jalan di ponsel apa pun</span><span>Rumus ditampilkan, bertanggal</span><span>Data tidak diunggah</span></div>
+    </div>
+  </section>
+  <section class="container section-pad" aria-labelledby="id-tools">
+    <p class="eyebrow">Alat Indonesia</p>
+    <h2 class="section-title" id="id-tools">Pilih kebutuhan Anda</h2>
+    <div class="feature-grid">
+      {tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Buka alat →</a></article>)}
+    </div>
+    <AdSlot />
+  </section>
+  <section class="container" style="padding-bottom:56px">
+    <div class="content-section">
+      <h2>Status PTKP menentukan kategori TER Anda</h2>
+      <p>Status pada awal tahun pajak (TK = tidak kawin, K = kawin, angka = jumlah tanggungan, maksimum 3) menentukan tabel TER dan besar PTKP setahun:</p>
+      <table class="ref-table"><thead><tr><th>Status PTKP</th><th>PTKP setahun</th><th>Kategori TER</th><th>Bruto bebas potongan/bulan</th></tr></thead><tbody>
+      <tr><td>TK/0</td><td>Rp54.000.000</td><td>A</td><td>sampai Rp5.400.000</td></tr>
+      <tr><td>TK/1, K/0</td><td>Rp58.500.000</td><td>A</td><td>sampai Rp5.400.000</td></tr>
+      <tr><td>TK/2, K/1</td><td>Rp63.000.000</td><td>B</td><td>sampai Rp6.200.000</td></tr>
+      <tr><td>TK/3, K/2</td><td>Rp67.500.000</td><td>B</td><td>sampai Rp6.200.000</td></tr>
+      <tr><td>K/3</td><td>Rp72.000.000</td><td>C</td><td>sampai Rp6.600.000</td></tr>
+      </tbody></table>
+      <p>Mulai dari <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> untuk angka take home pay, atau <a href="/id/kalkulator-pph21-ter">tabel TER</a> bila Anda hanya ingin mengecek tarifnya. Untuk dokumen, gunakan <a href="/id/surat-lamaran-kerja">generator surat</a> dan <a href="/id/terbilang-rupiah">terbilang rupiah</a>.</p>
+      <p class="source-note">Diperiksa 14 Desember 2026 berdasarkan PP 58/2023 dan PMK 168/2023 (lihat <a href="https://www.pajak.go.id" rel="noopener">DJP</a>). Hasil di situs ini estimasi untuk pegawai tetap; angka resmi mengikuti slip gaji dan bukti potong dari perusahaan Anda. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<style>
+  .hero-band .breadcrumb, .hero-band .breadcrumb a { color: rgba(255, 255, 255, 0.85); }
+  .hero-band .breadcrumb a:hover { color: #fff; text-decoration: underline; }
+</style>

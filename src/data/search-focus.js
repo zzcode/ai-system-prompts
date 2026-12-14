@@ -1,5 +1,18 @@
 // Only update these dates when the page's main content materially changes.
 export const reviewedPages = {
+  '/ke': '2026-12-14',
+  '/ke/net-pay-calculator': '2026-12-14',
+  '/ke/employer-cost-calculator': '2026-12-14',
+  '/ke/kuccps-cluster-calculator': '2026-12-14',
+  '/ke/kcse-points-calculator': '2026-12-14',
+  '/id': '2026-12-14',
+  '/id/kalkulator-gaji-bersih': '2026-12-14',
+  '/id/kalkulator-pph21-ter': '2026-12-14',
+  '/id/surat-lamaran-kerja': '2026-12-14',
+  '/id/terbilang-rupiah': '2026-12-14',
+  '/es/calculadora-liquidacion-colombia': '2026-12-14',
+  '/es/calculadora-indemnizacion-despido-colombia': '2026-12-14',
+  '/es/calculadora-prima-servicios-colombia': '2026-12-14',
   '/tools/excel-to-json': '2026-11-24',
   '/converters': '2026-11-17',
   '/construction/material-planner': '2026-12-02',

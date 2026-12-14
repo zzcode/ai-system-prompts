@@ -12,7 +12,8 @@
     "check:build": "node scripts/check-build.mjs",
     "audit:seo": "node scripts/audit-seo.mjs",
     "audit:links": "node scripts/audit-links.mjs",
-    "check:perf": "node scripts/check-perf.mjs"
+    "check:perf": "node scripts/check-perf.mjs",
+    "audit:lang": "node scripts/audit-lang.mjs"
   },
   "dependencies": {
     "astro": "7.4.12",

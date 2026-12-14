@@ -1,9 +1,14 @@
 ---
 import { adClient, displayAdSlot, externalServicesEnabled } from '../config/advertising.js';
+import { menuI18nForMarket } from '../lib/menu-i18n.js';
 const enabled = externalServicesEnabled({ ...import.meta.env, VERCEL_ENV: process.env.VERCEL_ENV });
+// Ad label follows the page language (whole page matches the switcher).
+const p = Astro.url.pathname;
+const market = p.startsWith('/th') ? 'th' : p.startsWith('/es') ? 'es' : p.startsWith('/ar') ? 'ar' : p.startsWith('/id') ? 'id' : 'en';
+const adLabel = menuI18nForMarket(market).adLabel;
 ---
-{enabled && <aside class="display-placement" aria-label="Advertisement">
-  <span class="display-placement-label" aria-hidden="true">Advertisement</span>
+{enabled && <aside class="display-placement" aria-label={adLabel}>
+  <span class="display-placement-label" aria-hidden="true">{adLabel}</span>
   <ins class="adsbygoogle display-banner" style="display:block"
        data-ad-client={adClient} data-ad-slot={displayAdSlot}
        data-ad-format="auto" data-full-width-responsive="true"></ins>

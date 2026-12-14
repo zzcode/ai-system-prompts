@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ke/employer-cost-calculator';
+const faq = [
+  ["What does it cost to employ someone on KSh 100,000 gross in Kenya?", "KSh 107,500 a month. On top of the KSh 100,000 gross, the employer pays matching NSSF of KSh 6,000 and the employer Affordable Housing Levy of KSh 1,500 (1.5% of gross). SHIF and PAYE are deducted from the employee's gross, so they pass through payroll but are not extra cost."],
+  ["Which deductions does the employer match?", "Two: NSSF, where the employer contributes the same 6% as the employee (maximum KSh 6,480 each from February 2026), and the Affordable Housing Levy, 1.5% from each side. SHIF (2.75%) is employee-only and PAYE is the employee's tax — the employer deducts and remits both."],
+  ["When must each amount be remitted?", "PAYE and SHIF are due by the 9th of the following month. The Affordable Housing Levy is due within 9 working days after month-end — a different clock, so do not batch it with PAYE by habit. Confirm current NSSF remittance dates in the NSSF employer notice."],
+  ["Why did employer cost rise in February 2026?", "NSSF Year 4 limits raised the upper earnings limit from KSh 72,000 to KSh 108,000 from the February 2026 payroll, lifting the maximum matching contribution from KSh 4,320 to KSh 6,480 per employee. For staff above KSh 72,000, budget up to KSh 2,160 more per person per month. The payroll-month switch above shows both."],
+  ["Does this include benefits, NHIF/SHIF top-ups or pension schemes?", "No. It covers statutory cost on cash gross pay (basic plus regular allowances): matching NSSF and the employer Housing Levy. Private pension, medical cover, benefits-in-kind taxes and other payroll costs sit on top — add them to the total shown. Estimate only, not tax advice."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Kenya Employer Cost Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'KES' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Kenya tools', item: 'https://www.kodatools.com/ke' }, { '@type': 'ListItem', position: 2, name: 'Kenya Employer Cost Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-KE" title="Kenya Employer Cost Calculator — NSSF & Housing Levy on Top of Salary" description="True cost of a Kenya hire: gross salary plus matching NSSF (max KSh 6,480 from Feb 2026) and employer 1.5% Affordable Housing Levy, with employee net pay and remittance deadlines." schema={schema} alternates={[{ hreflang: 'en-KE', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/ke' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ke">Kenya tools</a><span class="sep">/</span>Kenya Employer Cost Calculator</nav>
+    <p class="eyebrow">Kenya · Free · No sign-up</p>
+    <h1>Kenya Employer Cost Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> A KSh 100,000 gross salary costs the business <strong>KSh 107,500 a month</strong> — the gross plus KSh 6,000 matching NSSF and KSh 1,500 employer Housing Levy. The employee takes home KSh 70,441.65; SHIF and PAYE come out of their gross, not on top of it.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="gross">Gross monthly salary per employee (KSh)</label><input type="number" id="gross" min="0" step="1000" value="100000" inputmode="numeric"><p class="hint">Basic salary + regular cash allowances.</p></div>
+        <div class="field"><label for="headcount">Employees on this salary</label><input type="number" id="headcount" min="1" step="1" value="1" inputmode="numeric"></div>
+        <div class="field"><label for="month">Payroll month (NSSF limits)</label><select id="month"><option value="2026-02">February 2026 or later — Year 4 (max matching NSSF KSh 6,480)</option><option value="2026-01">January 2026 or earlier — old limits (max KSh 4,320)</option></select><p class="hint">Year 4 upper earnings limit KSh 108,000 applies from the February 2026 payroll.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Total cost / employee / month</div><div class="result-value" id="r-cost">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Gross salary</span><span class="rr-value" id="r-gross">—</span></div>
+          <div class="result-row"><span class="rr-label">Employer NSSF (matching 6%)</span><span class="rr-value" id="r-nssf">—</span></div>
+          <div class="result-row"><span class="rr-label">Employer Housing Levy (1.5%)</span><span class="rr-value" id="r-ahl">—</span></div>
+          <div class="result-row"><span class="rr-label">Annual cost / employee</span><span class="rr-value" id="r-annual">—</span></div>
+          <div class="result-row"><span class="rr-label">Monthly cost, all staff entered</span><span class="rr-value" id="r-all">—</span></div>
+          <div class="result-row"><span class="rr-label">Employee net pay</span><span class="rr-value" id="r-net">—</span></div>
+          <div class="result-row"><span class="rr-label">Total remitted to KRA/NSSF/SHA</span><span class="rr-value" id="r-remit">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>On top of gross vs out of gross</h2>
+      <p><code>Employer cost = gross + employer NSSF + employer Housing Levy</code>. Everything else on the payslip — employee NSSF, SHIF, employee Housing Levy and PAYE — is carved out of the gross you already agreed, which is why the <a href="/ke/net-pay-calculator?gross=100000">net pay calculator</a> and this page agree on the employee's take-home.</p>
+      <table class="ref-table"><thead><tr><th>Item</th><th>Who pays</th><th>Remittance deadline</th></tr></thead><tbody>
+      <tr><td>NSSF (6% + 6% matching)</td><td>Both sides, max KSh 6,480 each</td><td>Per NSSF employer notice</td></tr>
+      <tr><td>SHIF (2.75%, min KSh 300)</td><td>Employee only, deducted by employer</td><td>By the 9th of the next month</td></tr>
+      <tr><td>Affordable Housing Levy (1.5% + 1.5%)</td><td>Both sides, no cap</td><td>Within 9 working days after month-end</td></tr>
+      <tr><td>PAYE (10%–35% bands)</td><td>Employee only, deducted by employer</td><td>By the 9th of the next month</td></tr>
+      </tbody></table>
+      <p>Budgeting note: above the NSSF cap, employer extras settle at the Housing Levy alone, so the percentage on top of gross falls as salary rises — 7.5% at KSh 100,000, about 5.8% at KSh 150,000. Private pension, medical cover and benefits-in-kind are extra and not included here.</p>
+      <p class="source-note">Rates checked December 14, 2026 against the <a href="https://www.kra.go.ke/images/publications/PAYE-Brochure-2026.pdf" rel="noopener">KRA PAYE Brochure 2026</a>, <a href="https://new.sha.go.ke/premium-rates/" rel="noopener">SHA premium rates</a> and the <a href="https://www.nssf.or.ke/notice-to-employers-year-4-2026-nssf-contribution-rates" rel="noopener">NSSF Year 4 notice</a>. Estimate for planning only — not tax advice.</p>
+    </div>
+    <div class="share-row no-print"><span>Share:</span><a id="wa-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>More Kenya tools: <a href="/ke">Kenya hub</a> · <a href="/ke/net-pay-calculator">Net pay &amp; PAYE calculator</a> · <a href="/ke/kuccps-cluster-calculator">KUCCPS cluster points</a> · <a href="/ke/kcse-points-calculator">KCSE points &amp; mean grade</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { employerCost } from '../../lib/ke-tools.js';
+const $=(id)=>document.getElementById(id);
+const ksh=(n)=>'KSh '+n.toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const params=new URLSearchParams(location.search);
+if(params.get('gross'))$('gross').value=params.get('gross');
+function render(){try{const r=employerCost({gross:Number($('gross').value)||0,headcount:Number($('headcount').value)||1,payrollMonth:$('month').value});
+$('r-cost').textContent=ksh(r.totalCost);
+$('r-sub').textContent=ksh(r.extraOverGross)+' ('+r.extraPercent.toFixed(1)+'%) on top of gross.';
+$('r-gross').textContent=ksh(r.gross);
+$('r-nssf').textContent='+'+ksh(r.employerNssf);
+$('r-ahl').textContent='+'+ksh(r.employerAhl);
+$('r-annual').textContent=ksh(r.annualCostPerEmployee);
+$('r-all').textContent=ksh(r.monthlyCostAllStaff);
+$('r-net').textContent=ksh(r.employee.net);
+$('r-remit').textContent=ksh(r.totalRemittance);
+}catch(e){$('r-cost').textContent='—';$('r-sub').textContent=e.message;}}
+['gross','headcount','month'].forEach(id=>$(id).addEventListener('input',render));render();
+document.getElementById('wa-share').href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href);document.getElementById('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);e.target.textContent='Link copied';});
+</script>

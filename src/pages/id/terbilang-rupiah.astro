@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { terbilang, formatRupiah } from '../../lib/id-tools.js';
+const url = 'https://www.kodatools.com/id/terbilang-rupiah';
+const nominalUmum = [50_000, 100_000, 250_000, 500_000, 1_000_000, 1_500_000, 2_000_000, 2_500_000, 5_000_000, 7_554_552, 10_000_000, 25_000_000];
+const faq = [
+  ["Bagaimana menulis terbilang yang benar menurut EYD?", "Gunakan awalan se- untuk seratus, seribu, sepuluh, dan sebelas; satu untuk satu juta, satu miliar, satu triliun; ejaan baku miliar dan triliun (bukan milyar/trilyun); dan sen ditulis setelah rupiah, misalnya Rp900.500,50 = sembilan ratus ribu lima ratus rupiah lima puluh sen."],
+  ["Format angka apa yang diterima?", "Format Indonesia: titik sebagai pemisah ribuan dan koma sebagai pemisah desimal, misalnya 1.250.500 atau 900.500,50. Awalan Rp boleh ikut ditulis. Maksimum 999 triliun."],
+  ["Untuk apa tanda pagar di kwitansi?", "Format # … # mengapit terbilang agar tidak bisa ditambahi kata di depan atau belakang setelah ditandatangani. Aktifkan opsi format kwitansi untuk hasil seperti # Seratus Ribu Rupiah #."],
+  ["Adakah rumus terbilang bawaan di Excel?", "Excel tidak punya fungsi terbilang Bahasa Indonesia bawaan; fungsi SpellNumber hanya ada lewat makro VBA dan berbahasa Inggris. Untuk kwitansi dan cek, cara tercepat adalah konversi di halaman ini lalu salin hasilnya; selalu cocokkan huruf dengan angka sebelum menandatangani."],
+  ["Apakah nominal saya dikirim ke server?", "Tidak. Konversi berjalan di browser Anda; nominal tidak dikirim ke server."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Terbilang Rupiah Online — Angka ke Huruf', url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: 'Terbilang Rupiah', item: url }] },
+];
+---
+<BaseLayout lang="id" title="Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi" description="Ubah angka menjadi huruf Bahasa Indonesia: 1.250.500 = satu juta dua ratus lima puluh ribu lima ratus rupiah. Format kwitansi # … #, sen, huruf kapital, siap salin." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/id' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Terbilang Rupiah</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Terbilang Rupiah Online — Angka ke Huruf</h1>
+    <p class="subtitle"><strong>Contoh:</strong> Rp1.250.500 = <strong>satu juta dua ratus lima puluh ribu lima ratus rupiah</strong>; Rp900.500,50 = sembilan ratus ribu lima ratus rupiah lima puluh sen. Untuk kwitansi, cek, dan slip gaji.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="nominal">Nominal (Rp)</label><input type="text" id="nominal" value="1.250.500" inputmode="decimal"><p class="hint">Titik = ribuan, koma = desimal. Contoh: 900.500,50.</p></div>
+        <div class="field"><label for="kapital">Huruf kapital</label><select id="kapital">
+          <option value="awal" selected>Awal kalimat (Satu juta …)</option>
+          <option value="kecil">Semua kecil (satu juta …)</option>
+          <option value="tiap-kata">Tiap kata (Satu Juta …)</option>
+        </select></div>
+        <div class="field"><label><input type="checkbox" id="rupiah" checked> Sertakan kata “rupiah”</label></div>
+        <div class="field"><label><input type="checkbox" id="kwitansi"> Format kwitansi # … #</label></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Terbilang</div><div class="result-value" id="r-hasil" style="font-size:1.35rem;line-height:1.5">—</div><div class="result-sub" id="r-sub"></div></div>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin terbilang</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Aturan ejaan yang dipakai</h2>
+      <p>Mengikuti EYD: <em>seratus, seribu, sepuluh, sebelas</em> memakai awalan se-; <em>satu juta, satu miliar, satu triliun</em> memakai satu; ejaan bakunya <em>miliar</em> dan <em>triliun</em>; sen ditulis setelah rupiah. Alat ini mendukung sampai 999 triliun dengan dua angka sen.</p>
+      <h2>Terbilang nominal yang sering dipakai</h2>
+      <table class="ref-table"><thead><tr><th>Nominal</th><th>Terbilang</th></tr></thead><tbody>
+      {nominalUmum.map((n) => <tr><td>{formatRupiah(n)}</td><td>{terbilang(n)}</td></tr>)}
+      </tbody></table>
+      <p>Menghitung gaji? <a href="/id/kalkulator-gaji-bersih">Kalkulator gaji bersih</a> menyediakan tombol salin terbilang langsung dari hasil take home pay Anda, berguna untuk slip gaji dan kwitansi pembayaran.</p>
+      <p class="source-note">Diperiksa 14 Desember 2026 berdasarkan kaidah penulisan bilangan EYD. Selalu cocokkan huruf dengan angka sebelum menandatangani kwitansi, cek, atau perjanjian. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+    </div>
+    <div class="share-row no-print"><span>Bagikan:</span><a id="wa-share" href="#" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><a id="copy-link" href="#">Salin tautan</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Alat Indonesia lain: <a href="/id">pusat alat Indonesia</a> · <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> · <a href="/id/kalkulator-pph21-ter">kalkulator &amp; tabel PPh 21 TER</a> · <a href="/id/surat-lamaran-kerja">generator surat lamaran/resign/izin</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { terbilang, parseNominalId, formatRupiah } from '../../lib/id-tools.js';
+const $ = (id) => document.getElementById(id);
+function render() {
+  try {
+    const hasil = terbilang($('nominal').value, {
+      kapital: $('kapital').value,
+      rupiah: $('rupiah').checked,
+      kwitansi: $('kwitansi').checked,
+    });
+    $('r-hasil').textContent = hasil;
+    const { bulat, sen } = parseNominalId($('nominal').value);
+    $('r-sub').textContent = formatRupiah(bulat) + (sen ? `,${String(sen).padStart(2, '0')}` : '');
+  } catch (e) { $('r-hasil').textContent = '—'; $('r-sub').textContent = e.message; }
+}
+['nominal', 'kapital', 'rupiah', 'kwitansi'].forEach((id) => $(id).addEventListener('input', render));
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('r-hasil').textContent); e.target.textContent = 'Terbilang tersalin'; setTimeout(() => e.target.textContent = 'Salin terbilang', 1400); });
+document.getElementById('wa-share').href = 'https://wa.me/?text=' + encodeURIComponent(document.title + ' ' + location.href);
+document.getElementById('copy-link').addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); e.target.textContent = 'Tautan tersalin'; });
+</script>

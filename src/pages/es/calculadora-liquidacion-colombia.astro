@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/calculadora-liquidacion-colombia';
+const faq = [
+  ["¿Me toca liquidación si renuncio?", "Sí. Al terminar el contrato por renuncia te deben las cesantías del año en curso con sus intereses del 12%, la prima de servicios proporcional del semestre, las vacaciones no disfrutadas y el salario pendiente. Lo único que no se paga en la renuncia es la indemnización del artículo 64 del CST, que solo aplica en despido sin justa causa."],
+  ["¿Y si me despiden sin justa causa?", "A la liquidación normal se le suma la indemnización del artículo 64 del Código Sustantivo del Trabajo: en contrato a término indefinido, 30 días de salario por el primer año y 20 días por cada año adicional (20 y 15 si ganas 10 salarios mínimos o más). Con justa causa no hay indemnización, pero la liquidación de prestaciones se paga igual. Calcula ese monto aparte en nuestra calculadora de indemnización por despido."],
+  ["¿Dónde están las cesantías de años anteriores?", "En tu fondo de cesantías: el empleador debe consignarlas a más tardar el 15 de febrero de cada año por lo causado hasta el 31 de diciembre anterior. Por eso en la liquidación solo va el año en curso. Si nunca te las consignaron, activa la opción «cesantías de años anteriores no consignadas» y primero verifica el saldo en tu fondo."],
+  ["¿El auxilio de transporte entra en todo?", "No. El auxilio de transporte ($249.095 en 2026, solo si ganas hasta $3.501.810) se suma a la base de cesantías, intereses y prima de servicios. Las vacaciones y la indemnización se calculan solo sobre el salario, sin auxilio. Esta calculadora aplica esa distinción automáticamente."],
+  ["¿Cuándo me deben pagar la liquidación?", "Al terminar el contrato. Otros plazos que conviene recordar: la prima de servicios se paga a más tardar el 30 de junio y dentro de los primeros 20 días de diciembre; los intereses sobre cesantías, a más tardar el 31 de enero; y la consignación de cesantías al fondo, a más tardar el 15 de febrero. Si no te pagan, pide el desglose por escrito y acude al Ministerio del Trabajo o a un inspector de trabajo."],
+  ["¿Por qué con salario integral no hay prima ni cesantías aparte?", "Porque ya van incluidas en el factor prestacional del salario integral (CST art. 132), que en 2026 parte de $22.761.765 mensuales. Las vacaciones sí se pagan aparte. Esta calculadora es para salario ordinario; si tienes salario integral, no sumes prima ni cesantías por separado."],
+  ["¿La liquidación paga impuestos o retención?", "Esta calculadora muestra montos brutos. La retención en la fuente y la renta exenta dependen de tu situación tributaria (la UVT 2026 es $52.374) y no entran en las fórmulas de cesantías, prima, vacaciones ni indemnización. Tampoco se descuentan aportes a salud y pensión de los días pendientes."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora de liquidación laboral — Colombia', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'COP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Calculadora de liquidación Colombia', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Calculadora de liquidación laboral Colombia 2026: cesantías, prima y vacaciones" description="Calcula tu liquidación laboral en Colombia 2026: cesantías e intereses del 12%, prima de servicios, vacaciones y salario pendiente, con salario mínimo de $1.750.905 y auxilio de transporte. Renuncia o despido." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Calculadora de liquidación Colombia</nav>
+    <p class="eyebrow">Español · Colombia · Derechos laborales</p>
+    <h1>Calculadora de liquidación laboral — Colombia</h1>
+    <p class="subtitle"><strong>Respuesta directa:</strong> Con salario mínimo 2026 ($1.750.905 + $249.095 de auxilio de transporte), un año completo trabajado y renuncia al 31 de diciembre, tu liquidación es de <strong>$4.115.453</strong>: cesantías $2.000.000, intereses $240.000, prima de diciembre $1.000.000 y vacaciones $875.453. Ajusta tus fechas y salario abajo.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Salario mensual ($)</label><input type="number" id="salary" min="0" step="1000" value="1750905" inputmode="numeric"><p class="hint">Sin auxilio de transporte. Si tu salario es variable, usa el promedio (último año para cesantías, semestre para la prima).</p></div>
+        <div class="field"><label for="start">Fecha de ingreso</label><input type="date" id="start" value="2026-01-01"></div>
+        <div class="field"><label for="end">Fecha de retiro</label><input type="date" id="end" value="2026-12-31"></div>
+        <div class="field"><label for="reason">¿Cómo terminó el contrato?</label><select id="reason">
+          <option value="renuncia">Renuncia voluntaria</option>
+          <option value="despido-sin-justa">Despido sin justa causa</option>
+          <option value="despido-con-justa">Despido con justa causa</option>
+          <option value="fin-plazo">Terminación del plazo / obra</option>
+        </select></div>
+        <div class="field"><label for="contract">Tipo de contrato</label><select id="contract">
+          <option value="indefinido">Término indefinido</option>
+          <option value="fijo">Término fijo</option>
+          <option value="obra">Obra o labor</option>
+        </select></div>
+        <div class="field"><label for="contract-end">Fecha fin del contrato (solo fijo/obra)</label><input type="date" id="contract-end"><p class="hint">Solo se usa para la indemnización si te despidieron sin justa causa antes del vencimiento.</p></div>
+        <div class="field"><label for="auxilio">¿Recibías auxilio de transporte?</label><select id="auxilio">
+          <option value="auto">Automático (salario hasta $3.501.810)</option>
+          <option value="si">Sí, $249.095</option>
+          <option value="no">No</option>
+        </select></div>
+        <div class="field"><label for="vac-taken">Días de vacaciones ya disfrutados</label><input type="number" id="vac-taken" min="0" step="1" value="0" inputmode="numeric"></div>
+        <div class="field"><label for="vac-pending">…o días hábiles de vacaciones pendientes</label><input type="number" id="vac-pending" min="0" step="1" placeholder="Opcional: reemplaza el cálculo anterior" inputmode="numeric"></div>
+        <div class="field"><label for="unpaid">Días de salario sin pagar</label><input type="number" id="unpaid" min="0" step="1" value="0" inputmode="numeric"></div>
+        <div class="field"><label for="old-cesantias">¿Cesantías de años anteriores sin consignar?</label><select id="old-cesantias">
+          <option value="no">No, están en mi fondo</option>
+          <option value="si">Sí, nunca me las consignaron</option>
+        </select><p class="hint">Verifica primero el saldo en tu fondo de cesantías.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Total liquidación estimada</div><div class="result-value" id="r-total">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label" id="l-cesantias">Cesantías</span><span class="rr-value" id="r-cesantias">—</span></div>
+          <div class="result-row"><span class="rr-label">Intereses sobre cesantías (12%)</span><span class="rr-value" id="r-intereses">—</span></div>
+          <div class="result-row"><span class="rr-label" id="l-prima">Prima de servicios</span><span class="rr-value" id="r-prima">—</span></div>
+          <div class="result-row"><span class="rr-label" id="l-vacaciones">Vacaciones no disfrutadas</span><span class="rr-value" id="r-vacaciones">—</span></div>
+          <div class="result-row"><span class="rr-label">Salario pendiente</span><span class="rr-value" id="r-pendiente">—</span></div>
+          <div class="result-row"><span class="rr-label" id="l-indemn">Indemnización art. 64</span><span class="rr-value" id="r-indemn">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a><a id="copy-result" href="#">Copiar resultado</a><a id="print-result" href="#">Imprimir</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Cómo se calcula la liquidación en Colombia</h2>
+      <p>La clave es que hay <strong>dos bases distintas</strong>. La <strong>base prestacional</strong> (salario + auxilio de transporte, si ganas hasta 2 salarios mínimos) se usa para cesantías, intereses y prima de servicios. La <strong>base salarial</strong> (solo el salario, sin auxilio) se usa para vacaciones, indemnización y salario pendiente. Mezclarlas es el error más común al revisar una liquidación.</p>
+      <p>Con año comercial de 360 días: <strong>cesantías</strong> = base prestacional × días del año en curso ÷ 360 (las de años anteriores ya deben estar en tu fondo); <strong>intereses</strong> = cesantías × días × 12% ÷ 360; <strong>prima</strong> = base prestacional × días del semestre ÷ 360; <strong>vacaciones</strong> = salario × días de servicio ÷ 720 menos lo ya disfrutado (15 días hábiles por año); <strong>salario pendiente</strong> = salario ÷ 30 × días sin pagar. La <strong>indemnización</strong> del artículo 64 solo se suma en despido sin justa causa. Cada concepto se redondea al peso y el total es la suma de los conceptos.</p>
+      <h2>Parámetros 2026</h2>
+      <table class="ref-table"><thead><tr><th>Concepto</th><th>Valor 2026</th></tr></thead><tbody>
+        <tr><td>Salario mínimo (SMMLV)</td><td>$1.750.905</td></tr>
+        <tr><td>Auxilio de transporte</td><td>$249.095 (salario hasta $3.501.810)</td></tr>
+        <tr><td>SMMLV + auxilio</td><td>$2.000.000</td></tr>
+        <tr><td>Tramo alto indemnización (10 SMMLV)</td><td>$17.509.050</td></tr>
+        <tr><td>Salario integral mínimo (13 SMMLV)</td><td>$22.761.765</td></tr>
+      </tbody></table>
+      <h2>Ejemplos verificados</h2>
+      <p><strong>Salario mínimo, año completo, renuncia:</strong> cesantías $2.000.000 + intereses $240.000 + prima $1.000.000 + vacaciones $875.453 = <strong>$4.115.453</strong>.</p>
+      <p><strong>Salario $2.500.000, un semestre (1 ene–30 jun), 15 días sin pagar:</strong> cesantías $1.374.548 + intereses $82.473 + prima $1.374.548 + vacaciones $625.000 + salario pendiente $1.250.000 = <strong>$4.706.569</strong>.</p>
+      <p><strong>Salario $3.000.000, despido sin justa causa a los 3,5 años, 15 días de vacaciones pendientes:</strong> cesantías $3.249.095 + intereses $389.891 + prima $1.624.548 + vacaciones $1.500.000 + indemnización de 80 días $8.000.000 = <strong>$14.763.534</strong>.</p>
+      <h2>Tabla rápida: liquidación con salario mínimo según meses trabajados</h2>
+      <p>Ingreso el 1 de enero, renuncia, sin vacaciones disfrutadas ni salario pendiente. En 12 meses la prima incluida es la de diciembre (la de junio ya se pagó).</p>
+      <table class="ref-table"><thead><tr><th>Meses</th><th>Cesantías</th><th>Intereses</th><th>Prima</th><th>Vacaciones</th><th>Total</th></tr></thead><tbody>
+        <tr><td>3</td><td>$500.000</td><td>$15.000</td><td>$500.000</td><td>$218.863</td><td>$1.233.863</td></tr>
+        <tr><td>4</td><td>$666.667</td><td>$26.667</td><td>$666.667</td><td>$291.818</td><td>$1.651.819</td></tr>
+        <tr><td>5</td><td>$833.333</td><td>$41.667</td><td>$833.333</td><td>$364.772</td><td>$2.073.105</td></tr>
+        <tr><td>6</td><td>$1.000.000</td><td>$60.000</td><td>$1.000.000</td><td>$437.726</td><td>$2.497.726</td></tr>
+        <tr><td>12</td><td>$2.000.000</td><td>$240.000</td><td>$1.000.000</td><td>$875.453</td><td>$4.115.453</td></tr>
+      </tbody></table>
+      <h2>Fechas clave del año</h2>
+      <p>Intereses sobre cesantías: a más tardar el <strong>31 de enero</strong>. Consignación de cesantías al fondo: a más tardar el <strong>15 de febrero</strong>. Prima de servicios: a más tardar el <strong>30 de junio</strong> y dentro de los primeros <strong>20 días de diciembre</strong>. La liquidación por terminación del contrato se paga al terminar la relación laboral.</p>
+      <h2>Qué no incluye esta calculadora</h2>
+      <p>Montos brutos para salario ordinario: no descuenta salud, pensión ni retención en la fuente; no calcula salario integral (desde $22.761.765, con prestaciones ya incluidas), contrato de aprendizaje, empleados públicos ni prestación de servicios; no incluye la sanción por mora del artículo 65 ni protecciones especiales (fuero, embarazo). Si tu caso es especial, consulta a un abogado o al Ministerio del Trabajo.</p>
+      <p>¿Buscas México? Allá el pago al terminar se llama finiquito: aguinaldo + prima vacacional. En Colombia la liquidación es cesantías + intereses del 12% + prima de servicios + vacaciones. <a href="/es/calculadora-finiquito">Ir a la calculadora de México</a>.</p>
+      <p class="source-note">Verificado el 14 de diciembre de 2026 con base en el Código Sustantivo del Trabajo (arts. 64, 132, 186, 249, 253 y 306), la Ley 52 de 1975 (intereses del 12%) y la calculadora laboral del <a href="https://calculadoralaboral.mintrabajo.gov.co" rel="noopener">Ministerio del Trabajo</a>. Salario mínimo vigente $1.750.905 (Decreto 1469 de 2025); el decreto sigue demandado ante el Consejo de Estado, pero el valor aplicado no ha cambiado. Auxilio de transporte $249.095 (Decreto 1470 de 2025). Estimación orientativa, no asesoría legal.</p>
+      <p>Relacionado: <a href="/es/calculadora-indemnizacion-despido-colombia">indemnización por despido sin justa causa</a> · <a href="/es/calculadora-prima-servicios-colombia">prima de servicios</a> · <a href="/es/carta-de-renuncia-colombia">carta de renuncia Colombia</a> · <a href="/es/carta-de-cobro-colombia">carta de cobro Colombia</a> · <a href="/es/solicitud-permiso-laboral-colombia">solicitud de permiso laboral</a> · <a href="/es/convertir-numero-a-letra">cantidad en letra</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { liquidacionColombia } from '../../lib/co-tools.js';
+  const $ = (id) => document.getElementById(id);
+  const cop = (n) => '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const num = (id) => parseFloat($(id).value) || 0;
+  let lastText = '';
+  function render() {
+    const aux = $('auxilio').value;
+    const vacPending = $('vac-pending').value === '' ? null : num('vac-pending');
+    const r = liquidacionColombia({
+      salarioMensual: num('salary'),
+      fechaIngreso: $('start').value, fechaRetiro: $('end').value,
+      motivo: $('reason').value, tipoContrato: $('contract').value,
+      fechaFinContrato: $('contract-end').value || null,
+      conAuxilio: aux === 'auto' ? null : aux === 'si',
+      diasVacacionesDisfrutados: num('vac-taken'),
+      diasVacacionesPendientes: vacPending,
+      diasSalarioSinPagar: num('unpaid'),
+      cesantiasAniosAnterioresNoConsignadas: $('old-cesantias').value === 'si',
+    });
+    $('r-total').textContent = cop(r.total);
+    $('r-sub').textContent = 'Base prestacional ' + cop(r.basePrestacional) + ' (con auxilio ' + cop(r.auxilio) + ') · base salarial ' + cop(r.baseSalarial) + ' · ' + r.diasServicio + ' días de servicio';
+    $('l-cesantias').textContent = 'Cesantías (' + r.diasCesantias + ' días)';
+    $('r-cesantias').textContent = cop(r.cesantias);
+    $('r-intereses').textContent = cop(r.interesesCesantias);
+    $('l-prima').textContent = 'Prima de servicios (' + r.diasPrima + ' días del semestre)';
+    $('r-prima').textContent = cop(r.prima);
+    $('l-vacaciones').textContent = 'Vacaciones no disfrutadas (' + r.diasVacaciones.toFixed(1).replace('.', ',') + ' días hábiles)';
+    $('r-vacaciones').textContent = cop(r.vacaciones);
+    $('r-pendiente').textContent = cop(r.salarioPendiente);
+    $('l-indemn').textContent = 'Indemnización art. 64' + (r.diasIndemnizacion ? ' (' + r.diasIndemnizacion.toFixed(1).replace('.', ',') + ' días)' : '');
+    $('r-indemn').textContent = cop(r.indemnizacion);
+    lastText = 'Liquidación laboral Colombia: cesantías ' + cop(r.cesantias) + ', intereses ' + cop(r.interesesCesantias) + ', prima ' + cop(r.prima) + ', vacaciones ' + cop(r.vacaciones) + ', salario pendiente ' + cop(r.salarioPendiente) + ', indemnización ' + cop(r.indemnizacion) + '. Total ' + cop(r.total) + '. ' + location.href;
+  }
+  ['salary', 'start', 'end', 'reason', 'contract', 'contract-end', 'auxilio', 'vac-taken', 'vac-pending', 'unpaid', 'old-cesantias'].forEach((id) => $(id).addEventListener('input', render));
+  render();
+  const u = encodeURIComponent(location.href);
+  $('wa-share').href = 'https://wa.me/?text=' + u;
+  $('copy-link').addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); $('copy-link').textContent = 'Enlace copiado'; });
+  $('copy-result').addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(lastText); $('copy-result').textContent = 'Resultado copiado'; });
+  $('print-result').addEventListener('click', (e) => { e.preventDefault(); window.print(); });
+</script>

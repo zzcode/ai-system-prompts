@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { gajiBersih, formatRupiah } from '../../lib/id-tools.js';
+const url = 'https://www.kodatools.com/id/kalkulator-gaji-bersih';
+const nominalTabel = [5_000_000, 6_000_000, 8_000_000, 10_000_000, 15_000_000, 25_000_000];
+const statusTabel = ['TK/0', 'K/1', 'K/3'];
+const faq = [
+  ["Berapa potongan BPJS karyawan total?", "Potongan BPJS karyawan total 4% dari upah (gaji pokok + tunjangan tetap) bila belum menyentuh batas upah: Kesehatan 1%, JHT 2%, JP 1%. Batas upah Kesehatan Rp12.000.000/bulan; batas upah JP diperbarui tiap Maret. Iuran perusahaan (Kesehatan 4%, JHT 3,7%, JP 2%, JKK, JKM) tidak memotong gaji Anda."],
+  ["Kenapa gaji bersih Desember lebih kecil?", "Januari-November pajak dipotong dengan TER. Di Desember, PPh setahun dihitung dengan tarif Pasal 17 setelah biaya jabatan, iuran JHT+JP, dan PTKP, lalu dikurangi potongan Januari-November. Contoh gaji Rp8.000.000 status TK/0: potongan bulanan Rp125.448, tetapi Desember Rp543.072, sehingga gaji bersih Desember turun. Itu bukan pajak tambahan, hanya selisih cara memotong."],
+  ["THR dan bonus kena pajak berapa?", "THR dan bonus ditambahkan penuh ke penghasilan bruto bulan diterimanya, lalu dikalikan tarif TER bulan itu. Karena bruto naik, tarif TER bulan THR sering meloncat satu-dua lapisan, jadi potongan bulan itu terasa besar; selisihnya disesuaikan lagi di hitungan Desember."],
+  ["Apa saja yang masuk penghasilan bruto TER?", "Gaji pokok, tunjangan tetap dan tidak tetap, THR/bonus bulan itu, serta premi BPJS Kesehatan, JKK, dan JKM yang dibayar perusahaan. Iuran JHT dan JP bagian perusahaan tidak masuk bruto. Inilah sebabnya gaji Rp10.000.000 bisa kena TER 2,5%, bukan 2%: brutonya Rp10.454.000 setelah premi perusahaan."],
+  ["Tunjangan makan dan transport masuk BPJS?", "Umumnya tidak. Basis BPJS adalah gaji pokok + tunjangan tetap. Tunjangan tidak tetap seperti uang makan/transport tetap masuk penghasilan bruto kena pajak, tetapi tidak menambah iuran BPJS. Isi keduanya terpisah di kalkulator ini."],
+  ["Apakah perusahaan saya termasuk penerima PPh 21 DTP 2026?", "Cek ke HRD apakah sektor perusahaan Anda termasuk penerima insentif PPh 21 ditanggung pemerintah (DTP) 2026. Bila termasuk dan Anda memenuhi syarat, PPh 21 bisa ditanggung pemerintah sehingga potongan di slip gaji nol; kalkulator ini belum memasukkan insentif tersebut."],
+  ["Kenapa hasil kalkulator beda dengan slip gaji?", "Penyebab umum: status PTKP di perusahaan berbeda (status mengikuti awal tahun), kelas risiko JKK berbeda, ada tunjangan pajak (gross-up) atau potongan lain seperti koperasi/pinjaman, atau gaji berubah di tengah tahun. Bandingkan baris per baris, lalu tanyakan ke HRD angka yang mereka pakai."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: 'Kalkulator Gaji Bersih 2026', item: url }] },
+];
+---
+<BaseLayout lang="id" title="Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS" description="Hitung take home pay pegawai tetap: gaji Rp8.000.000 status TK/0 bersih Rp7.554.552 setelah BPJS Rp320.000 dan PPh 21 TER Rp125.448. Termasuk THR/bonus dan pratinjau Desember." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/id' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Kalkulator Gaji Bersih 2026</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Kalkulator Gaji Bersih 2026 — PPh 21 TER &amp; BPJS</h1>
+    <p class="subtitle"><strong>Jawaban langsung:</strong> gaji Rp8.000.000/bulan status TK/0 bersihnya <strong>Rp7.554.552</strong> (Januari-November) setelah BPJS karyawan Rp320.000 dan PPh 21 TER 1,5% sebesar Rp125.448. Di Desember potongannya Rp543.072 karena hitungan setahun Pasal 17.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="pokok">Gaji pokok / bulan (Rp)</label><input type="number" id="pokok" min="0" step="50000" value="8000000" inputmode="numeric"></div>
+        <div class="field"><label for="tetap">Tunjangan tetap / bulan (Rp)</label><input type="number" id="tetap" min="0" step="50000" value="0" inputmode="numeric"><p class="hint">Masuk basis BPJS dan bruto pajak.</p></div>
+        <div class="field"><label for="tidak-tetap">Tunjangan tidak tetap / bulan (Rp)</label><input type="number" id="tidak-tetap" min="0" step="50000" value="0" inputmode="numeric"><p class="hint">Uang makan/transport: kena pajak, umumnya di luar basis BPJS.</p></div>
+        <div class="field"><label for="bonus">THR / bonus bulan ini (Rp, bila ada)</label><input type="number" id="bonus" min="0" step="50000" value="0" inputmode="numeric"><p class="hint">Ditambahkan penuh ke bruto bulan diterimanya.</p></div>
+        <div class="field"><label for="status">Status PTKP (awal tahun)</label><select id="status">
+          <option value="TK/0" selected>TK/0 — tidak kawin, 0 tanggungan (TER A)</option>
+          <option value="TK/1">TK/1 — tidak kawin, 1 tanggungan (TER A)</option>
+          <option value="K/0">K/0 — kawin, 0 tanggungan (TER A)</option>
+          <option value="TK/2">TK/2 — tidak kawin, 2 tanggungan (TER B)</option>
+          <option value="K/1">K/1 — kawin, 1 tanggungan (TER B)</option>
+          <option value="TK/3">TK/3 — tidak kawin, 3 tanggungan (TER B)</option>
+          <option value="K/2">K/2 — kawin, 2 tanggungan (TER B)</option>
+          <option value="K/3">K/3 — kawin, 3 tanggungan (TER C)</option>
+        </select></div>
+        <div class="field"><label for="jkk">Kelas risiko JKK perusahaan</label><select id="jkk">
+          <option value="1" selected>I — 0,24% (kantor/jasa, paling umum)</option>
+          <option value="2">II — 0,54%</option>
+          <option value="3">III — 0,89%</option>
+          <option value="4">IV — 1,27%</option>
+          <option value="5">V — 1,74%</option>
+        </select><p class="hint">Dibayar perusahaan, tetapi masuk bruto TER. Ragu? Biarkan kelas I.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Gaji bersih bulan ini</div><div class="result-value" id="r-bersih">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Penghasilan bruto TER</span><span class="rr-value" id="r-bruto">—</span></div>
+          <div class="result-row"><span class="rr-label">Tarif TER</span><span class="rr-value" id="r-tarif">—</span></div>
+          <div class="result-row"><span class="rr-label">PPh 21 bulan ini</span><span class="rr-value" id="r-pph">—</span></div>
+          <div class="result-row"><span class="rr-label">BPJS Kesehatan karyawan 1%</span><span class="rr-value" id="r-kesehatan">—</span></div>
+          <div class="result-row"><span class="rr-label">JHT karyawan 2%</span><span class="rr-value" id="r-jht">—</span></div>
+          <div class="result-row"><span class="rr-label">JP karyawan 1%</span><span class="rr-value" id="r-jp">—</span></div>
+          <div class="result-row"><span class="rr-label">PPh 21 Desember (pratinjau)</span><span class="rr-value" id="r-pph-des">—</span></div>
+          <div class="result-row"><span class="rr-label">Gaji bersih Desember (pratinjau)</span><span class="rr-value" id="r-bersih-des">—</span></div>
+        </div>
+        <p class="hint" id="r-terbilang"></p>
+        <button type="button" class="btn btn-ghost no-print" id="copy-terbilang" style="width:100%">Salin terbilang gaji bersih</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Cara hitungnya</h2>
+      <p><strong>Januari-November:</strong> bruto TER = gaji pokok + tunjangan tetap + tunjangan tidak tetap + THR/bonus bulan itu + premi perusahaan (Kesehatan 4% sampai batas upah Rp12.000.000, JKK sesuai kelas risiko, JKM 0,30%). PPh 21 = bruto × tarif TER kategori Anda. Gaji bersih = gaji + tunjangan + bonus − BPJS karyawan (Kesehatan 1% + JHT 2% + JP 1%) − PPh 21.</p>
+      <p><strong>Desember:</strong> pajak setahun dihitung dengan tarif Pasal 17 (5% sampai PKP Rp60.000.000, lalu 15%, 25%, 30%, 35%) setelah dikurangi biaya jabatan 5% (maksimum Rp6.000.000/tahun), iuran JHT+JP karyawan, dan PTKP; PKP dibulatkan ke bawah ke ribuan penuh. Potongan Desember = pajak setahun − total potongan Januari-November, dan bisa negatif (kelebihan potong dikembalikan bersama gaji). Pratinjau di atas mengasumsikan gaji reguler sama 12 bulan dan THR/bonus diterima sekali pada bulan Januari-November.</p>
+      <p>Belum termasuk: metode gross-up/net (pajak ditanggung perusahaan), pegawai tidak tetap/harian, natura, zakat, dan insentif PPh 21 DTP. Bila slip gaji Anda memakai salah satunya, angka resmi perusahaan yang berlaku.</p>
+      <h2>Gaji bersih per nominal dan status (Januari-November)</h2>
+      <p>Tanpa tunjangan dan bonus, JKK kelas I. Kolom adalah status PTKP:</p>
+      <table class="ref-table"><thead><tr><th>Gaji kotor/bulan</th>{statusTabel.map((s) => <th>{s}</th>)}</tr></thead><tbody>
+      {nominalTabel.map((g) => <tr><td>{formatRupiah(g)}</td>{statusTabel.map((s) => <td>{formatRupiah(gajiBersih({ gajiPokok: g, status: s }).gajiBersih)}</td>)}</tr>)}
+      </tbody></table>
+      <p class="source-note">Diperiksa 14 Desember 2026 berdasarkan PP 58/2023, PMK 168/2023, dan ketentuan BPJS (batas upah JP diperbarui tiap Maret). Hasil ini estimasi untuk pegawai tetap dengan metode gross; angka resmi mengikuti slip gaji dan bukti potong dari perusahaan Anda. Lihat <a href="https://www.pajak.go.id" rel="noopener">DJP</a> untuk aturan resmi. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+    </div>
+    <div class="share-row no-print"><span>Bagikan:</span><a id="wa-share" href="#" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><a id="copy-link" href="#">Salin tautan</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Alat Indonesia lain: <a href="/id">pusat alat Indonesia</a> · <a href="/id/kalkulator-pph21-ter">kalkulator &amp; tabel PPh 21 TER</a> · <a href="/id/surat-lamaran-kerja">generator surat lamaran/resign/izin</a> · <a href="/id/terbilang-rupiah">terbilang rupiah</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { gajiBersih, formatRupiah, formatPersenId, terbilang } from '../../lib/id-tools.js';
+const $ = (id) => document.getElementById(id);
+let terbilangBersih = '';
+function render() {
+  try {
+    const r = gajiBersih({
+      gajiPokok: Number($('pokok').value) || 0,
+      tunjanganTetap: Number($('tetap').value) || 0,
+      tunjanganTidakTetap: Number($('tidak-tetap').value) || 0,
+      bonusThr: Number($('bonus').value) || 0,
+      status: $('status').value,
+      kelasJkk: Number($('jkk').value),
+    });
+    $('r-bersih').textContent = formatRupiah(r.gajiBersih);
+    $('r-sub').textContent = `Kategori TER ${r.kategori} · PTKP ${formatRupiah(r.ptkp)}/tahun`;
+    $('r-bruto').textContent = formatRupiah(r.brutoTer);
+    $('r-tarif').textContent = formatPersenId(r.tarifTer);
+    $('r-pph').textContent = '−' + formatRupiah(r.pph21);
+    $('r-kesehatan').textContent = '−' + formatRupiah(r.kesehatanKaryawan);
+    $('r-jht').textContent = '−' + formatRupiah(r.jhtKaryawan);
+    $('r-jp').textContent = '−' + formatRupiah(r.jpKaryawan);
+    $('r-pph-des').textContent = (r.desember.pphDesember < 0 ? '+' : '−') + formatRupiah(Math.abs(r.desember.pphDesember));
+    $('r-bersih-des').textContent = formatRupiah(r.desember.gajiBersihDesember);
+    terbilangBersih = terbilang(Math.max(0, r.gajiBersih), { kapital: 'awal' });
+    $('r-terbilang').textContent = 'Terbilang: ' + terbilangBersih;
+  } catch (e) { $('r-bersih').textContent = '—'; $('r-sub').textContent = e.message; }
+}
+['pokok', 'tetap', 'tidak-tetap', 'bonus', 'status', 'jkk'].forEach((id) => $(id).addEventListener('input', render));
+render();
+$('copy-terbilang').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(terbilangBersih); e.target.textContent = 'Terbilang tersalin'; setTimeout(() => e.target.textContent = 'Salin terbilang gaji bersih', 1400); });
+document.getElementById('wa-share').href = 'https://wa.me/?text=' + encodeURIComponent(document.title + ' ' + location.href);
+document.getElementById('copy-link').addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); e.target.textContent = 'Tautan tersalin'; });
+</script>

@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/calculadora-prima-servicios-colombia';
+const faq = [
+  ["¿Cuánto me toca de prima con salario mínimo en diciembre?", "Si trabajaste todo el semestre (julio a diciembre) con salario mínimo 2026, tu prima es de $1.000.000: la base es $2.000.000 (salario $1.750.905 + auxilio de transporte $249.095) por 180 días ÷ 360. Si trabajaste menos tiempo, es proporcional: unos $166.667 por cada mes del semestre."],
+  ["¿Cuándo pagan la prima de servicios?", "Dos veces al año: la prima de junio, a más tardar el 30 de junio, y la prima de diciembre, dentro de los primeros 20 días de diciembre (a más tardar el 20 de diciembre). Cada una equivale a medio mes de salario por semestre trabajado."],
+  ["¿El auxilio de transporte entra en la prima?", "Sí. La prima se calcula sobre salario + auxilio de transporte, siempre que ganes hasta 2 salarios mínimos ($3.501.810 en 2026) y recibas el auxilio de $249.095. Por eso con salario mínimo la base es $2.000.000 y no $1.750.905."],
+  ["¿Quiénes tienen derecho a la prima?", "Los trabajadores con contrato laboral, incluidos los empleados domésticos y quienes trabajan por días (en proporción). No aplica para prestación de servicios ni para salario integral, donde ya va incluida en el factor prestacional."],
+  ["¿Me pagan prima si renuncio o me despiden a mitad de semestre?", "Sí, la parte proporcional a los días trabajados en el semestre va dentro de tu liquidación al terminar el contrato, junto con cesantías, intereses y vacaciones. Calcula el total en nuestra calculadora de liquidación laboral Colombia."],
+  ["¿Cuál es la diferencia entre la prima y la liquidación?", "La prima es un pago semestral mientras sigues trabajando (junio y diciembre). La liquidación es el pago final cuando termina el contrato e incluye solo la prima proporcional del semestre en curso, más cesantías e intereses, vacaciones no disfrutadas y salario pendiente."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora de prima de servicios — Colombia', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'COP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Prima de servicios Colombia', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Calculadora de prima de servicios Colombia 2026: junio y diciembre" description="Calcula tu prima de servicios de junio y diciembre en Colombia 2026: (salario + auxilio de transporte) × días del semestre ÷ 360. Con salario mínimo, semestre completo = $1.000.000." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Prima de servicios Colombia</nav>
+    <p class="eyebrow">Español · Colombia · Derechos laborales</p>
+    <h1>Calculadora de prima de servicios — Colombia</h1>
+    <p class="subtitle"><strong>Respuesta directa:</strong> Con salario mínimo 2026 y el semestre completo trabajado, tu prima de junio o de diciembre es de <strong>$1.000.000</strong> (base $2.000.000 con auxilio de transporte × 180 ÷ 360). Por cada mes del semestre son unos $166.667. Ajusta tu salario y días abajo.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Salario mensual ($)</label><input type="number" id="salary" min="0" step="1000" value="1750905" inputmode="numeric"><p class="hint">Sin auxilio de transporte. Si tu salario es variable, usa el promedio del semestre.</p></div>
+        <div class="field"><label for="months">Meses trabajados en el semestre</label><input type="number" id="months" min="0" max="6" step="0.5" value="6" inputmode="decimal"><p class="hint">Semestre completo = 6 meses (180 días comerciales).</p></div>
+        <div class="field"><label for="days">…o días exactos del semestre</label><input type="number" id="days" min="0" max="180" step="1" placeholder="Opcional: reemplaza los meses" inputmode="numeric"></div>
+        <div class="field"><label for="auxilio">¿Recibes auxilio de transporte?</label><select id="auxilio">
+          <option value="auto">Automático (salario hasta $3.501.810)</option>
+          <option value="si">Sí, $249.095</option>
+          <option value="no">No</option>
+        </select></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Prima de servicios estimada</div><div class="result-value" id="r-total">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Base (salario + auxilio)</span><span class="rr-value" id="r-base">—</span></div>
+          <div class="result-row"><span class="rr-label">Días del semestre</span><span class="rr-value" id="r-days">—</span></div>
+          <div class="result-row"><span class="rr-label">Prima por mes trabajado</span><span class="rr-value" id="r-month">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a><a id="copy-result" href="#">Copiar resultado</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Cómo se calcula la prima de servicios</h2>
+      <p>La prima de servicios (CST art. 306) equivale a 30 días de salario por año, pagados en dos cuotas: a más tardar el <strong>30 de junio</strong> y dentro de los primeros <strong>20 días de diciembre</strong>. La fórmula de cada cuota es: <strong>(salario + auxilio de transporte) × días trabajados en el semestre ÷ 360</strong>. El auxilio ($249.095 en 2026) solo se suma si ganas hasta 2 salarios mínimos ($3.501.810).</p>
+      <p>Ejemplo: salario $2.500.000 con auxilio, semestre completo: ($2.500.000 + $249.095) × 180 ÷ 360 = <strong>$1.374.548</strong>. Con salario mínimo y 3 meses del semestre: $2.000.000 × 90 ÷ 360 = <strong>$500.000</strong>.</p>
+      <h2>Prima con salario mínimo según meses del semestre</h2>
+      <table class="ref-table"><thead><tr><th>Meses en el semestre</th><th>Prima</th></tr></thead><tbody>
+        <tr><td>1</td><td>$166.667</td></tr>
+        <tr><td>2</td><td>$333.333</td></tr>
+        <tr><td>3</td><td>$500.000</td></tr>
+        <tr><td>4</td><td>$666.667</td></tr>
+        <tr><td>5</td><td>$833.333</td></tr>
+        <tr><td>6 (semestre completo)</td><td>$1.000.000</td></tr>
+      </tbody></table>
+      <h2>Prima en la liquidación</h2>
+      <p>Si el contrato termina a mitad de semestre —renuncia o despido—, la prima proporcional de ese semestre no se pierde: va dentro de la liquidación final, junto con cesantías e intereses, vacaciones no disfrutadas y salario pendiente. Suma todo en la <a href="/es/calculadora-liquidacion-colombia">calculadora de liquidación laboral Colombia</a>. Con salario integral (desde $22.761.765 en 2026) no hay prima aparte: ya va en el factor prestacional.</p>
+      <p>¿Buscas México? Allá el pago al terminar se llama finiquito: aguinaldo + prima vacacional. En Colombia la prima de servicios es semestral y la liquidación incluye cesantías + intereses del 12% + prima proporcional + vacaciones. <a href="/es/calculadora-finiquito">Ir a la calculadora de México</a>.</p>
+      <p class="source-note">Verificado el 14 de diciembre de 2026 con base en el Código Sustantivo del Trabajo, artículo 306, y la calculadora laboral del <a href="https://calculadoralaboral.mintrabajo.gov.co" rel="noopener">Ministerio del Trabajo</a>. Salario mínimo vigente $1.750.905 (Decreto 1469 de 2025); el decreto sigue demandado ante el Consejo de Estado, pero el valor aplicado no ha cambiado. Auxilio de transporte $249.095 (Decreto 1470 de 2025). Estimación orientativa, no asesoría legal.</p>
+      <p>Relacionado: <a href="/es/calculadora-liquidacion-colombia">liquidación laboral Colombia</a> · <a href="/es/calculadora-indemnizacion-despido-colombia">indemnización por despido sin justa causa</a> · <a href="/es/carta-de-renuncia-colombia">carta de renuncia Colombia</a> · <a href="/es/carta-de-cobro-colombia">carta de cobro Colombia</a> · <a href="/es/convertir-numero-a-letra">cantidad en letra</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { primaServicios } from '../../lib/co-tools.js';
+  const $ = (id) => document.getElementById(id);
+  const cop = (n) => '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const num = (id) => parseFloat($(id).value) || 0;
+  let lastText = '';
+  function render() {
+    const aux = $('auxilio').value;
+    const dias = $('days').value === '' ? Math.min(6, num('months')) * 30 : num('days');
+    const r = primaServicios({
+      salarioMensual: num('salary'), diasSemestre: dias,
+      conAuxilio: aux === 'auto' ? null : aux === 'si',
+    });
+    $('r-total').textContent = cop(r.prima);
+    $('r-sub').textContent = 'Pago a más tardar el 30 de junio y dentro de los primeros 20 días de diciembre.';
+    $('r-base').textContent = cop(r.basePrestacional);
+    $('r-days').textContent = r.dias + ' de 180 días';
+    $('r-month').textContent = cop(r.basePrestacional / 12);
+    lastText = 'Prima de servicios Colombia: ' + cop(r.prima) + ' (base ' + cop(r.basePrestacional) + ', ' + r.dias + ' días del semestre). ' + location.href;
+  }
+  ['salary', 'months', 'days', 'auxilio'].forEach((id) => $(id).addEventListener('input', render));
+  render();
+  const u = encodeURIComponent(location.href);
+  $('wa-share').href = 'https://wa.me/?text=' + u;
+  $('copy-link').addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); $('copy-link').textContent = 'Enlace copiado'; });
+  $('copy-result').addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(lastText); $('copy-result').textContent = 'Resultado copiado'; });
+</script>

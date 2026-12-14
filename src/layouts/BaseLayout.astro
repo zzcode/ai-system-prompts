@@ -13,7 +13,7 @@ interface Props {
   noindex?: boolean;
   showAds?: boolean;
   focusedHome?: boolean;
-  lang?: 'en' | 'en-US' | 'en-PH' | 'en-GB' | 'en-NG' | 'th' | 'es' | 'ar';
+  lang?: 'en' | 'en-US' | 'en-PH' | 'en-GB' | 'en-NG' | 'en-KE' | 'th' | 'es' | 'ar' | 'id';
   alternates?: { hreflang: string; href: string }[];
 }
 
@@ -39,7 +39,7 @@ const fullTitle = title.includes('KodaTools') ? title : `${title} | KodaTools`;
 // primary axis (where the visitor lives), topics the secondary axis.
 // Every hub is one click from any page; guides/search included.
 const currentPath = Astro.url.pathname;
-const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/th') ? 'th' : currentPath.startsWith('/es') ? 'es' : currentPath.startsWith('/ar') ? 'ar' : currentPath.startsWith('/uk') ? 'uk' : currentPath.startsWith('/ng') ? 'ng' : 'us';
+const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/th') ? 'th' : currentPath.startsWith('/es') ? 'es' : currentPath.startsWith('/ar') ? 'ar' : currentPath.startsWith('/uk') ? 'uk' : currentPath.startsWith('/ng') ? 'ng' : currentPath.startsWith('/ke') ? 'ke' : currentPath.startsWith('/id') ? 'id' : 'us';
 // Phase 11: the menu follows the page language (th/es/ar native chrome;
 // English markets keep English with own-language market names).
 const t = menuI18nForMarket(market);
@@ -51,6 +51,8 @@ const marketItems = [
   { href: '/ar', code: 'ar', prefixes: ['/ar'] },
   { href: '/uk', code: 'uk', prefixes: ['/uk'] },
   { href: '/ng', code: 'ng', prefixes: ['/ng'] },
+  { href: '/ke', code: 'ke', prefixes: ['/ke'] },
+  { href: '/id', code: 'id', prefixes: ['/id'] },
 ].map((item) => ({ ...item, label: t.markets[item.code] }));
 const topicItems = [
   { href: '/finance', key: 'finance' },
@@ -78,10 +80,12 @@ const locales = [
   { code: 'ar', hreflangs: ['ar-SA', 'ar'], label: 'العربية', region: 'السعودية', short: 'العربية', hub: '/ar', langAttr: 'ar' },
   { code: 'uk', hreflangs: ['en-GB'], label: 'English', region: 'United Kingdom', short: 'EN · UK', hub: '/uk', langAttr: 'en-GB' },
   { code: 'ng', hreflangs: ['en-NG'], label: 'English', region: 'Nigeria', short: 'EN · NG', hub: '/ng', langAttr: 'en-NG' },
+  { code: 'ke', hreflangs: ['en-KE'], label: 'English', region: 'Kenya', short: 'EN · KE', hub: '/ke', langAttr: 'en-KE' },
+  { code: 'id', hreflangs: ['id'], label: 'Bahasa Indonesia', region: 'Indonesia', short: 'ID', hub: '/id', langAttr: 'id' },
 ];
 // Same tool, different market: keep the user on the tool they are using.
 const equivalentClusters: Record<string, Record<string, string>> = {
-  words: { ph: '/ph/amount-in-words-pesos', th: '/th/baht-amount-in-words', es: '/es/convertir-numero-a-letra', ar: '/ar/tafqit', uk: '/uk/amount-in-words' },
+  words: { ph: '/ph/amount-in-words-pesos', th: '/th/baht-amount-in-words', es: '/es/convertir-numero-a-letra', ar: '/ar/tafqit', uk: '/uk/amount-in-words', id: '/id/terbilang-rupiah' },
   invoice: { ph: '/ph/invoice-generator', th: '/th/invoice-generator', es: '/es/factura', ar: '/ar/invoice-amount-in-words' },
 };
 const clusterOf = (path: string) =>
@@ -312,6 +316,10 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
           <a href="/uk/statutory-maternity-pay-calculator">UK Maternity Pay</a>
           <a href="/ng/jamb-aggregate-calculator">Nigeria JAMB Aggregate</a>
           <a href="/ng/paye-salary-calculator">Nigeria PAYE 2026</a>
+          <a href="/ke/net-pay-calculator">Kenya Net Pay</a>
+          <a href="/ke/kuccps-cluster-calculator">Kenya KUCCPS Cluster</a>
+          <a href="/id/kalkulator-gaji-bersih">Kalkulator Gaji Bersih</a>
+          <a href="/id/terbilang-rupiah">Terbilang Rupiah</a>
         </div>
         <div class="footer-col">
           <h4>{t.footerHeadings.company}</h4>

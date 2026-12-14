@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const tools = [
+  ['/ke/net-pay-calculator', 'Kenya Net Pay & PAYE Calculator 2026', 'Gross to net with all four deductions in the right order — NSSF, SHIF, Housing Levy, then PAYE — plus a gross-from-net mode for negotiating an offer.'],
+  ['/ke/employer-cost-calculator', 'Kenya Employer Cost Calculator', 'What a salary really costs the business: gross plus matching NSSF and the employer 1.5% Housing Levy, per employee and per payroll.'],
+  ['/ke/kuccps-cluster-calculator', 'KUCCPS Cluster Points Calculator', 'Weighted cluster points out of 48 from your four cluster subjects and KCSE aggregate, with every step shown.'],
+  ['/ke/kcse-points-calculator', 'KCSE Points & Mean Grade Calculator', 'The 7-subject rule: Mathematics, your better language, and your best five others — aggregate out of 84 and mean grade.'],
+];
+const faq = [
+  ["In what order are Kenya payslip deductions calculated?", "Employee NSSF (6% of pensionable pay, capped), SHIF (2.75% of gross, minimum KSh 300) and the Affordable Housing Levy (1.5% of gross) are deducted from gross first. PAYE is then calculated on what is left, using the five bands from 10% to 35%, minus KSh 2,400 personal relief. This order has applied since 27 December 2024."],
+  ["Why did my NSSF deduction change in February 2026?", "NSSF Year 4 limits started with the February 2026 payroll: the upper earnings limit rose from KSh 72,000 to KSh 108,000, so the maximum employee contribution rose from KSh 4,320 to KSh 6,480. January 2026 payslips still used the old limits. The net pay calculator has a payroll-month switch so you can compare both."],
+  ["Is SHIF the same as the SHA deduction on my payslip?", "Yes. SHA (the Social Health Authority) runs SHIF (the Social Health Insurance Fund), which replaced NHIF in October 2024. Payslips label it either way; the rate is 2.75% of gross pay with a KSh 300 monthly minimum and no upper limit, paid by the employee only."],
+  ["Are these tools official?", "No. KodaTools is not affiliated with KRA, SHA, NSSF, KNEC or KUCCPS. Rates are checked against official publications and dated on each page; your payslip, KRA iTax record, KNEC result slip or KUCCPS portal figure always prevails."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Kenya Salary, PAYE & KCSE Tools', url: 'https://www.kodatools.com/ke', inLanguage: 'en-KE' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Kenya tools', item: 'https://www.kodatools.com/ke' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
+];
+---
+<BaseLayout lang="en-KE" title="Kenya Salary, PAYE & KCSE Tools — Net Pay, Employer Cost, KUCCPS | KodaTools" description="Free Kenya tools: net pay and PAYE with NSSF, SHIF and Housing Levy in the right order, employer cost, KUCCPS cluster points and KCSE mean grade. No sign-up; runs on your phone." schema={schema} alternates={[{ hreflang: 'en-KE', href: 'https://www.kodatools.com/ke' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
+  <section class="hero-band">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Kenya tools</span></nav>
+      <p class="eyebrow">Kenya · Free · No sign-up</p>
+      <h1>Kenya payslip &amp; KCSE numbers, checked properly</h1>
+      <p class="intro">On a gross salary of KSh 100,000 in Kenya (2026), net pay is <strong>KSh 70,441.65</strong> after NSSF, SHIF, Housing Levy and PAYE — deducted in that order, because the first three reduce your taxable pay. Check your own payslip line by line, price a hire, or work out your KUCCPS cluster points.</p>
+      <div class="trust-row"><span>Works on any phone</span><span>Formulas shown, dated</span><span>Nothing uploaded</span></div>
+    </div>
+  </section>
+  <section class="container section-pad" aria-labelledby="ke-tools">
+    <p class="eyebrow">Kenya tools</p>
+    <h2 class="section-title" id="ke-tools">Pick your calculation</h2>
+    <div class="feature-grid">
+      {tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Open tool →</a></article>)}
+    </div>
+    <AdSlot />
+  </section>
+  <section class="container" style="padding-bottom:56px">
+    <div class="content-section">
+      <h2>The four payslip deductions at a glance (2026)</h2>
+      <table class="ref-table"><thead><tr><th>Deduction</th><th>Employee pays</th><th>Employer pays</th><th>Notes</th></tr></thead><tbody>
+      <tr><td>NSSF</td><td>6% of pensionable pay, max KSh 6,480</td><td>Same again (matching)</td><td>Year 4 limits from Feb 2026 payroll: upper limit KSh 108,000</td></tr>
+      <tr><td>SHIF (SHA)</td><td>2.75% of gross, min KSh 300, no cap</td><td>—</td><td>Replaced NHIF in Oct 2024; employee only</td></tr>
+      <tr><td>Affordable Housing Levy</td><td>1.5% of gross, no cap</td><td>1.5% of gross</td><td>3% combined, collected by KRA</td></tr>
+      <tr><td>PAYE</td><td>10%–35% bands on taxable pay</td><td>—</td><td>Taxable pay = gross − NSSF − SHIF − Housing Levy; minus KSh 2,400 personal relief</td></tr>
+      </tbody></table>
+      <p>Rates checked December 14, 2026 against <a href="https://www.kra.go.ke/images/publications/PAYE-Brochure-2026.pdf" rel="noopener">KRA PAYE Brochure 2026</a>, <a href="https://new.sha.go.ke/premium-rates/" rel="noopener">SHA premium rates</a> and the <a href="https://www.nssf.or.ke/notice-to-employers-year-4-2026-nssf-contribution-rates" rel="noopener">NSSF Year 4 notice to employers</a>. Estimates for planning only — not tax or admissions advice.</p>
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<style>
+  .hero-band .breadcrumb, .hero-band .breadcrumb a { color: rgba(255, 255, 255, 0.85); }
+  .hero-band .breadcrumb a:hover { color: #fff; text-decoration: underline; }
+</style>

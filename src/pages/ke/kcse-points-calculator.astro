@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ke/kcse-points-calculator';
+const grades = ['A','A-','B+','B','B-','C+','C','C-','D+','D','D-','E'];
+const others = ['A','A-','B+','B','B-','C+'];
+const faq = [
+  ["How is the KCSE mean grade calculated?", "Since 2023 the mean grade uses 7 subjects: Mathematics always counts, the better of English, Kiswahili and Kenyan Sign Language counts, and your best five other subjects count. Grade points run A = 12 down to E = 1, so the aggregate is out of 84. An aggregate of 81–84 is an A, 74–80 an A-, 67–73 a B+, and so on down to 7–10 for an E."],
+  ["Do all my subjects count?", "No — only 7. If you sat 8 or more subjects, the weaker language and your weakest other subject fall away. Mathematics is the exception: it counts even if it is your lowest grade. This calculator shows exactly which subjects counted and which dropped."],
+  ["Can I convert my raw marks to grades here?", "No. KNEC sets subject grade boundaries each year and does not publish a fixed raw-mark table, so any raw-mark-to-grade conversion would be a guess. Enter the grades from your result slip; the KNEC slip prevails over this calculator."],
+  ["How does my aggregate feed into KUCCPS?", "Your 7-subject aggregate is t in the KUCCPS weighted cluster formula, C = square root of ((r / 48) x (t / 84)) x 48, where r is your four cluster subjects. Use the link under your result to carry t into the cluster calculator without retyping it."],
+  ["What aggregate do I need for university?", "There is no single number: KUCCPS placement weighs your cluster subjects for each programme, and cut-offs move with capacity and demand each year. This page gives your aggregate and mean grade only — it does not predict placement or publish rumoured cut-offs."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'KCSE Points & Mean Grade Calculator', url, applicationCategory: 'EducationApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'KES' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Kenya tools', item: 'https://www.kodatools.com/ke' }, { '@type': 'ListItem', position: 2, name: 'KCSE Points & Mean Grade Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-KE" title="KCSE Points & Mean Grade Calculator — 7 Subjects, out of 84" description="KCSE aggregate and mean grade under the 7-subject rule: Mathematics, your better language, best five others. Grade points A=12 to E=1, aggregate out of 84, ready for KUCCPS." schema={schema} alternates={[{ hreflang: 'en-KE', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/ke' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ke">Kenya tools</a><span class="sep">/</span>KCSE Points &amp; Mean Grade Calculator</nav>
+    <p class="eyebrow">Kenya · Free · No sign-up</p>
+    <h1>KCSE Points &amp; Mean Grade Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> Your KCSE aggregate adds 7 subjects — Mathematics, the better of English/Kiswahili/Kenyan Sign Language, and your best five others — with A = 12 down to E = 1, out of <strong>84</strong>. An aggregate of 73 is a mean grade of <strong>B+</strong>.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="maths">Mathematics (always counts)</label><select id="maths">{grades.map((g) => <option value={g} selected={g === 'A'}>{g}</option>)}</select></div>
+        <div class="field"><label for="english">English</label><select id="english"><option value="">— did not sit —</option>{grades.map((g) => <option value={g} selected={g === 'B+'}>{g}</option>)}</select></div>
+        <div class="field"><label for="kiswahili">Kiswahili</label><select id="kiswahili"><option value="">— did not sit —</option>{grades.map((g) => <option value={g} selected={g === 'A-'}>{g}</option>)}</select></div>
+        <div class="field"><label for="ksl">Kenyan Sign Language</label><select id="ksl"><option value="" selected>— did not sit —</option>{grades.map((g) => <option value={g}>{g}</option>)}</select><p class="hint">Only your best language counts.</p></div>
+        {others.map((d, i) => (
+          <div class="field"><label for={`o${i + 1}`}>Other subject {i + 1}{i === 5 ? ' (optional)' : ''}</label>
+          <select id={`o${i + 1}`}>{i === 5 && <option value="">— none —</option>}{grades.map((g) => <option value={g} selected={g === d}>{g}</option>)}</select></div>
+        ))}
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">KCSE aggregate / mean grade</div><div class="result-value" id="r-agg">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Counted subjects</span><span class="rr-value" id="r-counted">—</span></div>
+          <div class="result-row"><span class="rr-label">Language counted</span><span class="rr-value" id="r-lang">—</span></div>
+          <div class="result-row"><span class="rr-label">Dropped</span><span class="rr-value" id="r-dropped">—</span></div>
+        </div>
+        <p><a id="to-kuccps" href="/ke/kuccps-cluster-calculator">Take this aggregate into the KUCCPS cluster calculator →</a></p>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Aggregate to mean grade</h2>
+      <table class="ref-table"><thead><tr><th>Mean grade</th><th>A</th><th>A-</th><th>B+</th><th>B</th><th>B-</th><th>C+</th><th>C</th><th>C-</th><th>D+</th><th>D</th><th>D-</th><th>E</th></tr></thead><tbody>
+      <tr><td>Aggregate</td><td>81–84</td><td>74–80</td><td>67–73</td><td>60–66</td><td>53–59</td><td>46–52</td><td>39–45</td><td>32–38</td><td>25–31</td><td>18–24</td><td>11–17</td><td>7–10</td></tr>
+      </tbody></table>
+      <p>Worked example: Mathematics A (12), Kiswahili A- (11, beating English B+), and best five others A, A-, B+, B, B- (12+11+10+9+8) give 12 + 11 + 50 = <strong>73, a B+</strong>. The sixth other subject, C+, drops away. Grade points: A = 12, A- = 11, B+ = 10, B = 9, B- = 8, C+ = 7, C = 6, C- = 5, D+ = 4, D = 3, D- = 2, E = 1.</p>
+      <p class="source-note">7-subject mean-grade rule (from 2023) checked December 14, 2026. Enter grades, not raw marks — KNEC sets grade boundaries yearly. Your KNEC result slip prevails over this estimate.</p>
+    </div>
+    <div class="share-row no-print"><span>Share:</span><a id="wa-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>More Kenya tools: <a href="/ke">Kenya hub</a> · <a href="/ke/kuccps-cluster-calculator">KUCCPS cluster points</a> · <a href="/ke/net-pay-calculator">Net pay &amp; PAYE calculator</a> · <a href="/ke/employer-cost-calculator">Employer cost calculator</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { kcsePoints } from '../../lib/ke-tools.js';
+const $=(id)=>document.getElementById(id);
+function render(){try{const r=kcsePoints({mathematics:$('maths').value,english:$('english').value||undefined,kiswahili:$('kiswahili').value||undefined,kenyanSignLanguage:$('ksl').value||undefined,otherGrades:[1,2,3,4,5,6].map(i=>$('o'+i).value).filter(Boolean)});
+$('r-agg').textContent=r.aggregate+' · '+r.meanGrade;
+$('r-sub').textContent='out of 84 across 7 counted subjects.';
+$('r-counted').textContent=r.counted.map(s=>s.grade+' ('+s.points+')').join(' + ');
+$('r-lang').textContent=r.languageCounted;
+$('r-dropped').textContent=r.dropped.length?r.dropped.map(s=>s.grade).join(', '):'nothing';
+$('to-kuccps').href='/ke/kuccps-cluster-calculator?t='+r.aggregate;
+}catch(e){$('r-agg').textContent='—';$('r-sub').textContent=e.message;}}
+['maths','english','kiswahili','ksl','o1','o2','o3','o4','o5','o6'].forEach(id=>$(id).addEventListener('input',render));render();
+document.getElementById('wa-share').href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href);document.getElementById('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);e.target.textContent='Link copied';});
+</script>
