@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 
 const title = 'What Is Inflation and How Does It Affect My Money?';
 const description = 'Understand what inflation is, why it happens, how it erodes purchasing power, and how to calculate its real impact on your savings.';
@@ -48,6 +49,8 @@ const schema = {
     <section class="content-section">
       <p>You've noticed it at the grocery store and the gas pump: the same amount of money buys less than it used to. That's <strong>inflation</strong> — the gradual rise in the general level of prices, and the corresponding decline in the purchasing power of your money.</p>
 
+      <AdSlot />
+
       <h2>What inflation is</h2>
       <p>Inflation is usually expressed as an annual percentage. If inflation is <strong>3%</strong>, an item that costs $100 today will cost about <strong>$103</strong> a year from now. That 3% may sound small, but it compounds — which is where the real impact lives.</p>
 
@@ -66,6 +69,8 @@ const schema = {
       <h2>What it means for your savings</h2>
       <p>If your savings earn <strong>less than the inflation rate</strong>, you're losing purchasing power even though the dollar amount stays the same. A savings account paying 1% while inflation runs at 3% means your money is effectively shrinking by 2% a year in real terms.</p>
       <p>This is why financial advisors caution against keeping too much money in cash over the long term — cash is safe in nominal terms, but it slowly loses value in real terms.</p>
+
+      <AdSlot />
 
       <h2>How to protect your money</h2>
       <ol>
@@ -86,6 +91,16 @@ const schema = {
       <p>Interestingly, moderate inflation can benefit borrowers: you repay fixed-rate debt with money that's worth less than when you borrowed it. It hurts savers and people on fixed incomes the most.</p>
 
       <p class="privacy-note">For education only, not financial advice.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>More guides</h2>
+      <div class="related-grid">
+        <a href="/guides/how-much-will-my-savings-grow" class="related-card"><span class="rc-title">How much will my savings grow?</span><span class="rc-desc">Check whether your savings are growing faster than prices.</span></a>
+        <a href="/guides/how-much-should-i-save-for-retirement" class="related-card"><span class="rc-title">How much should I save for retirement?</span><span class="rc-desc">Size your retirement number with inflation in mind.</span></a>
+        <a href="/finance/inflation-calculator" class="related-card"><span class="rc-title">Inflation calculator</span><span class="rc-desc">See what a past amount is worth today, and what today’s money may buy later.</span></a>
+      </div>
+      <p>Browse <a href="/guides">all money guides</a> for step-by-step answers to common money questions.</p>
     </section>
   </div>
 </BaseLayout>

@@ -1,13 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import allTools from '../../data/tools.json';
 
 const tools = allTools.filter((tool) => tool.href.startsWith('/finance/'));
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Finance Calculators', url: 'https://www.kodatools.com/finance' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Finance', item: 'https://www.kodatools.com/finance' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `https://www.kodatools.com${t.href}` })) },
+];
 ---
 
 <BaseLayout
   title="Finance Calculators - Mortgage, Loan, Interest & More"
   description="Free finance calculators: mortgage, loan, compound interest, tip, and more. Estimate payments, interest, and plan your money. No sign-up."
+  schema={schema}
 >
   <div class="container">
     <div class="page-head">
@@ -26,11 +33,13 @@ const tools = allTools.filter((tool) => tool.href.startsWith('/finance/'));
         </a>
       ))}
     </div>
+    <AdSlot />
     <section class="content-section" style="margin-top:32px;">
       <h2>Plan Your Money with Confidence</h2>
       <p>Whether you're buying a home, comparing loans, or growing your savings, our finance calculators give you clear, instant answers. Every tool shows the formula and a worked example so you understand exactly how the numbers are calculated. Estimates are for informational purposes and are not financial advice.</p>
     </section>
     <section class="content-section"><h2>U.S. escrow and unemployment decisions</h2><p>Separate a temporary shortage installment from higher taxes and insurance with the <a href="/finance/escrow-analysis-checker">escrow analysis checker</a>, then compare <a href="/guides/escrow-shortage-lump-sum-vs-spread">paying an escrow shortage in a lump sum vs. spreading it over 12 months</a> and <a href="/guides/escrow-shortage-vs-deficiency">shortage vs. deficiency</a>. For job loss, compare <a href="/finance/unemployment-benefits-by-state">unemployment benefits by state</a> and open the detailed guide for your state.</p></section>
     <section class="content-section"><h2>Choose a calculator for your next step</h2><p>For a fixed monthly repayment, start with the <a href="/finance/loan-calculator">loan payment calculator</a>. To inspect the split between principal and interest, use the <a href="/finance/amortization-calculator">amortization calculator</a>. For savings, the <a href="/finance/compound-interest-calculator">compound interest calculator with monthly contributions</a> separates your deposits from hypothetical interest, while the <a href="/finance/inflation-calculator">inflation calculator</a> explores changes in purchasing power.</p></section>
+    <section class="content-section"><h2>Money guides</h2><p>Before you run the numbers, read the plain-English explainers in our <a href="/guides">money guides</a>: work out <a href="/guides/how-much-house-can-i-afford">how much house you can afford</a>, see <a href="/guides/how-long-to-pay-off-credit-card">how long it takes to pay off a credit card</a>, understand <a href="/guides/how-does-compound-interest-work">how compound interest works</a>, or find out <a href="/guides/why-did-my-escrow-payment-go-up">why your escrow payment went up</a>.</p></section>
   </div>
 </BaseLayout>

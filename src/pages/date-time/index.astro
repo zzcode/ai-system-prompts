@@ -1,13 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import allTools from '../../data/tools.json';
 
 const tools = allTools.filter((tool) => tool.href.startsWith('/date-time/'));
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Date & Time Calculators', url: 'https://www.kodatools.com/date-time' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Date & Time', item: 'https://www.kodatools.com/date-time' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `https://www.kodatools.com${t.href}` })) },
+];
 ---
 
 <BaseLayout
   title="Date & Time Calculators - Age, Dates & Countdowns"
   description="Free date and time calculators: age calculator, days between dates, and more. Fast, accurate results. No sign-up."
+  schema={schema}
 >
   <div class="container">
     <div class="page-head">
@@ -26,6 +33,7 @@ const tools = allTools.filter((tool) => tool.href.startsWith('/date-time/'));
         </a>
       ))}
     </div>
+    <AdSlot />
     <section class="content-section" style="margin-top:32px;">
       <h2>Every Date, Counted</h2>
       <p>From exact age to days between two dates, our date and time tools account for leap years and varying month lengths so the answer is always accurate.</p>

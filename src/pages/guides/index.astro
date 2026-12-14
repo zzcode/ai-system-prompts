@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { guides } from '../../data/site-index.js';
+
+const title = 'Guides: Escrow, Unemployment, Renovation & Money Basics';
+const description = 'Plain-English guides with worked numbers: why escrow payments rise, unemployment benefits, concrete and paint quantities, and money basics. Free, no sign-up.';
+const siteUrl = 'https://www.kodatools.com';
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'KodaTools Guides',
+    url: `${siteUrl}/guides`,
+    description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${siteUrl}/guides` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: guides.map((g, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: g.title,
+      url: `${siteUrl}${g.href}`,
+    })),
+  },
+];
+const topics = [...new Set(guides.map((g) => g.topic))];
+---
+<BaseLayout {title} {description} {schema} lang="en-US">
+  <div class="container">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="sep">/</span><span aria-current="page">Guides</span>
+      </nav>
+      <p class="eyebrow">Guides</p>
+      <h1>Understand the number before you decide</h1>
+      <p class="subtitle">Short guides with worked examples for the questions behind our tools — an escrow increase, a job loss, a fence to build, a room to paint. Each one ends at the calculator that runs your own numbers.</p>
+    </div>
+
+    {topics.map((topic) => (
+      <section aria-label={topic} style="margin-bottom:40px">
+        <h2 class="section-title">{topic}</h2>
+        <div class="guide-grid">
+          {guides.filter((g) => g.topic === topic).map((g) => (
+            <a class="guide-card" href={g.href}>
+              <span class="guide-topic">{g.topic}</span>
+              <strong>{g.title}</strong>
+              <span>{g.desc}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <AdSlot />
+
+    <section class="content-section">
+      <h2>From guide to your own numbers</h2>
+      <p>Reading about escrow? Run your two statements through the <a href="/finance/escrow-analysis-checker">escrow analysis calculator</a>. Comparing job-loss benefits? Check <a href="/finance/unemployment-benefits-by-state">unemployment benefits by state</a>. Planning a project? Build one list with the <a href="/construction/material-planner">material planner</a>, or search <a href="/search">all tools</a> by the task you have.</p>
+    </section>
+  </div>
+</BaseLayout>

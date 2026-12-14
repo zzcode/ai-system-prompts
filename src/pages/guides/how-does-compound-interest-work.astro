@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 
 const title = 'How Does Compound Interest Work?';
 const description = 'Learn how compound interest grows your money over time, why starting early matters, and how to calculate it with a real example.';
@@ -48,6 +49,8 @@ const schema = {
     <section class="content-section">
       <p>Compound interest is often called the "eighth wonder of the world," and for good reason: it's the mechanism that turns small, consistent savings into substantial wealth over time. Here's how it works, in plain language.</p>
 
+      <AdSlot />
+
       <h2>The core idea: interest on interest</h2>
       <p>With <strong>simple interest</strong>, you earn interest only on your original deposit. With <strong>compound interest</strong>, you earn interest on your original deposit <em>plus</em> the interest you've already earned. Each period, your balance grows a little larger, and the next period's interest is calculated on that larger amount.</p>
       <p>That feedback loop is what makes growth <em>accelerate</em> rather than stay linear. In the early years, the effect looks small. In the later years, it dominates.</p>
@@ -73,6 +76,8 @@ const schema = {
       <h3>3. Frequency of compounding</h3>
       <p>Interest can compound annually, monthly, daily, or even continuously. More frequent compounding produces slightly faster growth for the same annual rate.</p>
 
+      <AdSlot />
+
       <h2>The dark side: compounding works against debt, too</h2>
       <p>The same math applies to what you owe. Credit cards and some loans compound interest, which is why a carried balance can balloon. Understanding this cuts both ways: it's a reason to invest early <em>and</em> to pay down high-interest debt aggressively.</p>
 
@@ -88,6 +93,16 @@ const schema = {
       <p>In a regular (taxable) account, interest and investment gains are generally taxable. Tax-advantaged accounts like IRAs and 401(k)s defer or eliminate that tax, which lets compounding work even faster.</p>
 
       <p class="privacy-note">For education only, not financial advice. Actual returns vary and are not guaranteed.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>More guides</h2>
+      <div class="related-grid">
+        <a href="/guides/how-much-will-my-savings-grow" class="related-card"><span class="rc-title">How much will my savings grow?</span><span class="rc-desc">The four factors that decide your balance, with a worked example.</span></a>
+        <a href="/guides/how-much-should-i-save-for-retirement" class="related-card"><span class="rc-title">How much should I save for retirement?</span><span class="rc-desc">The 4% and 25x rules for estimating your retirement number.</span></a>
+        <a href="/finance/compound-interest-calculator" class="related-card"><span class="rc-title">Compound interest calculator</span><span class="rc-desc">See how contributions, rate, and time change your ending balance.</span></a>
+      </div>
+      <p>Browse <a href="/guides">all money guides</a> for step-by-step answers to common money questions.</p>
     </section>
   </div>
 </BaseLayout>

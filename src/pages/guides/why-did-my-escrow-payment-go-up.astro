@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 
 const title = 'Why Did My Escrow Payment Go Up?';
 const description = 'Learn why your mortgage escrow payment increased. We break down property taxes, insurance premiums, and temporary shortage installments, and show how to verify your statement.';
@@ -49,6 +50,8 @@ const schema = {
       <p>If you own a home with a mortgage, you've probably opened your annual escrow analysis and asked the same question: <em>why did my escrow payment go up?</em> You're not alone — it's one of the most common (and most confusing) surprises for U.S. homeowners.</p>
       <p>The short answer: your escrow payment rises when your <strong>property taxes</strong>, <strong>homeowners insurance</strong>, or both increase, or when your account came up short the previous year and that shortfall is now being repaid. But "short" rarely satisfies when you're staring at a $200-a-month jump. Here's exactly what's happening, line by line.</p>
 
+      <AdSlot />
+
       <h2>What is an escrow payment?</h2>
       <p>Your mortgage payment usually has two parts:</p>
       <ol>
@@ -77,6 +80,8 @@ const schema = {
       <p>Suppose annual taxes increase from $3,600 to $4,320 and annual insurance from $1,200 to $1,440, with no other escrowed bills. Your monthly base contribution rises from $400 to $480.</p>
       <p>Now add a <strong>$240 shortage</strong> from last year, spread over 12 months — that's $20 a month. Your actual new escrow payment is $480 + $20 = <strong>$500/month</strong>, a $100 jump. Next year, if costs hold steady and the shortage is repaid, it drops back to $480.</p>
 
+      <AdSlot />
+
       <h2>How to verify your increase is correct</h2>
       <p>Your escrow statement is the source of truth. When you review it, check three things:</p>
       <ol>
@@ -98,6 +103,16 @@ const schema = {
       <p>Yes. If your tax bill or insurance premium falls, the annual escrow analysis should lower your payment. Many people forget to check for <em>decreases</em> — worth watching for.</p>
 
       <p class="privacy-note">For education and estimation, not legal or financial advice. For a principal and interest estimate, see the <a href="/finance/mortgage-calculator">Mortgage Calculator</a>.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>More guides</h2>
+      <div class="related-grid">
+        <a href="/guides/how-much-house-can-i-afford" class="related-card"><span class="rc-title">How much house can I afford?</span><span class="rc-desc">Use the 28/36 rule to size a home budget from your income, debts, and down payment.</span></a>
+        <a href="/guides/escrow-shortage-vs-deficiency" class="related-card"><span class="rc-title">Escrow shortage vs. deficiency: what’s the difference?</span><span class="rc-desc">Why a negative escrow balance can mean a much faster repayment schedule.</span></a>
+        <a href="/finance/escrow-analysis-checker" class="related-card"><span class="rc-title">Escrow analysis checker</span><span class="rc-desc">Compare your old and new statements and separate the permanent increase from the temporary shortage repayment.</span></a>
+      </div>
+      <p>Browse <a href="/guides">all money guides</a> for step-by-step answers to common money questions.</p>
     </section>
   </div>
 </BaseLayout>

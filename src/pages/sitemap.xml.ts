@@ -77,6 +77,7 @@ const staticPages = [
   { url: '/construction/concrete-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/construction/paint-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/construction/tile-calculator', priority: '0.9', changefreq: 'monthly' },
+  { url: '/guides', priority: '0.8', changefreq: 'weekly' },
   // Guides (long-tail informational content)
   { url: '/guides/why-did-my-escrow-payment-go-up', priority: '0.8', changefreq: 'monthly' },
   { url: '/guides/how-much-house-can-i-afford', priority: '0.8', changefreq: 'monthly' },

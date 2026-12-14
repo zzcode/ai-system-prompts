@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import tools from '../data/tools.json';
+import { guides, extraSearchEntries } from '../data/site-index.js';
+
+const entries = [
+  ...extraSearchEntries,
+  ...tools.map((t) => ({
+    href: t.href,
+    name: t.name,
+    category: t.category,
+    desc: t.desc || t.description,
+    keywords: `${t.title || ''} ${t.description || ''}`,
+  })),
+  ...guides.map((g) => ({
+    href: g.href,
+    name: g.title,
+    category: `Guide · ${g.topic}`,
+    desc: g.desc,
+    keywords: g.desc,
+  })),
+].filter((e, i, all) => all.findIndex((x) => x.href === e.href) === i);
+
+const popular = [
+  ['/finance/escrow-analysis-checker', 'Escrow checker'],
+  ['/ph/invoice-generator', 'Invoice generator (PH)'],
+  ['/finance/unemployment-benefits-by-state', 'Unemployment by state'],
+  ['/es/convertir-numero-a-letra', 'Número a letra'],
+  ['/ar/tafqit', 'تفقيط المبلغ'],
+  ['/th/promptpay-qr', 'QR พร้อมเพย์'],
+  ['/construction/material-planner', 'Material planner'],
+  ['/finance/quarterly-estimated-tax-calculator', '1099 quarterly tax'],
+];
+---
+<BaseLayout
+  title="Search All Free Tools"
+  description="Search every free KodaTools calculator, document generator and guide by task, country or keyword. No sign-up; tools run in your browser."
+  noindex
+>
+  <div class="container">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="sep">/</span><span aria-current="page">Search</span>
+      </nav>
+      <p class="eyebrow">All tools</p>
+      <h1>Search by the task you have</h1>
+      <p class="subtitle">Type a task, a country or a keyword — “invoice”, “escrow”, “13th month”, “carta de renuncia”, “تفقيط”. Everything is free and runs on your device.</p>
+    </div>
+
+    <form class="search-hero-form" action="/search" method="get" role="search">
+      <label class="sr-only" for="search-input">Search tools</label>
+      <input id="search-input" type="search" name="q" placeholder="Try: payslip, mileage, zakat, paint…" autocomplete="off" />
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="chip-row" aria-label="Popular tools">
+      {popular.map(([href, label]) => <a href={href}>{label}</a>)}
+    </div>
+
+    <p class="search-count" id="search-count" role="status"></p>
+    <div class="guide-grid" id="search-results">
+      {entries.map((e) => (
+        <a
+          class="guide-card"
+          href={e.href}
+          data-search={`${e.name} ${e.category} ${e.desc} ${e.keywords}`.toLowerCase()}
+        >
+          <span class="guide-topic">{e.category}</span>
+          <strong>{e.name}</strong>
+          <span>{e.desc}</span>
+        </a>
+      ))}
+    </div>
+    <p class="search-count" id="search-empty" hidden>No tool matches that yet. Try a shorter word, or browse by country above — Philippines, ไทย, Español, العربية, UK and U.S. Money each have their own hub.</p>
+
+    <AdSlot />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('search-input');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#search-results .guide-card'));
+      var count = document.getElementById('search-count');
+      var empty = document.getElementById('search-empty');
+      function apply(q) {
+        var terms = (q || '').toLowerCase().split(/\s+/).filter(Boolean);
+        var shown = 0;
+        cards.forEach(function (card) {
+          var hay = card.getAttribute('data-search') || '';
+          var match = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+          card.hidden = !match;
+          if (match) shown += 1;
+        });
+        count.textContent = terms.length
+          ? shown + (shown === 1 ? ' tool matches' : ' tools match') + ' “' + q + '”'
+          : cards.length + ' free tools and guides';
+        empty.hidden = shown !== 0;
+      }
+      var initial = new URLSearchParams(location.search).get('q') || '';
+      input.value = initial;
+      apply(initial);
+      input.addEventListener('input', function () { apply(input.value); });
+    })();
+  </script>
+</BaseLayout>

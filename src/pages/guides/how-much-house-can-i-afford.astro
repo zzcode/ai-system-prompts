@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 
 const title = 'How Much House Can I Afford?';
 const description = 'Estimate how much home you can afford based on income, debt, down payment, and interest rates. Includes the 28/36 rule and a step-by-step example.';
@@ -48,6 +49,8 @@ const schema = {
     <section class="content-section">
       <p>"How much house can I afford?" is the first question every buyer asks — and the answer is more personal than any online headline suggests. It depends on your income, existing debts, down payment, credit score, and current interest rates. Here's how to figure out a realistic number.</p>
 
+      <AdSlot />
+
       <h2>Start with the 28/36 rule</h2>
       <p>Most lenders use two ratios to size a mortgage, known as the <strong>28/36 rule</strong>:</p>
       <ul>
@@ -75,6 +78,8 @@ const schema = {
       <h3>4. Property taxes, insurance, and HOA</h3>
       <p>These are part of your monthly payment and vary widely by state and neighborhood. They can add hundreds of dollars a month on top of principal and interest.</p>
 
+      <AdSlot />
+
       <h2>Beyond the ratios: what you can actually afford</h2>
       <p>Lenders may approve you for more than you should comfortably spend. Consider your <em>take-home</em> pay (after taxes and retirement contributions), your other goals, and whether you'd still have breathing room after the mortgage. A house payment you can technically qualify for isn't the same as one you can comfortably afford.</p>
 
@@ -90,6 +95,16 @@ const schema = {
       <p>DTI is your total monthly debt payments divided by gross monthly income, expressed as a percentage. The 36% back-end limit is a DTI cap most conventional lenders aim for.</p>
 
       <p class="privacy-note">For education and estimation, not financial advice. Estimates depend on the interest rate, term, taxes, and insurance you enter.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>More guides</h2>
+      <div class="related-grid">
+        <a href="/guides/why-did-my-escrow-payment-go-up" class="related-card"><span class="rc-title">Why did my escrow payment go up?</span><span class="rc-desc">Property taxes, insurance, and shortage installments explained line by line.</span></a>
+        <a href="/guides/how-much-car-can-i-afford" class="related-card"><span class="rc-title">How much car can I afford?</span><span class="rc-desc">The 20/4/10 rule for a car budget that does not crowd out the mortgage.</span></a>
+        <a href="/finance/mortgage-calculator" class="related-card"><span class="rc-title">Mortgage calculator</span><span class="rc-desc">Estimate a monthly payment from any home price, down payment, and rate.</span></a>
+      </div>
+      <p>Browse <a href="/guides">all money guides</a> for step-by-step answers to common money questions.</p>
     </section>
   </div>
 </BaseLayout>

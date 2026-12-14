@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 
 const title = 'How Much Unemployment Will I Get?';
 const description = 'Understand how U.S. unemployment benefits are calculated, why the weekly amount varies by state, and how to find your state\u2019s official program and benefit limits.';
@@ -48,6 +49,8 @@ const schema = {
     <section class="content-section">
       <p>If you've recently lost a job, one of the first questions on your mind is: <em>how much unemployment will I get?</em> There's no single national answer, because unemployment insurance is run by each state, and every state sets its own formula, weekly maximum, and benefit duration. Here's how it works.</p>
 
+      <AdSlot />
+
       <h2>Who sets the rules?</h2>
       <p>Unemployment benefits are a federal–state partnership. The U.S. Department of Labor sets broad guidelines, but <strong>each state administers its own program</strong> — which means your weekly benefit amount, how long you can collect, and even how you apply all depend on the state where you worked.</p>
       <p>That's also why the answer to "how much will I get" starts with <strong>your state</strong>, not a national average.</p>
@@ -74,6 +77,8 @@ const schema = {
       </ol>
       <p>File promptly after your last day of work — benefits generally aren't retroactive to before you apply, so waiting costs you weeks of payments.</p>
 
+      <AdSlot />
+
       <h2>Find your state's official program</h2>
       <p>The only reliable way to know your number is to check your state's official unemployment agency, which publishes its current weekly limits and duration. Our lookup tool gathers each state's official agency and compares verified benefit limits where available, so you can start in the right place.</p>
       <p><a href="/finance/unemployment-benefits-by-state">Find your state's unemployment program →</a></p>
@@ -88,6 +93,16 @@ const schema = {
       <p>Yes. Unemployment benefits are generally taxable at the federal level, and most states tax them too. You can choose to have taxes withheld when you file.</p>
 
       <p class="privacy-note">For general education only. Benefit rules, amounts, and durations change and vary by state — always confirm with your state's official unemployment agency.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>More guides</h2>
+      <div class="related-grid">
+        <a href="/guides/how-long-to-pay-off-credit-card" class="related-card"><span class="rc-title">How long to pay off my credit card?</span><span class="rc-desc">Why minimum payments drag on for years, and how to reach a payoff date sooner.</span></a>
+        <a href="/guides/how-much-will-my-savings-grow" class="related-card"><span class="rc-title">How much will my savings grow?</span><span class="rc-desc">Project an emergency fund with steady contributions and compound growth.</span></a>
+        <a href="/finance/unemployment-benefits-by-state" class="related-card"><span class="rc-title">Unemployment benefits by state</span><span class="rc-desc">Find your state’s official program, weekly maximum, and how to file.</span></a>
+      </div>
+      <p>Browse <a href="/guides">all money guides</a> for step-by-step answers to common money questions.</p>
     </section>
   </div>
 </BaseLayout>

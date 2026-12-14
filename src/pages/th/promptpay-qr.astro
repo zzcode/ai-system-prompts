@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 ---
 <BaseLayout lang="th" title="สร้าง QR พร้อมเพย์ ฟรี ระบุยอดเงินได้" description="สร้าง QR Code พร้อมเพย์จากเบอร์มือถือหรือเลขบัตรประชาชน 13 หลัก ระบุยอดเงินได้ ดาวน์โหลด PNG ฟรี สร้างในเบราว์เซอร์ ไม่เก็บข้อมูล" schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'สร้าง QR พร้อมเพย์', url: 'https://www.kodatools.com/th/promptpay-qr', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } }}>
   <section class="container page-head">
@@ -25,7 +26,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </div>
       </div>
     </div>
-    <p>เครื่องมืออื่น: <a href="/th/vat-withholding-calculator">คำนวณ VAT และภาษีหัก ณ ที่จ่าย</a> · <a href="/th/land-unit-converter">แปลงหน่วยที่ดิน</a></p>
+    <AdSlot />
+    <div class="content-section">
+      <h2>วิธีสร้าง QR พร้อมเพย์สำหรับร้านค้า</h2>
+      <p>กรอกเบอร์มือถือ 10 หลักหรือเลขบัตรประชาชน 13 หลักที่ผูกพร้อมเพย์กับบัญชีธนาคารไว้ ถ้าต้องการให้ลูกค้าจ่ายยอดคงที่ เช่น ค่าสินค้าหน้าร้านหรือค่าบริการรายเดือน ให้ระบุยอดเงินไว้ด้วย ลูกค้าสแกนแล้วจะเห็นยอดนั้นทันที ไม่ต้องกรอกเองและลดโอกาสโอนผิดยอด ถ้าเว้นว่างไว้ ลูกค้าจะกรอกยอดเองตอนสแกน เหมาะกับร้านที่ยอดแต่ละครั้งไม่เท่ากัน</p>
+      <p>QR ที่สร้างเป็น QR แบบใช้ซ้ำได้ พิมพ์แปะหน้าร้านหรือส่งให้ลูกค้าทางแชตได้เลย ตราบใดที่ยังผูกพร้อมเพย์กับเบอร์หรือเลขบัตรเดิมอยู่ ก่อนใช้จริงทุกครั้งที่เปลี่ยนเบอร์หรือเปลี่ยนบัญชี ให้สร้าง QR ใหม่และลองสแกนด้วยแอปธนาคารของตัวเอง เช็กชื่อผู้รับและยอดเงินให้ถูกต้องก่อนให้ลูกค้าใช้</p>
+      <h2>คำถามที่พบบ่อย</h2>
+      <details class="faq-item"><summary>ลูกค้าใช้แอปธนาคารอะไรสแกนได้บ้าง?</summary><p class="faq-answer">แอปธนาคารไทยที่รองรับพร้อมเพย์สแกนได้ทุกธนาคาร ลูกค้าไม่จำเป็นต้องใช้ธนาคารเดียวกับร้านค้า</p></details>
+      <details class="faq-item"><summary>ข้อมูลเบอร์โทรหรือเลขบัตรประชาชนปลอดภัยไหม?</summary><p class="faq-answer">QR สร้างในเบราว์เซอร์ของคุณตามมาตรฐาน PromptPay (EMVCo) ข้อมูลไม่ถูกส่งออกจากเครื่องและไม่มีการเก็บไว้ที่ไหน แต่ตัว QR เองมีข้อมูลบัญชีปลายทางอยู่ ควรแชร์เฉพาะกับลูกค้าที่ต้องการให้โอนเงินเท่านั้น</p></details>
+      <details class="faq-item"><summary>อยากเปลี่ยนยอดเงิน ต้องทำอย่างไร?</summary><p class="faq-answer">แก้ยอดเงินในช่องด้านบน QR จะอัปเดตให้ทันที แล้วดาวน์โหลดรูปใหม่ไปใช้แทนรูปเดิม QR เก่าที่ระบุยอดเดิมยังสแกนจ่ายยอดเดิมได้ จึงควรเก็บรูปเก่าออกจากหน้าร้าน</p></details>
+    </div>
+    <AdSlot />
+    <p>เครื่องมืออื่น: <a href="/th/vat-withholding-calculator">คำนวณ VAT และภาษีหัก ณ ที่จ่าย</a> · <a href="/th/land-unit-converter">แปลงหน่วยที่ดินไทย</a> · <a href="/th/buddhist-year-converter">แปลงปี พ.ศ. เป็น ค.ศ.</a> · <a href="/th">เครื่องมือภาษาไทยทั้งหมด</a></p>
   </section>
 </BaseLayout>
 <script>
