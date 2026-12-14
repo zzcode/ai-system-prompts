@@ -5,6 +5,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 const dist = 'dist';
 if (!existsSync(dist)) { console.error('dist/ missing — run npm run build first'); process.exit(1); }
+const marketOf = (prefix) => prefix.replaceAll('/', '');
 const rules = [
   { prefix: '/th/', lang: 'th', menu: 'ค้นหาเครื่องมือ', ad: 'โฆษณา', forbid: ['Search tools', 'Advertisement', 'Skip to content'] },
   { prefix: '/es/', lang: 'es', menu: 'Buscar herramientas', ad: 'Publicidad', forbid: ['Search tools', 'Advertisement', 'Skip to content'] },
@@ -30,6 +31,22 @@ for (const f of files) {
   // Ad label only rendered when ads enabled in build env; check if present.
   if (html.includes('display-placement-label') && !html.includes(`>${rule.ad}<`)) problems.push(`${path}: ad label not "${rule.ad}"`);
   for (const bad of rule.forbid) if (html.includes(bad)) problems.push(`${path}: mixed-language chrome "${bad}"`);
+  // Three-way consistency: page market = nav market = switcher locale.
+  const market = marketOf(rule.prefix);
+  const bodyMarket = (html.match(/<body data-market="([^"]+)"/) || [])[1];
+  const navMarket = (html.match(/data-nav-market="([^"]+)"/) || [])[1];
+  const switcherLocale = (html.match(/data-current-locale="([^"]+)"/) || [])[1];
+  if (bodyMarket !== market) problems.push(`${path}: body data-market=${bodyMarket}, expected ${market}`);
+  if (navMarket !== market) problems.push(`${path}: nav market=${navMarket}, expected ${market}`);
+  if (switcherLocale !== market) problems.push(`${path}: switcher locale=${switcherLocale}, expected ${market}`);
+  // Switcher current item is checked; nav hub is the current market, highlighted.
+  if (!html.includes(`data-locale-code="${market}" class="current"`)) problems.push(`${path}: switcher current item not checked for ${market}`);
+  const nav = (html.match(/<nav class="main-nav"[\s\S]*?<\/nav>/) || [''])[0];
+  if (!nav.includes(`data-locale-code="${market}" class="active nav-hub`)) problems.push(`${path}: nav hub highlight missing for ${market}`);
+  // Dynamic nav: no other market's hub entry in the primary row.
+  for (const other of ['us','ph','th','es','ar','uk','ng','ke','id']) {
+    if (other !== market && nav.includes(`data-locale-code="${other}"`)) problems.push(`${path}: foreign market "${other}" in primary nav`);
+  }
 }
 console.log(`audit:lang checked ${checked} market pages`);
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
