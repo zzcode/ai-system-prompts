@@ -2,7 +2,8 @@
 // Market entries for non-English markets keep their own-language name in
 // every UI language so they stay recognisable (same convention as the
 // language switcher). Footer tool links keep the destination page's
-// language; only headings and chrome strings localize.
+// language: headings, chrome and cross-market link labels all localize;
+// only market names keep their own-language form as labels.
 export const MENU_I18N = {
   en: {
     markets: { us: 'U.S. Money', ph: 'Philippines', th: 'ภาษาไทย', es: 'Español', ar: 'العربية', uk: 'UK', ng: 'Nigeria', ke: 'Kenya', id: 'Bahasa Indonesia' },
@@ -27,6 +28,7 @@ export const MENU_I18N = {
     rights: 'All rights reserved.',
     madeFor: 'Made for everyone. Always free.',
     adLabel: 'Advertisement',
+    footerLinks: { escrow: 'Escrow Checker', unemployment: 'Unemployment by State', quarterlyTax: '1099 Quarterly Tax', materialPlanner: 'Material Planner', invoice: 'Invoice Generator', payslip: 'Payslip Generator', sss: 'SSS Contribution Table', holidays: 'Holidays 2026', promptpay: 'PromptPay QR (Thailand)', thaiVat: 'Thai VAT / Withholding', buddhistYear: 'Buddhist Year Converter', landUnits: 'Thai Land Units', numeroLetra: 'Number in Words (Spanish)', factura: 'Invoice Generator (Spanish)', cartaRenuncia: 'Resignation Letter (Peru)', curp: 'Validate CURP (Mexico)', tafqit: 'Amount in Words (Arabic)', zakat: 'Zakat Calculator', ukWords: 'UK Amount in Words', ukMaternity: 'UK Maternity Pay', jamb: 'Nigeria JAMB Aggregate', paye: 'Nigeria PAYE 2026', kenyaNetPay: 'Kenya Net Pay', kuccps: 'Kenya KUCCPS Cluster', gajiBersih: 'Indonesia Net Salary', terbilang: 'Indonesia Amount in Words' },
     dismiss: 'Dismiss',
   },
   th: {
@@ -52,6 +54,7 @@ export const MENU_I18N = {
     rights: 'สงวนลิขสิทธิ์',
     madeFor: 'ทำเพื่อทุกคน ฟรีตลอด',
     adLabel: 'โฆษณา',
+    footerLinks: { escrow: 'ตรวจ Escrow (สหรัฐฯ)', unemployment: 'เงินว่างงานรายรัฐ (สหรัฐฯ)', quarterlyTax: 'ภาษีรายไตรมาส 1099', materialPlanner: 'วางแผนวัสดุก่อสร้าง', invoice: 'สร้างใบแจ้งหนี้ (ฟิลิปปินส์)', payslip: 'สร้างสลิปเงินเดือน', sss: 'ตารางเงินสมทบ SSS', holidays: 'วันหยุดฟิลิปปินส์ 2026', promptpay: 'สร้าง QR พร้อมเพย์', thaiVat: 'คำนวณ VAT / หัก ณ ที่จ่าย', buddhistYear: 'แปลงปี พ.ศ.', landUnits: 'แปลงหน่วยที่ดิน', numeroLetra: 'จำนวนเงินเป็นตัวอักษร (สเปน)', factura: 'สร้างใบแจ้งหนี้ (สเปน)', cartaRenuncia: 'จดหมายลาออก (เปรู)', curp: 'ตรวจ CURP (เม็กซิโก)', tafqit: 'จำนวนเงินเป็นตัวอักษร (อาหรับ)', zakat: 'คำนวณซะกาต', ukWords: 'จำนวนเงินเป็นตัวอักษร (UK)', ukMaternity: 'เงินลาคลอด (UK)', jamb: 'คะแนน JAMB (ไนจีเรีย)', paye: 'ภาษี PAYE (ไนจีเรีย)', kenyaNetPay: 'เงินเดือนสุทธิ (เคนยา)', kuccps: 'คะแนน KUCCPS (เคนยา)', gajiBersih: 'เงินเดือนสุทธิ (อินโดนีเซีย)', terbilang: 'จำนวนเงินเป็นตัวอักษร (อินโดนีเซีย)' },
     dismiss: 'ปิด',
   },
   es: {
@@ -77,6 +80,7 @@ export const MENU_I18N = {
     rights: 'Todos los derechos reservados.',
     madeFor: 'Hecho para todos. Siempre gratis.',
     adLabel: 'Publicidad',
+    footerLinks: { escrow: 'Revisar escrow (EE. UU.)', unemployment: 'Desempleo por estado (EE. UU.)', quarterlyTax: 'Impuesto trimestral 1099', materialPlanner: 'Planificador de materiales', invoice: 'Generador de facturas (Filipinas)', payslip: 'Generador de nóminas', sss: 'Tabla de aportes SSS', holidays: 'Feriados Filipinas 2026', promptpay: 'QR PromptPay (Tailandia)', thaiVat: 'VAT / retención (Tailandia)', buddhistYear: 'Convertir año budista', landUnits: 'Unidades de tierra (Tailandia)', numeroLetra: 'Número a letra', factura: 'Generador de facturas', cartaRenuncia: 'Carta de renuncia Perú', curp: 'Validar CURP', tafqit: 'Monto en letras (árabe)', zakat: 'Calculadora de zakat', ukWords: 'Monto en letras (Reino Unido)', ukMaternity: 'Pago por maternidad (UK)', jamb: 'Puntaje JAMB (Nigeria)', paye: 'PAYE Nigeria 2026', kenyaNetPay: 'Salario neto (Kenia)', kuccps: 'Puntaje KUCCPS (Kenia)', gajiBersih: 'Salario neto (Indonesia)', terbilang: 'Monto en letras (Indonesia)' },
     dismiss: 'Cerrar',
   },
   ar: {
@@ -102,6 +106,7 @@ export const MENU_I18N = {
     rights: 'جميع الحقوق محفوظة.',
     madeFor: 'صُنع للجميع. مجانًا دائمًا.',
     adLabel: 'إعلان',
+    footerLinks: { escrow: 'فحص الإسكرو (أمريكا)', unemployment: 'إعانة البطالة حسب الولاية', quarterlyTax: 'ضريبة 1099 ربع السنوية', materialPlanner: 'مخطط مواد البناء', invoice: 'منشئ الفواتير (الفلبين)', payslip: 'منشئ كشف الراتب', sss: 'جدول اشتراكات SSS', holidays: 'عطلات الفلبين 2026', promptpay: 'رمز QR برومبت باي (تايلاند)', thaiVat: 'ضريبة القيمة المضافة (تايلاند)', buddhistYear: 'محول السنة البوذية', landUnits: 'وحدات الأرض (تايلاند)', numeroLetra: 'المبلغ بالحروف (إسباني)', factura: 'منشئ الفواتير (إسباني)', cartaRenuncia: 'خطاب استقالة (بيرو)', curp: 'التحقق من CURP (المكسيك)', tafqit: 'تفقيط المبلغ', zakat: 'حاسبة الزكاة', ukWords: 'المبلغ بالحروف (بريطانيا)', ukMaternity: 'أجر الأمومة (بريطانيا)', jamb: 'مجموع JAMB (نيجيريا)', paye: 'ضريبة PAYE (نيجيريا)', kenyaNetPay: 'صافي الراتب (كينيا)', kuccps: 'نقاط KUCCPS (كينيا)', gajiBersih: 'صافي الراتب (إندونيسيا)', terbilang: 'المبلغ بالحروف (إندونيسيا)' },
     dismiss: 'إغلاق',
   },
   id: {
@@ -127,6 +132,7 @@ export const MENU_I18N = {
     rights: 'Hak cipta dilindungi.',
     madeFor: 'Dibuat untuk semua orang. Selalu gratis.',
     adLabel: 'Iklan',
+    footerLinks: { escrow: 'Pemeriksa Escrow (AS)', unemployment: 'Tunjangan Pengangguran per Negara Bagian', quarterlyTax: 'Pajak Triwulanan 1099', materialPlanner: 'Perencana Material', invoice: 'Pembuat Faktur (Filipina)', payslip: 'Pembuat Slip Gaji', sss: 'Tabel Iuran SSS', holidays: 'Hari Libur Filipina 2026', promptpay: 'QR PromptPay (Thailand)', thaiVat: 'VAT / Pemotongan (Thailand)', buddhistYear: 'Konverter Tahun Buddha', landUnits: 'Satuan Tanah (Thailand)', numeroLetra: 'Angka ke Kata (Spanyol)', factura: 'Pembuat Faktur (Spanyol)', cartaRenuncia: 'Surat Pengunduran Diri (Peru)', curp: 'Validasi CURP (Meksiko)', tafqit: 'Terbilang (Arab)', zakat: 'Kalkulator Zakat', ukWords: 'Terbilang (Inggris)', ukMaternity: 'Upah Maternitas (Inggris)', jamb: 'Skor JAMB (Nigeria)', paye: 'PAYE Nigeria 2026', kenyaNetPay: 'Gaji Bersih (Kenya)', kuccps: 'Skor KUCCPS (Kenya)', gajiBersih: 'Kalkulator Gaji Bersih', terbilang: 'Terbilang Rupiah' },
     dismiss: 'Tutup',
   },
 };
