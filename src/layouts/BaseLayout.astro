@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { externalServicesEnabled, adClient } from '../config/advertising.js';
 import { LOCALE_HUBS, localeForLanguageTag, detectLocale, autoRedirectTarget } from '../lib/locale.js';
 import { menuI18nForMarket } from '../lib/menu-i18n.js';
+import { marketNavFor } from '../lib/market-nav.js';
 
 interface Props {
   title: string;
@@ -43,27 +44,13 @@ const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/t
 // Phase 11: the menu follows the page language (th/es/ar native chrome;
 // English markets keep English with own-language market names).
 const t = menuI18nForMarket(market);
-const marketItems = [
-  { href: '/finance', code: 'us', prefixes: ['/finance', '/construction', '/guides'] },
-  { href: '/ph', code: 'ph', prefixes: ['/ph'] },
-  { href: '/th', code: 'th', prefixes: ['/th'] },
-  { href: '/es', code: 'es', prefixes: ['/es'] },
-  { href: '/ar', code: 'ar', prefixes: ['/ar'] },
-  { href: '/uk', code: 'uk', prefixes: ['/uk'] },
-  { href: '/ng', code: 'ng', prefixes: ['/ng'] },
-  { href: '/ke', code: 'ke', prefixes: ['/ke'] },
-  { href: '/id', code: 'id', prefixes: ['/id'] },
-].map((item) => ({ ...item, label: t.markets[item.code] }));
-const topicItems = [
-  { href: '/finance', key: 'finance' },
-  { href: '/construction', key: 'construction' },
-  { href: '/health', key: 'health' },
-  { href: '/math', key: 'math' },
-  { href: '/date-time', key: 'dateTime' },
-  { href: '/converters', key: 'converters' },
-  { href: '/everyday', key: 'everyday' },
-  { href: '/guides', key: 'guides' },
-].map((item) => ({ ...item, label: t.topics[item.key] }));
+// Phase 13: dynamic navigation — each market shows only its own hub +
+// tool clusters in its own language; cross-market switching is the
+// top-right globe switcher's job (all hubs stay one click there).
+const dynNav = marketNavFor(market);
+const hubItem = { href: dynNav.hub, label: t.markets[market], code: market };
+const primaryItems = dynNav.primary.map((item, i) => ({ ...item, priority: i + 2 }));
+const topicItems = dynNav.topics;
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
 
 // Phase 9: top-right language/market switcher (the convention users expect
@@ -188,11 +175,12 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
         <span class="logo-mark">K</span>
         Koda<span class="brand-accent">Tools</span>
       </a>
-      <nav class="main-nav" aria-label={t.navByCountry}>
-        {marketItems.map((item) => {
-          const active = item.prefixes.some((prefix) => currentPath.startsWith(prefix));
+      <nav class="main-nav" data-nav-market={market} aria-label={t.navByCountry}>
+        <a href={hubItem.href} data-locale-code={hubItem.code} class="active nav-hub nav-p1" aria-current={currentPath === hubItem.href || currentPath === hubItem.href + '/' ? 'location' : undefined}>{hubItem.label}</a>
+        {primaryItems.map((item) => {
+          const active = currentPath.startsWith(item.href);
           return (
-            <a href={item.href} data-locale-code={item.code} class={active ? 'active' : ''} aria-current={active ? 'location' : undefined}>{item.label}</a>
+            <a href={item.href} class={`${active ? 'active' : ''} nav-p${item.priority}`} aria-current={active ? 'location' : undefined}>{item.label}</a>
           );
         })}
       </nav>
@@ -201,7 +189,7 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
         <input id="site-search" type="search" name="q" placeholder={t.searchPlaceholder} autocomplete="off" />
         <button type="submit" aria-label={t.searchButton}>⌕</button>
       </form>
-      <details class="lang-switcher" id="lang-switcher">
+      <details class="lang-switcher" id="lang-switcher" data-current-locale={market}>
         <summary aria-label={`Language and country: ${currentLocale.label}, ${currentLocale.region}. Change`} aria-haspopup="true" aria-expanded="false">
           <svg class="globe-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" /></svg>
           <span class="lang-switcher-current" lang={currentLocale.langAttr}>{currentLocale.short}</span>
@@ -233,8 +221,9 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
             <input id="site-search-mobile" type="search" name="q" placeholder={t.searchPlaceholder} autocomplete="off" />
             <button type="submit">{t.searchButton}</button>
           </form>
-          <p class="menu-heading">{t.byCountry}</p>
-          {marketItems.map((item) => <a href={item.href} data-locale-code={item.code}>{item.label}</a>)}
+          <p class="menu-heading">{hubItem.label}</p>
+          <a href={hubItem.href} data-locale-code={hubItem.code} class="current">{hubItem.label}</a>
+          {primaryItems.map((item) => <a href={item.href}>{item.label}</a>)}
           <p class="menu-heading">{t.byTopic}</p>
           {topicItems.map((item) => <a href={item.href}>{item.label}</a>)}
           <p class="menu-heading">🌐 {t.languageCountry}</p>
@@ -359,20 +348,22 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
           localStorage.setItem('koda-locale-auto', '1');
         } catch (e) {}
       });
-      var switcher = document.getElementById('lang-switcher');
-      if (!switcher) return;
-      var summary = switcher.querySelector('summary');
-      switcher.addEventListener('toggle', function () {
-        summary.setAttribute('aria-expanded', switcher.open ? 'true' : 'false');
-      });
-      document.addEventListener('click', function (event) {
-        if (switcher.open && !switcher.contains(event.target)) switcher.open = false;
-      });
-      switcher.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && switcher.open) {
-          switcher.open = false;
-          summary.focus();
-        }
+      ['lang-switcher'].forEach(function (id) {
+        var dropdown = document.getElementById(id);
+        if (!dropdown) return;
+        var summary = dropdown.querySelector('summary');
+        dropdown.addEventListener('toggle', function () {
+          summary.setAttribute('aria-expanded', dropdown.open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (event) {
+          if (dropdown.open && !dropdown.contains(event.target)) dropdown.open = false;
+        });
+        dropdown.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && dropdown.open) {
+            dropdown.open = false;
+            summary.focus();
+          }
+        });
       });
     })();
   </script>
