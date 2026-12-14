@@ -4,35 +4,9 @@
    ============================================ */
 
 :root {
-  /* Colors */
-  --primary: #0f766e;
-  --primary-dark: #115e59;
-  --primary-light: #14b8a6;
-  --accent: #b45309;
-  --bg: #f6f7fb;
-  --surface: #ffffff;
-  --surface-alt: #f8fafc;
-  --border: #e2e8f0;
-  --border-light: #f1f5f9;
-  --text: #1a202c;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
   --success: #059669;
   --success-bg: #ecfdf5;
-
-  /* Typography */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', monospace;
-
-  /* Spacing */
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 16px;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow: 0 2px 12px rgba(15, 23, 42, 0.07);
-  --shadow-lg: 0 8px 30px rgba(15, 23, 42, 0.1);
 }
 
 * {
@@ -729,10 +703,6 @@ textarea { resize: vertical; }
 /* ---------- Phase 1 redesign: dark mode, focus, motion ---------- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --primary: #2dd4bf; --primary-dark: #5eead4; --primary-light: #2dd4bf;
-    --bg: #0b1220; --surface: #111a2b; --surface-alt: #16233a;
-    --border: #24344d; --border-light: #1b2a42;
-    --text: #e8eef7; --text-secondary: #b6c2d6; --text-muted: #8fa1ba;
     --success-bg: #0c2b26;
     --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow: 0 2px 12px rgba(0,0,0,.45); --shadow-lg: 0 8px 30px rgba(0,0,0,.55);
   }
@@ -752,16 +722,9 @@ a.card:hover, .feature:hover { box-shadow: var(--shadow-lg); transform: translat
    generous spacing, large type, soft elevation. Mobile-first.
    ============================================================ */
 :root {
-  --primary: #0b7285; --primary-dark: #075e6e; --primary-light: #15aabf;
-  --accent: #e8590c; --gold: #f59f00;
-  --ink: #0a1628; --bg: #f4f6fa; --surface: #ffffff; --surface-alt: #eef3f8;
-  --border: #dbe4ee; --border-light: #e8eef5;
-  --text: #12233a; --text-secondary: #44586e; --text-muted: #6b7f95;
+  --gold: #f59f00;
+  --ink: #0a1628;
   --radius-sm: 10px; --radius: 16px; --radius-lg: 22px;
-  --shadow-sm: 0 1px 3px rgba(10,22,40,.06);
-  --shadow: 0 6px 24px rgba(10,22,40,.08);
-  --shadow-lg: 0 18px 48px rgba(10,22,40,.14);
-  --gradient-brand: linear-gradient(120deg, #0a2a4a 0%, #0b7285 58%, #12b886 100%);
 }
 .container, .header-inner, .footer-inner { max-width: 1180px; }
 .site-header { background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-light); }
@@ -838,11 +801,6 @@ a.card:hover, .feature:hover { box-shadow: var(--shadow-lg); transform: translat
 .lang-banner a { color: #63e6be; font-weight: 800; text-underline-offset: 3px; }
 .lang-banner button { margin-left: auto; background: none; border: 0; color: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer; padding: 4px 8px; min-height: 44px; }
 
-@media (prefers-color-scheme: dark) {
-  :root { --primary: #22b8cf; --primary-dark: #66d9e8; --primary-light: #22b8cf; --accent: #ffa94d; --bg: #081120; --surface: #0e1c30; --surface-alt: #12253f; --border: #22385a; --border-light: #1a2f4d; --text: #eaf1f9; --text-secondary: #b9c9dc; --text-muted: #8fa6bf; }
-  .main-nav a.active { background: #12303a; }
-  .doc-preview { background: #fff; color: #12233a; }
-}
 @media print {
   .site-header, .site-footer, .doc-form, .doc-actions, .share-row, .lang-banner, .display-placement, .no-print { display: none !important; }
   body { background: #fff; }
@@ -858,21 +816,6 @@ a.card:hover, .feature:hover { box-shadow: var(--shadow-lg); transform: translat
    highlights and hero tint — never for body text.
    US indigo · PH warm gold · TH orchid · ES terracotta (reserved)
    ============================================================ */
-:root { --market: var(--primary); --market-soft: #e6f7f5; }
-body[data-market="us"] { --market: #3b5bdb; --market-soft: #e8edfd; }
-body[data-market="ph"] { --market: #b7791f; --market-soft: #fdf3e0; }
-body[data-market="th"] { --market: #9c36b5; --market-soft: #f8eafd; }
-body[data-market="es"] { --market: #c2410c; --market-soft: #fdeee6; }
-body[data-market="ar"] { --market: #0f766e; --market-soft: #e0f2f1; }
-body[data-market="uk"] { --market: #1d4ed8; --market-soft: #e3ebfd; }
-@media (prefers-color-scheme: dark) {
-  body[data-market="us"] { --market: #91a7ff; --market-soft: #1b2a52; }
-  body[data-market="ph"] { --market: #ffd43b; --market-soft: #3a2f10; }
-  body[data-market="th"] { --market: #e599f7; --market-soft: #33183f; }
-  body[data-market="es"] { --market: #ffa94d; --market-soft: #3d2410; }
-  body[data-market="ar"] { --market: #5eead4; --market-soft: #123b36; }
-  body[data-market="uk"] { --market: #93c5fd; --market-soft: #1e2c52; }
-}
 .eyebrow { color: var(--market); }
 .market-card .flag { color: var(--market); }
 .market-card { border-top: 4px solid var(--market); }
@@ -1164,3 +1107,122 @@ html[lang="th"] .eyebrow, body[data-market="th"] .eyebrow { letter-spacing: .04e
 .related-guides ul { list-style: none; display: grid; gap: 8px; margin-top: var(--space-3); }
 .related-guides a { font-weight: 600; }
 @media print { .topic-nav, .mobile-menu, .header-search { display: none !important; } }
+
+/* ============================================================
+   Phase 8 (perf4): CLS-safe ads, touch targets, iOS zoom,
+   dark-mode completeness, print correctness.
+   ============================================================ */
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+:root {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans Thai", "Thonburi",
+    "Noto Naskh Arabic", Tahoma, sans-serif;
+}
+/* Every form control >=16px: stops iOS Safari focus auto-zoom. */
+input, select, textarea { font-size: max(16px, 1em); }
+input[type="checkbox"], input[type="radio"] {
+  width: 20px; height: 20px; accent-color: var(--primary); flex: 0 0 auto;
+}
+label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer;
+}
+/* Touch targets >=44px */
+.footer-col a { min-height: 44px; }
+.topic-nav a { min-height: 44px; }
+.chip-row a { min-height: 44px; }
+.segmented button { min-height: 44px; }
+.breadcrumb a, .tool-jump a, .share-row a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding-block: 10px; margin-block: -10px;
+}
+.lang-banner a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Anchor offset matches the actual sticky header per breakpoint */
+@media (max-width: 860px) { html { scroll-padding-top: 76px; } }
+/* Ad placement: reserve the common responsive fill so the page does not
+   jump when the iframe lands. Format stays "auto" (unrestricted sizes,
+   no RPM cap); reservation is a floor, taller fills grow the box.
+   Mobile rectangle 250px; desktop leaderboard 90px (wide slots most
+   often fill 728/970x90; a 250px floor would leave large blank space
+   on the majority of desktop impressions). */
+.display-placement {
+  min-height: calc(250px + 1.35em + 6px);
+  background: var(--surface-alt); border-radius: var(--radius);
+  padding: 8px 0 0;
+}
+.display-placement .display-banner {
+  height: auto; min-height: 250px;
+}
+@media (min-width: 768px) {
+  .display-placement { min-height: calc(90px + 1.35em + 6px); }
+  .display-placement .display-banner { min-height: 90px; }
+}
+/* Unfilled / loader-failed: collapse only the reserved box height via
+   min-height removal is still a shift if on screen, so keep the space
+   but drop the label look; the slot area stays calm, not a white flash. */
+.display-placement:has(.display-banner[data-ad-status="unfilled"]),
+html[data-ad-loader-failed] .display-placement { display: block; }
+.display-placement:has(.display-banner[data-ad-status="unfilled"]) .display-placement-label,
+html[data-ad-loader-failed] .display-placement-label { visibility: hidden; }
+/* Result panels reserve space so first calculation does not jump */
+.result-main { min-height: 96px; }
+/* Long tables: skip off-screen rendering, hint horizontal scroll */
+.data-table-wrap, .ref-table { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+.data-table-wrap {
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent),
+    linear-gradient(to left, var(--surface) 30%, transparent) 100% 0,
+    radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.18), transparent),
+    radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.18), transparent) 100% 0;
+  background-repeat: no-repeat;
+  background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+/* Document preview: never burst the frame on narrow phones */
+.doc-preview { overflow-x: auto; }
+@media (max-width: 520px) {
+  .doc-preview .num { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (max-width: 400px) {
+  .item-row { grid-template-columns: 1fr 1fr; }
+  .item-row > :first-child { grid-column: 1 / -1; }
+}
+/* Language banner: fixed bottom bar with safe-area + reserved body space */
+.lang-banner {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -6px 24px rgba(0,0,0,.18);
+}
+body.has-lang-banner { padding-bottom: 76px; }
+@media print { .lang-banner { display: none !important; } body.has-lang-banner { padding-bottom: 0; } }
+/* Dark: document preview stays paper-white (print/share consistency) */
+@media (prefers-color-scheme: dark) {
+  .doc-preview { background: #fff; color: #12233a; }
+  .main-nav a.active { background: var(--market-soft); }
+}
+/* Print: force light palette (fixes dark-mode white-on-white), page
+   margins, keep totals/signatures together, repeat table headers,
+   hide tool chrome but keep results and article body. */
+@page { margin: 14mm; }
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff; --surface: #fff; --surface-alt: #fff;
+    --text: #17211c; --text-secondary: #33413a; --text-muted: #4c5a52;
+    --border: #c9d2cc; --border-light: #dde4df;
+    --primary: #146356; --primary-dark: #0e4f44;
+    --market-soft: #eef3f0;
+  }
+  body { background: #fff !important; color: #17211c !important; }
+  .site-header, .site-footer, .topic-nav, .mobile-menu, .header-search,
+  .display-placement, .lang-banner, .tool-jump, .share-row,
+  .doc-form, .doc-actions, .no-print, .hero-band, .market-grid,
+  .topic-grid, .related-grid, .skip-link { display: none !important; }
+  .doc-shell { display: block; }
+  .doc-preview { box-shadow: none; border: none; padding: 0; overflow: visible; }
+  .container { max-width: none; padding: 0; }
+  .calc-shell, .content-section { box-shadow: none; border: none; padding: 0; }
+  .doc-preview .totals, .doc-preview .sig, tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  a { color: #17211c; text-decoration: none; }
+}
