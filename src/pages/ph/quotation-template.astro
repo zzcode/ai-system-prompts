@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout lang="en-PH" title="Quotation Template Philippines: Free Price Quote PDF | KodaTools" description="Free quotation template for Philippine freelancers and shops: itemised prices, VAT option, validity date and terms. Print or save as PDF, no sign-up." schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Quotation Template Philippines', url: 'https://www.kodatools.com/ph/quotation-template', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } }}>
+
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Quotation Template</nav>
+    <p class="eyebrow">Philippines · Price quotation</p>
+    <h1>Quotation Template</h1>
+    <p class="subtitle">Send a clear, professional price quote your client can approve — itemised totals, validity date and terms included.</p>
+  </section>
+  <section class="container">
+    <div class="doc-shell">
+      <form class="doc-form" id="quo-form">
+        <h2>Your business</h2>
+        <div class="field"><label for="seller">Business / your name</label><input type="text" id="seller" placeholder="e.g. Maria Santos Design Studio"></div>
+        <div class="input-row">
+          <div class="field"><label for="contact">Contact (mobile / email)</label><input type="text" id="contact" placeholder="09xx xxx xxxx"></div>
+          <div class="field"><label for="quo-no">Quotation no.</label><input type="text" id="quo-no" placeholder="QTN-001"></div>
+        </div>
+        <h2>Prepared for</h2>
+        <div class="field"><label for="client">Client name / company</label><input type="text" id="client" placeholder="Client name"></div>
+        <div class="input-row">
+          <div class="field"><label for="quo-date">Date</label><input type="date" id="quo-date"></div>
+          <div class="field"><label for="valid-until">Valid until</label><input type="date" id="valid-until"></div>
+        </div>
+        <h2>Items</h2>
+        <div id="items"></div>
+        <button type="button" class="btn btn-ghost" id="add-item">+ Add item</button>
+        <h2>Tax &amp; terms</h2>
+        <div class="field"><label for="vat-mode">VAT treatment</label>
+          <select id="vat-mode">
+            <option value="none">Prices are final (no VAT added)</option>
+            <option value="exclusive">Add 12% VAT on top</option>
+            <option value="inclusive">Prices include 12% VAT</option>
+          </select>
+        </div>
+        <div class="field"><label for="terms">Terms</label><textarea id="terms" rows="3">50% down payment to start, balance upon completion. Prices valid until the date above.</textarea></div>
+      </form>
+      <div class="doc-preview-wrap">
+        <div class="doc-preview" id="preview" aria-live="polite"></div>
+        <div class="doc-actions no-print">
+          <button type="button" class="btn btn-primary" id="print-btn">Print / Save PDF</button>
+          <button type="button" class="btn btn-ghost" id="copy-summary">Copy summary</button>
+        </div>
+
+    <div class="share-row no-print">
+      <span>Share this tool:</span>
+      <a id="fb-share" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+      <a id="copy-link" href="#">Copy link</a>
+    </div>
+
+      </div>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>What makes a quotation get approved</h2>
+      <p>Clients approve quotes that answer four questions without a follow-up message: what exactly is included, how much in total, until when the price holds, and what happens next (down payment, timeline, payment channels). Itemise instead of giving one lump sum — a client who can see the parts argues less about the total, and you can adjust one line instead of renegotiating everything.</p>
+      <h3>State your VAT treatment</h3>
+      <p>“Plus VAT” surprises are the fastest way to lose a Philippine corporate client. Say explicitly whether prices include 12% VAT or VAT will be added, and whether you can issue an official receipt. This template prints that line for you.</p>
+      <h3>After approval</h3>
+      <p>Convert the approved quote into an <a href="/ph/invoice-generator">invoice</a> for billing, then issue an <a href="/ph/official-receipt-template">official receipt</a> when paid. Keeping the same item descriptions across the three documents makes your records easy to reconcile. Reviewed December 14, 2026.</p>
+      <h2>Frequently asked questions</h2>
+      <details class="faq-item"><summary>How long should a quotation be valid?</summary><p class="faq-answer">Seven to thirty days is typical for services; shorter when material prices move fast. The tool defaults to 15 days — adjust to your trade.</p></details>
+      <details class="faq-item"><summary>Is a quotation legally binding?</summary><p class="faq-answer">A quotation is an offer. Once the client accepts it (signature, email confirmation, or down payment), it generally becomes the basis of your agreement, so keep the accepted copy.</p></details>
+    </div>
+    <AdSlot />
+<p class="no-print">More Philippines tools: <a href="/ph/invoice-generator">Invoice Generator</a> · <a href="/ph/official-receipt-template">Official Receipt Template</a> · <a href="/ph/payslip-generator">Payslip Generator</a> · <a href="/ph/amount-in-words-pesos">Amount in Words (Pesos)</a> · <a href="/ph">All Philippines tools</a></p>
+  </section>
+</BaseLayout>
+<script>
+  import { pesoWords, formatPeso } from '../../lib/amount-words.js';
+  import { computeTotals } from '../../lib/ph-documents.js';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const itemsEl = $('items');
+  function addItem() {
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML = '<div class="field" style="margin:0"><label>Description</label><input type="text" class="it-desc" placeholder="Item or service"></div>'
+      + '<div class="field" style="margin:0"><label>Qty</label><input type="number" class="it-qty" min="0" step="any" value="1" inputmode="decimal"></div>'
+      + '<div class="field" style="margin:0"><label>Unit price ₱</label><input type="number" class="it-price" min="0" step="0.01" inputmode="decimal"></div>';
+    itemsEl.appendChild(row);
+    row.addEventListener('input', render);
+  }
+  addItem(); addItem();
+  $('add-item').addEventListener('click', () => { addItem(); render(); });
+  const today = new Date();
+  $('quo-date').value = today.toISOString().slice(0, 10);
+  $('valid-until').value = new Date(today.getTime() + 15 * 864e5).toISOString().slice(0, 10);
+  function totals() {
+    const items = [...itemsEl.querySelectorAll('.item-row')].map((row) => ({
+      desc: row.querySelector('.it-desc').value,
+      qty: parseFloat(row.querySelector('.it-qty').value) || 0,
+      price: parseFloat(row.querySelector('.it-price').value) || 0,
+    }));
+    return computeTotals(items, { vatMode: $('vat-mode').value });
+  }
+  function render() {
+    const t = totals();
+    const rowsHtml = t.rows.length ? t.rows.map((r) => '<tr><td>' + esc(r.desc) + '</td><td class="num">' + r.qty + '</td><td class="num">' + formatPeso(r.price) + '</td><td class="num">' + formatPeso(r.amount) + '</td></tr>').join('')
+      : '<tr><td colspan="4" style="color:#6b7f95">Add items on the left — your quotation preview appears here.</td></tr>';
+    const vatLine = t.mode === 'none' ? 'Prices are final; no VAT added.' : t.mode === 'exclusive' ? 'Prices exclude VAT; 12% VAT added above.' : 'Prices include 12% VAT.';
+    $('preview').innerHTML =
+      '<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><div class="doc-title">Quotation</div>'
+      + '<div class="doc-meta"><strong>' + esc($('seller').value || 'Your business name') + '</strong>'
+      + ($('contact').value ? '<br>' + esc($('contact').value) : '') + '</div></div>'
+      + '<div class="doc-meta" style="text-align:right">Quotation no.: <strong>' + esc($('quo-no').value || '—') + '</strong><br>Date: ' + esc($('quo-date').value || '—') + '<br>Valid until: <strong>' + esc($('valid-until').value || '—') + '</strong></div></div>'
+      + '<p class="doc-meta" style="margin-top:18px">Prepared for:<br><strong>' + esc($('client').value || 'Client name') + '</strong></p>'
+      + '<table><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>'
+      + '<div class="totals"><div class="row"><span>Subtotal</span><span>' + formatPeso(t.subtotal) + '</span></div>'
+      + (t.mode !== 'none' ? '<div class="row"><span>VAT (12%)</span><span>' + formatPeso(t.vat) + '</span></div>' : '')
+      + '<div class="row grand"><span>Total</span><span>' + formatPeso(t.total) + '</span></div></div>'
+      + '<p class="words">' + esc(pesoWords(t.total)) + '</p>'
+      + '<p class="doc-meta">' + vatLine + '</p>'
+      + ($('terms').value ? '<p class="doc-meta"><strong>Terms:</strong> ' + esc($('terms').value) + '</p>' : '')
+      + '<div class="sig"><div>Prepared by</div><div>Approved by (client signature)</div></div>';
+  }
+  $('quo-form').addEventListener('input', render);
+  render();
+  $('print-btn').addEventListener('click', () => window.print());
+  $('copy-summary').addEventListener('click', () => {
+    const t = totals();
+    if (navigator.clipboard) navigator.clipboard.writeText('Quotation ' + ($('quo-no').value || '') + ' for ' + ($('client').value || 'client') + ' — Total: ' + formatPeso(t.total) + ', valid until ' + ($('valid-until').value || '') + '.');
+    $('copy-summary').textContent = 'Copied';
+    setTimeout(() => { $('copy-summary').textContent = 'Copy summary'; }, 1600);
+  });
+
+  const shareUrl = encodeURIComponent(location.href);
+  const fb = document.getElementById('fb-share');
+  if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl;
+  const copyLink = document.getElementById('copy-link');
+  if (copyLink) copyLink.addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); copyLink.textContent = 'Link copied'; });
+
+</script>

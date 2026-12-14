@@ -11,7 +11,7 @@ interface Props {
   noindex?: boolean;
   showAds?: boolean;
   focusedHome?: boolean;
-  lang?: 'en' | 'en-US' | 'th';
+  lang?: 'en' | 'en-US' | 'en-PH' | 'th' | 'es';
   alternates?: { hreflang: string; href: string }[];
 }
 
@@ -37,6 +37,7 @@ const navItems = focusedHome ? [
   { href: '/finance/escrow-analysis-checker', label: 'Escrow' },
   { href: '/finance/unemployment-benefits-by-state', label: 'Unemployment' },
   { href: '/construction/material-planner', label: 'Materials' },
+  { href: '/ph', label: 'Philippines' },
   { href: '/th', label: 'ภาษาไทย' },
 ] : [
   { href: '/finance', label: 'Finance' },
@@ -154,6 +155,7 @@ const currentPath = Astro.url.pathname;
           <a href="/contact">Contact</a>
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms">Terms of Service</a>
+          <a href="/ph">Philippines tools</a>
           <a href="/th">เครื่องมือภาษาไทย</a>
         </div>
       </div>
@@ -163,5 +165,40 @@ const currentPath = Astro.url.pathname;
       </div>
     </div>
   </footer>
+
+  <div id="lang-banner" class="lang-banner" hidden>
+    <div class="container lang-banner-inner">
+      <p id="lang-banner-text"></p>
+      <a id="lang-banner-link" href="/ph"></a>
+      <button type="button" id="lang-banner-dismiss" aria-label="Dismiss">×</button>
+    </div>
+  </div>
+  <script is:inline>
+    // Suggest a local section from the browser language. Never force-redirect:
+    // keeps SEO intact and does not trap expats or VPN users.
+    try {
+      var path = location.pathname;
+      var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map(function (l) { return (l || '').toLowerCase(); });
+      var offer = null;
+      if (!path.startsWith('/th') && langs.some(function (l) { return l.startsWith('th'); })) {
+        offer = { key: 'th', href: '/th', text: 'ดูเหมือนคุณใช้ภาษาไทย — มีเครื่องมือภาษาไทยสำหรับร้านค้าและฟรีแลนซ์', action: 'ไปที่เครื่องมือภาษาไทย →' };
+      } else if (!path.startsWith('/ph') && langs.some(function (l) { return l.startsWith('tl') || l.startsWith('fil') || l === 'en-ph'; })) {
+        offer = { key: 'ph', href: '/ph', text: 'Tools made for the Philippines: invoices, receipts, payslips and peso amount-in-words — free, no sign-up.', action: 'Open Philippines tools →' };
+      }
+      // Spanish ('es') detection is reserved until the /es section launches;
+      // showing a banner with nowhere useful to go would only annoy users.
+      if (offer && !localStorage.getItem('koda-lang-banner-' + offer.key)) {
+        var banner = document.getElementById('lang-banner');
+        document.getElementById('lang-banner-text').textContent = offer.text;
+        var link = document.getElementById('lang-banner-link');
+        link.href = offer.href; link.textContent = offer.action;
+        banner.hidden = false;
+        document.getElementById('lang-banner-dismiss').addEventListener('click', function () {
+          banner.hidden = true;
+          try { localStorage.setItem('koda-lang-banner-' + offer.key, '1'); } catch (e) {}
+        });
+      }
+    } catch (e) {}
+  </script>
 </body>
 </html>

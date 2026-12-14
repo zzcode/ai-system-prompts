@@ -1,6 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-
+const markets = [
+  { href: '/finance/escrow-analysis-checker', flag: 'United States', title: 'Home, job & money decisions', description: 'Escrow increases, unemployment benefits by state, material lists and Amazon seller margins — tools built for exact U.S. questions.', action: 'Start with escrow checker' },
+  { href: '/ph', flag: 'Philippines', title: 'Invoices, receipts & payslips', description: 'Free document tools with Philippine fields: TIN, 12% VAT, SSS, PhilHealth, Pag-IBIG and peso amount-in-words. Print or save as PDF.', action: 'Open Philippines tools' },
+  { href: '/th', flag: 'ประเทศไทย', title: 'เครื่องมือสำหรับร้านค้าไทย', description: 'สร้าง QR พร้อมเพย์ คำนวณ VAT และภาษีหัก ณ ที่จ่าย แปลงปี พ.ศ. และหน่วยที่ดิน — ฟรี ไม่ต้องสมัคร', action: 'ไปที่เครื่องมือภาษาไทย' },
+];
+const featured = [
+  { href: '/finance/escrow-analysis-checker', category: 'U.S. HOMEOWNERS', title: 'Escrow Analysis Checker', description: 'Break down a mortgage escrow increase. See what changed in taxes and insurance, what is temporary, and what to verify on your statement.', action: 'Check an escrow statement' },
+  { href: '/finance/unemployment-benefits-by-state', category: 'U.S. JOB LOSS', title: 'Unemployment Benefits by State', description: 'Find the official unemployment agency for any U.S. state or D.C. Compare published weekly limits and durations where we have verified them.', action: 'Look up a state' },
+  { href: '/construction/material-planner', category: 'DIY & RENOVATION', title: 'Material Shopping List', description: 'Combine concrete, tile and paint quantities across rooms before rounding what to buy. Export or print one list.', action: 'Build a material list' },
+  { href: '/finance/amazon-promotion-profit-calculator', category: 'AMAZON SELLERS', title: 'Amazon Promotion Profit Calculator', description: 'Compare per-unit earnings, break-even ACoS and maximum CPC before and after a coupon.', action: 'Check promotion margins' },
+];
 const topics = [
   ['/finance', 'Finance', 'Estimate loan payments, model seller margins and compare savings.'],
   ['/construction', 'Construction', 'Plan concrete bags, paint coverage and tile quantities.'],
@@ -10,85 +20,49 @@ const topics = [
   ['/health', 'Health', 'Estimate daily calorie needs, pace and body measurements.'],
   ['/everyday', 'Everyday tools', 'Count words, generate QR codes and format text.'],
 ];
-const featured = [
-  { href: '/finance/escrow-analysis-checker', category: 'U.S. HOMEOWNERS', title: 'Escrow Analysis Checker', description: 'Break down a mortgage escrow increase. See what changed in taxes and insurance, what is temporary, and what to verify on your statement.', action: 'Check an escrow statement' },
-  { href: '/finance/unemployment-benefits-by-state', category: 'U.S. JOB LOSS', title: 'Unemployment Benefits by State', description: 'Find the official unemployment agency for any U.S. state or D.C. Compare published weekly limits and durations where we’ve verified them.', action: 'Look up a state' },
-  { href: '/construction/material-planner', category: 'DIY & RENOVATION', title: 'Material Shopping List', description: 'Combine concrete, tile and paint quantities across rooms before rounding what to buy. Export or print one list.', action: 'Build a material list' },
-  { href: '/finance/amazon-promotion-profit-calculator', category: 'AMAZON SELLERS', title: 'Amazon Promotion Profit Calculator', description: 'Compare per-unit earnings, break-even ACoS and maximum CPC before and after a coupon.', action: 'Check promotion margins' },
-];
-const description = 'Use free calculators for escrow payments, state unemployment benefits, Amazon seller margins and construction materials. Browse tools by topic.';
+const description = 'Free tools for big decisions: U.S. escrow and unemployment, Philippine invoices, receipts and payslips, Thai small-business tools, construction materials and Amazon margins. No sign-up.';
 ---
-<BaseLayout title="Free Calculators for Finance, Construction & Everyday Use | KodaTools" description={description} focusedHome alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'KodaTools', url: 'https://www.kodatools.com', description }}>
-  <div id="th-lang-banner" class="lang-banner" hidden>
-    <div class="container lang-banner-inner">
-      <p lang="th">ดูเหมือนคุณใช้ภาษาไทย — มีเครื่องมือภาษาไทยสำหรับร้านค้าและฟรีแลนซ์</p>
-      <a href="/th" lang="th">ไปที่เครื่องมือภาษาไทย →</a>
-      <button type="button" id="th-lang-dismiss" aria-label="Dismiss">×</button>
-    </div>
-  </div>
-  <section class="hero">
+<BaseLayout title="Free Tools for Finance, Business Documents & Everyday Decisions | KodaTools" description={description} focusedHome alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'KodaTools', url: 'https://www.kodatools.com', description }}>
+  <section class="hero-band">
     <div class="container">
-      <p class="eyebrow">FREE TOOLS · NO ACCOUNT REQUIRED · RUNS IN YOUR BROWSER</p>
+      <p class="eyebrow">Free tools · No account · Runs in your browser</p>
       <h1>Check the numbers behind big decisions</h1>
-      <p class="intro">A mortgage escrow jump, a job loss, a renovation, a promotion that might lose money — start with the tool built for that exact question.</p>
-      <div class="featured">
-        {featured.map((tool) => <article class="feature card">
-          <p class="eyebrow">{tool.category}</p>
-          <h2>{tool.title}</h2>
-          <p>{tool.description}</p>
-          <a class="action" href={tool.href}>{tool.action} <span aria-hidden="true">→</span></a>
-        </article>)}
-      </div>
-      <p class="guides">Not sure where to start? Read <a href="/guides/why-did-my-escrow-payment-go-up">why your escrow payment went up</a> or <a href="/guides/how-much-unemployment-will-i-get">how much unemployment you may get</a>.</p>
+      <p class="intro">A mortgage escrow jump, a job loss, an invoice that must be right, a renovation, a promotion that might lose money — start with the tool built for that exact question, in your country’s terms.</p>
+      <div class="trust-row"><span>No sign-up</span><span>Your data stays on your device</span><span>Official sources cited</span><span>Works on any phone</span></div>
     </div>
   </section>
-  <section class="directory container" aria-labelledby="topics">
-    <h2 id="topics">Browse by topic</h2>
+  <section class="container" aria-label="Tools by country">
+    <div class="market-grid">
+      {markets.map((m) => <a class="market-card" href={m.href}>
+        <span class="flag">{m.flag}</span>
+        <h2>{m.title}</h2>
+        <p>{m.description}</p>
+        <span class="go">{m.action} →</span>
+      </a>)}
+    </div>
+  </section>
+  <section class="container section-pad" aria-labelledby="featured">
+    <p class="eyebrow">Most useful right now</p>
+    <h2 class="section-title" id="featured">Start with the question you actually have</h2>
+    <p class="section-sub">Not sure where to begin? Read <a href="/guides/why-did-my-escrow-payment-go-up">why your escrow payment went up</a> or <a href="/guides/how-much-unemployment-will-i-get">how much unemployment you may get</a>.</p>
+    <div class="feature-grid">
+      {featured.map((tool) => <article class="feature-card">
+        <p class="eyebrow">{tool.category}</p>
+        <h3>{tool.title}</h3>
+        <p>{tool.description}</p>
+        <a href={tool.href}>{tool.action} →</a>
+      </article>)}
+    </div>
+  </section>
+  <section class="container" aria-labelledby="topics" style="padding-bottom:56px">
+    <h2 class="section-title" id="topics">Browse by topic</h2>
     <div class="topic-grid">{topics.map(([href, label, summary]) => <a href={href}><strong>{label}</strong><span>{summary}</span></a>)}</div>
-    <h2>เครื่องมือภาษาไทย</h2>
-    <div class="topic-grid"><a href="/th"><strong>เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย</strong><span>สร้าง QR พร้อมเพย์ คำนวณ VAT และภาษีหัก ณ ที่จ่าย แปลงปี พ.ศ. และหน่วยที่ดิน — ฟรี ไม่ต้องสมัคร</span></a></div>
   </section>
 </BaseLayout>
-<script>
-  // Suggest the Thai tools when the browser language is Thai.
-  // No forced redirect: keeps SEO and expats in Thailand unaffected.
-  try {
-    const dismissed = localStorage.getItem('koda-th-banner-dismissed');
-    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-    if (!dismissed && langs.some((l) => l && l.toLowerCase().startsWith('th'))) {
-      const banner = document.getElementById('th-lang-banner');
-      if (banner) banner.hidden = false;
-      const btn = document.getElementById('th-lang-dismiss');
-      if (btn) btn.addEventListener('click', () => {
-        if (banner) banner.hidden = true;
-        try { localStorage.setItem('koda-th-banner-dismissed', '1'); } catch (e) {}
-      });
-    }
-  } catch (e) {}
-</script>
 <style>
-  .lang-banner { background: var(--primary-dark); color: var(--surface); }
-  .lang-banner-inner { display: flex; align-items: center; gap: 16px; padding-block: 10px; flex-wrap: wrap; }
-  .lang-banner p { margin: 0; }
-  .lang-banner a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
-  .lang-banner button { margin-left: auto; background: none; border: 0; color: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer; padding: 4px 8px; }
-  .directory { padding-block: 36px; }
-  .directory h2 { margin-bottom:12px; }
-  .topic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px; margin-bottom:32px; }
-  .topic-grid a { display:grid; gap:4px; padding:12px 0; border-top:1px solid var(--border); color:var(--primary-dark); text-decoration:none; }
+  .topic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px; }
+  .topic-grid a { display:grid; gap:4px; padding:14px 0; border-top:1px solid var(--border); color:var(--primary-dark); text-decoration:none; }
   .topic-grid a:hover strong { text-decoration:underline; }
   .topic-grid span { color:var(--text-secondary); }
-  .hero { padding: clamp(38px, 7vw, 74px) 0 42px; background: radial-gradient(ellipse at 100% 0, rgba(45,212,191,.28), transparent 62%), var(--surface-alt); border-bottom: 1px solid var(--border); }
-  .eyebrow { font-size: .75rem; font-weight: 750; letter-spacing: .12em; color: var(--primary-dark); }
-  h1 { max-width: 21ch; margin: 10px 0 14px; font-size: clamp(2.05rem, 5.7vw, 4.15rem); line-height: 1.06; letter-spacing: -.048em; }
-  .intro { max-width: 60ch; color: var(--text-secondary); font-size: 1.12rem; }
-  .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
-  .feature { padding: clamp(18px, 3vw, 28px); display: flex; flex-direction: column; align-items: flex-start; }
-  .feature h2 { margin: 6px 0; font-size: clamp(1.25rem, 2.5vw, 1.65rem); line-height: 1.25; }
-  .feature p:not(.eyebrow) { color: var(--text-secondary); margin-bottom: 20px; }
-  .action { margin-top: auto; padding: 12px 16px; background: var(--primary-dark); color: var(--surface); text-decoration: none; border-radius: 8px; font-weight: 700; }
-  .action:hover { filter: brightness(1.12); }
-  .guides { margin-top: 22px; color: var(--text-secondary); }
-  .guides a { color: var(--primary-dark); text-underline-offset: 3px; }
-  @media (max-width: 680px) { .featured { grid-template-columns: 1fr; } .action { width: 100%; text-align: center; } }
+  .section-sub a { color: var(--primary-dark); text-underline-offset: 3px; }
 </style>

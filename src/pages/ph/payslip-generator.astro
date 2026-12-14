@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout lang="en-PH" title="Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG | KodaTools" description="Free Philippine payslip generator with earnings and SSS, PhilHealth, Pag-IBIG and withholding tax deduction lines. Print or save as PDF, no sign-up." schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Payslip Generator Philippines', url: 'https://www.kodatools.com/ph/payslip-generator', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } }}>
+
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Payslip Generator</nav>
+    <p class="eyebrow">Philippines · Payroll</p>
+    <h1>Payslip Generator Philippines</h1>
+    <p class="subtitle">Build a clear employee payslip: earnings on one side, SSS, PhilHealth, Pag-IBIG and withholding tax deductions on the other, net pay computed for you.</p>
+  </section>
+  <section class="container">
+    <div class="doc-shell">
+      <form class="doc-form" id="pay-form">
+        <h2>Employee &amp; period</h2>
+        <div class="field"><label for="company">Company name</label><input type="text" id="company" placeholder="Company name"></div>
+        <div class="input-row">
+          <div class="field"><label for="employee">Employee name</label><input type="text" id="employee" placeholder="Employee full name"></div>
+          <div class="field"><label for="position">Position</label><input type="text" id="position" placeholder="Job title"></div>
+        </div>
+        <div class="input-row">
+          <div class="field"><label for="period-start">Pay period start</label><input type="date" id="period-start"></div>
+          <div class="field"><label for="period-end">Pay period end</label><input type="date" id="period-end"></div>
+        </div>
+        <div class="field"><label for="pay-date">Pay date</label><input type="date" id="pay-date"></div>
+        <h2>Earnings (₱)</h2>
+        <div class="input-row">
+          <div class="field"><label for="basic">Basic pay</label><input type="number" id="basic" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 15000"></div>
+          <div class="field"><label for="allowance">Allowances</label><input type="number" id="allowance" min="0" step="0.01" inputmode="decimal" value="0"></div>
+        </div>
+        <div class="input-row">
+          <div class="field"><label for="overtime">Overtime / night diff.</label><input type="number" id="overtime" min="0" step="0.01" inputmode="decimal" value="0"></div>
+          <div class="field"><label for="other-earn">Other earnings / 13th month</label><input type="number" id="other-earn" min="0" step="0.01" inputmode="decimal" value="0"></div>
+        </div>
+        <h2>Deductions (₱)</h2>
+        <div class="input-row">
+          <div class="field"><label for="sss">SSS contribution</label><input type="number" id="sss" min="0" step="0.01" inputmode="decimal" value="0"></div>
+          <div class="field"><label for="philhealth">PhilHealth</label><input type="number" id="philhealth" min="0" step="0.01" inputmode="decimal" value="0"></div>
+        </div>
+        <div class="input-row">
+          <div class="field"><label for="pagibig">Pag-IBIG</label><input type="number" id="pagibig" min="0" step="0.01" inputmode="decimal" value="0"></div>
+          <div class="field"><label for="wtax">Withholding tax</label><input type="number" id="wtax" min="0" step="0.01" inputmode="decimal" value="0"></div>
+        </div>
+        <div class="field"><label for="other-deduct">Other deductions (loans, etc.)</label><input type="number" id="other-deduct" min="0" step="0.01" inputmode="decimal" value="0"></div>
+        <button type="button" class="btn btn-ghost" id="load-example">Load example</button>
+        <p class="hint">Enter the deduction amounts from your payroll computation. Contribution tables change — verify current rates with SSS, PhilHealth and Pag-IBIG before paying.</p>
+      </form>
+      <div class="doc-preview-wrap">
+        <div class="doc-preview" id="preview" aria-live="polite"></div>
+        <div class="doc-actions no-print">
+          <button type="button" class="btn btn-primary" id="print-btn">Print / Save PDF</button>
+          <button type="button" class="btn btn-ghost" id="copy-summary">Copy summary</button>
+        </div>
+
+    <div class="share-row no-print">
+      <span>Share this tool:</span>
+      <a id="fb-share" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+      <a id="copy-link" href="#">Copy link</a>
+    </div>
+
+      </div>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>What a Philippine payslip should show</h2>
+      <p>Employees are entitled to a payslip that lets them verify their pay: the pay period, basic pay, allowances and overtime, each deduction itemised — SSS, PhilHealth, Pag-IBIG and withholding tax — and the net take-home pay. A single “less deductions” lump sum invites disputes; itemising each line, as this generator does, prevents most of them.</p>
+      <h3>Where the deduction amounts come from</h3>
+      <p>SSS, PhilHealth and Pag-IBIG employee shares follow official contribution tables based on monthly salary credit, and withholding tax follows the BIR tax table for the payroll period. Those tables are updated from time to time, so this tool deliberately asks you to enter the computed amounts instead of hard-coding rates that could go stale. Verify current tables at <a href="https://www.sss.gov.ph" rel="noopener">SSS</a>, <a href="https://www.philhealth.gov.ph" rel="noopener">PhilHealth</a>, <a href="https://www.pagibigfund.gov.ph" rel="noopener">Pag-IBIG Fund</a> and the <a href="https://www.bir.gov.ph" rel="noopener">BIR</a>. Reviewed December 14, 2026.</p>
+      <h3>13th month pay</h3>
+      <p>Rank-and-file employees are entitled to 13th month pay of at least one-twelfth of total basic salary earned in the calendar year, paid on or before December 24. When you release it, add it under “Other earnings” so the payslip shows it as its own line.</p>
+      <h2>Frequently asked questions</h2>
+      <details class="faq-item"><summary>Is employee data uploaded anywhere?</summary><p class="faq-answer">No. The payslip is generated entirely in your browser. Nothing is sent to a server, which matters for payroll privacy.</p></details>
+      <details class="faq-item"><summary>Can I use this for semi-monthly payroll?</summary><p class="faq-answer">Yes — set the pay period to the cut-off dates (for example 1–15 or 16–end of month) and enter the amounts for that cut-off.</p></details>
+    </div>
+    <AdSlot />
+<p class="no-print">More Philippines tools: <a href="/ph/invoice-generator">Invoice Generator</a> · <a href="/ph/official-receipt-template">Official Receipt Template</a> · <a href="/ph/quotation-template">Quotation Template</a> · <a href="/ph/amount-in-words-pesos">Amount in Words (Pesos)</a> · <a href="/ph">All Philippines tools</a></p>
+  </section>
+</BaseLayout>
+<script>
+  import { pesoWords, formatPeso } from '../../lib/amount-words.js';
+  import { computePayslip } from '../../lib/ph-documents.js';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num = (id) => parseFloat($(id).value) || 0;
+  const today = new Date();
+  $('pay-date').value = today.toISOString().slice(0, 10);
+  function calc() {
+    return computePayslip(
+      [['Basic pay', num('basic')], ['Allowances', num('allowance')], ['Overtime / night differential', num('overtime')], ['Other earnings / 13th month', num('other-earn')]],
+      [['SSS contribution', num('sss')], ['PhilHealth', num('philhealth')], ['Pag-IBIG', num('pagibig')], ['Withholding tax', num('wtax')], ['Other deductions', num('other-deduct')]]);
+  }
+  function rows(list) {
+    return list.filter(([, v]) => v).map(([label, v]) => '<tr><td>' + label + '</td><td class="num">' + formatPeso(v) + '</td></tr>').join('') || '<tr><td colspan="2" style="color:#6b7f95">—</td></tr>';
+  }
+  function render() {
+    const c = calc();
+    $('preview').innerHTML =
+      '<div class="doc-title">Payslip</div>'
+      + '<div class="doc-meta"><strong>' + esc($('company').value || 'Company name') + '</strong></div>'
+      + '<table><tbody>'
+      + '<tr><td style="width:38%">Employee</td><td><strong>' + esc($('employee').value || '—') + '</strong>' + ($('position').value ? ' · ' + esc($('position').value) : '') + '</td></tr>'
+      + '<tr><td>Pay period</td><td>' + esc($('period-start').value || '—') + ' to ' + esc($('period-end').value || '—') + '</td></tr>'
+      + '<tr><td>Pay date</td><td>' + esc($('pay-date').value || '—') + '</td></tr>'
+      + '</tbody></table>'
+      + '<h3 style="margin:14px 0 4px">Earnings</h3><table><tbody>' + rows(c.earnings)
+      + '<tr><td><strong>Gross pay</strong></td><td class="num"><strong>' + formatPeso(c.gross) + '</strong></td></tr></tbody></table>'
+      + '<h3 style="margin:14px 0 4px">Deductions</h3><table><tbody>' + rows(c.deductions)
+      + '<tr><td><strong>Total deductions</strong></td><td class="num"><strong>' + formatPeso(c.totalDeduct) + '</strong></td></tr></tbody></table>'
+      + '<div class="totals"><div class="row grand"><span>Net take-home pay</span><span>' + formatPeso(c.net) + '</span></div></div>'
+      + '<p class="words">' + esc(pesoWords(Math.max(0, c.net))) + '</p>'
+      + '<div class="sig"><div>Prepared by</div><div>Received by (employee signature)</div></div>';
+  }
+  $('load-example').addEventListener('click', () => {
+    $('company').value = 'ABC Corporation'; $('employee').value = 'Maria Clara Santos'; $('position').value = 'Admin Staff';
+    $('basic').value = 15000; $('allowance').value = 1000; $('overtime').value = 750;
+    $('sss').value = 675; $('philhealth').value = 375; $('pagibig').value = 100; $('wtax').value = 0;
+    render();
+  });
+  $('pay-form').addEventListener('input', render);
+  render();
+  $('print-btn').addEventListener('click', () => window.print());
+  $('copy-summary').addEventListener('click', () => {
+    const c = calc();
+    if (navigator.clipboard) navigator.clipboard.writeText('Payslip for ' + ($('employee').value || 'employee') + ' — Gross: ' + formatPeso(c.gross) + ', Deductions: ' + formatPeso(c.totalDeduct) + ', Net take-home: ' + formatPeso(c.net) + '.');
+    $('copy-summary').textContent = 'Copied';
+    setTimeout(() => { $('copy-summary').textContent = 'Copy summary'; }, 1600);
+  });
+
+  const shareUrl = encodeURIComponent(location.href);
+  const fb = document.getElementById('fb-share');
+  if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl;
+  const copyLink = document.getElementById('copy-link');
+  if (copyLink) copyLink.addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); copyLink.textContent = 'Link copied'; });
+
+</script>

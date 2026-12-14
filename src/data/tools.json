@@ -1,5 +1,13 @@
 [
-  {"name": "Amazon Promotion Profit Calculator", "href": "/finance/amazon-promotion-profit-calculator", "icon": "$", "category": "Finance", "description": "Compare break-even ACoS, CPC and contribution per unit before and after a coupon.", "desc": "Break-even ACoS and CPC before and after a coupon", "title": "Amazon Promotion Profit Calculator"},
+  {
+    "name": "Amazon Promotion Profit Calculator",
+    "href": "/finance/amazon-promotion-profit-calculator",
+    "icon": "$",
+    "category": "Finance",
+    "description": "Compare break-even ACoS, CPC and contribution per unit before and after a coupon.",
+    "desc": "Break-even ACoS and CPC before and after a coupon",
+    "title": "Amazon Promotion Profit Calculator"
+  },
   {
     "name": "Material Planner",
     "href": "/construction/material-planner",
@@ -468,5 +476,55 @@
     "name": "Scientific Calculator",
     "desc": "Free scientific calculator online. Perform calculations with trigonometry, logarithms, exponents, square roots, factorials, π, and e. No sign-up, works in browser.",
     "icon": "+"
+  },
+  {
+    "name": "Invoice Generator Philippines",
+    "href": "/ph/invoice-generator",
+    "icon": "🧾",
+    "category": "Philippines",
+    "categoryHref": "/ph",
+    "description": "Create a Philippine sales invoice with TIN, 12% VAT and amount in words.",
+    "desc": "Create a Philippine sales invoice with TIN, 12% VAT and amount in words.",
+    "title": "Invoice Generator Philippines"
+  },
+  {
+    "name": "Official Receipt Template",
+    "href": "/ph/official-receipt-template",
+    "icon": "🧾",
+    "category": "Philippines",
+    "categoryHref": "/ph",
+    "description": "Official receipt layout with amount in words and payment method.",
+    "desc": "Official receipt layout with amount in words and payment method.",
+    "title": "Official Receipt Template"
+  },
+  {
+    "name": "Quotation Template",
+    "href": "/ph/quotation-template",
+    "icon": "📄",
+    "category": "Philippines",
+    "categoryHref": "/ph",
+    "description": "Itemised price quotation with validity date and terms.",
+    "desc": "Itemised price quotation with validity date and terms.",
+    "title": "Quotation Template"
+  },
+  {
+    "name": "Payslip Generator",
+    "href": "/ph/payslip-generator",
+    "icon": "💼",
+    "category": "Philippines",
+    "categoryHref": "/ph",
+    "description": "Employee payslip with SSS, PhilHealth, Pag-IBIG and tax lines.",
+    "desc": "Employee payslip with SSS, PhilHealth, Pag-IBIG and tax lines.",
+    "title": "Payslip Generator"
+  },
+  {
+    "name": "Amount in Words (Pesos)",
+    "href": "/ph/amount-in-words-pesos",
+    "icon": "₱",
+    "category": "Philippines",
+    "categoryHref": "/ph",
+    "description": "Convert peso amounts to words for cheques and receipts.",
+    "desc": "Convert peso amounts to words for cheques and receipts.",
+    "title": "Amount in Words (Pesos)"
   }
 ]

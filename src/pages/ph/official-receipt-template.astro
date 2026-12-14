@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout lang="en-PH" title="Official Receipt Template Philippines: Free OR Layout | KodaTools" description="Free official receipt template for the Philippines with amount in words, payment method, TIN fields and signature lines. Print or save as PDF, no sign-up." schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Official Receipt Template Philippines', url: 'https://www.kodatools.com/ph/official-receipt-template', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } }}>
+
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Official Receipt Template</nav>
+    <p class="eyebrow">Philippines · Official receipt</p>
+    <h1>Official Receipt Template</h1>
+    <p class="subtitle">Acknowledge payment the Philippine way: received from, amount in figures and words, payment method, and signature lines — ready to print or save as PDF.</p>
+  </section>
+  <section class="container">
+    <div class="doc-shell">
+      <form class="doc-form" id="or-form">
+        <h2>Issued by</h2>
+        <div class="field"><label for="issuer">Business / seller name</label><input type="text" id="issuer" placeholder="e.g. Juan Dela Cruz Trading"></div>
+        <div class="input-row">
+          <div class="field"><label for="issuer-tin">Your TIN</label><input type="text" id="issuer-tin" placeholder="123-456-789-000" inputmode="numeric"></div>
+          <div class="field"><label for="or-no">OR no.</label><input type="text" id="or-no" placeholder="OR-001"></div>
+        </div>
+        <div class="field"><label for="issuer-addr">Business address</label><input type="text" id="issuer-addr" placeholder="Street, barangay, city"></div>
+        <h2>Payment received</h2>
+        <div class="field"><label for="payer">Received from</label><input type="text" id="payer" placeholder="Payer name or company"></div>
+        <div class="input-row">
+          <div class="field"><label for="amount">Amount (₱)</label><input type="number" id="amount" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 15000"></div>
+          <div class="field"><label for="or-date">Date</label><input type="date" id="or-date"></div>
+        </div>
+        <div class="field"><label for="purpose">In payment for</label><input type="text" id="purpose" placeholder="e.g. Invoice INV-001, January rent, services rendered"></div>
+        <div class="field"><label for="method">Payment method</label>
+          <select id="method"><option>Cash</option><option>GCash</option><option>Maya</option><option>Bank transfer</option><option>Cheque</option><option>Credit / debit card</option></select>
+        </div>
+        <div class="field"><label for="ref">Reference / cheque no. (optional)</label><input type="text" id="ref" placeholder="Transaction reference"></div>
+        <div class="field"><label for="cashier">Received by (name)</label><input type="text" id="cashier" placeholder="Cashier / authorized representative"></div>
+      </form>
+      <div class="doc-preview-wrap">
+        <div class="doc-preview" id="preview" aria-live="polite"></div>
+        <div class="doc-actions no-print">
+          <button type="button" class="btn btn-primary" id="print-btn">Print / Save PDF</button>
+          <button type="button" class="btn btn-ghost" id="copy-summary">Copy summary</button>
+        </div>
+
+    <div class="share-row no-print">
+      <span>Share this tool:</span>
+      <a id="fb-share" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+      <a id="copy-link" href="#">Copy link</a>
+    </div>
+
+      </div>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>What belongs on an official receipt</h2>
+      <p>An official receipt (OR) proves payment was received. In the Philippines it typically shows the issuer’s name, address and TIN, the OR number and date, who paid, the amount in figures and in words, what the payment was for, how it was paid, and the signature of the person who received it. The amount in words matters: it is the figure that prevails if the two ever disagree, which is why this template fills it automatically from the amount you enter.</p>
+      <h3>Receipt vs invoice vs acknowledgement receipt</h3>
+      <p>Use an <a href="/ph/invoice-generator">invoice</a> to bill, an official receipt to acknowledge payment for goods or services in the ordinary course of business, and a simple acknowledgement receipt for one-off personal transactions (for example, rent deposits between individuals) where no registered business is involved.</p>
+      <h3>BIR note</h3>
+      <p>Registered taxpayers must issue receipts from their BIR-registered series under an Authority to Print. This free template is a layout for your records, quotations of payment, and non-registered or internal use — it does not replace a registered OR. Check <a href="https://www.bir.gov.ph" rel="noopener">BIR guidance</a> for your registration type. Reviewed December 14, 2026.</p>
+      <h2>Frequently asked questions</h2>
+      <details class="faq-item"><summary>Can I use this for GCash or Maya payments?</summary><p class="faq-answer">Yes — choose GCash or Maya as the payment method and paste the transaction reference number so the receipt can be matched to the transfer.</p></details>
+      <details class="faq-item"><summary>How do I write the amount in words?</summary><p class="faq-answer">Enter the amount and the tool writes it for you, including centavos. The standalone <a href="/ph/amount-in-words-pesos">amount in words converter</a> does the same for cheques and contracts.</p></details>
+    </div>
+    <AdSlot />
+<p class="no-print">More Philippines tools: <a href="/ph/invoice-generator">Invoice Generator</a> · <a href="/ph/quotation-template">Quotation Template</a> · <a href="/ph/payslip-generator">Payslip Generator</a> · <a href="/ph/amount-in-words-pesos">Amount in Words (Pesos)</a> · <a href="/ph">All Philippines tools</a></p>
+  </section>
+</BaseLayout>
+<script>
+  import { pesoWords, formatPeso } from '../../lib/amount-words.js';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('or-date').value = new Date().toISOString().slice(0, 10);
+  function render() {
+    const amount = parseFloat($('amount').value) || 0;
+    $('preview').innerHTML =
+      '<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><div class="doc-title">Official Receipt</div>'
+      + '<div class="doc-meta"><strong>' + esc($('issuer').value || 'Your business name') + '</strong>'
+      + ($('issuer-addr').value ? '<br>' + esc($('issuer-addr').value) : '')
+      + ($('issuer-tin').value ? '<br>TIN: ' + esc($('issuer-tin').value) : '') + '</div></div>'
+      + '<div class="doc-meta" style="text-align:right">OR no.: <strong>' + esc($('or-no').value || '—') + '</strong><br>Date: ' + esc($('or-date').value || '—') + '</div></div>'
+      + '<p style="margin-top:22px">Received from <strong>' + esc($('payer').value || '________________') + '</strong> the amount of</p>'
+      + '<p style="font-size:1.5rem;font-weight:850;color:#0a2a4a;margin:6px 0">' + formatPeso(amount) + '</p>'
+      + '<p class="words">' + esc(pesoWords(amount)) + '</p>'
+      + '<table><tbody>'
+      + '<tr><td style="width:38%">In payment for</td><td>' + esc($('purpose').value || '—') + '</td></tr>'
+      + '<tr><td>Payment method</td><td>' + esc($('method').value) + ($('ref').value ? ' · Ref: ' + esc($('ref').value) : '') + '</td></tr>'
+      + '</tbody></table>'
+      + '<div class="sig"><div>' + esc($('cashier').value || 'Received by') + '<br>Signature over printed name</div><div>Date received</div></div>';
+  }
+  $('or-form').addEventListener('input', render);
+  render();
+  $('print-btn').addEventListener('click', () => window.print());
+  $('copy-summary').addEventListener('click', () => {
+    const amount = parseFloat($('amount').value) || 0;
+    if (navigator.clipboard) navigator.clipboard.writeText('Official Receipt ' + ($('or-no').value || '') + ' — Received ' + formatPeso(amount) + ' (' + pesoWords(amount) + ') from ' + ($('payer').value || 'payer') + ' via ' + $('method').value + '.');
+    $('copy-summary').textContent = 'Copied';
+    setTimeout(() => { $('copy-summary').textContent = 'Copy summary'; }, 1600);
+  });
+
+  const shareUrl = encodeURIComponent(location.href);
+  const fb = document.getElementById('fb-share');
+  if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl;
+  const copyLink = document.getElementById('copy-link');
+  if (copyLink) copyLink.addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); copyLink.textContent = 'Link copied'; });
+
+</script>

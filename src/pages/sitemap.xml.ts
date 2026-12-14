@@ -90,6 +90,13 @@ const staticPages = [
   { url: '/th/vat-withholding-calculator', priority: '0.8', changefreq: 'monthly' },
   { url: '/th/buddhist-year-converter', priority: '0.7', changefreq: 'monthly' },
   { url: '/th/land-unit-converter', priority: '0.7', changefreq: 'monthly' },
+  // Philippines document cluster (2026-12-14)
+  { url: '/ph', priority: '0.8', changefreq: 'weekly' },
+  { url: '/ph/invoice-generator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ph/official-receipt-template', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ph/quotation-template', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ph/payslip-generator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ph/amount-in-words-pesos', priority: '0.8', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },
