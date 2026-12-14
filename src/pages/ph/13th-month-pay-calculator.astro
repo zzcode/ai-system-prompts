@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ph/13th-month-pay-calculator';
+const faq = [["Is 13th month pay taxable?", "Only the part above \u20b190,000 a year, counted together with Christmas bonuses and similar benefits. Most employees receive it fully tax-free."], ["I resigned in September. Do I still get 13th month pay?", "Yes \u2014 a pro-rated amount: the basic salary you earned from January to your last day, divided by 12."], ["Are allowances and overtime included?", "No. Only basic salary counts. Overtime, night-shift differential, holiday premiums and allowances that are not part of basic pay are excluded."], ["When must my employer pay it?", "On or before 24 December each year. Some employers release half earlier in the year and the balance by 24 December."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: '13th Month Pay Calculator', url: 'https://www.kodatools.com/ph/13th-month-pay-calculator', applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: '13th Month Pay Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title='13th Month Pay Calculator Philippines 2026 — Pro-Rated & Tax-Free Limit' description='Compute your 13th month pay the DOLE way: total basic salary earned in the year divided by 12. Handles mid-year hires, resignations and the ₱90,000 tax-free limit.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>13th Month Pay Calculator</nav>
+    <p class="eyebrow">Philippines · 13th month</p>
+    <h1>13th Month Pay Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> 13th month pay is your total basic salary earned January to December, divided by 12. A full year at ₱30,000 a month gives ₱30,000; joining in July gives ₱15,000. It must be paid on or before 24 December and is tax-free up to ₱90,000 combined with other benefits.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="monthly">Monthly basic salary (₱)</label><input type="number" id="monthly" min="0" step="100" value="30000" inputmode="decimal"></div>
+        <div class="field"><label for="months">Months worked this year</label><input type="number" id="months" min="0" max="12" step="0.5" value="12" inputmode="decimal"><p class="hint">Mid-year hire or resigned? Enter the months you actually worked. Basic salary only — no overtime or allowances.</p></div>
+        <div class="field"><label for="benefits">Other benefits this year (₱, optional)</label><input type="number" id="benefits" min="0" step="100" value="0" inputmode="decimal"><p class="hint">Christmas bonus and similar benefits share the ₱90,000 tax-free limit.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Your 13th month pay</div><div class="result-value" id="r-pay">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Tax-free part</span><span class="rr-value" id="r-free">—</span></div>
+          <div class="result-row"><span class="rr-label">Taxable excess</span><span class="rr-value" id="r-taxable">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Share:</span><a id="fb-share" href="#" target="_blank" rel="noopener">Share on Facebook</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>The DOLE formula</h2>
+      <p>Presidential Decree No. 851 requires private-sector rank-and-file employees who worked at least one month in the year to receive at least one-twelfth of the basic salary earned in the calendar year. The divisor is always 12 — pro-rated pay for mid-year hires and resignations is simply the basic salary actually earned, divided by 12.</p>
+      <table class="ref-table"><thead><tr><th>Situation</th><th>Basic earned</th><th>13th month</th></tr></thead><tbody>
+      <tr><td>Full year at ₱30,000</td><td>₱360,000</td><td>₱30,000</td></tr>
+      <tr><td>Joined in July at ₱30,000</td><td>₱180,000</td><td>₱15,000</td></tr>
+      <tr><td>Resigned end of September</td><td>₱270,000</td><td>₱22,500</td></tr>
+      <tr><td>Full year at ₱100,000</td><td>₱1,200,000</td><td>₱100,000 (₱10,000 taxable)</td></tr>
+      </tbody></table>
+      <p class="source-note">Sources: PD 851 and DOLE Revised Guidelines on the Implementation of the 13th Month Pay Law; tax-free limit ₱90,000 under NIRC Sec. 32(B)(7)(e). Checked December 14, 2026 — confirm the current DOLE labor advisory at <a href="https://www.dole.gov.ph" rel="noopener">dole.gov.ph</a>. Estimate only, not legal advice.</p>
+      <p>Related: <a href="/ph/salary-calculator">salary calculator</a> · <a href="/ph/income-tax-calculator">income tax calculator</a> · <a href="/ph/payslip-generator">payslip generator</a> · <a href="/ph/holidays-2026">2026 holidays</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { thirteenthMonth } from '../../lib/ph-payroll.js';
+  const $=(id)=>document.getElementById(id);
+  const peso=(n)=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function render(){ const annual=(parseFloat($('monthly').value)||0)*Math.min(12,Math.max(0,parseFloat($('months').value)||0));
+    const r=thirteenthMonth(annual, parseFloat($('benefits').value)||0);
+    $('r-pay').textContent=peso(r.pay); $('r-sub').textContent='Basic earned '+peso(annual)+' ÷ 12 · due on or before 24 December';
+    $('r-free').textContent=peso(Math.min(r.pay,r.taxFree)); $('r-taxable').textContent=peso(r.taxable); }
+  ['monthly','months','benefits'].forEach(id=>$(id).addEventListener('input',render)); render();
+  const u=encodeURIComponent(location.href); $('fb-share').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='Link copied';});
+</script>

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ph/salary-calculator';
+const faq = [["Why is there no income tax on a \u20b120,000 salary?", "The first \u20b1250,000 of annual taxable income is taxed at 0% under the TRAIN Law. After SSS, PhilHealth and Pag-IBIG, a \u20b120,000 salary leaves \u20b1219,600 a year taxable \u2014 below the threshold, so income tax is \u20b10."], ["Are SSS, PhilHealth and Pag-IBIG deducted before tax?", "Yes. Your employee share of all three contributions is excluded from taxable income, so tax is computed on what is left."], ["I'm a minimum wage earner. Is this right for me?", "Minimum wage earners are exempt from income tax on the statutory minimum wage and on holiday, overtime, night-shift and hazard pay. SSS, PhilHealth and Pag-IBIG still apply, so use the breakdown but expect \u20b10 income tax."], ["Why does my payslip differ by a few pesos?", "Employers withhold tax per cutoff using the BIR withholding table and reconcile at year-end (annualization). Allowances, overtime, loans and other deductions also change the result. This calculator annualizes a steady monthly salary."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Philippines Salary Calculator', url: 'https://www.kodatools.com/ph/salary-calculator', applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Philippines Salary Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title='Philippines Salary Calculator 2026 — Take-Home Pay After SSS, PhilHealth, Pag-IBIG & Tax' description='Enter your monthly salary and see your exact take-home pay in the Philippines: SSS, PhilHealth and Pag-IBIG deductions plus TRAIN income tax, broken down line by line.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Philippines Salary Calculator</nav>
+    <p class="eyebrow">Philippines · Salary & payroll</p>
+    <h1>Philippines Salary Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> On a ₱30,000 monthly salary, your take-home pay is about ₱26,542.50 — SSS ₱1,500, PhilHealth ₱750, Pag-IBIG ₱200 and income tax about ₱1,007.50 a month. Enter your salary for your exact breakdown.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Monthly basic salary (₱)</label><input type="number" id="salary" min="0" step="100" value="30000" inputmode="decimal"><p class="hint">Private-sector rank-and-file, steady monthly pay. Overtime, allowances and loans are not included.</p></div>
+        <div class="field"><label for="other">Other monthly taxable allowances (₱, optional)</label><input type="number" id="other" min="0" step="100" value="0" inputmode="decimal"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Take-home pay / month</div><div class="result-value" id="r-net">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">SSS (employee 5%)</span><span class="rr-value" id="r-sss">—</span></div>
+          <div class="result-row"><span class="rr-label">PhilHealth (2.5%)</span><span class="rr-value" id="r-ph">—</span></div>
+          <div class="result-row"><span class="rr-label">Pag-IBIG</span><span class="rr-value" id="r-pi">—</span></div>
+          <div class="result-row"><span class="rr-label">Income tax / month</span><span class="rr-value" id="r-tax">—</span></div>
+          <div class="result-row"><span class="rr-label">Semi-monthly reference</span><span class="rr-value" id="r-semi">—</span></div>
+          <div class="result-row"><span class="rr-label">Total employer cost</span><span class="rr-value" id="r-emp">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Share:</span><a id="fb-share" href="#" target="_blank" rel="noopener">Share on Facebook</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>How Philippine take-home pay is computed</h2>
+      <p>Three contributions come out first: SSS at 15% of your monthly salary credit (you pay 5%), PhilHealth at 5% of basic salary split with your employer (you pay 2.5%, on a ₱10,000–₱100,000 base), and Pag-IBIG at 1–2% capped at ₱200. Your share of all three is excluded from taxable income. Income tax then follows the TRAIN Law: the first ₱250,000 a year is tax-free, then 15% to 35%.</p>
+      <table class="ref-table"><thead><tr><th>Monthly salary</th><th>SSS</th><th>PhilHealth</th><th>Pag-IBIG</th><th>Tax</th><th>Take-home</th></tr></thead><tbody>
+      <tr><td>₱15,000</td><td>₱750</td><td>₱375</td><td>₱200</td><td>₱0</td><td>₱13,675.00</td></tr>
+      <tr><td>₱25,000</td><td>₱1,250</td><td>₱625</td><td>₱200</td><td>₱313.75</td><td>₱22,611.25</td></tr>
+      <tr><td>₱30,000</td><td>₱1,500</td><td>₱750</td><td>₱200</td><td>₱1,007.50</td><td>₱26,542.50</td></tr>
+      <tr><td>₱50,000</td><td>₱1,750</td><td>₱1,250</td><td>₱200</td><td>₱4,568.33</td><td>₱42,231.67</td></tr>
+      </tbody></table>
+      <p class="source-note">Rates checked December 14, 2026. Sources: <a href="https://www.sss.gov.ph/pay-contribution" rel="noopener">SSS</a>, <a href="https://www.philhealth.gov.ph" rel="noopener">PhilHealth</a> (RA 11223), <a href="https://www.pagibigfund.gov.ph" rel="noopener">Pag-IBIG</a>, <a href="https://www.bir.gov.ph" rel="noopener">BIR</a> (RR No. 8-2018). Estimate for planning only — not tax or payroll advice; official figures prevail.</p>
+      <p>Next steps: <a href="/ph/13th-month-pay-calculator">estimate your 13th month pay</a>, check the <a href="/ph/income-tax-calculator">income tax table</a>, or <a href="/ph/payslip-generator">turn this into a payslip</a>. See also the <a href="/ph/sss-contribution-table">SSS contribution table</a> and <a href="/ph/minimum-wage">NCR minimum wage</a>.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { salaryBreakdown } from '../../lib/ph-payroll.js';
+  const $=(id)=>document.getElementById(id);
+  const peso=(n)=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function render(){ const r=salaryBreakdown(parseFloat($('salary').value)||0, parseFloat($('other').value)||0);
+    $('r-net').textContent=peso(r.net); $('r-sub').textContent='MSC bracket '+peso(r.msc)+' · taxable '+peso(r.monthlyTaxable)+'/month';
+    $('r-sss').textContent='−'+peso(r.sssEmployee); $('r-ph').textContent='−'+peso(r.philHealth);
+    $('r-pi').textContent='−'+peso(r.pagIbig); $('r-tax').textContent='−'+peso(r.monthlyTax);
+    $('r-semi').textContent=peso(r.semiMonthly); $('r-emp').textContent=peso(r.employerCost); }
+  ['salary','other'].forEach(id=>$(id).addEventListener('input',render)); render();
+  const u=encodeURIComponent(location.href); $('fb-share').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='Link copied';});
+</script>

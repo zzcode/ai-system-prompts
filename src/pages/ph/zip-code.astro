@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ph/zip-code';
+const faq = [["How do I write a Philippine address with ZIP code?", "Name, house/street, barangay, city, ZIP code, province (or Metro Manila), Philippines. Example: Juan Dela Cruz, 123 Rizal St., Brgy. San Antonio, Pasig City 1600, Metro Manila, Philippines."], ["Why does my city have several ZIP codes?", "PHLPost assigns codes by delivery district. The main code in our table reaches the central post office; your barangay may have its own code within the range shown."], ["Is ZIP code the same as postal code in the Philippines?", "Yes \u2014 the terms are used interchangeably for the 4-digit PHLPost code."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Philippines ZIP Code Finder', url: 'https://www.kodatools.com/ph/zip-code', applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Philippines ZIP Code Finder', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title='Philippines ZIP Codes — Postal Codes for Metro Manila, Cebu, Davao & Major Cities' description='Find 4-digit Philippine ZIP (postal) codes fast: Manila 1000, Quezon City 1100, Makati 1200, Cebu City 6000, Davao City 8000 and 40+ major cities, with address format examples.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Philippines ZIP Code Finder</nav>
+    <p class="eyebrow">Philippines · Postal codes</p>
+    <h1>Philippines ZIP Code Finder</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> Philippine ZIP codes have four digits — Manila 1000, Quezon City 1100, Makati 1200, Cebu City 6000, Davao City 8000. Large cities use a range by district; search below and confirm your barangay code with PHLPost before sending important mail.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell">
+      <div class="field"><label for="q">Search city or ZIP code</label><input type="text" id="q" placeholder="e.g. Makati, Cebu, 1600" autocomplete="off"></div>
+      <div class="data-table-wrap"><table class="data-table" id="zip-table"><thead><tr><th>City</th><th>Province / Area</th><th>Main ZIP</th><th>Common range</th><th></th></tr></thead><tbody>
+<tr data-search="manila metro manila 1000"><td>Manila</td><td>Metro Manila</td><td class="num"><strong>1000</strong></td><td>1000–1018</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1000">Copy</button></td></tr>
+<tr data-search="quezon city metro manila 1100"><td>Quezon City</td><td>Metro Manila</td><td class="num"><strong>1100</strong></td><td>1100–1128</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1100">Copy</button></td></tr>
+<tr data-search="makati metro manila 1200"><td>Makati</td><td>Metro Manila</td><td class="num"><strong>1200</strong></td><td>1200–1235</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1200">Copy</button></td></tr>
+<tr data-search="pasay metro manila 1300"><td>Pasay</td><td>Metro Manila</td><td class="num"><strong>1300</strong></td><td>1300–1309</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1300">Copy</button></td></tr>
+<tr data-search="caloocan metro manila 1400"><td>Caloocan</td><td>Metro Manila</td><td class="num"><strong>1400</strong></td><td>1400–1428</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1400">Copy</button></td></tr>
+<tr data-search="valenzuela metro manila 1440"><td>Valenzuela</td><td>Metro Manila</td><td class="num"><strong>1440</strong></td><td>1440–1469</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1440">Copy</button></td></tr>
+<tr data-search="malabon metro manila 1470"><td>Malabon</td><td>Metro Manila</td><td class="num"><strong>1470</strong></td><td>1470–1480</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1470">Copy</button></td></tr>
+<tr data-search="navotas metro manila 1485"><td>Navotas</td><td>Metro Manila</td><td class="num"><strong>1485</strong></td><td>1485–1490</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1485">Copy</button></td></tr>
+<tr data-search="san juan metro manila 1500"><td>San Juan</td><td>Metro Manila</td><td class="num"><strong>1500</strong></td><td>1500–1504</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1500">Copy</button></td></tr>
+<tr data-search="mandaluyong metro manila 1550"><td>Mandaluyong</td><td>Metro Manila</td><td class="num"><strong>1550</strong></td><td>1550–1556</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1550">Copy</button></td></tr>
+<tr data-search="pasig metro manila 1600"><td>Pasig</td><td>Metro Manila</td><td class="num"><strong>1600</strong></td><td>1600–1612</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1600">Copy</button></td></tr>
+<tr data-search="pateros metro manila 1620"><td>Pateros</td><td>Metro Manila</td><td class="num"><strong>1620</strong></td><td>1620–1621</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1620">Copy</button></td></tr>
+<tr data-search="taguig metro manila 1630"><td>Taguig</td><td>Metro Manila</td><td class="num"><strong>1630</strong></td><td>1630–1639</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1630">Copy</button></td></tr>
+<tr data-search="parañaque metro manila 1700"><td>Parañaque</td><td>Metro Manila</td><td class="num"><strong>1700</strong></td><td>1700–1720</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1700">Copy</button></td></tr>
+<tr data-search="las piñas metro manila 1740"><td>Las Piñas</td><td>Metro Manila</td><td class="num"><strong>1740</strong></td><td>1740–1752</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1740">Copy</button></td></tr>
+<tr data-search="muntinlupa metro manila 1770"><td>Muntinlupa</td><td>Metro Manila</td><td class="num"><strong>1770</strong></td><td>1770–1781</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1770">Copy</button></td></tr>
+<tr data-search="marikina metro manila 1800"><td>Marikina</td><td>Metro Manila</td><td class="num"><strong>1800</strong></td><td>1800–1812</td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="1800">Copy</button></td></tr>
+<tr data-search="baguio city benguet 2600"><td>Baguio City</td><td>Benguet</td><td class="num"><strong>2600</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="2600">Copy</button></td></tr>
+<tr data-search="laoag city ilocos norte 2900"><td>Laoag City</td><td>Ilocos Norte</td><td class="num"><strong>2900</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="2900">Copy</button></td></tr>
+<tr data-search="dagupan city pangasinan 2400"><td>Dagupan City</td><td>Pangasinan</td><td class="num"><strong>2400</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="2400">Copy</button></td></tr>
+<tr data-search="tuguegarao city cagayan 3500"><td>Tuguegarao City</td><td>Cagayan</td><td class="num"><strong>3500</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="3500">Copy</button></td></tr>
+<tr data-search="batangas city batangas 4200"><td>Batangas City</td><td>Batangas</td><td class="num"><strong>4200</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="4200">Copy</button></td></tr>
+<tr data-search="lucena city quezon 4301"><td>Lucena City</td><td>Quezon</td><td class="num"><strong>4301</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="4301">Copy</button></td></tr>
+<tr data-search="naga city camarines sur 4400"><td>Naga City</td><td>Camarines Sur</td><td class="num"><strong>4400</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="4400">Copy</button></td></tr>
+<tr data-search="legazpi city albay 4500"><td>Legazpi City</td><td>Albay</td><td class="num"><strong>4500</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="4500">Copy</button></td></tr>
+<tr data-search="puerto princesa city palawan 5300"><td>Puerto Princesa City</td><td>Palawan</td><td class="num"><strong>5300</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="5300">Copy</button></td></tr>
+<tr data-search="iloilo city iloilo 5000"><td>Iloilo City</td><td>Iloilo</td><td class="num"><strong>5000</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="5000">Copy</button></td></tr>
+<tr data-search="kalibo aklan 5600"><td>Kalibo</td><td>Aklan</td><td class="num"><strong>5600</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="5600">Copy</button></td></tr>
+<tr data-search="roxas city capiz 5800"><td>Roxas City</td><td>Capiz</td><td class="num"><strong>5800</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="5800">Copy</button></td></tr>
+<tr data-search="bacolod city negros occidental 6100"><td>Bacolod City</td><td>Negros Occidental</td><td class="num"><strong>6100</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="6100">Copy</button></td></tr>
+<tr data-search="dumaguete city negros oriental 6200"><td>Dumaguete City</td><td>Negros Oriental</td><td class="num"><strong>6200</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="6200">Copy</button></td></tr>
+<tr data-search="tagbilaran city bohol 6300"><td>Tagbilaran City</td><td>Bohol</td><td class="num"><strong>6300</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="6300">Copy</button></td></tr>
+<tr data-search="cebu city cebu 6000"><td>Cebu City</td><td>Cebu</td><td class="num"><strong>6000</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="6000">Copy</button></td></tr>
+<tr data-search="lapu-lapu city cebu 6015"><td>Lapu-Lapu City</td><td>Cebu</td><td class="num"><strong>6015</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="6015">Copy</button></td></tr>
+<tr data-search="tacloban city leyte 6500"><td>Tacloban City</td><td>Leyte</td><td class="num"><strong>6500</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="6500">Copy</button></td></tr>
+<tr data-search="zamboanga city zamboanga del sur 7000"><td>Zamboanga City</td><td>Zamboanga del Sur</td><td class="num"><strong>7000</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="7000">Copy</button></td></tr>
+<tr data-search="dipolog city zamboanga del norte 7100"><td>Dipolog City</td><td>Zamboanga del Norte</td><td class="num"><strong>7100</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="7100">Copy</button></td></tr>
+<tr data-search="pagadian city zamboanga del sur 7016"><td>Pagadian City</td><td>Zamboanga del Sur</td><td class="num"><strong>7016</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="7016">Copy</button></td></tr>
+<tr data-search="cagayan de oro city misamis oriental 9000"><td>Cagayan de Oro City</td><td>Misamis Oriental</td><td class="num"><strong>9000</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="9000">Copy</button></td></tr>
+<tr data-search="iligan city lanao del norte 9200"><td>Iligan City</td><td>Lanao del Norte</td><td class="num"><strong>9200</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="9200">Copy</button></td></tr>
+<tr data-search="davao city davao del sur 8000"><td>Davao City</td><td>Davao del Sur</td><td class="num"><strong>8000</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="8000">Copy</button></td></tr>
+<tr data-search="general santos city south cotabato 9500"><td>General Santos City</td><td>South Cotabato</td><td class="num"><strong>9500</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="9500">Copy</button></td></tr>
+<tr data-search="cotabato city maguindanao 9600"><td>Cotabato City</td><td>Maguindanao</td><td class="num"><strong>9600</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="9600">Copy</button></td></tr>
+<tr data-search="butuan city agusan del norte 8600"><td>Butuan City</td><td>Agusan del Norte</td><td class="num"><strong>8600</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="8600">Copy</button></td></tr>
+<tr data-search="surigao city surigao del norte 8300"><td>Surigao City</td><td>Surigao del Norte</td><td class="num"><strong>8300</strong></td><td></td><td><button type="button" class="btn btn-ghost copy-zip" data-zip="8300">Copy</button></td></tr>
+      </tbody></table></div>
+      <p class="hint" id="zip-count"></p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Writing a Philippine address</h2>
+      <p>Name, house and street, barangay, city, ZIP code, province (or Metro Manila), Philippines — for example: <em>Juan Dela Cruz, 123 Rizal St., Brgy. San Antonio, Pasig City 1600, Metro Manila, Philippines</em>. The main code above reaches the central post office; your barangay may have its own code within the range shown.</p>
+      <p class="source-note">Codes cross-checked against public postal directories on December 14, 2026. PHLPost is the authority — verify the exact code for your barangay with the official PHLPost ZIP Code Locator before sending important documents. Codes can change.</p>
+      <p>Putting the address on paperwork? Use the <a href="/ph/invoice-generator">invoice generator</a> or <a href="/ph/official-receipt-template">official receipt template</a>, and the <a href="/ph/amount-in-words-pesos">peso amount-in-words</a> tool for the amount line.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  const q=document.getElementById('q'), rows=[...document.querySelectorAll('#zip-table tbody tr')], count=document.getElementById('zip-count');
+  function filter(){ const v=q.value.trim().toLowerCase(); let n=0;
+    rows.forEach(r=>{ const show=!v||r.dataset.search.includes(v); r.style.display=show?'':'none'; if(show)n++; });
+    count.textContent=n+' of '+rows.length+' cities shown'; }
+  q.addEventListener('input',filter); filter();
+  document.querySelectorAll('.copy-zip').forEach(b=>b.addEventListener('click',()=>{ navigator.clipboard&&navigator.clipboard.writeText(b.dataset.zip); b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1400); }));
+</script>

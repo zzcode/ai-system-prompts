@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/uk/amount-in-words';
+const faq = [["How do I write \u00a3250 on a cheque?", "\u201cTwo hundred and fifty pounds only\u201d on the words line, and \u00a3250.00 in the figures box. Start at the far left and draw a line through any space left after \u201conly\u201d."], ["Do I write \u201cpence\u201d or \u201cpenny\u201d?", "One penny for 1p; pence for everything else \u2014 five pence, fifty pence, ninety-nine pence."], ["What if the words and figures don't match?", "Under the Bills of Exchange Act 1882 the words state the amount payable, but banks commonly return mismatched cheques. Always check both lines match before signing."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Amount in Words Pounds', url: 'https://www.kodatools.com/uk/amount-in-words', applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'Amount in Words (Pounds & Pence)', item: url }] },
+];
+---
+<BaseLayout lang="en-GB" title='Amount in Words — Pounds and Pence Converter for Cheques' description='Convert any amount to words in British English for cheques and documents: £342.50 becomes “Three hundred and forty-two pounds and fifty pence only”. Free, instant, copy-ready.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>Amount in Words (Pounds & Pence)</nav>
+    <p class="eyebrow">United Kingdom · Cheques & documents</p>
+    <h1>Amount in Words (Pounds & Pence)</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> £1,234.56 in words is “One thousand two hundred and thirty-four pounds and fifty-six pence only”. British style puts “and” after hundreds and ends with “only” so nothing can be added.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f"><div class="field"><label for="amount">Amount (£)</label><input type="number" id="amount" min="0" step="0.01" value="342.50" inputmode="decimal"><p class="hint">Up to £999,999,999.99. One decimal place reads as tens of pence (£1234.5 = 50p).</p></div></form>
+      <div class="result-panel" aria-live="polite"><div class="result-main"><div class="result-label">Amount in words</div><div class="result-value" id="r-words" style="font-size:1.5rem">—</div></div>
+      <button type="button" class="btn btn-primary" id="copy-btn" style="width:100%">Copy words</button></div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>British cheque-writing rules</h2>
+      <p>Start at the far left of the words line, end with “only”, and draw a line through any space left. Keep words and figures identical — under the Bills of Exchange Act 1882 the words state the amount payable, but banks commonly return mismatched cheques.</p>
+      <table class="ref-table"><thead><tr><th>Figures</th><th>Words</th></tr></thead><tbody>
+      <tr><td>£0.99</td><td>Ninety-nine pence only</td></tr>
+      <tr><td>£150.00</td><td>One hundred and fifty pounds only</td></tr>
+      <tr><td>£2,050.00</td><td>Two thousand and fifty pounds only</td></tr>
+      <tr><td>£2,500.00</td><td>Two thousand five hundred pounds only</td></tr>
+      </tbody></table>
+      <p class="source-note">British English conventions checked December 14, 2026. General information only, not legal advice.</p>
+      <p>Related: <a href="/uk/statutory-maternity-pay-calculator">Statutory Maternity Pay calculator</a> · <a href="/ph/amount-in-words-pesos">peso amount in words</a> · <a href="/uk">all UK tools</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { poundsWords } from '../../lib/uk-tools.js';
+  const $=(id)=>document.getElementById(id);
+  function render(){ $('r-words').textContent=poundsWords(parseFloat($('amount').value)||0); }
+  $('amount').addEventListener('input',render); render();
+  $('copy-btn').addEventListener('click',()=>{ navigator.clipboard&&navigator.clipboard.writeText($('r-words').textContent); $('copy-btn').textContent='Copied'; setTimeout(()=>$('copy-btn').textContent='Copy words',1400); });
+</script>
