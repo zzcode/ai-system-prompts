@@ -1,27 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
-import tools from '../data/tools.json';
-import { guides, extraSearchEntries } from '../data/site-index.js';
-
-const entries = [
-  ...extraSearchEntries,
-  ...tools.map((t) => ({
-    href: t.href,
-    name: t.name,
-    category: t.category,
-    desc: t.desc || t.description,
-    keywords: `${t.title || ''} ${t.description || ''}`,
-  })),
-  ...guides.map((g) => ({
-    href: g.href,
-    name: g.title,
-    category: `Guide · ${g.topic}`,
-    desc: g.desc,
-    keywords: g.desc,
-  })),
-].filter((e, i, all) => all.findIndex((x) => x.href === e.href) === i);
-
 const popular = [
   ['/finance/escrow-analysis-checker', 'Escrow checker'],
   ['/ph/invoice-generator', 'Invoice generator (PH)'],
@@ -59,20 +38,8 @@ const popular = [
     </div>
 
     <p class="search-count" id="search-count" role="status"></p>
-    <div class="guide-grid" id="search-results">
-      {entries.map((e) => (
-        <a
-          class="guide-card"
-          href={e.href}
-          data-search={`${e.name} ${e.category} ${e.desc} ${e.keywords}`.toLowerCase()}
-        >
-          <span class="guide-topic">{e.category}</span>
-          <strong>{e.name}</strong>
-          <span>{e.desc}</span>
-        </a>
-      ))}
-    </div>
-    <p class="search-count" id="search-empty" hidden>No tool matches that yet. Try a shorter word, or browse by country above — Philippines, ไทย, Español, العربية, UK and U.S. Money each have their own hub.</p>
+    <div class="guide-grid" id="search-results"></div>
+    <p class="search-count" id="search-empty" hidden>No tool matches that yet. Try a shorter word, or browse by country: <a href="/ph">Philippines</a>, <a href="/th">ไทย</a>, <a href="/es">Español</a>, <a href="/ar">العربية</a>, <a href="/uk">UK</a> and <a href="/finance">U.S. Money</a> each have their own hub.</p>
 
     <AdSlot />
   </div>
@@ -80,27 +47,48 @@ const popular = [
   <script is:inline>
     (function () {
       var input = document.getElementById('search-input');
-      var cards = Array.prototype.slice.call(document.querySelectorAll('#search-results .guide-card'));
+      var grid = document.getElementById('search-results');
       var count = document.getElementById('search-count');
       var empty = document.getElementById('search-empty');
-      function apply(q) {
+      var entries = null, loading = null;
+      function load() {
+        if (!loading) {
+          loading = fetch('/search-index.json').then(function (r) { return r.json(); })
+            .then(function (data) { entries = data; return data; })
+            .catch(function () { entries = []; return entries; });
+        }
+        return loading;
+      }
+      function render(q) {
         var terms = (q || '').toLowerCase().split(/\s+/).filter(Boolean);
-        var shown = 0;
-        cards.forEach(function (card) {
-          var hay = card.getAttribute('data-search') || '';
-          var match = terms.every(function (t) { return hay.indexOf(t) !== -1; });
-          card.hidden = !match;
-          if (match) shown += 1;
+        var matches = entries.filter(function (e) {
+          var hay = (e.name + ' ' + e.category + ' ' + e.desc + ' ' + (e.keywords || '')).toLowerCase();
+          return terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        });
+        grid.textContent = '';
+        matches.slice(0, 60).forEach(function (e) {
+          var a = document.createElement('a');
+          a.className = 'guide-card'; a.href = e.href;
+          var topic = document.createElement('span'); topic.className = 'guide-topic'; topic.textContent = e.category;
+          var name = document.createElement('strong'); name.textContent = e.name;
+          var desc = document.createElement('span'); desc.textContent = e.desc;
+          a.append(topic, name, desc); grid.appendChild(a);
         });
         count.textContent = terms.length
-          ? shown + (shown === 1 ? ' tool matches' : ' tools match') + ' “' + q + '”'
-          : cards.length + ' free tools and guides';
-        empty.hidden = shown !== 0;
+          ? matches.length + (matches.length === 1 ? ' tool matches' : ' tools match') + ' \u201c' + q + '\u201d'
+          : entries.length + ' free tools and guides';
+        empty.hidden = matches.length !== 0;
       }
       var initial = new URLSearchParams(location.search).get('q') || '';
       input.value = initial;
-      apply(initial);
-      input.addEventListener('input', function () { apply(input.value); });
+      // Prefetch the index when idle / on focus; render once it arrives.
+      if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 3000 });
+      input.addEventListener('focus', load, { once: true });
+      load().then(function () { render(input.value); });
+      input.addEventListener('input', function () {
+        if (entries) render(input.value);
+        else load().then(function () { render(input.value); });
+      });
     })();
   </script>
 </BaseLayout>

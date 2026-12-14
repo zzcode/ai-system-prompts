@@ -4,12 +4,12 @@ import { fileURLToPath } from 'node:url';
 import readExcelFile from 'read-excel-file/node';
 import { parseCSV, rowsToJSON, workbookToJSON, MAX_ROWS } from '../src/lib/spreadsheet-json.js';
 
-test('CSV preserves identifiers, commas, quotes and multiline values', () => {
-  const rows = parseCSV('Code,Note\r\n0012,"A, B"\r\n0042,"line 1\nline ""2"""');
+test('CSV preserves identifiers, commas, quotes and multiline values', async () => {
+  const rows = await parseCSV('Code,Note\r\n0012,"A, B"\r\n0042,"line 1\nline ""2"""');
   const {data} = rowsToJSON(rows);
   assert.deepEqual(data,[{Code:'0012',Note:'A, B'},{Code:'0042',Note:'line 1\nline "2"'}]);
-  assert.deepEqual(rowsToJSON(parseCSV('Code\n0012')).data,[{Code:'0012'}]);
-  assert.throws(() => parseCSV('A,B\n"unclosed,2'));
+  assert.deepEqual(rowsToJSON(await parseCSV('Code\n0012')).data,[{Code:'0012'}]);
+  await assert.rejects(() => parseCSV('A,B\n"unclosed,2'));
 });
 test('duplicate and empty headers never discard a column, including special property names', () => {
   const result = rowsToJSON([['Name','Name','','Name (2)','__proto__'],['A','B','C','D','E']]);
@@ -42,7 +42,7 @@ test('the actual XLSX parser reads multiple worksheets and retains typed values'
   assert.deepEqual(Object.keys(result.data),sheets.map(({sheet}) => sheet));
   assert.equal(result.rows,1);
 });
-test('workbook export preserves special worksheet names and respects the aggregate row limit', () => {
+test('workbook export preserves special worksheet names and respects the aggregate row limit', async () => {
   const workbook = workbookToJSON([{sheet:'__proto__',data:[['A','A'],[1,2]]},{sheet:'Empty',data:[]}]);
   assert.equal(Object.getPrototypeOf(workbook.data),Object.prototype);
   assert.deepEqual(workbook.data.__proto__,[{A:1,'A (2)':2}]);

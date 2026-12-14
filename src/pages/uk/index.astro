@@ -12,6 +12,7 @@ const tools = [
 const schema = [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'UK numbers, checked properly', url: 'https://www.kodatools.com/uk', inLanguage: 'en-GB' },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'UK tools', item: 'https://www.kodatools.com/uk' }] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: "Which tax year do these tools use?", acceptedAnswer: { '@type': 'Answer', text: "2026/27, using GOV.UK rates and thresholds for employers. Each page states its tax year and links the official source, for example the take-home pay calculator." } }, { '@type': 'Question', name: "Do they work for Scotland?", acceptedAnswer: { '@type': 'Answer', text: "Income tax bands differ in Scotland, so the take-home pay calculator uses England, Wales and Northern Ireland rates and says so on the page. National Insurance, student loans and maternity pay follow UK-wide rules as stated per tool." } }, { '@type': 'Question', name: "Where do the figures come from?", acceptedAnswer: { '@type': 'Answer', text: "GOV.UK published rates: income tax rates and the 2026 to 2027 employer rates and thresholds. Pages show a review date; check GOV.UK if your payslip disagrees." } }] },
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
 ];
 ---
@@ -29,6 +30,10 @@ const schema = [
   </section>
   <section class="container" style="padding-bottom:56px"><div class="content-section">
     <h2>Built for UK paperwork and pay</h2>
+    <h2>UK tools FAQ</h2>
+    <details class="faq-item"><summary>Which tax year do these tools use?</summary><p class="faq-answer">2026/27, using GOV.UK rates and thresholds for employers. Each page states its tax year and links the official source, for example the <a href="/uk/take-home-pay-calculator">take-home pay calculator</a>.</p></details>
+    <details class="faq-item"><summary>Do they work for Scotland?</summary><p class="faq-answer">Income tax bands differ in Scotland, so the take-home pay calculator uses England, Wales and Northern Ireland rates and says so on the page. National Insurance, student loans and maternity pay follow UK-wide rules as stated per tool.</p></details>
+    <details class="faq-item"><summary>Where do the figures come from?</summary><p class="faq-answer">GOV.UK published rates: <a href="https://www.gov.uk/income-tax-rates" rel="noopener">income tax rates</a> and the <a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" rel="noopener">2026 to 2027 employer rates and thresholds</a>. Pages show a review date; check GOV.UK if your payslip disagrees.</p></details>
     <p>Writing a cheque? Convert the figure with the <a href="/uk/amount-in-words">amount in words tool for pounds and pence</a> so the wording matches the numbers. Expecting a baby? The <a href="/uk/statutory-maternity-pay-calculator">Statutory Maternity Pay calculator</a> works out 2026/27 SMP week by week from your average earnings, using current GOV.UK rates.</p>
   </div></section>
 </BaseLayout>

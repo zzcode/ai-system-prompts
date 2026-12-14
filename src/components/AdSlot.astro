@@ -5,6 +5,7 @@ const enabled = externalServicesEnabled({ ...import.meta.env, VERCEL_ENV: proces
 {enabled && <aside class="display-placement" aria-label="Advertisement">
   <span class="display-placement-label" aria-hidden="true">Advertisement</span>
   <ins class="adsbygoogle display-banner" style="display:block"
-       data-ad-client={adClient} data-ad-slot={displayAdSlot}></ins>
+       data-ad-client={adClient} data-ad-slot={displayAdSlot}
+       data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
 </aside>}

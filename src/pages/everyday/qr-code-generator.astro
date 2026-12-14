@@ -44,7 +44,7 @@ const related = [
       </div>
       <div class="result-panel" style="text-align:center;">
         <div id="qr-preview" style="display:flex;align-items:center;justify-content:center;min-height:200px;">
-          <canvas id="qr-canvas" role="img" aria-label="Generated QR code" style="max-width:100%;height:auto;background:#fff;"></canvas>
+          <canvas id="qr-canvas" width="256" height="256" role="img" aria-label="Generated QR code" style="width:min(256px,100%);aspect-ratio:1;height:auto;background:#fff;"></canvas>
         </div>
         <p id="qr-status" role="status" aria-live="polite">Your text stays in this browser.</p>
         <a class="btn btn-ghost" id="qr-download" download="qrcode.png" style="width:100%;margin-top:12px;">⬇ Download PNG</a>

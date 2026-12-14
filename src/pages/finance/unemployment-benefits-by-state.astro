@@ -17,6 +17,7 @@ const confirmed = states.filter(state => state.weekly != null || state.weeks != 
     { '@type': 'ListItem', position: 2, name: 'Finance', item: 'https://www.kodatools.com/finance' },
     { '@type': 'ListItem', position: 3, name: 'Unemployment Benefits by State', item: 'https://www.kodatools.com/finance/unemployment-benefits-by-state' },
   ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: "Which state do I file unemployment in?", acceptedAnswer: { '@type': 'Answer', text: "Generally the state where you worked, not where you live now. If you worked in more than one state, contact one state agency for help combining wages. Use the finder above to reach the official filing page for your work state." } }, { '@type': 'Question', name: "Why does the appeal deadline matter so much?", acceptedAnswer: { '@type': 'Answer', text: "Determination notices typically allow only about 10 to 30 days to appeal, counted from the mailing date. Keep certifying every week while you appeal, because weeks you skip are usually not payable even if you win. Read your notice the day it arrives and note the exact deadline." } }, { '@type': 'Question', name: "How do I report part-time or gig earnings?", acceptedAnswer: { '@type': 'Answer', text: "Report gross earnings (before tax) for the week you did the work, not the week you are paid. States disregard part of earnings differently, so check your state guide above; reporting net pay or the wrong week is a common cause of overpayment notices." } }] },
 ]}>
   <div class="container lookup">
     <nav aria-label="Breadcrumb" class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Unemployment benefits</span></nav>
@@ -78,6 +79,13 @@ const confirmed = states.filter(state => state.weekly != null || state.weeks != 
       <p><strong>Keep certifying every week.</strong> Even while a claim is pending, denied or under appeal, file each weekly or biweekly certification on time and meet your state's work-search rules. If you win an appeal, you can generally only be paid for weeks you actually certified — skipped weeks are usually lost for good.</p>
       <p><strong>Mind the appeal deadline.</strong> Determination notices typically give only about 10 to 30 days to appeal, counted from the mailing date on the notice. Read the notice the day it arrives, note the exact deadline, and file in writing by a method your state accepts.</p>
       <p><strong>Report gross earnings for the week you worked.</strong> Part-time or gig earnings are reported before tax, in the week the work was performed — not the week the paycheck arrives and not the take-home amount. Reporting net pay or the wrong week is a common trigger for overpayment notices.</p>
+    </section>
+
+    <section class="content-section" aria-labelledby="unemp-faq-title">
+      <h2 id="unemp-faq-title">Frequently asked questions</h2>
+    <details class="faq-item"><summary>Which state do I file unemployment in?</summary><p class="faq-answer">Generally the state where you worked, not where you live now. If you worked in more than one state, contact one state agency for help combining wages. Use the finder above to reach the official filing page for your work state.</p></details>
+    <details class="faq-item"><summary>Why does the appeal deadline matter so much?</summary><p class="faq-answer">Determination notices typically allow only about 10 to 30 days to appeal, counted from the mailing date. Keep certifying every week while you appeal, because weeks you skip are usually not payable even if you win. Read your notice the day it arrives and note the exact deadline.</p></details>
+    <details class="faq-item"><summary>How do I report part-time or gig earnings?</summary><p class="faq-answer">Report gross earnings (before tax) for the week you did the work, not the week you are paid. States disregard part of earnings differently, so check your state guide above; reporting net pay or the wrong week is a common cause of overpayment notices.</p></details>
     </section>
 
     <section class="content-section" aria-labelledby="next-title">

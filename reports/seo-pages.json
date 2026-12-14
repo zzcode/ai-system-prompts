@@ -49,7 +49,8 @@
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
-      "ItemList"
+      "ItemList",
+      "FAQPage"
     ],
     "technicalSEO": "pass"
   },
@@ -2927,6 +2928,7 @@
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
+      "FAQPage",
       "ItemList"
     ],
     "technicalSEO": "pass"
@@ -3176,7 +3178,8 @@
     "description": "Compare two U.S. mortgage escrow statements. Separate tax and insurance changes from temporary shortage payments, then check the difference against your bill.",
     "structuredData": [
       "WebApplication",
-      "BreadcrumbList"
+      "BreadcrumbList",
+      "FAQPage"
     ],
     "technicalSEO": "pass"
   },
@@ -3991,7 +3994,8 @@
     "description": "Find the official unemployment insurance program for any U.S. state or D.C. Compare verified weekly benefit limits and durations for all 50 states and D.C.",
     "structuredData": [
       "CollectionPage",
-      "BreadcrumbList"
+      "BreadcrumbList",
+      "FAQPage"
     ],
     "technicalSEO": "pass"
   },
@@ -4505,6 +4509,7 @@
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
+      "FAQPage",
       "ItemList"
     ],
     "technicalSEO": "pass"
@@ -4667,6 +4672,7 @@
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
+      "FAQPage",
       "ItemList"
     ],
     "technicalSEO": "pass"
@@ -4781,6 +4787,7 @@
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
+      "FAQPage",
       "ItemList"
     ],
     "technicalSEO": "pass"

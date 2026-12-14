@@ -1,10 +1,12 @@
-import Papa from 'papaparse';
 
 export const MAX_ROWS = 10000;
 export const MAX_COLUMNS = 200;
 export const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
-export function parseCSV(text) {
+export async function parseCSV(text) {
+  // Loaded on demand: papaparse is ~27KB and only needed after a file
+  // is chosen, so it stays out of the page's entry bundle.
+  const { default: Papa } = await import('papaparse');
   const parsed = Papa.parse(text, {skipEmptyLines:'greedy',dynamicTyping:false});
   // A one-column CSV is valid, even if the delimiter cannot be inferred.
   const errors = parsed.errors.filter(error => error.code !== 'UndetectableDelimiter');

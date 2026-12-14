@@ -58,7 +58,7 @@ $('xj-file').addEventListener('change',async () => {
     if (!['xlsx','csv'].includes(extension)) throw new Error('Use an XLSX or UTF-8 CSV file. Save legacy XLS files as XLSX first.');
     status.textContent = 'Reading your file on this device…';
     let next;
-    if (extension === 'csv') next = [{sheet:'CSV',data:parseCSV(await file.text())}];
+    if (extension === 'csv') next = [{sheet:'CSV',data:await parseCSV(await file.text())}];
     else {
       next = await readWorkbook(file);
     }
@@ -70,13 +70,13 @@ $('xj-file').addEventListener('change',async () => {
     error.textContent = e.message?.startsWith('Use ') || e.message?.startsWith('Choose ') ? e.message : 'The file may be damaged, encrypted or unsupported. Save a fresh XLSX or UTF-8 CSV copy and try again.';
   }
 });
-function convertPasted() {
+async function convertPasted() {
   ++sequence; clearResult(); sheets = []; $('xj-file').value = ''; $('xj-sheet-field').hidden = true;
   try {
     const csv = $('xj-csv').value;
     if (new Blob([csv]).size > MAX_FILE_BYTES) throw new Error('Paste no more than 10 MB of CSV.');
     if (!csv.trim()) throw new Error('Paste CSV text first, or try the sample.');
-    setSheets([{sheet:'CSV',data:parseCSV(csv)}]);
+    setSheets([{sheet:'CSV',data:await parseCSV(csv)}]);
   } catch (e) {error.textContent = e.message;status.textContent = 'Conversion stopped. Check your CSV.';}
 }
 $('xj-convert').addEventListener('click',convertPasted);
