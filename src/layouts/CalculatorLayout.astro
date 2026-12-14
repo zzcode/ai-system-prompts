@@ -26,6 +26,7 @@ interface Props {
   relatedTools: RelatedTool[];
   schemaExtra?: object[];
   showAds?: boolean;
+  noindex?: boolean;
 }
 
 const {
@@ -39,7 +40,8 @@ const {
   faqs,
   relatedTools,
   schemaExtra = [],
-  showAds = true
+  showAds = true,
+  noindex = false
 } = Astro.props;
 
 const siteUrl = 'https://www.kodatools.com';
@@ -79,7 +81,7 @@ const breadcrumbSchema = {
 const schemas = [webAppSchema, faqSchema, breadcrumbSchema, ...schemaExtra];
 ---
 
-<BaseLayout title={title} description={description} schema={schemas} showAds={showAds}>
+<BaseLayout title={title} description={description} schema={schemas} showAds={showAds} noindex={noindex}>
   <div class="container">
     <div class="page-head">
       <nav class="breadcrumb" aria-label="Breadcrumb">

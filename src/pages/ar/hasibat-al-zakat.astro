@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ar/hasibat-al-zakat';
+const faq = [["كم مقدار زكاة المال؟", "2.5٪ من إجمالي المال الزكوي (أي قسمته على 40) إذا بلغ النصاب وحال عليه الحول."], ["ما هو النصاب؟", "نصاب الذهب 85 غرامًا من الذهب الخالص، ونصاب الفضة 595 غرامًا من الفضة الخالصة، ويُقدَّر نصاب النقود بالأقل منهما وفق دليل هيئة الزكاة والضريبة والجمارك."], ["كيف أحسب زكاة الذهب عيار 21؟", "حوّل الوزن إلى ذهب خالص: الوزن × العيار ÷ 24، ثم اضرب الناتج في سعر غرام الذهب عيار 24 يوم وجوب الزكاة."], ["أين أخرج الزكاة رسميًا في السعودية؟", "يمكنك إخراجها لمستحقيها مباشرة أو عبر منصة «زكاتي» التابعة لهيئة الزكاة والضريبة والجمارك."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'حاسبة الزكاة', url: 'https://www.kodatools.com/ar/hasibat-al-zakat', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'SAR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'الأدوات العربية', item: 'https://www.kodatools.com/ar' }, { '@type': 'ListItem', position: 2, name: 'حاسبة الزكاة', item: url }] },
+];
+---
+<BaseLayout lang="ar" title='حاسبة الزكاة: زكاة المال والذهب والفضة ونصابها' description='احسب زكاة مالك وذهبك وفضتك وعروض تجارتك بنسبة 2.5٪، مع نصاب الذهب (85 غرامًا) والفضة (595 غرامًا) وفق دليل هيئة الزكاة والضريبة والجمارك.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ar">الأدوات العربية</a><span class="sep">/</span>حاسبة الزكاة</nav>
+    <p class="eyebrow">العربية · الزكاة</p>
+    <h1>حاسبة الزكاة</h1>
+    <p class="subtitle">زكاة المال ربع العشر: 2.5٪ من مالك الزكوي إذا بلغ النصاب ومرّ عليه حول هجري كامل. أدخل نقدك وذهبك وفضتك وعروض تجارتك وأسعار اليوم، وستعرف هل بلغ مالك النصاب وكم مقدار الزكاة.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="cash">النقد والأرصدة البنكية (ر.س)</label><input type="number" id="cash" min="0" step="100" value="100000" inputmode="decimal" dir="ltr"></div>
+        <div class="field"><label for="gold">الذهب (غرام)</label><input type="number" id="gold" min="0" step="1" value="0" inputmode="decimal" dir="ltr"></div>
+        <div class="field"><label for="karat">عيار الذهب</label><select id="karat"><option value="24">24</option><option value="22">22</option><option value="21" selected>21</option><option value="18">18</option></select></div>
+        <div class="field"><label for="goldprice">سعر غرام الذهب عيار 24 اليوم (ر.س)</label><input type="number" id="goldprice" min="0" step="1" value="250" inputmode="decimal" dir="ltr"><p class="hint">أدخل سعر اليوم بنفسك؛ لا نعرض سعرًا جاهزًا حتى لا يقدُم.</p></div>
+        <div class="field"><label for="silver">الفضة (غرام)</label><input type="number" id="silver" min="0" step="1" value="0" inputmode="decimal" dir="ltr"></div>
+        <div class="field"><label for="silverprice">سعر غرام الفضة الخالصة اليوم (ر.س)</label><input type="number" id="silverprice" min="0" step="0.1" value="3" inputmode="decimal" dir="ltr"></div>
+        <div class="field"><label for="trade">عروض التجارة بسعر البيع اليوم (ر.س)</label><input type="number" id="trade" min="0" step="100" value="0" inputmode="decimal" dir="ltr"></div>
+        <div class="field"><label for="debts">ديون حالّة مستحقة عليك (ر.س، اختياري)</label><input type="number" id="debts" min="0" step="100" value="0" inputmode="decimal" dir="ltr"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">الزكاة المستحقة</div><div class="result-value" id="r-amount">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">المال الزكوي الإجمالي</span><span class="rr-value" id="r-total">—</span></div>
+          <div class="result-row"><span class="rr-label">النصاب المعتمد (الأقل)</span><span class="rr-value" id="r-nisab">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>النصاب وكيفية الحساب</h2>
+      <p>نصاب الذهب 85 غرامًا من الذهب الخالص، ونصاب الفضة 595 غرامًا من الفضة الخالصة، ويُقدَّر نصاب النقود بالأقل منهما وفق دليل هيئة الزكاة والضريبة والجمارك لزكاة الأفراد. إذا بلغ مالك النصاب وحال عليه الحول، فالزكاة 2.5٪ من إجمالي المال الزكوي. في حلي الاستعمال الشخصي خلاف معتبر؛ أضف قيمته في حقل الذهب إن كنت تأخذ بوجوب زكاته.</p>
+      <p class="source-note">هذه الحاسبة للمساعدة على التقدير فقط وليست فتوى شرعية. المرجع الرسمي هيئة الزكاة والضريبة والجمارك ومنصة «زكاتي» (zakaty.zatca.gov.sa)، وللحالات الخاصة راجع أهل العلم. آخر مراجعة: 14 ديسمبر 2026.</p>
+      <p>ذات صلة: <a href="/ar/tafqit">تفقيط المبلغ بالحروف</a> · <a href="/ar">جميع الأدوات العربية</a></p>
+    </div>
+    <div class="content-section">
+      <h2>الأسئلة الشائعة</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { zakat } from '../../lib/ar-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const sar=(n)=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ر.س';
+  function render(){ const r=zakat({cash:+$('cash').value||0,goldGrams:+$('gold').value||0,goldKarat:+$('karat').value,goldPrice:+$('goldprice').value||0,silverGrams:+$('silver').value||0,silverPrice:+$('silverprice').value||0,trade:+$('trade').value||0,debts:+$('debts').value||0});
+    $('r-amount').textContent=sar(r.amount);
+    $('r-sub').textContent=r.reached?'بلغ مالك النصاب؛ الزكاة 2.5٪ من الإجمالي بعد مرور الحول الهجري.':'لم يبلغ مالك النصاب المعتمد، فلا زكاة واجبة وفق هذه الحسبة.';
+    $('r-total').textContent=sar(r.total); $('r-nisab').textContent=sar(r.nisab); }
+  document.querySelectorAll('#f input,#f select').forEach(i=>i.addEventListener('input',render)); render();
+</script>

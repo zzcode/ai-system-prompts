@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const faq = [["How many gallons for a 12x12 room with two coats?", "About 2 gallons for walls only with 8 ft ceilings, one door, two windows, and 350 square feet per gallon coverage. The exact estimate is 1.91 gallons."], ["How much paint if I include the ceiling?", "About 2.73 gallons for two coats at 350 square feet per gallon, so buy 3 gallons if the ceiling uses the same paint."], ["How many square feet does a gallon of paint cover?", "Many interior paints cover about 350\u2013400 square feet per gallon for one coat. Use the coverage on your label and plan lower for texture, porosity, or a major color change."], ["Do I subtract doors and windows?", "Yes, subtract their actual area. This guide assumes 50 square feet total for one door and two windows."], ["How much primer for a 12x12 room?", "Use the same area formula with the primer label coverage and coat count. For 334 square feet and 350 square feet per gallon, one coat is about 0.95 gallon, so buy 1 gallon before waste."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'How Much Paint for a 12x12 Room?', dateModified: '2026-12-14', author: { '@type': 'Organization', name: 'KodaTools' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<BaseLayout lang="en-US" title='How Much Paint for a 12x12 Room? Gallons for Two Coats' description='A 12x12 room with 8 ft ceilings needs about 2 gallons of wall paint for two coats at 350 sq ft per gallon. See the math for ceilings, taller walls, and coverage rates.' {schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/finance">Finance</a><span class="sep">/</span><span aria-current="page">How Much Paint for a 12x12 Room?</span></nav>
+    <p class="eyebrow">United States · Guide</p>
+    <h1>How Much Paint for a 12x12 Room?</h1>
+    <p class="subtitle">A 12×12 ft room with 8 ft ceilings needs about 2 gallons of wall paint for two coats. The four walls total 384 square feet; after one door and two windows, about 50 square feet, the paintable area is roughly 334 square feet. Two coats at 350 square feet per gallon require 1.91 gallons, so buy 2. Including the ceiling raises the estimate to 2.73 gallons, so buy 3.</p>
+  </section>
+  <section class="container">
+    <div class="content-section">
+      <h2>12x12 room paint chart</h2>
+      <p>Assumptions: one 20 sq ft door and two 15 sq ft windows are subtracted. Coverage is per coat.</p>
+      <table class="ref-table"><thead><tr><th>Scenario</th><th>Net area</th><th>Two coats at 350 sq ft/gal</th><th>Buy</th><th>At 400 sq ft/gal</th></tr></thead><tbody>
+      <tr><td>8 ft ceiling, walls only</td><td>334 sq ft</td><td>1.91 gal</td><td>2 gal</td><td>1.67 gal</td></tr>
+      <tr><td>9 ft ceiling, walls only</td><td>382 sq ft</td><td>2.18 gal</td><td>3 gal or 2 gal + 1 qt</td><td>1.91 gal</td></tr>
+      <tr><td>10 ft ceiling, walls only</td><td>430 sq ft</td><td>2.46 gal</td><td>3 gal</td><td>2.15 gal</td></tr>
+      <tr><td>8 ft ceiling, walls + ceiling</td><td>478 sq ft</td><td>2.73 gal</td><td>3 gal</td><td>2.39 gal</td></tr>
+      <tr><td>8 ft ceiling, no openings subtracted</td><td>384 sq ft</td><td>2.19 gal</td><td>3 gal</td><td>1.92 gal</td></tr>
+      </tbody></table>
+      <p>Enter your actual openings and label coverage in the <a href="/construction/paint-calculator">paint calculator</a>, or combine several rooms in the <a href="/construction/material-planner">material shopping list</a>.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>The formula</h2>
+      <p><code>Wall area = 2 × (length + width) × ceiling height − doors − windows</code></p>
+      <p><code>Gallons = paintable area × coats ÷ coverage per gallon for one coat</code></p>
+      <p>Many interior paints list roughly 350–400 square feet per gallon for one coat, but texture, porosity, color change, and application method matter. Plan from the lower end unless your label and surface justify more.</p>
+      <h2>Common room sizes, two coats</h2>
+      <table class="ref-table"><thead><tr><th>Room</th><th>Net walls</th><th>One coat at 350</th><th>Two coats</th><th>Buy</th></tr></thead><tbody>
+      <tr><td>10×10</td><td>270 sq ft</td><td>0.77 gal</td><td>1.54 gal</td><td>2 gal</td></tr>
+      <tr><td>10×12</td><td>302 sq ft</td><td>0.86 gal</td><td>1.73 gal</td><td>2 gal</td></tr>
+      <tr><td>12×12</td><td>334 sq ft</td><td>0.95 gal</td><td>1.91 gal</td><td>2 gal</td></tr>
+      <tr><td>12×15</td><td>382 sq ft</td><td>1.09 gal</td><td>2.18 gal</td><td>3 gal</td></tr>
+      <tr><td>15×15</td><td>430 sq ft</td><td>1.23 gal</td><td>2.46 gal</td><td>3 gal</td></tr>
+      <tr><td>15×20</td><td>510 sq ft</td><td>1.46 gal</td><td>2.91 gal</td><td>3 gal</td></tr>
+      </tbody></table>
+      <h2>When 2 gallons is not enough</h2>
+      <p>If real coverage is only 300 square feet per gallon, the same room needs 334 × 2 ÷ 300 = 2.23 gallons. Deep colors over light walls, bare drywall, heavy texture, and porous surfaces often need primer and may reduce coverage. Calculate primer separately with its own coverage; do not add primer gallons to finish-paint gallons.</p>
+      <p>Ceilings, trim, doors, and cabinets often use different products or sheens. Keep those purchases separate even if the arithmetic would fit in one can. Check area with the <a href="/construction/square-footage-calculator">square footage calculator</a>.</p>
+      <p class="source-note">Coverage planning range based on common manufacturer data sheets; the label on your paint controls. Reviewed December 14, 2026.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>

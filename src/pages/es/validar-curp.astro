@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/validar-curp';
+const faq = [["¿Esto confirma que mi CURP existe?", "No. Solo comprueba que la estructura y el dígito verificador sean correctos. Para consultar tu CURP oficial entra a gob.mx/curp."], ["¿Por qué mi CURP tiene una X?", "La X sustituye la Ñ, la falta de segundo apellido, palabras inconvenientes en las primeras letras, o marca sexo no binario en la posición 11."], ["¿Qué hago si mi CURP no valida?", "Revisa carácter por carácter contra tu documento oficial. Si el error persiste, acude a RENAPO o a gob.mx/curp."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Validar CURP', url: 'https://www.kodatools.com/es/validar-curp', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'MXN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Validar CURP', item: url }] },
+];
+---
+<BaseLayout lang="es" title='Validar CURP: comprueba los 18 caracteres y el dígito verificador' description='Pega tu CURP y verifica al instante su estructura, fecha, entidad y dígito verificador. Sin registro y sin enviar tus datos: la comprobación ocurre en tu navegador.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Validar CURP</nav>
+    <p class="eyebrow">México · CURP</p>
+    <h1>Validar CURP</h1>
+    <p class="subtitle">Escribe tu CURP de 18 caracteres y comprueba si está bien formada: estructura, fecha de nacimiento, entidad y dígito verificador. Útil antes de un trámite para detectar errores de captura. La validación es local y no consulta el registro oficial.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f"><div class="field"><label for="curp">Tu CURP</label><input type="text" id="curp" maxlength="24" placeholder="HEGG560427MVZRRL04" autocomplete="off" style="text-transform:uppercase"><p class="hint">Ejemplo ficticio de formato. Tu CURP no se envía a ningún servidor.</p></div></form>
+      <div class="result-panel" aria-live="polite"><div class="result-main"><div class="result-label">Resultado</div><div class="result-value" id="r-status" style="font-size:1.6rem">—</div><div class="result-sub" id="r-detail"></div></div></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Qué significa cada parte</h2>
+      <p>Los primeros 4 caracteres vienen de tus apellidos y nombre, seguidos de tu fecha de nacimiento (AAMMDD), sexo (H/M/X), entidad de nacimiento, tres consonantes internas, un carácter diferenciador que asigna RENAPO y el dígito verificador. Una CURP bien formada no garantiza que exista en el registro; para consultar tu CURP oficial entra a <a href="https://www.gob.mx/curp/" rel="noopener">gob.mx/curp</a>.</p>
+      <p class="source-note">Algoritmo de dígito verificador según el instructivo normativo de la CURP. Última revisión: 14 de diciembre de 2026.</p>
+      <p>También: <a href="/es/validar-clabe">validar CLABE</a> · <a href="/es/factura">generador de facturas</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { validateCurp } from '../../lib/es-tools.js';
+  const $=(id)=>document.getElementById(id);
+  function render(){ const v=$('curp').value.trim(); if(!v){$('r-status').textContent='—';$('r-detail').textContent='Escribe tu CURP para validarla.';return;}
+    const r=validateCurp(v);
+    $('r-status').textContent=r.valid?'CURP bien formada ✓':'Revisa tu CURP';
+    $('r-detail').textContent=r.valid?('Entidad: '+(r.state||'')+' · Nacimiento: '+r.birth):r.errors.join(' '); }
+  $('curp').addEventListener('input',render); render();
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

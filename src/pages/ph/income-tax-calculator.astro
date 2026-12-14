@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ph/income-tax-calculator';
+const faq = [["How much salary is tax-free in the Philippines?", "Taxable income up to \u20b1250,000 a year \u2014 roughly \u20b120,833 a month after SSS, PhilHealth and Pag-IBIG deductions \u2014 is taxed at 0%."], ["What is deducted before income tax is computed?", "Your SSS, PhilHealth and Pag-IBIG employee shares, plus 13th month pay and other benefits up to \u20b190,000 a year."], ["Does this cover freelancers and the 8% tax option?", "No. This calculator covers compensation income of employees. Self-employed and professional income has separate rules, including the optional 8% rate \u2014 check BIR guidance for your case."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Philippines Income Tax Calculator', url: 'https://www.kodatools.com/ph/income-tax-calculator', applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Philippines Income Tax Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title='Philippines Income Tax Calculator 2026 — TRAIN Law Rates' description='Compute Philippine income tax under the TRAIN Law: 0% on the first ₱250,000 a year, then 15% to 35%. See annual and monthly tax and your effective rate.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Philippines Income Tax Calculator</nav>
+    <p class="eyebrow">Philippines · Income tax</p>
+    <h1>Philippines Income Tax Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> The first ₱250,000 of annual taxable income is tax-free. On ₱600,000 taxable income you pay ₱62,500 a year — about ₱5,208 a month, an effective rate near 10.4%.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="taxable">Annual taxable income (₱)</label><input type="number" id="taxable" min="0" step="1000" value="600000" inputmode="decimal"><p class="hint">After SSS, PhilHealth, Pag-IBIG and the ₱90,000 benefits exemption. Use the salary calculator if you only know your monthly pay.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Annual income tax</div><div class="result-value" id="r-annual">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Monthly average</span><span class="rr-value" id="r-monthly">—</span></div>
+          <div class="result-row"><span class="rr-label">Effective rate</span><span class="rr-value" id="r-eff">—</span></div>
+          <div class="result-row"><span class="rr-label">Marginal rate</span><span class="rr-value" id="r-marg">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>TRAIN Law tax table (2023 onwards)</h2>
+      <table class="ref-table"><thead><tr><th>Annual taxable income</th><th>Tax</th></tr></thead><tbody>
+      <tr><td>Up to ₱250,000</td><td>0%</td></tr>
+      <tr><td>₱250,000 – ₱400,000</td><td>15% of excess over ₱250,000</td></tr>
+      <tr><td>₱400,000 – ₱800,000</td><td>₱22,500 + 20% of excess over ₱400,000</td></tr>
+      <tr><td>₱800,000 – ₱2,000,000</td><td>₱102,500 + 25% of excess over ₱800,000</td></tr>
+      <tr><td>₱2,000,000 – ₱8,000,000</td><td>₱402,500 + 30% of excess over ₱2,000,000</td></tr>
+      <tr><td>Over ₱8,000,000</td><td>₱2,202,500 + 35% of excess over ₱8,000,000</td></tr>
+      </tbody></table>
+      <p class="source-note">Rates checked December 14, 2026. Sources: <a href="https://www.sss.gov.ph/pay-contribution" rel="noopener">SSS</a>, <a href="https://www.philhealth.gov.ph" rel="noopener">PhilHealth</a> (RA 11223), <a href="https://www.pagibigfund.gov.ph" rel="noopener">Pag-IBIG</a>, <a href="https://www.bir.gov.ph" rel="noopener">BIR</a> (RR No. 8-2018). Estimate for planning only — not tax or payroll advice; official figures prevail.</p>
+      <p>Related: <a href="/ph/salary-calculator">salary calculator</a> · <a href="/ph/13th-month-pay-calculator">13th month pay</a> · <a href="/ph/payslip-generator">payslip generator</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { annualIncomeTax, marginalRate } from '../../lib/ph-payroll.js';
+  const $=(id)=>document.getElementById(id);
+  const peso=(n)=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function render(){ const t=Math.max(0,parseFloat($('taxable').value)||0); const tax=annualIncomeTax(t);
+    $('r-annual').textContent=peso(tax); $('r-sub').textContent=t<=250000?'Within the tax-free threshold':'TRAIN Law graduated rates';
+    $('r-monthly').textContent=peso(tax/12); $('r-eff').textContent=(t?tax/t*100:0).toFixed(1)+'%';
+    $('r-marg').textContent=Math.round(marginalRate(t)*100)+'%'; }
+  $('taxable').addEventListener('input',render); render();
+</script>

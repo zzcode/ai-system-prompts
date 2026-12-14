@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { unemploymentStatePages, dolJuly2026 } from '../../../data/unemployment-state-pages.js';
+
+export function getStaticPaths() {
+  return unemploymentStatePages.map((state) => ({ params: { state: state.slug }, props: { state } }));
+}
+const { state } = Astro.props;
+const related = state.related.map((slug) => unemploymentStatePages.find((s) => s.slug === slug)).filter(Boolean);
+const url = `https://www.kodatools.com/finance/unemployment-benefits/${state.slug}`;
+const title = state.slug === 'ohio'
+  ? 'Ohio Unemployment Benefits 2026: Max $624–$842/Week'
+  : `${state.name} Unemployment Benefits 2026: Max $${state.max}/Week for ${state.weeksTitle}`;
+const description = `${state.name}'s maximum weekly unemployment benefit is $${state.max} for ${state.weeks} in 2026. See how ${state.short} calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.`;
+const faq = [
+  [`What is the maximum unemployment benefit in ${state.name} in 2026?`, `The maximum is ${state.maxLabel}. Your actual amount is based on base-period wages and is set by ${state.agency} when you file.`],
+  [`How many weeks of unemployment can you get in ${state.name}?`, `${state.duration} The maximum is an upper limit, not a guarantee.`],
+  [`How is my weekly benefit amount calculated in ${state.name}?`, `${state.formula} ${state.example}`],
+  [`Where do I apply for unemployment in ${state.name}?`, `Apply through ${state.agency} at its official site. KodaTools is not a government website and does not accept claims or personal information.`],
+  state.extra,
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url, dateModified: '2026-12-14', about: `${state.name} unemployment insurance` },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Unemployment Benefits by State', item: 'https://www.kodatools.com/finance/unemployment-benefits-by-state' },
+    { '@type': 'ListItem', position: 2, name: `${state.name} Unemployment Benefits`, item: url },
+  ] },
+];
+---
+<BaseLayout lang="en-US" {title} {description} {schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/finance/unemployment-benefits-by-state">Unemployment by State</a><span class="sep">/</span><span aria-current="page">{state.name}</span></nav>
+    <p class="eyebrow">United States · {state.abbr} unemployment insurance</p>
+    <h1>{state.name} Unemployment Benefits: Maximum Weekly Amount &amp; Weeks (2026)</h1>
+    <p class="subtitle">In {state.name}, the maximum weekly unemployment benefit is <strong>{state.maxLabel}</strong> in 2026, payable for <strong>{state.weeks}</strong>. Your actual amount is based on wages in your base period and is set by {state.agency} when you file. {state.unique}</p>
+    <p class="source-note">Figures reviewed against {state.short} and U.S. Department of Labor sources on December 14, 2026. KodaTools is not affiliated with {state.short}.</p>
+  </section>
+
+  <section class="container">
+    <div class="content-section">
+      <h2>{state.name} unemployment at a glance</h2>
+      <table class="ref-table"><tbody>
+        <tr><th>Maximum weekly amount</th><td>{state.maxLabel}</td></tr>
+        {state.min && <tr><th>Minimum weekly amount</th><td>${state.min}</td></tr>}
+        <tr><th>Maximum duration</th><td>{state.weeks}</td></tr>
+        <tr><th>Total benefit limit</th><td>{state.total}</td></tr>
+        <tr><th>Agency</th><td>{state.agency}</td></tr>
+      </tbody></table>
+      <p><a class="btn btn-primary" href={state.apply} rel="noopener">Apply at {state.short} →</a></p>
+      <p>Use only the official agency site to submit a claim or personal information. A maximum is a cap, not a promise: base-period wages, separation reason, availability, work search, deductions, and weekly certification all affect payment.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>How {state.name} calculates your weekly amount</h2>
+      <p>{state.formula}</p>
+      <p>{state.example}</p>
+      <p>{state.dependents}</p>
+      <p>For the broader base-period pattern, read <a href="/guides/how-much-unemployment-will-i-get">how much unemployment you may get</a>, then compare the <a href="/finance/unemployment-benefits-by-state">state-by-state limits</a>.</p>
+    </div>
+
+    <AdSlot />
+
+    <div class="content-section">
+      <h2>How many weeks can you collect in {state.name}?</h2>
+      <p>{state.duration}</p>
+      <p>Do not estimate your award by simply multiplying the highest weekly amount by the highest number of weeks unless the total-benefit rule above allows it. Your monetary determination from {state.short} is the controlling document.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Who qualifies</h2>
+      <p>You generally need enough covered wages in the base period, must be unemployed through no fault of your own under state law, and must be able to work, available for work, and actively seeking work unless {state.short} grants an exception. Quitting, misconduct, refusing suitable work, severance, pensions, and availability restrictions can delay or deny benefits.</p>
+      <p>Check {state.short} for any waiting-week rule, work-search count, registration deadline, and certification schedule that applies to your claim; those operational rules change more often than the dollar caps.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>How to apply in {state.name}</h2>
+      <ol>
+        <li>File promptly through <a href={state.apply} rel="noopener">{state.short}’s official application route</a>. Benefits are generally not retroactive to weeks before you file.</li>
+        <li>Have your Social Security number, contact details, and employer names, addresses, and dates for the last 18 months ready.</li>
+        <li>Complete identity verification and work-search registration if {state.short} requires them.</li>
+        <li>Certify for each week or period exactly as {state.short} instructs, and report earnings, job refusals, and availability changes.</li>
+      </ol>
+    </div>
+
+    <div class="content-section">
+      <h2>Part-time work in {state.name}: how much can you earn?</h2>
+      <p>{state.parttime}</p>
+      <p>An earnings disregard is not permission to hide work. Report gross earnings for the week in which you worked, even if you have not been paid yet, unless {state.short} instructs otherwise.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+
+    <AdSlot />
+
+    <div class="content-section">
+      <h2>Compare nearby and large states</h2>
+      <p>{related.map((s, i) => <>{i > 0 && ' · '}<a href={`/finance/unemployment-benefits/${s.slug}`}>{s.name} unemployment benefits</a></>)}</p>
+      <h2>Sources &amp; review date</h2>
+      <ul>
+        <li><a href={state.source} rel="noopener">{state.agency} official source</a></li>
+        <li><a href={state.apply} rel="noopener">{state.short} official application route</a></li>
+        <li><a href={dolJuly2026} rel="noopener">U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026</a></li>
+      </ul>
+      <p class="source-note">Reviewed December 14, 2026. Federal tables are snapshots; where {state.short} published a newer figure, this page uses the state figure and says so. Confirm your claim on the official agency site.</p>
+    </div>
+  </section>
+</BaseLayout>

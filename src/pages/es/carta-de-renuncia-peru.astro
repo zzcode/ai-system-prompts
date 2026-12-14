@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/carta-de-renuncia-peru';
+const faq = [["¿Debo avisar con 30 días de anticipación?", "En el régimen laboral privado, sí: el artículo 18 del TUO del Decreto Legislativo N.º 728 exige aviso escrito con 30 días. Puedes pedir la exoneración de ese plazo."], ["¿Qué pasa si la empresa no responde a mi pedido de exoneración?", "Si no la rechaza por escrito dentro del tercer día, la solicitud se entiende aceptada."], ["¿La empresa puede negarse a aceptar mi renuncia?", "La renuncia es tu decisión; lo que la empresa puede rechazar es la exoneración del preaviso, en cuyo caso debes laborar hasta cumplir los 30 días."], ["¿Qué me deben pagar al renunciar?", "Tu liquidación de beneficios sociales (remuneraciones pendientes, gratificaciones y vacaciones truncas, CTS según corresponda) y tu certificado de trabajo, dentro de los plazos de ley."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Carta de renuncia — Perú', url: 'https://www.kodatools.com/es/carta-de-renuncia-peru', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'MXN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Carta de renuncia — Perú', item: url }] },
+];
+---
+<BaseLayout lang="es" title='Carta de renuncia Perú: modelo con preaviso de 30 días' description='Redacta tu carta de renuncia para Perú con el preaviso de 30 días del D. Leg. 728 y la solicitud de exoneración. Completa tus datos y descárgala lista para firmar.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Carta de renuncia — Perú</nav>
+    <p class="eyebrow">Español · Cartas laborales</p>
+    <h1>Carta de renuncia — Perú</h1>
+    <p class="subtitle">En el régimen laboral privado peruano debes avisar tu renuncia por escrito con 30 días de anticipación (artículo 18 del TUO del Decreto Legislativo N.º 728), o pedir la exoneración de ese plazo. Completa tus datos y la carta se redacta sola.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f"><div class="field"><label for="f-ciudad">Ciudad</label><input type="text" id="f-ciudad" placeholder="Lima"></div>
+<div class="field"><label for="f-fecha">Fecha</label><input type="text" id="f-fecha" placeholder="14 de diciembre de 2026"></div>
+<div class="field"><label for="f-empresa">Empresa</label><input type="text" id="f-empresa" placeholder="Nombre de la empresa"></div>
+<div class="field"><label for="f-destinatario">Destinatario (nombre y cargo)</label><input type="text" id="f-destinatario" placeholder="Jefe de Recursos Humanos"></div>
+<div class="field"><label for="f-nombre">Tu nombre completo</label><input type="text" id="f-nombre" placeholder=""></div>
+<div class="field"><label for="f-dni">DNI</label><input type="text" id="f-dni" placeholder=""></div>
+<div class="field"><label for="f-cargo">Tu cargo</label><input type="text" id="f-cargo" placeholder=""></div>
+<div class="field"><label for="f-ingreso">Fecha de ingreso</label><input type="text" id="f-ingreso" placeholder="1 de marzo de 2024"></div>
+<div class="field"><label for="f-ultimo">Último día de labores</label><input type="text" id="f-ultimo" placeholder="13 de enero de 2027"></div></form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section"><h2>Antes de entregarla</h2><p>Entrega la carta en dos copias y pide que te sellen o firmen la tuya como cargo de recepción, con fecha. Si pides la exoneración del preaviso, agrégala por escrito: si la empresa no la rechaza dentro del tercer día, se entiende aceptada. No necesitas explicar el motivo de tu renuncia.</p>
+    <p class="source-note">Modelo orientativo de uso general. No es asesoría legal; si tu caso es especial (despido, acoso, embarazo, fuero), consulta a un abogado o a la autoridad laboral de tu país. Última revisión: 14 de diciembre de 2026.</p>
+    <p>¿Renuncias en otro país? <a href="/es/carta-de-renuncia-peru">Perú</a> · <a href="/es/carta-de-renuncia-mexico">México</a> · <a href="/es/carta-de-renuncia-colombia">Colombia</a> · <a href="/es/factura">factura para tu etapa independiente</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  function render(){ $('preview').textContent=`${val('f-ciudad','[Ciudad]')}, ${val('f-fecha','[fecha]')}
+
+Señores
+${val('f-empresa','[Nombre de la empresa]')}
+Atención: ${val('f-destinatario','[Nombre y cargo del destinatario]')}
+Presente.—
+
+De mi consideración:
+
+Por medio de la presente, yo, ${val('f-nombre','[nombre completo]')}, identificado(a) con DNI N.º ${val('f-dni','[DNI]')}, quien viene laborando en el cargo de ${val('f-cargo','[cargo]')} desde el ${val('f-ingreso','[fecha de ingreso]')}, comunico mi renuncia voluntaria al puesto de trabajo que desempeño en su empresa.
+
+Mi último día de labores será el ${val('f-ultimo','[último día]')}, cumpliendo el aviso escrito con treinta (30) días de anticipación previsto en el artículo 18 del Texto Único Ordenado del Decreto Legislativo N.º 728, Ley de Productividad y Competitividad Laboral.
+
+Agradezco la oportunidad brindada y quedo a disposición para realizar la entrega de mi cargo y de los bienes de la empresa que obren en mi poder. Solicito, además, el pago de mi liquidación de beneficios sociales y la entrega de mi certificado de trabajo dentro de los plazos de ley.
+
+Atentamente,
+
+_________________________
+${val('f-nombre','[Nombre completo]')}
+DNI N.º ${val('f-dni','[DNI]')}`; }
+  document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/uk/statutory-maternity-pay-calculator';
+const faq = [["Who qualifies for Statutory Maternity Pay?", "At least 26 weeks of continuous work for your employer into the qualifying week (15th week before your baby is due), average earnings of at least \u00a3129 a week, and correct notice with proof of pregnancy."], ["What if I don't qualify for SMP?", "You may still get Maternity Allowance from the government. Check the eligibility rules on GOV.UK."], ["Is SMP taxed?", "Yes \u2014 SMP is paid through payroll and is subject to income tax and National Insurance, like normal pay. Figures here are before deductions."], ["Does this include enhanced maternity pay?", "No. This is the statutory minimum only. Check your contract or staff handbook for any enhanced (occupational) scheme on top."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Statutory Maternity Pay Calculator', url: 'https://www.kodatools.com/uk/statutory-maternity-pay-calculator', applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'Statutory Maternity Pay Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-GB" title='Statutory Maternity Pay Calculator 2026/27 — SMP at 90% Then £194.32' description='Work out Statutory Maternity Pay for 2026/27: 90% of average weekly earnings for 6 weeks, then £194.32 a week (or 90% if lower) for 33 weeks. 39-week total before tax.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>Statutory Maternity Pay Calculator</nav>
+    <p class="eyebrow">United Kingdom · Maternity pay</p>
+    <h1>Statutory Maternity Pay Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> SMP runs up to 39 weeks — 90% of average weekly earnings for 6 weeks, then £194.32 a week (or 90% if lower) for 33 weeks at 2026/27 rates. On £30,000 a year that is £519.23, then £194.32: £9,527.94 total before tax and National Insurance.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Annual salary before tax (£)</label><input type="number" id="salary" min="0" step="500" value="30000" inputmode="decimal"><p class="hint">We estimate average weekly earnings as salary ÷ 52. Your employer uses the HMRC reference period, so bonuses and overtime change the real figure.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">39-week SMP total (before tax)</div><div class="result-value" id="r-total">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">First 6 weeks</span><span class="rr-value" id="r-first">—</span></div>
+          <div class="result-row"><span class="rr-label">Next 33 weeks</span><span class="rr-value" id="r-rest">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Who qualifies</h2>
+      <p>You need at least 26 weeks of continuous work for your employer into the qualifying week (the 15th week before your baby is due), average earnings of at least £129 a week, and correct notice with proof of pregnancy. SMP is paid through payroll and is subject to income tax and National Insurance. Enhanced (occupational) schemes pay more — check your contract.</p>
+      <table class="ref-table"><thead><tr><th>Annual salary</th><th>First 6 weeks</th><th>Next 33 weeks</th><th>39-week total</th></tr></thead><tbody>
+      <tr><td>£12,000</td><td>£207.69/wk</td><td>£194.32/wk</td><td>£7,658.70</td></tr>
+      <tr><td>£20,000</td><td>£346.15/wk</td><td>£194.32/wk</td><td>£8,489.46</td></tr>
+      <tr><td>£30,000</td><td>£519.23/wk</td><td>£194.32/wk</td><td>£9,527.94</td></tr>
+      </tbody></table>
+      <p class="source-note">2026/27 rates checked December 14, 2026 against <a href="https://www.gov.uk/maternity-pay-leave" rel="noopener">GOV.UK maternity pay and leave</a>. Rates are reviewed each April. Estimate only — your employer confirms eligibility and amounts.</p>
+      <p>Related: <a href="/uk/amount-in-words">amount in words (pounds)</a> · <a href="/uk">all UK tools</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { statutoryMaternityPay } from '../../lib/uk-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const gbp=(n)=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function render(){ const awe=(parseFloat($('salary').value)||0)/52; const r=statutoryMaternityPay(awe);
+    $('r-total').textContent=gbp(r.total);
+    $('r-sub').textContent='Average weekly earnings ≈ '+gbp(r.awe)+(r.qualifiesEarnings?'':' · below the £129/week earnings threshold');
+    $('r-first').textContent=gbp(r.first6Weekly)+'/wk · '+gbp(r.first6Total);
+    $('r-rest').textContent=gbp(r.restWeekly)+'/wk · '+gbp(r.restTotal); }
+  $('salary').addEventListener('input',render); render();
+</script>

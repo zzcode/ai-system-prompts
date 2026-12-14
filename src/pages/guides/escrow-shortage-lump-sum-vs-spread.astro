@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const faq = [["Can I pay my escrow shortage in a lump sum?", "Usually yes, voluntarily. For a shortage of at least one month of escrow, the servicer cannot require a lump sum on the annual statement, but CFPB guidance says it may accept one. Get written confirmation of how the payment will be applied."], ["Does spreading an escrow shortage cost interest?", "Regulation X does not set interest for shortage installments. Confirm with your servicer that the statement adds no separate fee."], ["How long can an escrow shortage be spread?", "At least 12 equal monthly payments when installments are required. A servicer may offer a longer period."], ["Will a lump sum lower my mortgage payment?", "It removes the temporary shortage installment. It does not lower the new base escrow caused by higher taxes or insurance."], ["What happens if I do nothing?", "You pay the new amount on the statement, including the shortage installment. The shortage itself is not the same as being past due, but failing to pay the new mortgage payment can make the loan delinquent."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Escrow Shortage: Lump Sum vs. Spreading It Over 12 Months', dateModified: '2026-12-14', author: { '@type': 'Organization', name: 'KodaTools' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<BaseLayout lang="en-US" title='Escrow Shortage: Pay Lump Sum or Spread Over 12 Months?' description='An escrow shortage can be spread over at least 12 months, and a voluntary lump sum is usually accepted. Compare the monthly payment impact and when each choice wins.' {schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/finance">Finance</a><span class="sep">/</span><span aria-current="page">Escrow Shortage: Lump Sum vs. Spreading It Over 12 Months</span></nav>
+    <p class="eyebrow">United States · Guide</p>
+    <h1>Escrow Shortage: Lump Sum vs. Spreading It Over 12 Months</h1>
+    <p class="subtitle">If your escrow analysis shows a shortage, your servicer will usually spread it over at least 12 monthly payments. You can normally pay it off in one voluntary lump sum instead — the servicer just cannot require that for larger shortages. The right choice depends on cash on hand: spreading avoids a large outlay, while a lump sum removes the temporary monthly add-on sooner.</p>
+  </section>
+  <section class="container">
+    <div class="content-section">
+      <h2>First, separate the two increases</h2>
+      <p>An escrow increase usually has two parts: a new base escrow amount because taxes or insurance rose, and a temporary shortage installment. A lump sum removes only the temporary installment; it does not undo higher taxes or insurance.</p>
+      <p>Example: annual taxes and insurance rise from $7,200 to $8,400, so base escrow rises from $600 to $700 a month. A $1,800 shortage spread over 12 months adds $150, making the escrow portion $850. Paying the shortage in full brings it to $700 now; doing nothing also returns it to $700 after 12 months if bills do not rise again.</p>
+      <p>Run your two statements through the <a href="/finance/escrow-analysis-checker">Escrow Analysis Checker</a> to separate the permanent and temporary parts, and read <a href="/guides/why-did-my-escrow-payment-go-up">why your escrow payment went up</a>.</p>
+    </div>
+    <div class="content-section">
+      <h2>What Regulation X allows</h2>
+      <p>For covered loans, if a shortage is at least one month of escrow payments, the servicer may leave it in place or require equal monthly installments over at least 12 months. It may not use the annual statement to require a lump sum for that larger shortage. If the shortage is smaller than one month of escrow, the servicer may leave it, require repayment within 30 days, or spread it over at least 12 months.</p>
+      <p>CFPB guidance adds the practical point: even when the statement does not offer a lump sum, a borrower may voluntarily pay the shortage in full and the servicer may accept it. Ask for written confirmation that the money is applied to the escrow shortage, not principal.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>The math at common shortage sizes</h2>
+      <table class="ref-table"><thead><tr><th>Shortage</th><th>Spread over 12 months</th><th>Lump-sum cash due now</th></tr></thead><tbody>
+      <tr><td>$600</td><td>+$50/month</td><td>$600</td></tr>
+      <tr><td>$1,200</td><td>+$100/month</td><td>$1,200</td></tr>
+      <tr><td>$2,400</td><td>+$200/month</td><td>$2,400</td></tr>
+      <tr><td>$3,600</td><td>+$300/month</td><td>$3,600</td></tr>
+      </tbody></table>
+      <p>Regulation X says at least 12 months, so a longer spread is possible if your statement offers it. Regulation X does not set interest for a shortage installment, but confirm with your servicer that no separate fee applies.</p>
+    </div>
+    <div class="content-section">
+      <h2>When spreading wins, and when a lump sum wins</h2>
+      <p><strong>Spread it</strong> if cash reserves are thin, the shortage is large, or you may sell or refinance soon and want to preserve liquidity. <strong>Pay the lump sum</strong> if cash is comfortable, the shortage is small, or lowering the monthly payment helps your budget or debt-to-income ratio. Neither choice changes the new base escrow for taxes and insurance.</p>
+      <h2>How to pay a lump sum correctly</h2>
+      <ol><li>Copy the exact shortage amount and deadline from the escrow analysis.</li><li>Contact the servicer and confirm it accepts a voluntary lump sum and how to designate it.</li><li>Do not use a principal-only payment channel unless the servicer tells you to.</li><li>Get the revised escrow payment and effective month in writing.</li><li>Check the next statement to confirm the installment is gone.</li></ol>
+      <h2>What if the shortage looks wrong?</h2>
+      <p>Compare tax and insurance disbursements with the actual bills, look for duplicates, and check whether the cushion exceeds one-sixth of estimated annual escrow disbursements. If the servicer made an error, send a written notice of error to its designated address and keep proof of delivery.</p>
+      <p>Next: <a href="/guides/escrow-shortage-vs-deficiency">escrow shortage vs. deficiency</a> · <a href="/finance/escrow-analysis-checker">escrow analysis checker</a></p>
+      <p class="source-note">Sources: <a href="https://www.consumerfinance.gov/rules-policy/regulations/1024/17/" rel="noopener">Regulation X §1024.17</a> and <a href="https://www.consumerfinance.gov/compliance/compliance-resources/mortgage-resources/mortserv/mortgage-servicing-faqs/#escrow-accounts-deficiencies-shortages-and-surpluses" rel="noopener">CFPB mortgage servicing FAQs</a>. Reviewed December 14, 2026. Education only, not legal or financial advice.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>

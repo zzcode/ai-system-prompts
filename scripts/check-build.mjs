@@ -12,6 +12,7 @@ for (const page of allConversionPages()) {
   assert.ok(!sitemap.includes(`https://www.kodatools.com${url}</loc>`),`Conversion page should stay out of main sitemap (phase 1 focus): ${url}`);
   const html=fs.readFileSync(path.join(root,url,'index.html'),'utf8');
   assert.ok(html.includes('href="/converters/unit-converter"'), `Missing general converter: ${url}`);
+  assert.ok(html.includes('noindex, follow'), `Conversion page must be noindex: ${url}`);
 }
 function walk(dir) { return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]); }
 const files=walk(root).filter(f=>f.endsWith('.html'));

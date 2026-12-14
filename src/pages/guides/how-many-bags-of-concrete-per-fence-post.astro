@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const faq = [["How many 80 lb bags for a 4x4 post?", "About 2 bags for a 10-inch hole filled 24 inches deep, including 10% extra. A 12-inch hole filled 36 inches deep takes about 4 bags."], ["How many bags for 10 fence posts?", "For ten 4x4 posts in 10-inch holes filled 24 inches deep, buy 17 bags of 80 lb mix when you combine volume and round once, rather than 20 from rounding every post separately."], ["How deep should concrete be for a fence post?", "A common starting point is burying about one-third of the post, with the concrete fill depth reduced by any gravel layer. Frost line, soil, gate loads, and local code control the final depth."], ["Do I subtract the post volume?", "Yes. The post occupies space in the hole. Subtract its actual cross-section, not the nominal lumber size."], ["How much extra concrete should I buy?", "Start with 10% for overdig and spillage. Use more in loose soil or irregular holes, and confirm whether unopened bags can be returned."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'How Many Bags of Concrete per Fence Post?', dateModified: '2026-12-14', author: { '@type': 'Organization', name: 'KodaTools' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<BaseLayout lang="en-US" title='How Many Bags of Concrete per Fence Post? (4x4 & 6x6 Chart)' description='A 4x4 fence post in a 10-inch hole with 24 inches of concrete takes about 2 bags of 80 lb mix. Use the chart for 4x4 and 6x6 posts, hole sizes, and 10% waste.' {schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/finance">Finance</a><span class="sep">/</span><span aria-current="page">How Many Bags of Concrete per Fence Post?</span></nav>
+    <p class="eyebrow">United States · Guide</p>
+    <h1>How Many Bags of Concrete per Fence Post?</h1>
+    <p class="subtitle">For a typical 4x4 fence post in a 10-inch-diameter hole filled 24 inches deep with concrete, plan on 2 bags of 80 lb concrete mix per post. That hole holds about 0.92 cubic feet after subtracting the post, or 1.01 cubic feet with 10% extra. A 12-inch hole filled 36 inches deep takes about 4 bags per post.</p>
+  </section>
+  <section class="container">
+    <div class="content-section">
+      <h2>Fence post concrete chart</h2>
+      <p>Volumes subtract the actual post cross-section: 3.5 × 3.5 inches for a nominal 4x4 and 5.5 × 5.5 inches for a nominal 6x6. Bag counts include 10% extra. The last column rounds once for ten posts, which usually saves bags.</p>
+      <table class="ref-table"><thead><tr><th>Post</th><th>Hole</th><th>Concrete depth</th><th>Volume +10%</th><th>80 lb bags/post</th><th>60 lb</th><th>50 lb</th><th>10 posts, 80 lb total</th></tr></thead><tbody>
+      <tr><td>4x4</td><td>10 in</td><td>24 in</td><td>1.01 ft³</td><td>2</td><td>3</td><td>3</td><td>17</td></tr>
+      <tr><td>4x4</td><td>12 in</td><td>24 in</td><td>1.54 ft³</td><td>3</td><td>4</td><td>5</td><td>26</td></tr>
+      <tr><td>4x4</td><td>12 in</td><td>30 in</td><td>1.93 ft³</td><td>4</td><td>5</td><td>6</td><td>33</td></tr>
+      <tr><td>4x4</td><td>10 in</td><td>36 in</td><td>1.52 ft³</td><td>3</td><td>4</td><td>5</td><td>26</td></tr>
+      <tr><td>4x4</td><td>12 in</td><td>36 in</td><td>2.31 ft³</td><td>4</td><td>6</td><td>7</td><td>39</td></tr>
+      <tr><td>6x6</td><td>18 in</td><td>30 in</td><td>4.28 ft³</td><td>8</td><td>10</td><td>12</td><td>72</td></tr>
+      <tr><td>6x6</td><td>18 in</td><td>36 in</td><td>5.14 ft³</td><td>9</td><td>12</td><td>14</td><td>86</td></tr>
+      </tbody></table>
+      <p>Use your own dimensions in the <a href="/construction/concrete-calculator#fence-posts">fence post concrete calculator</a>, then combine the fence with other work in the <a href="/construction/material-planner">material shopping list</a>.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>The formula</h2>
+      <p><code>Concrete per hole (ft³) = [π × (hole diameter ÷ 2)² − post cross-section] × fill depth ÷ 1,728</code></p>
+      <p><code>Bags = ceil(per-hole ft³ × number of posts × 1.10 ÷ yield per bag)</code></p>
+      <p>Planning yields are 0.60 ft³ for an 80 lb bag, 0.45 for 60 lb, 0.375 for 50 lb, and 0.30 for 40 lb. The yield printed on your mix controls.</p>
+      <h2>Choosing hole size and depth</h2>
+      <p>QUIKRETE’s post-setting guidance uses a hole diameter about three times the post width, burial of about one-third of the post length, and roughly 6 inches of gravel or dry material at the bottom where the product instructions call for it. Frost line, soil, gate loads, corner posts, and local code can require more.</p>
+      <h2>Three estimating mistakes</h2>
+      <ul><li>Using nominal 4 inches instead of the actual 3.5-inch post width.</li><li>Forgetting to subtract the post volume, which overstates a typical hole by roughly 15%.</li><li>Rounding up for every post and then multiplying, instead of combining all holes and rounding once.</li></ul>
+      <p>Use 10% extra for ordinary overdig and spillage; loose soil or bell-shaped holes may need 15%. Fast-setting post mix is often sold in 50 lb bags and may allow dry placement plus water, but only as its label directs. Do not load the post until the product’s cure instructions allow it.</p>
+      <p class="source-note">Source: <a href="https://www.quikrete.com/pdfs/data_sheet-concrete%20mix%201101.pdf" rel="noopener">QUIKRETE Concrete Mix data sheet</a>. Reviewed December 14, 2026. Estimating guidance only; follow local code and product instructions.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>

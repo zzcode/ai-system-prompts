@@ -11,7 +11,7 @@ interface Props {
   noindex?: boolean;
   showAds?: boolean;
   focusedHome?: boolean;
-  lang?: 'en' | 'en-US' | 'en-PH' | 'th' | 'es';
+  lang?: 'en' | 'en-US' | 'en-PH' | 'en-GB' | 'th' | 'es' | 'ar';
   alternates?: { hreflang: string; href: string }[];
 }
 
@@ -50,11 +50,12 @@ const navItems = focusedHome ? [
 ];
 
 const currentPath = Astro.url.pathname;
-const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/th') ? 'th' : currentPath.startsWith('/es') ? 'es' : 'us';
+const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/th') ? 'th' : currentPath.startsWith('/es') ? 'es' : currentPath.startsWith('/ar') ? 'ar' : currentPath.startsWith('/uk') ? 'uk' : 'us';
+const dir = lang === 'ar' ? 'rtl' : 'ltr';
 ---
 
 <!DOCTYPE html>
-<html lang={lang}>
+<html lang={lang} dir={dir}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -156,6 +157,20 @@ const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/t
           <a href="/th/land-unit-converter">แปลงหน่วยที่ดิน</a>
         </div>
         <div class="footer-col">
+          <h4>Español</h4>
+          <a href="/es/convertir-numero-a-letra">Número a letra</a>
+          <a href="/es/factura">Generador de facturas</a>
+          <a href="/es/carta-de-renuncia-peru">Carta de renuncia Perú</a>
+          <a href="/es/validar-curp">Validar CURP</a>
+        </div>
+        <div class="footer-col">
+          <h4>العربية</h4>
+          <a href="/ar/tafqit">تفقيط المبلغ</a>
+          <a href="/ar/hasibat-al-zakat">حاسبة الزكاة</a>
+          <a href="/uk/amount-in-words">UK Amount in Words</a>
+          <a href="/uk/statutory-maternity-pay-calculator">UK Maternity Pay</a>
+        </div>
+        <div class="footer-col">
           <h4>Company</h4>
           <a href="/about">About</a>
           <a href="/contact">Contact</a>
@@ -189,8 +204,11 @@ const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/t
       } else if (!path.startsWith('/ph') && langs.some(function (l) { return l.startsWith('tl') || l.startsWith('fil') || l === 'en-ph'; })) {
         offer = { key: 'ph', href: '/ph', text: 'Tools made for the Philippines: invoices, receipts, payslips and peso amount-in-words — free, no sign-up.', action: 'Open Philippines tools →' };
       }
-      // Spanish ('es') detection is reserved until the /es section launches;
-      // showing a banner with nowhere useful to go would only annoy users.
+      else if (!path.startsWith('/ar') && langs.some(function (l) { return l.startsWith('ar'); })) {
+        offer = { key: 'ar', href: '/ar', text: 'أدوات بالعربية: تفقيط المبلغ وحاسبة الزكاة — مجانًا وبدون تسجيل.', action: 'افتح الأدوات العربية ←' };
+      } else if (!path.startsWith('/es') && langs.some(function (l) { return l.startsWith('es'); })) {
+        offer = { key: 'es', href: '/es', text: 'Herramientas en español: números a letra, facturas, recibos y cartas — gratis, sin registro.', action: 'Abrir herramientas en español →' };
+      }
       if (offer && !localStorage.getItem('koda-lang-banner-' + offer.key)) {
         var banner = document.getElementById('lang-banner');
         document.getElementById('lang-banner-text').textContent = offer.text;

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/carta-de-renuncia-mexico';
+const faq = [["¿Es obligatorio avisar 15 días antes?", "No. La Ley Federal del Trabajo no fija un plazo general de aviso para renunciar; los 15 días son una práctica común o lo que diga tu contrato."], ["¿Qué me corresponde al renunciar?", "Tu finiquito: días trabajados no pagados, aguinaldo proporcional, vacaciones no gozadas y prima vacacional proporcional, entre otros conceptos según tu caso."], ["¿Debo explicar el motivo?", "No es obligatorio; basta indicar «motivos personales»."], ["¿Qué hago si me presionan para firmar mi renuncia?", "No la firmes. Una renuncia debe ser libre y voluntaria; puedes pedir asesoría gratuita en la PROFEDET."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Carta de renuncia — México', url: 'https://www.kodatools.com/es/carta-de-renuncia-mexico', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'MXN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Carta de renuncia — México', item: url }] },
+];
+---
+<BaseLayout lang="es" title='Carta de renuncia México: formato breve para imprimir' description='Formato de carta de renuncia voluntaria para México: completa tus datos, tu puesto y tu último día, y descárgala lista para entregar. Sin renunciar a tu finiquito.' schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Carta de renuncia — México</nav>
+    <p class="eyebrow">Español · Cartas laborales</p>
+    <h1>Carta de renuncia — México</h1>
+    <p class="subtitle">La Ley Federal del Trabajo no fija un plazo general de aviso para renunciar; los 15 días son una práctica común. Este formato breve deja constancia de tu renuncia voluntaria y solicita tu finiquito conforme a la ley.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f"><div class="field"><label for="f-ciudad">Ciudad</label><input type="text" id="f-ciudad" placeholder="Ciudad de México"></div>
+<div class="field"><label for="f-fecha">Fecha</label><input type="text" id="f-fecha" placeholder="14 de diciembre de 2026"></div>
+<div class="field"><label for="f-empresa">Empresa</label><input type="text" id="f-empresa" placeholder="Nombre de la empresa"></div>
+<div class="field"><label for="f-destinatario">Destinatario (nombre y cargo)</label><input type="text" id="f-destinatario" placeholder="Gerente de Recursos Humanos"></div>
+<div class="field"><label for="f-nombre">Tu nombre completo</label><input type="text" id="f-nombre" placeholder=""></div>
+<div class="field"><label for="f-puesto">Tu puesto</label><input type="text" id="f-puesto" placeholder=""></div>
+<div class="field"><label for="f-ingreso">Fecha de ingreso</label><input type="text" id="f-ingreso" placeholder="1 de marzo de 2024"></div>
+<div class="field"><label for="f-ultimo">Último día de labores</label><input type="text" id="f-ultimo" placeholder="31 de diciembre de 2026"></div></form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+<div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section"><h2>Antes de entregarla</h2><p>La ley no te obliga a avisar con 15 días, pero hacerlo facilita la entrega de tu puesto y deja buena referencia. Entrega una copia y conserva otra con acuse de recibo. Nunca firmes una renuncia que no sea tu decisión, ni documentos en blanco; si te presionan, pide asesoría gratuita en la PROFEDET.</p>
+    <p class="source-note">Modelo orientativo de uso general. No es asesoría legal; si tu caso es especial (despido, acoso, embarazo, fuero), consulta a un abogado o a la autoridad laboral de tu país. Última revisión: 14 de diciembre de 2026.</p>
+    <p>¿Renuncias en otro país? <a href="/es/carta-de-renuncia-peru">Perú</a> · <a href="/es/carta-de-renuncia-mexico">México</a> · <a href="/es/carta-de-renuncia-colombia">Colombia</a> · <a href="/es/factura">factura para tu etapa independiente</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  function render(){ $('preview').textContent=`${val('f-ciudad','[Ciudad]')}, a ${val('f-fecha','[fecha]')}
+
+${val('f-empresa','[Nombre de la empresa]')}
+Atención: ${val('f-destinatario','[Nombre y cargo del destinatario]')}
+Presente
+
+Por medio de la presente, yo, ${val('f-nombre','[nombre completo]')}, quien me desempeño como ${val('f-puesto','[puesto]')} desde el ${val('f-ingreso','[fecha de ingreso]')}, le comunico mi renuncia voluntaria a mi puesto de trabajo, por motivos personales, con efectos a partir del ${val('f-ultimo','[último día de labores]')}, que será mi último día de labores.
+
+Agradezco la oportunidad de haber formado parte de la empresa y el aprendizaje obtenido durante este tiempo. Quedo a su disposición para entregar mis pendientes y los bienes de la empresa que se encuentren bajo mi resguardo.
+
+Solicito el pago de mi finiquito conforme a la ley y, en su caso, la constancia de servicios correspondiente.
+
+Atentamente,
+
+_________________________
+${val('f-nombre','[Nombre completo]')}`; }
+  document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>
