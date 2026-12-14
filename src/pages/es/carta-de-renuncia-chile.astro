@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/carta-de-renuncia-chile';
+const faq = [["¿Cuánto preaviso debo dar al renunciar en Chile?", "Al menos 30 días según el artículo 159 N.º 2 del Código del Trabajo. Tu empleador puede aceptar un plazo menor si lo acuerdan."], ["¿Cómo se formaliza la renuncia?", "Por escrito y firmada ante un ministro de fe (inspector del trabajo, notario, oficial del Registro Civil o secretario municipal), o firmada electrónicamente en el sitio de la Dirección del Trabajo, lo que equivale a la ratificación. Sin ratificación, el empleador no puede invocarla."], ["¿Me descuentan algo si no doy los 30 días?", "La ley no establece una indemnización sustitutiva por falta de preaviso del trabajador; el empleador solo podría reclamar si acredita un perjuicio concreto. No corresponde un descuento automático de 30 días de sueldo."], ["¿Cuándo me pagan el finiquito?", "El empleador debe otorgarlo y ponerlo a disposición dentro de 10 días hábiles desde la terminación (artículo 177). Incluye remuneraciones pendientes y feriado proporcional; en renuncia no hay indemnización por años de servicio."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Carta de renuncia — Chile', url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Carta de renuncia — Chile', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Carta de renuncia Chile — modelo con aviso de 30 días y ratificación" description="Modelo de carta de renuncia para Chile con el aviso de 30 días del artículo 159 N.º 2, ratificación ante ministro de fe y finiquito en 10 días hábiles." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Carta de renuncia — Chile</nav>
+    <p class="eyebrow">Español · Cartas laborales</p>
+    <h1>Carta de renuncia — Chile</h1>
+    <p class="subtitle">En Chile debes avisar tu renuncia con al menos 30 días y ratificarla ante un ministro de fe o firmarla electrónicamente en la Dirección del Trabajo. Completa tus datos y la carta se redacta sola.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f"><div class="field"><label for="f-ciudad">Ciudad</label><input type="text" id="f-ciudad" placeholder="Santiago"></div>
+<div class="field"><label for="f-fecha">Fecha</label><input type="text" id="f-fecha" placeholder="14 de diciembre de 2026"></div>
+<div class="field"><label for="f-empresa">Empresa</label><input type="text" id="f-empresa" placeholder="Nombre de la empresa"></div>
+<div class="field"><label for="f-destinatario">Destinatario (nombre y cargo)</label><input type="text" id="f-destinatario" placeholder="Jefe de Recursos Humanos"></div>
+<div class="field"><label for="f-nombre">Tu nombre completo</label><input type="text" id="f-nombre" placeholder=""></div>
+<div class="field"><label for="f-rut">RUT</label><input type="text" id="f-rut" placeholder=""></div>
+<div class="field"><label for="f-cargo">Tu cargo</label><input type="text" id="f-cargo" placeholder=""></div>
+<div class="field"><label for="f-ultimo">Último día de trabajo</label><input type="text" id="f-ultimo" placeholder="13 de enero de 2027"></div></form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button>
+      <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Imprimir / guardar PDF</button></div>
+    </div></div>
+    <div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section"><h2>Antes de entregarla: ratifica tu renuncia</h2>
+    <p>La renuncia en Chile debe constar por escrito y <strong>ratificarse ante un ministro de fe</strong> (inspector del trabajo, notario, oficial del Registro Civil o secretario municipal) o firmarse electrónicamente en el sitio de la <a href="https://www.dt.gob.cl" rel="noopener">Dirección del Trabajo</a>. Ojo: la carta certificada es la forma de notificación del despido por parte del empleador, no un requisito de tu renuncia.</p>
+    <p class="source-note">Modelo orientativo según el Código del Trabajo (arts. 159 N.º 2 y 177) revisado el 14 de diciembre de 2026. No es asesoría legal; ante dudas consulta a la Dirección del Trabajo.</p>
+    <p>¿Renuncias en otro país? <a href="/es/carta-de-renuncia-peru">Perú</a> · <a href="/es/carta-de-renuncia-mexico">México</a> · <a href="/es/carta-de-renuncia-colombia">Colombia</a> · <a href="/es/carta-de-renuncia-argentina">Argentina</a> · <a href="/es/carta-de-renuncia-chile">Chile</a></p></div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  function render(){ $('preview').textContent=`${val('f-ciudad','[Ciudad]')}, ${val('f-fecha','[fecha]')}
+
+Señores
+${val('f-empresa','[Nombre de la empresa]')}
+Atención: ${val('f-destinatario','[Nombre y cargo]')}
+Presente
+
+De mi consideración:
+
+Yo, ${val('f-nombre','[nombre completo]')}, RUT ${val('f-rut','[RUT]')}, quien me desempeño como ${val('f-cargo','[cargo]')} en su empresa, comunico mi renuncia voluntaria al cargo, conforme al artículo 159 N.º 2 del Código del Trabajo.
+
+Mi último día de trabajo será el ${val('f-ultimo','[último día]')}, dando cumplimiento al aviso con treinta (30) días de anticipación.
+
+Agradezco la oportunidad brindada y quedo a disposición para la entrega de mi cargo. Solicito el otorgamiento y pago de mi finiquito dentro del plazo legal de diez (10) días hábiles.
+
+Atentamente,
+
+_________________________
+${val('f-nombre','[Nombre completo]')}
+RUT ${val('f-rut','[RUT]')}`; }
+  document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+  const u=encodeURIComponent(location.href);
+  const wa=document.getElementById('wa-share'); if(wa) wa.href='https://wa.me/?text='+u;
+  const cl=document.getElementById('copy-link'); if(cl) cl.addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);cl.textContent='Enlace copiado';});
+</script>

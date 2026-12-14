@@ -10,6 +10,8 @@ Free browser tools at https://www.kodatools.com. No sign-up; calculations run on
 - Gig driver tax calculator 2026: /finance/gig-driver-tax-calculator
 - Amazon promotion profit calculator: /finance/amazon-promotion-profit-calculator
 - Construction material planner: /construction/material-planner
+- 1099 tax deadlines 2026 and gig set-aside: /finance/1099-tax-deadlines-2026, /finance/gig-tax-set-aside-calculator
+- Detailed unemployment guides (20 states): /finance/unemployment-benefits-by-state
 - Detailed unemployment guides CA/TX/NY/FL/PA/IL/OH/GA/NC/MI: /finance/unemployment-benefits/california, /finance/unemployment-benefits/texas, /finance/unemployment-benefits/new-york, /finance/unemployment-benefits/florida, /finance/unemployment-benefits/pennsylvania, /finance/unemployment-benefits/illinois, /finance/unemployment-benefits/ohio, /finance/unemployment-benefits/georgia, /finance/unemployment-benefits/north-carolina, /finance/unemployment-benefits/michigan
 - Escrow shortage lump sum vs spread: /guides/escrow-shortage-lump-sum-vs-spread
 - Escrow shortage vs deficiency: /guides/escrow-shortage-vs-deficiency
@@ -24,10 +26,11 @@ Free browser tools at https://www.kodatools.com. No sign-up; calculations run on
 - Holidays 2026: /ph/holidays-2026
 - SSS contribution table 2026: /ph/sss-contribution-table
 - Minimum wage NCR 2026: /ph/minimum-wage
+- Contributions split, final pay, freelancer contributions+tax, payment reminders: /ph/contributions-calculator, /ph/final-pay-calculator, /ph/freelancer-contributions-tax-calculator, /ph/payment-reminder-generator
 - Salary calculator, 13th month pay, income tax, ZIP codes: /ph/salary-calculator, /ph/13th-month-pay-calculator, /ph/income-tax-calculator, /ph/zip-code
 
 ## Thailand (th)
-- Hub: /th (PromptPay QR, VAT/withholding, Buddhist year, land units)
+- Hub: /th (PromptPay QR, VAT/withholding, Buddhist year, land units, baht amount in words, salary withholding)
 
 ## Guides
 - Hub: /guides (escrow increases, unemployment, concrete/paint quantities, money basics)
@@ -39,15 +42,18 @@ Sitemap: https://www.kodatools.com/sitemap.xml
 - Hub: /es
 - Amount in words: /es/convertir-numero-a-letra
 - Invoice and receipt generators: /es/factura, /es/recibo
-- Resignation letters Peru/Mexico/Colombia: /es/carta-de-renuncia-peru, /es/carta-de-renuncia-mexico, /es/carta-de-renuncia-colombia
+- Resignation letters Peru/Mexico/Colombia/Argentina/Chile: /es/carta-de-renuncia-peru, /es/carta-de-renuncia-mexico, /es/carta-de-renuncia-colombia, /es/carta-de-renuncia-argentina, /es/carta-de-renuncia-chile
+- Mexico finiquito and aguinaldo calculators: /es/calculadora-finiquito, /es/calculadora-aguinaldo
 - Mexico CURP and CLABE validators (local only): /es/validar-curp, /es/validar-clabe
 
 ## Arabic / Saudi Arabia (ar-SA)
 - Hub: /ar
 - Tafqit amount in words (SAR): /ar/tafqit
 - Zakat calculator: /ar/hasibat-al-zakat
+- Saudi GOSI salary and invoice VAT/tafqit: /ar/gosi-salary-calculator, /ar/invoice-amount-in-words
 
 ## United Kingdom (en-GB)
 - Hub: /uk
 - Amount in words (pounds and pence): /uk/amount-in-words
 - Statutory Maternity Pay calculator: /uk/statutory-maternity-pay-calculator
+- Take-home pay and Maternity Allowance calculators: /uk/take-home-pay-calculator, /uk/maternity-allowance-calculator

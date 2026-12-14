@@ -12,7 +12,69 @@
     "primaryTopic": "About KodaTools",
     "title": "About KodaTools",
     "description": "Learn about KodaTools — free online calculators and everyday tools. Fast, accurate, private, and always free.",
-    "structuredData": [],
+    "structuredData": [
+      "AboutPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ar/gosi-salary-calculator",
+    "primaryTopic": "حاسبة التأمينات الاجتماعية والراتب",
+    "title": "حاسبة التأمينات الاجتماعية GOSI — خصم الراتب وصافي الأجر | KodaTools",
+    "description": "احسب خصم التأمينات الاجتماعية من راتبك في السعودية: النظام القديم 9.75٪ والنظام الجديد 10.75٪، مع حصة صاحب العمل والحد الأقصى 45,000 ريال.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ar/hasibat-al-zakat",
+    "primaryTopic": "حاسبة الزكاة",
+    "title": "حاسبة الزكاة: زكاة المال والذهب والفضة ونصابها | KodaTools",
+    "description": "احسب زكاة مالك وذهبك وفضتك وعروض تجارتك بنسبة 2.5٪، مع نصاب الذهب (85 غرامًا) والفضة (595 غرامًا) وفق دليل هيئة الزكاة والضريبة والجمارك.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ar",
+    "primaryTopic": "أدوات مالية مجانية بالعربية",
+    "title": "أدوات مجانية بالعربية: تفقيط المبلغ وحاسبة الزكاة | KodaTools",
+    "description": "حوّل أي مبلغ إلى كلمات عربية للشيكات والفواتير، واحسب زكاة مالك وذهبك بنسبة 2.5٪. مجانًا، دون تسجيل، ودون إرسال بياناتك.",
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ar/invoice-amount-in-words",
+    "primaryTopic": "مبلغ الفاتورة بالحروف وضريبة القيمة المضافة",
+    "title": "مبلغ الفاتورة بالحروف مع ضريبة القيمة المضافة 15٪ — تفقيط الإجمالي | KodaTools",
+    "description": "احسب ضريبة القيمة المضافة 15٪ في السعودية (إضافة أو استخراج من الإجمالي) واكتب المبلغ الإجمالي بالحروف بصيغة فقط لا غير للفواتير والسندات.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ar/tafqit",
+    "primaryTopic": "تفقيط المبلغ بالحروف",
+    "title": "تفقيط المبلغ: كتابة المبلغ بالحروف بالريال والهللة | KodaTools",
+    "description": "حوّل أي مبلغ إلى كلمات عربية صحيحة للشيكات والفواتير والسندات، بصيغة فقط … لا غير، مع مراعاة الريال والهللة. مجانًا وجاهز للنسخ.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -32,7 +94,11 @@
     "primaryTopic": "Construction Calculators",
     "title": "Construction Calculators - Area & Materials | KodaTools",
     "description": "Free construction calculators: square footage, concrete, paint, tile, and more. Estimate materials and costs for DIY and construction projects. No sign-up.",
-    "structuredData": [],
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -88,7 +154,9 @@
     "primaryTopic": "Contact Us",
     "title": "Contact Us | KodaTools",
     "description": "Get in touch with the KodaTools team. Suggest a new tool, report an issue, or send us feedback.",
-    "structuredData": [],
+    "structuredData": [
+      "ContactPage"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -2556,7 +2624,11 @@
     "primaryTopic": "File & Unit Converters",
     "title": "Converters - Excel to JSON, Units & Measurements | KodaTools",
     "description": "Convert XLSX and CSV files to JSON locally, or convert length, weight and temperature. Free browser tools with no account required.",
-    "structuredData": [],
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -2612,7 +2684,11 @@
     "primaryTopic": "Date & Time Calculators",
     "title": "Date & Time Calculators - Age, Dates & Countdowns | KodaTools",
     "description": "Free date and time calculators: age calculator, days between dates, and more. Fast, accurate results. No sign-up.",
-    "structuredData": [],
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -2620,6 +2696,162 @@
     "primaryTopic": "Time Calculator",
     "title": "Time Calculator - Hours Between Times & Duration | KodaTools",
     "description": "Free time calculator. Calculate hours and minutes between two times. Convert to decimal hours for timesheets. Add time durations. No sign-up.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/calculadora-aguinaldo",
+    "primaryTopic": "Calculadora de aguinaldo — México",
+    "title": "Calculadora de aguinaldo México — 15 días y parte proporcional | KodaTools",
+    "description": "Calcula tu aguinaldo en México: 15 días de salario mínimo legal, parte proporcional si entraste a mitad de año y monto exento de ISR (30 UMA). Pago antes del 20 de diciembre.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/calculadora-finiquito",
+    "primaryTopic": "Calculadora de finiquito — México",
+    "title": "Calculadora de finiquito México — renuncia y despido (LFT) | KodaTools",
+    "description": "Calcula tu finiquito en México: salarios pendientes, aguinaldo proporcional, vacaciones y prima vacacional, prima de antigüedad e indemnización por despido injustificado.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/carta-de-renuncia-argentina",
+    "primaryTopic": "Carta de renuncia — Argentina",
+    "title": "Carta de renuncia Argentina — texto para telegrama laboral gratuito | KodaTools",
+    "description": "Texto de renuncia laboral para Argentina listo para el telegrama gratuito: preaviso de 15 días, liquidación final y certificados del artículo 80 LCT.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/carta-de-renuncia-chile",
+    "primaryTopic": "Carta de renuncia — Chile",
+    "title": "Carta de renuncia Chile — modelo con aviso de 30 días y ratificación | KodaTools",
+    "description": "Modelo de carta de renuncia para Chile con el aviso de 30 días del artículo 159 N.º 2, ratificación ante ministro de fe y finiquito en 10 días hábiles.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/carta-de-renuncia-colombia",
+    "primaryTopic": "Carta de renuncia — Colombia",
+    "title": "Carta de renuncia Colombia: modelo con preaviso de 30 días | KodaTools",
+    "description": "Modelo de carta de renuncia para Colombia con el preaviso de 30 días calendario del artículo 47 del CST, más formato de solicitud de permiso. Completa y descarga.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/carta-de-renuncia-mexico",
+    "primaryTopic": "Carta de renuncia — México",
+    "title": "Carta de renuncia México: formato breve para imprimir | KodaTools",
+    "description": "Formato de carta de renuncia voluntaria para México: completa tus datos, tu puesto y tu último día, y descárgala lista para entregar. Sin renunciar a tu finiquito.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/carta-de-renuncia-peru",
+    "primaryTopic": "Carta de renuncia — Perú",
+    "title": "Carta de renuncia Perú: modelo con preaviso de 30 días | KodaTools",
+    "description": "Redacta tu carta de renuncia para Perú con el preaviso de 30 días del D. Leg. 728 y la solicitud de exoneración. Completa tus datos y descárgala lista para firmar.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/convertir-numero-a-letra",
+    "primaryTopic": "Convertir número a letra",
+    "title": "Convertir número a letra: cantidad en letra para cheques y facturas | KodaTools",
+    "description": "Pasa cualquier cantidad a letra en pesos, euros o soles, con centavos y según las reglas de la RAE. Gratis, al instante y listo para copiar en tu cheque, factura o contrato.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/factura",
+    "primaryTopic": "Generador de facturas",
+    "title": "Generador de facturas gratis en PDF, con IVA o IGV | KodaTools",
+    "description": "Crea tu factura en minutos: datos del emisor y del cliente, impuesto según tu país (IVA, IGV), total en número y en letra. Descarga en PDF o imprime, sin registro.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es",
+    "primaryTopic": "Herramientas gratuitas en español, listas en un minuto",
+    "title": "Herramientas gratuitas en español: facturas, cartas y conversores | KodaTools",
+    "description": "Crea facturas y recibos, convierte números a letra, redacta tu carta de renuncia y valida tu CURP o CLABE. Gratis, sin registro y sin subir tus datos.",
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/recibo",
+    "primaryTopic": "Generador de recibos de pago",
+    "title": "Generador de recibos de pago gratis, con cantidad en letra | KodaTools",
+    "description": "Crea un recibo de pago con la cantidad en número y en letra, concepto, fecha y firma. Listo para imprimir o guardar en PDF, sin registro.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/validar-clabe",
+    "primaryTopic": "Validar CLABE",
+    "title": "Validar CLABE interbancaria: dígito verificador y código de institución | KodaTools",
+    "description": "Comprueba el dígito verificador de una CLABE de 18 dígitos y su código de institución antes de transferir. Gratis y sin enviar tus datos.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/validar-curp",
+    "primaryTopic": "Validar CURP",
+    "title": "Validar CURP: comprueba los 18 caracteres y el dígito verificador | KodaTools",
+    "description": "Pega tu CURP y verifica al instante su estructura, fecha, entidad y dígito verificador. Sin registro y sin enviar tus datos: la comprobación ocurre en tu navegador.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2644,7 +2876,11 @@
     "primaryTopic": "Everyday Tools",
     "title": "Everyday Tools - Word Counter, Text Tools & More | KodaTools",
     "description": "Free everyday tools: word counter, text tools and more. Count words, characters, and reading time instantly. No sign-up.",
-    "structuredData": [],
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -2702,6 +2938,18 @@
     "description": "Free word counter. Count words, characters, sentences, and paragraphs, plus estimated reading time. Real-time results, no sign-up.",
     "structuredData": [
       "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/1099-tax-deadlines-2026",
+    "primaryTopic": "1099 Tax Deadlines 2026: Quarterly Due Dates",
+    "title": "1099 Tax Deadlines 2026 — Quarterly Estimated Tax Due Dates & Safe Harbor | KodaTools",
+    "description": "2026 quarterly estimated tax due dates for 1099 and self-employed workers: Apr 15, Jun 15, Sep 15 and Jan 15, 2027. Safe harbor 90/100/110% rules and the new $2,000 1099-NEC threshold.",
+    "structuredData": [
+      "WebPage",
       "FAQPage",
       "BreadcrumbList"
     ],
@@ -2782,7 +3030,10 @@
     "primaryTopic": "Escrow Analysis Calculator",
     "title": "Escrow Analysis Calculator: Check Your Payment Increase | KodaTools",
     "description": "Compare two U.S. mortgage escrow statements. Separate tax and insurance changes from temporary shortage payments, then check the difference against your bill.",
-    "structuredData": [],
+    "structuredData": [
+      "WebApplication",
+      "BreadcrumbList"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -2790,6 +3041,18 @@
     "primaryTopic": "Gig Driver Tax Calculator 2026",
     "title": "Gig Driver Tax Calculator 2026: DoorDash, Uber, Instacart | KodaTools",
     "description": "Estimate 2026 taxes for gig drivers: platform gross pay minus the split 72.5¢/76¢ mileage deduction, then self-employment and federal income tax with quarterly amounts.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/gig-tax-set-aside-calculator",
+    "primaryTopic": "Gig Tax Set-Aside Calculator",
+    "title": "Gig Tax Set-Aside Calculator 2026 — What % of 1099 Income to Reserve | KodaTools",
+    "description": "Work out what percentage of gig and 1099 income to set aside for 2026 federal and state taxes, including W-2 withholding, missed quarterly payments and per-quarter amounts.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2814,7 +3077,11 @@
     "primaryTopic": "Finance Calculators",
     "title": "Finance Calculators - Mortgage, Loan, Interest & More | KodaTools",
     "description": "Free finance calculators: mortgage, loan, compound interest, tip, and more. Estimate payments, interest, and plan your money. No sign-up.",
-    "structuredData": [],
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -2893,7 +3160,7 @@
     "route": "/finance/quarterly-estimated-tax-calculator",
     "primaryTopic": "Quarterly Estimated Tax Calculator 2026",
     "title": "Quarterly Estimated Tax Calculator 2026 for 1099 & Self-Employed | KodaTools",
-    "description": "Estimate 2026 quarterly taxes for 1099 and self-employed income: 15.3% self-employment tax plus federal income tax with 2026 brackets and standard deduction. Due dates included, free, no sign-up.",
+    "description": "Free 2026 quarterly tax estimate for 1099 income: 15.3% self-employment tax plus federal income tax, 2026 brackets, standard deduction and due dates.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2962,11 +3229,276 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/unemployment-benefits/arizona",
+    "primaryTopic": "Arizona Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Arizona Unemployment Benefits 2026: Max $320/Week for 24 Weeks | KodaTools",
+    "description": "Arizona's maximum weekly unemployment benefit is $320 for up to 24 weeks at the current trigger in 2026. See how DES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/california",
+    "primaryTopic": "California Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "California Unemployment Benefits 2026: Max $450/Week for 26 Weeks | KodaTools",
+    "description": "California's maximum weekly unemployment benefit is $450 for up to 26 weeks in 2026. See how EDD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/colorado",
+    "primaryTopic": "Colorado Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Colorado Unemployment Benefits 2026: Max $884/Week for 26 Weeks | KodaTools",
+    "description": "Colorado's maximum weekly unemployment benefit is $884 for up to 26 weeks in 2026. See how CDLE calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/florida",
+    "primaryTopic": "Florida Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Florida Unemployment Benefits 2026: Max $275/Week for 12 Weeks | KodaTools",
+    "description": "Florida's maximum weekly unemployment benefit is $275 for up to 12 weeks in 2026. See how FloridaCommerce calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/georgia",
+    "primaryTopic": "Georgia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Georgia Unemployment Benefits 2026: Max $365/Week for 14 Weeks | KodaTools",
+    "description": "Georgia's maximum weekly unemployment benefit is $365 for currently up to 14 weeks in 2026. See how GDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/illinois",
+    "primaryTopic": "Illinois Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Illinois Unemployment Benefits 2026: Max $628/Week for 26 Weeks | KodaTools",
+    "description": "Illinois's maximum weekly unemployment benefit is $628 for up to 26 weeks in 2026. See how IDES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/indiana",
+    "primaryTopic": "Indiana Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Indiana Unemployment Benefits 2026: Max $390/Week for 26 Weeks | KodaTools",
+    "description": "Indiana's maximum weekly unemployment benefit is $390 for up to 26 weeks in 2026. See how DWD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/massachusetts",
+    "primaryTopic": "Massachusetts Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Massachusetts Unemployment Benefits 2026: Max $1154/Week for 30 Weeks | KodaTools",
+    "description": "Massachusetts's maximum weekly unemployment benefit is $1154 for up to 30 weeks in 2026. See how DUA calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/michigan",
+    "primaryTopic": "Michigan Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Michigan Unemployment Benefits 2026: Max $530/Week for 26 Weeks | KodaTools",
+    "description": "Michigan's maximum weekly unemployment benefit is $530 for up to 26 weeks in 2026. See how Michigan UIA calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/missouri",
+    "primaryTopic": "Missouri Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Missouri Unemployment Benefits 2026: Max $320/Week for 20 Weeks | KodaTools",
+    "description": "Missouri's maximum weekly unemployment benefit is $320 for up to 20 weeks in 2026. See how DES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/new-jersey",
+    "primaryTopic": "New Jersey Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "New Jersey Unemployment Benefits 2026: Max $905/Week for 26 Weeks | KodaTools",
+    "description": "New Jersey's maximum weekly unemployment benefit is $905 for up to 26 weeks in 2026. See how NJDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/new-york",
+    "primaryTopic": "New York Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "New York Unemployment Benefits 2026: Max $869/Week for 26 Weeks | KodaTools",
+    "description": "New York's maximum weekly unemployment benefit is $869 for up to 26 weeks in 2026. See how NYSDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/north-carolina",
+    "primaryTopic": "North Carolina Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "North Carolina Unemployment Benefits 2026: Max $350/Week for 12 Weeks | KodaTools",
+    "description": "North Carolina's maximum weekly unemployment benefit is $350 for currently up to 12 weeks in 2026. See how N.C. DES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/ohio",
+    "primaryTopic": "Ohio Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Ohio Unemployment Benefits 2026: Max $624–$842/Week | KodaTools",
+    "description": "Ohio's maximum weekly unemployment benefit is $624 for 20–26 weeks in 2026. See how ODJFS calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/pennsylvania",
+    "primaryTopic": "Pennsylvania Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Pennsylvania Unemployment Benefits 2026: Max $605/Week for 18–26 Weeks | KodaTools",
+    "description": "Pennsylvania's maximum weekly unemployment benefit is $605 for 18–26 weeks in 2026. See how PA L&I calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/tennessee",
+    "primaryTopic": "Tennessee Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Tennessee Unemployment Benefits 2026: Max $325/Week for 12 Weeks | KodaTools",
+    "description": "Tennessee's maximum weekly unemployment benefit is $325 for 12 weeks at the current trigger (up to 20) in 2026. See how TDLWD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/texas",
+    "primaryTopic": "Texas Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Texas Unemployment Benefits 2026: Max $619/Week for 26 Weeks | KodaTools",
+    "description": "Texas's maximum weekly unemployment benefit is $619 for up to 26 weeks in 2026. See how TWC calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/virginia",
+    "primaryTopic": "Virginia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Virginia Unemployment Benefits 2026: Max $478/Week for 26 Weeks | KodaTools",
+    "description": "Virginia's maximum weekly unemployment benefit is $478 for 12 to 26 weeks in 2026. See how VEC calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/washington",
+    "primaryTopic": "Washington Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Washington Unemployment Benefits 2026: Max $1208/Week for 26 Weeks | KodaTools",
+    "description": "Washington's maximum weekly unemployment benefit is $1208 for up to 26 weeks in 2026. See how ESD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/unemployment-benefits/wisconsin",
+    "primaryTopic": "Wisconsin Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
+    "title": "Wisconsin Unemployment Benefits 2026: Max $370/Week for 26 Weeks | KodaTools",
+    "description": "Wisconsin's maximum weekly unemployment benefit is $370 for up to 26 weeks in 2026. See how DWD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "structuredData": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/unemployment-benefits-by-state",
     "primaryTopic": "U.S. Unemployment Benefits by State",
     "title": "U.S. Unemployment Benefits by State | KodaTools",
     "description": "Find the official unemployment insurance program for any U.S. state or D.C. Compare verified weekly benefit limits and durations for selected states.",
-    "structuredData": [],
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides/escrow-shortage-lump-sum-vs-spread",
+    "primaryTopic": "Escrow Shortage: Lump Sum vs. Spreading It Over 12 Months",
+    "title": "Escrow Shortage: Pay Lump Sum or Spread Over 12 Months? | KodaTools",
+    "description": "An escrow shortage can be spread over at least 12 months, and a voluntary lump sum is usually accepted. Compare the monthly payment impact and when each choice wins.",
+    "structuredData": [
+      "Article",
+      "FAQPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides/escrow-shortage-vs-deficiency",
+    "primaryTopic": "Escrow Shortage vs. Deficiency: The Difference That Changes Your Repayment Timeline",
+    "title": "Escrow Shortage vs. Deficiency: What's the Difference? | KodaTools",
+    "description": "A shortage means your escrow balance is below target; a deficiency means it went negative. See how Regulation X treats each, repayment timelines, and what to check.",
+    "structuredData": [
+      "Article",
+      "FAQPage"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -2990,6 +3522,17 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/guides/how-many-bags-of-concrete-per-fence-post",
+    "primaryTopic": "How Many Bags of Concrete per Fence Post?",
+    "title": "How Many Bags of Concrete per Fence Post? (4x4 & 6x6 Chart) | KodaTools",
+    "description": "A 4x4 fence post in a 10-inch hole with 24 inches of concrete takes about 2 bags of 80 lb mix. Use the chart for 4x4 and 6x6 posts, hole sizes, and 10% waste.",
+    "structuredData": [
+      "Article",
+      "FAQPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/guides/how-much-car-can-i-afford",
     "primaryTopic": "How Much Car Can I Afford?",
     "title": "How Much Car Can I Afford? | KodaTools",
@@ -3005,6 +3548,17 @@
     "title": "How Much House Can I Afford? | KodaTools",
     "description": "Estimate how much home you can afford based on income, debt, down payment, and interest rates. Includes the 28/36 rule and a step-by-step example.",
     "structuredData": [
+      "FAQPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides/how-much-paint-for-12x12-room",
+    "primaryTopic": "How Much Paint for a 12x12 Room?",
+    "title": "How Much Paint for a 12x12 Room? Gallons for Two Coats | KodaTools",
+    "description": "A 12x12 room with 8 ft ceilings needs about 2 gallons of wall paint for two coats at 350 sq ft per gallon. See the math for ceilings, taller walls, and coverage rates.",
+    "structuredData": [
+      "Article",
       "FAQPage"
     ],
     "technicalSEO": "pass"
@@ -3036,6 +3590,18 @@
     "description": "Learn how to project your savings growth using interest rate, monthly contributions, and time — with a worked example and key factors to consider.",
     "structuredData": [
       "FAQPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/guides",
+    "primaryTopic": "Understand the number before you decide",
+    "title": "Guides: Escrow, Unemployment, Renovation & Money Basics | KodaTools",
+    "description": "Plain-English guides with worked numbers: why escrow payments rise, unemployment benefits, concrete and paint quantities, and money basics. Free, no sign-up.",
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
     ],
     "technicalSEO": "pass"
   },
@@ -3124,7 +3690,11 @@
     "primaryTopic": "Health & Fitness Calculators",
     "title": "Health & Fitness Calculators - BMI, Calorie & More | KodaTools",
     "description": "Free health calculators: BMI, calorie needs, and more. Understand your body metrics with instant, accurate tools. No sign-up.",
-    "structuredData": [],
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -3214,8 +3784,8 @@
   {
     "route": "/",
     "primaryTopic": "Check the numbers behind big decisions",
-    "title": "Free Tools for Finance, Business Documents & Everyday Decisions | KodaTools",
-    "description": "Free tools for big decisions: U.S. escrow and unemployment, Philippine invoices, receipts and payslips, Thai small-business tools, construction materials and Amazon margins. No sign-up.",
+    "title": "Free Online Tools by Country | KodaTools",
+    "description": "Free tools by country: U.S. escrow and unemployment, Philippine invoices, Spanish letters, Arabic tafqit, Thai PromptPay. No sign-up, runs on your device.",
     "structuredData": [
       "WebSite"
     ],
@@ -3274,7 +3844,11 @@
     "primaryTopic": "Math Calculators",
     "title": "Math Calculators - Percentage, Fractions & Everyday Math | KodaTools",
     "description": "Free math calculators: percentage, fractions, averages and more. Instant, accurate results with formulas and examples. No sign-up.",
-    "structuredData": [],
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -3314,12 +3888,60 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ph/13th-month-pay-calculator",
+    "primaryTopic": "13th Month Pay Calculator",
+    "title": "13th Month Pay Calculator Philippines 2026 — Pro-Rated & Tax-Free Limit | KodaTools",
+    "description": "Compute your 13th month pay the DOLE way: total basic salary earned in the year divided by 12. Handles mid-year hires, resignations and the ₱90,000 tax-free limit.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ph/amount-in-words-pesos",
     "primaryTopic": "Amount in Words — Philippine Pesos",
     "title": "Amount in Words Philippines: Pesos & Centavos Converter | KodaTools",
     "description": "Convert Philippine peso amounts to words for cheques, official receipts and contracts — including centavos. Free, instant, copy-ready, no sign-up.",
     "structuredData": [
       "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/contributions-calculator",
+    "primaryTopic": "SSS, PhilHealth & Pag-IBIG Contributions Calculator",
+    "title": "SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026 — Employee vs Employer | KodaTools",
+    "description": "See exactly how much SSS, PhilHealth and Pag-IBIG you and your employer each pay every month in the Philippines, with MSC bracket, caps and total employer cost.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/final-pay-calculator",
+    "primaryTopic": "Philippines Final Pay Calculator",
+    "title": "Final Pay Calculator Philippines — Last Pay, 13th Month & SIL Conversion | KodaTools",
+    "description": "Estimate your Philippine final pay: unpaid salary, pro-rated 13th month, unused service incentive leave, separation or retirement pay, less deductions. DOLE 30-day rule explained.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/freelancer-contributions-tax-calculator",
+    "primaryTopic": "Freelancer Contributions & Tax Calculator",
+    "title": "Freelancer SSS, PhilHealth, Pag-IBIG & Tax Calculator Philippines 2026 | KodaTools",
+    "description": "For Filipino freelancers and self-employed: both-share SSS, PhilHealth and Pag-IBIG contributions plus TRAIN income tax with 40% OSD or itemized expenses, in one monthly set-aside.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "technicalSEO": "pass"
   },
@@ -3336,11 +3958,27 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ph/income-tax-calculator",
+    "primaryTopic": "Philippines Income Tax Calculator",
+    "title": "Philippines Income Tax Calculator 2026 — TRAIN Law Rates | KodaTools",
+    "description": "Compute Philippine income tax under the TRAIN Law: 0% on the first ₱250,000 a year, then 15% to 35%. See annual and monthly tax and your effective rate.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ph",
     "primaryTopic": "Business documents, done right",
     "title": "Free Philippines Business Tools: Invoice, Receipt, Payslip | KodaTools",
     "description": "Free tools made for the Philippines: invoice generator with TIN and VAT, official receipt and quotation templates, payslip generator and peso amount-in-words. No sign-up, data stays on your device.",
-    "structuredData": [],
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -3376,6 +4014,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ph/payment-reminder-generator",
+    "primaryTopic": "Payment Reminder Email Generator",
+    "title": "Payment Reminder Email Generator — Chase Overdue Invoices Politely | KodaTools",
+    "description": "Generate a polite, firm or final payment reminder email for an overdue invoice, with optional late-payment interest calculation. Free, copy-ready, for freelancers and small businesses.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ph/payslip-generator",
     "primaryTopic": "Payslip Generator Philippines",
     "title": "Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG | KodaTools",
@@ -3396,6 +4046,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ph/salary-calculator",
+    "primaryTopic": "Philippines Salary Calculator",
+    "title": "Philippines Salary Calculator 2026 — Take-Home Pay After SSS, PhilHealth, Pag-IBIG & Tax | KodaTools",
+    "description": "Enter your monthly salary and see your exact take-home pay in the Philippines: SSS, PhilHealth and Pag-IBIG deductions plus TRAIN income tax, broken down line by line.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ph/sss-contribution-table",
     "primaryTopic": "SSS Contribution Table 2026",
     "title": "SSS Contribution Table 2026 & Calculator (15% Rate) | KodaTools",
@@ -3408,10 +4070,32 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ph/zip-code",
+    "primaryTopic": "Philippines ZIP Code Finder",
+    "title": "Philippines ZIP Codes — Postal Codes for Metro Manila, Cebu, Davao & Major Cities | KodaTools",
+    "description": "Find 4-digit Philippine ZIP (postal) codes fast: Manila 1000, Quezon City 1100, Makati 1200, Cebu City 6000, Davao City 8000 and 40+ major cities, with address format examples.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/privacy-policy",
     "primaryTopic": "Privacy Policy",
     "title": "Privacy Policy | KodaTools",
     "description": "KodaTools privacy policy. Learn how we handle data, cookies, and advertising. Your calculations stay in your browser — we never see or store them.",
+    "structuredData": [
+      "WebPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/search",
+    "primaryTopic": "Search by the task you have",
+    "title": "Search All Free Tools | KodaTools",
+    "description": "Search every free KodaTools calculator, document generator and guide by task, country or keyword. No sign-up; tools run in your browser.",
     "structuredData": [],
     "technicalSEO": "pass"
   },
@@ -3420,7 +4104,21 @@
     "primaryTopic": "Terms of Service",
     "title": "Terms of Service | KodaTools",
     "description": "KodaTools terms of service. Read the terms governing your use of our free online calculators and everyday tools.",
-    "structuredData": [],
+    "structuredData": [
+      "WebPage"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/baht-amount-in-words",
+    "primaryTopic": "เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน)",
+    "title": "เขียนจำนวนเงินเป็นตัวอักษร บาทถ้วน สตางค์ — แปลงตัวเลขเป็นคำอ่านไทย | KodaTools",
+    "description": "แปลงจำนวนเงินบาทเป็นตัวอักษรภาษาไทยสำหรับเช็ค ใบเสร็จ และสัญญา พร้อมเศษสตางค์และคำว่า บาทถ้วน คัดลอกได้ทันที ฟรี ไม่ต้องสมัคร",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -3438,7 +4136,11 @@
     "primaryTopic": "เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย",
     "title": "เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย | KodaTools",
     "description": "เครื่องมือออนไลน์ฟรีภาษาไทย: สร้าง QR พร้อมเพย์ คำนวณ VAT และภาษีหัก ณ ที่จ่าย แปลงปี พ.ศ. และหน่วยที่ดิน คำนวณในเบราว์เซอร์ ไม่เก็บข้อมูล",
-    "structuredData": [],
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
     "technicalSEO": "pass"
   },
   {
@@ -3462,6 +4164,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/th/salary-withholding-calculator",
+    "primaryTopic": "คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน",
+    "title": "คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน — ภาษีเงินได้บุคคลธรรมดาและประกันสังคม | KodaTools",
+    "description": "คำนวณภาษีเงินเดือนที่ถูกหัก ณ ที่จ่ายรายเดือน หลังหักค่าใช้จ่าย ค่าลดหย่อนส่วนตัว และประกันสังคม ตามอัตราภาษีเงินได้บุคคลธรรมดา ฟรี ไม่ต้องสมัคร",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/th/vat-withholding-calculator",
     "primaryTopic": "คำนวณ VAT และภาษีหัก ณ ที่จ่าย",
     "title": "คำนวณ VAT 7% และภาษีหัก ณ ที่จ่าย 3% | KodaTools",
@@ -3476,6 +4190,66 @@
     "primaryTopic": "Excel to JSON Converter",
     "title": "Excel to JSON Converter: XLSX & CSV, No Upload | KodaTools",
     "description": "Convert XLSX or CSV to JSON in your browser. Export one worksheet or all sheets, preview the result and download JSON. Files stay on your device. No account or upload.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk/amount-in-words",
+    "primaryTopic": "Amount in Words (Pounds & Pence)",
+    "title": "Amount in Words — Pounds and Pence Converter for Cheques | KodaTools",
+    "description": "Convert any amount to words in British English for cheques and documents: £342.50 becomes “Three hundred and forty-two pounds and fifty pence only”. Free, instant, copy-ready.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk",
+    "primaryTopic": "UK numbers, checked properly",
+    "title": "Free UK Tools: Amount in Words & Maternity Pay | KodaTools",
+    "description": "Free tools for the UK: pounds-and-pence amount in words for cheques, and a Statutory Maternity Pay calculator for 2026/27. No sign-up, official sources cited.",
+    "structuredData": [
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk/maternity-allowance-calculator",
+    "primaryTopic": "Maternity Allowance Calculator 2026/27",
+    "title": "Maternity Allowance Calculator 2026/27 — SMP vs MA vs Occupational Pay | KodaTools",
+    "description": "Compare Statutory Maternity Pay, Maternity Allowance (£194.32/week, tax-free) and occupational maternity pay for 2026/27, and plan savings for time off with a baby.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk/statutory-maternity-pay-calculator",
+    "primaryTopic": "Statutory Maternity Pay Calculator",
+    "title": "Statutory Maternity Pay Calculator 2026/27 — SMP at 90% Then £194.32 | KodaTools",
+    "description": "Work out Statutory Maternity Pay for 2026/27: 90% of average weekly earnings for 6 weeks, then £194.32 a week (or 90% if lower) for 33 weeks. 39-week total before tax.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk/take-home-pay-calculator",
+    "primaryTopic": "UK Take-Home Pay Calculator 2026/27",
+    "title": "UK Take-Home Pay Calculator 2026/27 — Salary After Tax, NI, Pension & Student Loan | KodaTools",
+    "description": "Work out UK take-home pay for 2026/27: income tax, National Insurance, auto-enrolment pension and student loan plans 1, 2, 4, 5 and postgraduate. England, Wales & NI rates.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

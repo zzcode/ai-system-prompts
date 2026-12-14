@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/calculadora-aguinaldo';
+const faq = [["¿Cuánto aguinaldo me corresponde?", "Por ley, mínimo 15 días de salario por año trabajado. Si trabajaste menos de un año, te toca la parte proporcional: 15 días × días trabajados ÷ 365. Muchas empresas pagan más por contrato o costumbre."], ["¿Cuándo se paga el aguinaldo?", "Antes del 20 de diciembre de cada año, según el artículo 87 de la Ley Federal del Trabajo. Si renuncias o te despiden antes, la parte proporcional va en tu finiquito."], ["¿El aguinaldo paga impuestos?", "Está exento de ISR hasta el equivalente a 30 veces la UMA diaria. El excedente se suma a tu ingreso gravable del mes en que se paga."], ["¿Me toca aguinaldo si entré a mitad de año?", "Sí, proporcional a los días trabajados en el año, aunque hayas entrado en diciembre. No se exige antigüedad mínima."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora de aguinaldo — México', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'MXN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Calculadora de aguinaldo', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Calculadora de aguinaldo México — 15 días y parte proporcional" description="Calcula tu aguinaldo en México: 15 días de salario mínimo legal, parte proporcional si entraste a mitad de año y monto exento de ISR (30 UMA). Pago antes del 20 de diciembre." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Calculadora de aguinaldo</nav>
+    <p class="eyebrow">Español · México · Derechos laborales</p>
+    <h1>Calculadora de aguinaldo — México</h1>
+    <p class="subtitle"><strong>Respuesta directa:</strong> Con sueldo de $15,000 y año completo, tu aguinaldo mínimo legal es $7,500 (15 días), pagadero antes del 20 de diciembre. Si entraste a mitad de año, ajusta los días trabajados.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Sueldo mensual ($)</label><input type="number" id="salary" min="0" step="100" value="15000" inputmode="decimal"></div>
+        <div class="field"><label for="days">Días trabajados en el año</label><input type="number" id="days" min="0" max="365" step="1" value="365" inputmode="numeric"><p class="hint">365 si trabajaste todo el año; menos si entraste después o saliste antes.</p></div>
+        <div class="field"><label for="uma">UMA diaria vigente ($)</label><input type="number" id="uma" min="0" step="0.01" value="117.31" inputmode="decimal"><p class="hint">Para el monto exento de ISR (30 UMA). Verifica la UMA del año en INEGI.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Tu aguinaldo</div><div class="result-value" id="r-amount">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Aguinaldo de año completo (15 días)</span><span class="rr-value" id="r-full">—</span></div>
+          <div class="result-row"><span class="rr-label">Parte exenta de ISR (30 UMA)</span><span class="rr-value" id="r-exempt">—</span></div>
+          <div class="result-row"><span class="rr-label">Parte gravable</span><span class="rr-value" id="r-taxable">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Reglas del aguinaldo en México</h2>
+      <p>El artículo 87 de la Ley Federal del Trabajo fija un mínimo de 15 días de salario, pagadero antes del 20 de diciembre. Quien no complete el año recibe la parte proporcional a los días trabajados, sin antigüedad mínima. El aguinaldo está exento de ISR hasta 30 veces la UMA diaria; el excedente se grava en el mes de pago. Si tu contrato promete más días, vale lo pactado.</p>
+      <table class="ref-table"><thead><tr><th>Sueldo mensual</th><th>Año completo</th><th>Medio año (182 días)</th></tr></thead><tbody>
+      <tr><td>$8,000</td><td>$4,000</td><td>$1,995</td></tr>
+      <tr><td>$15,000</td><td>$7,500</td><td>$3,740</td></tr>
+      <tr><td>$25,000</td><td>$12,500</td><td>$6,233</td></tr>
+      </tbody></table>
+      <p class="source-note">Reglas revisadas el 14 de diciembre de 2026: Ley Federal del Trabajo art. 87 y orientación de <a href="https://www.gob.mx/stps" rel="noopener">STPS</a>; exención de ISR según Ley del ISR art. 93. Verifica la UMA vigente en <a href="https://www.inegi.org.mx" rel="noopener">INEGI</a>. Estimación orientativa.</p>
+      <p>Relacionado: <a href="/es/calculadora-finiquito">calculadora de finiquito</a> · <a href="/es/carta-de-renuncia-mexico">carta de renuncia México</a> · <a href="/es/factura">generador de facturas</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { aguinaldo } from '../../lib/es-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const mxn=(n)=>'$'+n.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const num=(id)=>parseFloat($(id).value)||0;
+  function render(){ const r=aguinaldo({ monthlySalary:num('salary'), daysWorked:num('days'), umaDaily:num('uma') });
+    $('r-amount').textContent=mxn(r.amount);
+    $('r-sub').textContent='Salario diario '+mxn(r.daily)+' · '+r.days+' días trabajados';
+    $('r-full').textContent=mxn(r.full); $('r-exempt').textContent=mxn(r.exempt); $('r-taxable').textContent=mxn(r.taxable); }
+  ['salary','days','uma'].forEach(id=>$(id).addEventListener('input',render)); render();
+  const u=encodeURIComponent(location.href); $('wa-share').href='https://wa.me/?text='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='Enlace copiado';});
+</script>

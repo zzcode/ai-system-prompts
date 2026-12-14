@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ph/freelancer-contributions-tax-calculator';
+const faq = [["How much SSS, PhilHealth and Pag-IBIG does a freelancer pay?", "Both shares. On ₱30,000 monthly income: SSS ₱4,530 (15% of MSC plus EC), PhilHealth ₱1,500 (full 5%) and Pag-IBIG ₱400 — ₱6,430 a month before income tax."], ["Can freelancers use the 40% optional standard deduction?", "Yes, self-employed individuals may claim 40% of gross income as OSD instead of itemized expenses, elected in the first-quarter return. This calculator lets you compare both."], ["Do contributions reduce my income tax?", "SSS, PhilHealth and Pag-IBIG premiums paid as a self-employed member are generally deductible. This estimate deducts them; keep official receipts for your return."], ["What if my income varies month to month?", "Declare income honestly for SSS MSC and PhilHealth brackets, and set aside tax monthly. Annualize with your average month here, then true up at filing."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Freelancer Contributions and Tax Calculator Philippines', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Freelancer Contributions and Tax Calculator Philippines', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title="Freelancer SSS, PhilHealth, Pag-IBIG & Tax Calculator Philippines 2026" description="For Filipino freelancers and self-employed: both-share SSS, PhilHealth and Pag-IBIG contributions plus TRAIN income tax with 40% OSD or itemized expenses, in one monthly set-aside." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Freelancer Contributions & Tax</nav>
+    <p class="eyebrow">Philippines · Freelancers & self-employed</p>
+    <h1>Freelancer Contributions & Tax Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> On ₱30,000 a month as a freelancer you pay both shares — SSS ₱4,530, PhilHealth ₱1,500, Pag-IBIG ₱400 — and, with the 40% optional standard deduction, no income tax. Set aside ₱6,430 a month.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="income">Average monthly income (₱)</label><input type="number" id="income" min="0" step="500" value="30000" inputmode="decimal"></div>
+        <div class="field"><label for="mode">Expense deduction</label><select id="mode">
+          <option value="osd">40% optional standard deduction (OSD)</option>
+          <option value="itemized">Itemized expenses</option>
+        </select></div>
+        <div class="field" id="exp-field" hidden><label for="expenses">Monthly business expenses (₱)</label><input type="number" id="expenses" min="0" step="500" value="5000" inputmode="decimal"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Set aside / month</div><div class="result-value" id="r-setaside">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">SSS (both shares + EC)</span><span class="rr-value" id="r-sss">—</span></div>
+          <div class="result-row"><span class="rr-label">PhilHealth (full 5%)</span><span class="rr-value" id="r-ph">—</span></div>
+          <div class="result-row"><span class="rr-label">Pag-IBIG (both shares)</span><span class="rr-value" id="r-pi">—</span></div>
+          <div class="result-row"><span class="rr-label">Income tax / month</span><span class="rr-value" id="r-tax">—</span></div>
+          <div class="result-row"><span class="rr-label">Left after contributions & tax</span><span class="rr-value" id="r-net">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Share:</span><a id="fb-share" href="#" target="_blank" rel="noopener">Share on Facebook</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Why freelancers pay more than employees</h2>
+      <p>Employees split contributions with an employer; freelancers and self-employed members pay both shares: SSS 15% of the monthly salary credit plus EC, PhilHealth the full 5% of income (floor ₱10,000, ceiling ₱100,000), and Pag-IBIG both 2% shares up to ₱400. On top sits income tax under TRAIN rates — the first ₱250,000 of taxable income is tax-free — computed after either itemized expenses or the 40% optional standard deduction.</p>
+      <table class="ref-table"><thead><tr><th>Monthly income</th><th>SSS</th><th>PhilHealth</th><th>Pag-IBIG</th><th>Tax (OSD)</th><th>Set aside</th></tr></thead><tbody>
+      <tr><td>₱20,000</td><td>₱3,030</td><td>₱1,000</td><td>₱400</td><td>₱0</td><td>₱4,430</td></tr>
+      <tr><td>₱30,000</td><td>₱4,530</td><td>₱1,500</td><td>₱400</td><td>₱0</td><td>₱6,430</td></tr>
+      <tr><td>₱80,000</td><td>₱5,280</td><td>₱4,000</td><td>₱400</td><td>₱2,872</td><td>₱12,552</td></tr>
+      </tbody></table>
+      <p class="source-note">Rates checked December 14, 2026: <a href="https://www.sss.gov.ph/pay-contribution" rel="noopener">SSS</a> 15% (Circular No. 2024-006), <a href="https://www.philhealth.gov.ph" rel="noopener">PhilHealth</a> 5% (RA 11223), <a href="https://www.pagibigfund.gov.ph" rel="noopener">Pag-IBIG</a> Circular No. 460, <a href="https://www.bir.gov.ph" rel="noopener">BIR</a> TRAIN rates and OSD. Estimate only — not tax advice; registration type (VAT/non-VAT, 8% option) changes the result.</p>
+      <p>Related: <a href="/ph/contributions-calculator">employee vs employer contributions</a> · <a href="/ph/invoice-generator">invoice generator</a> · <a href="/ph/income-tax-calculator">income tax calculator</a> · <a href="/ph/payment-reminder-generator">payment reminder email</a></p>
+    </div>
+    <div class="content-section"><h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { freelancerBreakdown } from '../../lib/ph-payroll.js';
+  const $=(id)=>document.getElementById(id);
+  const peso=(n)=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function render(){ $('exp-field').hidden=$('mode').value!=='itemized';
+    const r=freelancerBreakdown(parseFloat($('income').value)||0,{ expenseMode:$('mode').value, expensesMonthly:parseFloat($('expenses').value)||0 });
+    $('r-setaside').textContent=peso(r.contributions+r.monthlyTax);
+    $('r-sub').textContent='SSS MSC '+peso(r.msc)+' · taxable '+peso(r.taxable)+'/year';
+    $('r-sss').textContent=peso(r.sss); $('r-ph').textContent=peso(r.philHealth);
+    $('r-pi').textContent=peso(r.pagIbig); $('r-tax').textContent=peso(r.monthlyTax);
+    $('r-net').textContent=peso(r.netMonthly); }
+  ['income','mode','expenses'].forEach(id=>$(id).addEventListener('input',render)); render();
+  const u=encodeURIComponent(location.href); $('fb-share').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='Link copied';});
+</script>

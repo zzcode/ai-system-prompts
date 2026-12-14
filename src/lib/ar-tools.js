@@ -98,3 +98,33 @@ export function zakat({cash=0,goldGrams=0,goldKarat=24,goldPrice=0,silverGrams=0
   const reached=Number.isFinite(nisab)&&total>=nisab&&total>0;
   return {pureGold,goldValue,silverValue,total:Math.max(0,total),goldNisab,silverNisab,nisab:Number.isFinite(nisab)?nisab:0,reached,amount:reached?Math.max(0,total)*0.025:0};
 }
+
+// Saudi GOSI contributions, reviewed 2026-12-14 (GOSI awareness portal).
+// Old system (contribution record before 2024-07-03): employee 9.75%,
+// employer 11.75%. New-law entrants from 2026-07-01: pension 10% each
+// + SANED 0.75% each; employer adds 2% occupational hazards.
+// Non-Saudi: employer 2% hazards only. Wage cap SAR 45,000.
+export const GOSI_RATES = {
+  old: { employee: 0.0975, employer: 0.1175 },
+  new: { employee: 0.1075, employer: 0.1275 },
+  nonSaudi: { employee: 0, employer: 0.02 },
+};
+export function gosi({ basic = 0, housing = 0, system = 'old' } = {}) {
+  const wage = Math.max(0, Number(basic) || 0) + Math.max(0, Number(housing) || 0);
+  const contributory = Math.min(wage, 45000);
+  const rates = GOSI_RATES[system] || GOSI_RATES.old;
+  const employee = contributory * rates.employee;
+  const employer = contributory * rates.employer;
+  return { wage, contributory, employeeRate: rates.employee, employerRate: rates.employer, employee, employer, net: wage - employee, employerCost: wage + employer };
+}
+
+// VAT 15% (ZATCA): add or extract.
+export function vatSaudi(amount, mode = 'exclusive') {
+  const v = Math.max(0, Number(amount) || 0);
+  if (mode === 'inclusive') {
+    const vat = v * 15 / 115;
+    return { net: v - vat, vat, gross: v };
+  }
+  const vat = v * 0.15;
+  return { net: v, vat, gross: v + vat };
+}

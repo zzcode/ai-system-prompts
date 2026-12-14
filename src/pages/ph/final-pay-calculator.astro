@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ph/final-pay-calculator';
+const faq = [["Is final pay the same as separation pay?", "No. Final pay is everything already earned and unpaid when you leave — unpaid salary, pro-rated 13th month, unused service incentive leave — and it is due whatever the reason for leaving. Separation pay is an extra amount due only in specific cases, such as redundancy or retrenchment."], ["I resigned. Do I still get final pay?", "Yes. Resignation does not forfeit unpaid salary, pro-rated 13th month pay or unused SIL conversion. What resignation usually does not include is separation pay."], ["How long can my employer take to release final pay?", "DOLE Labor Advisory No. 06, Series of 2020 says within 30 days from the date of separation or termination, unless a company policy, contract or CBA gives a shorter period. A certificate of employment, if you request one, is due within 3 days."], ["How is pro-rated 13th month pay computed in final pay?", "Total basic salary earned during the calendar year divided by 12, minus any amount already advanced. You qualify after at least one month of work in the year, even if you resign or are terminated."], ["Why does my employer's computation differ?", "The daily-rate divisor (261, 313 or 365), tax annualization adjustments, loan balances and company-specific leave conversion rules all change the result. Ask for the itemized breakdown and compare line by line."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Philippines Final Pay Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Final Pay Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title="Final Pay Calculator Philippines — Last Pay, 13th Month & SIL Conversion" description="Estimate your Philippine final pay: unpaid salary, pro-rated 13th month, unused service incentive leave, separation or retirement pay, less deductions. DOLE 30-day rule explained." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Final Pay Calculator</nav>
+    <p class="eyebrow">Philippines · Resignation & separation</p>
+    <h1>Philippines Final Pay Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> Final pay is due within 30 days of your last day (DOLE Labor Advisory No. 06-20) and covers unpaid salary, pro-rated 13th month and unused service incentive leave — plus separation or retirement pay if you qualify. Example: ₱30,000 salary, 10 unpaid days, 6 months worked and 5 unused SIL days ≈ ₱35,690 before deductions.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Monthly basic salary (₱)</label><input type="number" id="salary" min="0" step="100" value="30000" inputmode="decimal"></div>
+        <div class="field"><label for="unpaid">Unpaid days worked</label><input type="number" id="unpaid" min="0" step="0.5" value="10" inputmode="decimal"></div>
+        <div class="field"><label for="months">Months worked this calendar year</label><input type="number" id="months" min="0" max="12" step="0.5" value="6" inputmode="decimal"><p class="hint">Drives pro-rated 13th month pay: salary × months ÷ 12.</p></div>
+        <div class="field"><label for="sil">Unused SIL days</label><input type="number" id="sil" min="0" step="0.5" value="5" inputmode="decimal"><p class="hint">Service incentive leave is 5 days a year after one year of service; unused days are convertible to cash.</p></div>
+        <div class="field"><label for="years">Years of service</label><input type="number" id="years" min="0" step="0.5" value="3" inputmode="decimal"></div>
+        <div class="field"><label for="separation">Separation / retirement pay</label><select id="separation">
+          <option value="none">None (resignation / just cause)</option>
+          <option value="authorized-half">Retrenchment, closure or disease — ½ month per year</option>
+          <option value="authorized-full">Redundancy / labor-saving devices — 1 month per year</option>
+          <option value="retirement">Retirement pay — 22.5 days per year (RA 7641)</option>
+        </select></div>
+        <div class="field"><label for="divisor">Daily-rate divisor</label><select id="divisor">
+          <option value="261" selected>261 (monthly-paid, rest days unpaid)</option>
+          <option value="313">313 (rest day paid)</option>
+          <option value="365">365 (every day paid)</option>
+        </select></div>
+        <div class="field"><label for="deductions">Deductions & tax adjustment (₱)</label><input type="number" id="deductions" min="0" step="100" value="0" inputmode="decimal"><p class="hint">Loans, accountabilities and any tax annualization amount your employer withheld. Enter a refund as a negative deduction only if confirmed.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Estimated final pay</div><div class="result-value" id="r-net">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Unpaid salary</span><span class="rr-value" id="r-unpaid">—</span></div>
+          <div class="result-row"><span class="rr-label">Pro-rated 13th month</span><span class="rr-value" id="r-13th">—</span></div>
+          <div class="result-row"><span class="rr-label">Unused SIL conversion</span><span class="rr-value" id="r-sil">—</span></div>
+          <div class="result-row"><span class="rr-label">Separation / retirement pay</span><span class="rr-value" id="r-sep">—</span></div>
+          <div class="result-row"><span class="rr-label">Less deductions</span><span class="rr-value" id="r-ded">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Share:</span><a id="fb-share" href="#" target="_blank" rel="noopener">Share on Facebook</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>What final pay includes — and what it does not</h2>
+      <p>Final pay (last pay) is the sum of everything already earned and unpaid at separation: salary up to the last cutoff, pro-rated 13th month pay, cash conversion of unused service incentive leave, and any separation or retirement pay that has become due, less lawful deductions. It is owed whether you resigned, were terminated, retired or finished a contract.</p>
+      <p>Separation pay is narrower: redundancy and labor-saving devices pay one month per year of service (minimum one month); retrenchment, non-loss closure and disease termination pay half a month per year (minimum one month). Retirement pay under RA 7641 is 22.5 days per year of service — 15 days, plus 1/12 of 13th month, plus up to 5 days SIL — for employees aged 60 to 65 with at least five years of service where no better plan exists. A fraction of at least six months counts as one year.</p>
+      <p>Employers must release final pay within 30 days from separation and issue a certificate of employment within 3 days of request. Tax annualization can add a refund or a deduction; this calculator leaves that as a manual line because it depends on your full-year records and BIR Form 2316.</p>
+      <p class="source-note">Rules checked December 14, 2026: DOLE Labor Advisory No. 06, Series of 2020 (30-day release, 3-day COE); Labor Code Articles 95 (SIL), 298–299 (separation pay), 302 / RA 7641 (retirement pay); PD 851 (13th month). Estimate for planning only — not legal advice; your employer's itemized computation and DOLE guidance prevail.</p>
+      <p>Related: <a href="/ph/13th-month-pay-calculator">13th month pay calculator</a> · <a href="/ph/salary-calculator">salary calculator</a> · <a href="/ph/contributions-calculator">SSS/PhilHealth/Pag-IBIG contributions</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { finalPay } from '../../lib/ph-payroll.js';
+  const $=(id)=>document.getElementById(id);
+  const peso=(n)=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const num=(id)=>parseFloat($(id).value)||0;
+  function render(){ const r=finalPay({ monthlySalary:num('salary'), unpaidDays:num('unpaid'), monthsWorkedThisYear:num('months'), unusedSilDays:num('sil'), yearsOfService:num('years'), separation:$('separation').value, deductions:num('deductions'), divisor:num('divisor') });
+    $('r-net').textContent=peso(r.net);
+    $('r-sub').textContent='Daily rate '+peso(r.dailyRate)+' · credited years '+r.roundedYears;
+    $('r-unpaid').textContent=peso(r.unpaid); $('r-13th').textContent=peso(r.thirteenth);
+    $('r-sil').textContent=peso(r.sil); $('r-sep').textContent=peso(r.separationPay);
+    $('r-ded').textContent='−'+peso(r.deductions); }
+  ['salary','unpaid','months','sil','years','separation','divisor','deductions'].forEach(id=>$(id).addEventListener('input',render)); render();
+  const u=encodeURIComponent(location.href); $('fb-share').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='Link copied';});
+</script>

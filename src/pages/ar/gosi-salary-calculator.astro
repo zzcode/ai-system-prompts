@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ar/gosi-salary-calculator';
+const faq = [["كم نسبة التأمينات الاجتماعية التي تُخصم من راتبي؟", "للمشترك السعودي في النظام القديم (له سجل اشتراك قبل 3 يوليو 2024) يُخصم 9.75٪ من الأجر الخاضع للاشتراك. أما المشترك الجديد في النظام الجديد فالنسبة 10.75٪ اعتبارًا من 1 يوليو 2026، وترتفع تدريجيًا في السنوات التالية."], ["ما الأجر الخاضع للاشتراك؟", "الراتب الأساسي مضافًا إليه بدل السكن، وبحد أقصى 45,000 ريال شهريًا. ما زاد عن الحد لا يدخل في حساب الاشتراك."], ["هل يُخصم من غير السعودي شيء للتأمينات؟", "لا يُخصم من الموظف غير السعودي شيء؛ يدفع صاحب العمل 2٪ فقط عن فرع الأخطار المهنية."], ["من يدفع فرع الأخطار المهنية وساند؟", "فرع الأخطار المهنية (2٪) على صاحب العمل وحده. أما ساند (التعطل عن العمل) فيدفعه الطرفان مناصفة 0.75٪ لكل منهما للمشترك السعودي."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'حاسبة التأمينات الاجتماعية والراتب', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'SAR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'الأدوات العربية', item: 'https://www.kodatools.com/ar' }, { '@type': 'ListItem', position: 2, name: 'حاسبة التأمينات والراتب', item: url }] },
+];
+---
+<BaseLayout lang="ar" title="حاسبة التأمينات الاجتماعية GOSI — خصم الراتب وصافي الأجر" description="احسب خصم التأمينات الاجتماعية من راتبك في السعودية: النظام القديم 9.75٪ والنظام الجديد 10.75٪، مع حصة صاحب العمل والحد الأقصى 45,000 ريال." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ar">الأدوات العربية</a><span class="sep">/</span>حاسبة التأمينات والراتب</nav>
+    <p class="eyebrow">العربية · السعودية · الرواتب</p>
+    <h1>حاسبة التأمينات الاجتماعية والراتب</h1>
+    <p class="subtitle"><strong>إجابة مباشرة:</strong> إذا كان أجرك الخاضع للاشتراك 10,000 ريال (أساسي + بدل سكن) فخصم التأمينات 975 ريالًا في النظام القديم و1,075 ريالًا للمشترك الجديد في النظام الجديد. أدخل راتبك لحساب صافي أجرك وحصة صاحب العمل.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="basic">الراتب الأساسي (ريال)</label><input type="number" id="basic" min="0" step="100" value="8000" inputmode="decimal"></div>
+        <div class="field"><label for="housing">بدل السكن (ريال)</label><input type="number" id="housing" min="0" step="100" value="2000" inputmode="decimal"><p class="hint">الأجر الخاضع للاشتراك = الأساسي + بدل السكن، بحد أقصى 45,000 ريال.</p></div>
+        <div class="field"><label for="system">نظام الاشتراك</label><select id="system">
+          <option value="old">سعودي — نظام قديم (سجل قبل 3 يوليو 2024)</option>
+          <option value="new">سعودي — مشترك جديد في النظام الجديد</option>
+          <option value="nonSaudi">غير سعودي</option>
+        </select></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">صافي الأجر بعد التأمينات</div><div class="result-value" id="r-net">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">خصم الموظف</span><span class="rr-value" id="r-emp">—</span></div>
+          <div class="result-row"><span class="rr-label">حصة صاحب العمل</span><span class="rr-value" id="r-er">—</span></div>
+          <div class="result-row"><span class="rr-label">تكلفة الموظف على صاحب العمل</span><span class="rr-value" id="r-cost">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>كيف تُحسب اشتراكات التأمينات؟</h2>
+      <p>للمشترك السعودي في النظام القديم: فرع المعاشات 9٪ على الموظف و9٪ على صاحب العمل، وساند 0.75٪ على كل منهما، وفرع الأخطار المهنية 2٪ على صاحب العمل وحده — فيكون المجموع <strong>9.75٪ على الموظف و11.75٪ على صاحب العمل</strong>. أما المشترك الجديد في النظام الجديد (لا سجل اشتراك له قبل 3 يوليو 2024) فترتفع نسبة المعاشات تدريجيًا: 10٪ لكل طرف اعتبارًا من 1 يوليو 2026، أي <strong>10.75٪ و12.75٪</strong>، ثم 10.5٪ في 2027 و11٪ في 2028. لغير السعودي يدفع صاحب العمل 2٪ فقط عن الأخطار المهنية ولا يُخصم من الموظف شيء.</p>
+      <table class="ref-table"><thead><tr><th>الأجر الخاضع</th><th>خصم الموظف (قديم)</th><th>خصم الموظف (جديد)</th><th>حصة صاحب العمل (قديم)</th><th>حصة صاحب العمل (جديد)</th></tr></thead><tbody>
+      <tr><td>5,000</td><td>487.50</td><td>537.50</td><td>587.50</td><td>637.50</td></tr>
+      <tr><td>10,000</td><td>975</td><td>1,075</td><td>1,175</td><td>1,275</td></tr>
+      <tr><td>45,000 (الحد الأقصى)</td><td>4,387.50</td><td>4,837.50</td><td>5,287.50</td><td>5,737.50</td></tr>
+      </tbody></table>
+      <p class="source-note">النسب مراجعة بتاريخ 14 ديسمبر 2026 من <a href="https://awareness.gosi.gov.sa/businessJourney.html" rel="noopener">بوابة التأمينات الاجتماعية التوعوية</a>. النتيجة تقديرية؛ المرجع النهائي كشف راتبك وسجل اشتراكك لدى المؤسسة. الصياغة العربية قيد المراجعة اللغوية النهائية.</p>
+      <p>أدوات ذات صلة: <a href="/ar/tafqit">تفقيط المبلغ بالحروف</a> · <a href="/ar/invoice-amount-in-words">مبلغ الفاتورة وضريبة القيمة المضافة</a> · <a href="/ar/hasibat-al-zakat">حاسبة الزكاة</a></p>
+    </div>
+    <div class="content-section">
+      <h2>الأسئلة الشائعة</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { gosi } from '../../lib/ar-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const sar=(n)=>n.toLocaleString('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2})+' ريال';
+  const num=(id)=>parseFloat($(id).value)||0;
+  function render(){ const r=gosi({ basic:num('basic'), housing:num('housing'), system:$('system').value });
+    $('r-net').textContent=sar(r.net);
+    $('r-sub').textContent='الأجر الخاضع للاشتراك '+sar(r.contributory);
+    $('r-emp').textContent='−'+sar(r.employee)+' ('+(r.employeeRate*100).toFixed(2)+'٪)';
+    $('r-er').textContent=sar(r.employer)+' ('+(r.employerRate*100).toFixed(2)+'٪)';
+    $('r-cost').textContent=sar(r.employerCost); }
+  ['basic','housing','system'].forEach(id=>$(id).addEventListener('input',render)); render();
+</script>

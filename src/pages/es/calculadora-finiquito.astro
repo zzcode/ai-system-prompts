@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/calculadora-finiquito';
+const faq = [["¿Qué incluye el finiquito en México?", "Salarios pendientes, la parte proporcional del aguinaldo (15 días por año), vacaciones no gozadas con prima vacacional del 25% y, según el caso, prima de antigüedad e indemnización. El finiquito se paga al terminar la relación laboral, renuncies o te despidan."], ["¿Finiquito y liquidación son lo mismo?", "No. El finiquito son los conceptos ya devengados y se paga siempre. La liquidación (indemnización de 3 meses más 20 días por año y prima de antigüedad) aplica en despido injustificado u otros supuestos de la Ley Federal del Trabajo."], ["¿Cuántos días de vacaciones me corresponden?", "Desde la reforma de 2023: 12 días el primer año, 14 el segundo, 16 el tercero, 18 el cuarto, 20 el quinto y 2 días más por cada 5 años adicionales. La prima vacacional es el 25% del salario de esos días."], ["¿Cuándo me deben pagar el finiquito?", "La ley no fija un plazo único como el aguinaldo; en la práctica se paga al firmar el convenio de terminación. Si no te pagan o el monto no cuadra, puedes acudir a la PROFEDET o al Centro de Conciliación Laboral de tu estado."]];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora de finiquito — México', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'MXN' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Calculadora de finiquito', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Calculadora de finiquito México — renuncia y despido (LFT)" description="Calcula tu finiquito en México: salarios pendientes, aguinaldo proporcional, vacaciones y prima vacacional, prima de antigüedad e indemnización por despido injustificado." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Calculadora de finiquito</nav>
+    <p class="eyebrow">Español · México · Derechos laborales</p>
+    <h1>Calculadora de finiquito — México</h1>
+    <p class="subtitle"><strong>Respuesta directa:</strong> Con sueldo de $15,000, 3 años de antigüedad, 180 días trabajados este año y 10 días sin pagar, tu finiquito por renuncia es de unos $13,630. Si fue despido injustificado, suma indemnización y prima de antigüedad: unos $78,973.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Sueldo mensual ($)</label><input type="number" id="salary" min="0" step="100" value="15000" inputmode="decimal"></div>
+        <div class="field"><label for="years">Años de antigüedad</label><input type="number" id="years" min="0" step="0.5" value="3" inputmode="decimal"></div>
+        <div class="field"><label for="days-year">Días trabajados este año</label><input type="number" id="days-year" min="0" max="365" step="1" value="180" inputmode="numeric"><p class="hint">Para la parte proporcional de aguinaldo y vacaciones.</p></div>
+        <div class="field"><label for="unpaid">Días de salario sin pagar</label><input type="number" id="unpaid" min="0" step="1" value="10" inputmode="numeric"></div>
+        <div class="field"><label for="reason">Motivo de terminación</label><select id="reason">
+          <option value="renuncia">Renuncia voluntaria</option>
+          <option value="despido">Despido injustificado</option>
+        </select></div>
+        <div class="field"><label for="include20">¿Incluir 20 días por año?</label><select id="include20">
+          <option value="no">No (caso general)</option>
+          <option value="yes">Sí — solo en casos de los arts. 49/50/52 LFT</option>
+        </select><p class="hint">Los 20 días por año no son automáticos: aplican cuando el patrón queda eximido de reinstalar, se niega a hacerlo o el trabajador rescinde por causa del patrón.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Total estimado</div><div class="result-value" id="r-total">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Salarios pendientes</span><span class="rr-value" id="r-unpaid">—</span></div>
+          <div class="result-row"><span class="rr-label">Aguinaldo proporcional</span><span class="rr-value" id="r-aguinaldo">—</span></div>
+          <div class="result-row"><span class="rr-label">Vacaciones + prima vacacional 25%</span><span class="rr-value" id="r-vac">—</span></div>
+          <div class="result-row"><span class="rr-label">Prima de antigüedad</span><span class="rr-value" id="r-prima">—</span></div>
+          <div class="result-row"><span class="rr-label">Indemnización (3 meses, salario integrado)</span><span class="rr-value" id="r-indem">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Cómo se calcula el finiquito</h2>
+      <p>El finiquito suma lo ya devengado: salarios pendientes, aguinaldo proporcional (15 días por año, según los días trabajados), vacaciones no gozadas —12 días el primer año y 2 más por año hasta 20 el quinto— con prima vacacional del 25%. La prima de antigüedad (12 días por año, con salario topado a 2 salarios mínimos) se paga en despido o tras 15 años de servicio. En despido injustificado se añade la indemnización constitucional de 3 meses de salario diario integrado; los 20 días por año solo proceden en los supuestos de los artículos 49, 50 y 52, por eso son un interruptor aparte.</p>
+      <p>Antes de firmar, pide el desglose por escrito y compáralo línea por línea. Firmar un finiquito no te obliga a renunciar a derechos que la ley declara irrenunciables; si el monto no cuadra, la PROFEDET orienta gratis.</p>
+      <p class="source-note">Reglas revisadas el 14 de diciembre de 2026 con base en la Ley Federal del Trabajo (arts. 76, 80, 87, 162 y 48) y orientación de <a href="https://www.gob.mx/stps" rel="noopener">STPS</a> y <a href="https://www.gob.mx/profedet" rel="noopener">PROFEDET</a>. El salario mínimo usado para el tope de la prima de antigüedad es editable en el cálculo interno; verifica el vigente en tu zona. Estimación orientativa, no asesoría legal.</p>
+      <p>Relacionado: <a href="/es/calculadora-aguinaldo">calculadora de aguinaldo</a> · <a href="/es/carta-de-renuncia-mexico">carta de renuncia México</a> · <a href="/es/convertir-numero-a-letra">cantidad en letra</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { finiquito } from '../../lib/es-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const mxn=(n)=>'$'+n.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const num=(id)=>parseFloat($(id).value)||0;
+  function render(){ const r=finiquito({ monthlySalary:num('salary'), yearsOfService:num('years'), daysWorkedThisYear:num('days-year'), unpaidDays:num('unpaid'), reason:$('reason').value, include20Days:$('include20').value==='yes' });
+    $('r-total').textContent=mxn(r.total);
+    $('r-sub').textContent='Salario diario '+mxn(r.daily)+' · vacaciones proporcionales '+r.vacDays.toFixed(1)+' días';
+    $('r-unpaid').textContent=mxn(r.unpaid); $('r-aguinaldo').textContent=mxn(r.aguinaldoPart);
+    $('r-vac').textContent=mxn(r.vacaciones+r.primaVacacional);
+    $('r-prima').textContent=mxn(r.primaAntiguedad); $('r-indem').textContent=mxn(r.indemnizacion); }
+  ['salary','years','days-year','unpaid','reason','include20'].forEach(id=>$(id).addEventListener('input',render)); render();
+  const u=encodeURIComponent(location.href); $('wa-share').href='https://wa.me/?text='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='Enlace copiado';});
+</script>
