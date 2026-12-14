@@ -21,7 +21,10 @@ for(const file of walk('dist').filter(p=>p.endsWith('.html'))){
 const tools=JSON.parse(fs.readFileSync('src/data/tools.json','utf8'));
 const home=fs.readFileSync('dist/index.html','utf8');
 const newTools=['/finance/escrow-analysis-checker','/finance/unemployment-benefits-by-state'];
-const promoted=new Set([...newTools, '/construction/material-planner', '/finance/amazon-promotion-profit-calculator']);
+const promoted=new Set([...newTools, '/construction/material-planner', '/finance/amazon-promotion-profit-calculator',
+ // v4 footer market columns intentionally expose flagship tools per market
+ '/finance/quarterly-estimated-tax-calculator', '/ph/invoice-generator', '/ph/payslip-generator',
+ '/ph/sss-contribution-table', '/ph/holidays-2026', '/th/promptpay-qr', '/th/vat-withholding-calculator', '/th/buddhist-year-converter', '/th/land-unit-converter']);
 for(const href of ['/finance','/health','/math','/date-time','/converters','/everyday','/construction']) {
  assert.ok(home.includes(`href="${href}"`),`Missing topic on homepage: ${href}`);
 }

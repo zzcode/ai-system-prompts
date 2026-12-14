@@ -59,10 +59,4 @@ const description = 'Free tools for big decisions: U.S. escrow and unemployment,
     <div class="topic-grid">{topics.map(([href, label, summary]) => <a href={href}><strong>{label}</strong><span>{summary}</span></a>)}</div>
   </section>
 </BaseLayout>
-<style>
-  .topic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px; }
-  .topic-grid a { display:grid; gap:4px; padding:14px 0; border-top:1px solid var(--border); color:var(--primary-dark); text-decoration:none; }
-  .topic-grid a:hover strong { text-decoration:underline; }
-  .topic-grid span { color:var(--text-secondary); }
-  .section-sub a { color: var(--primary-dark); text-underline-offset: 3px; }
-</style>
+
