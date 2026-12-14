@@ -27,6 +27,30 @@ const schema = {
     },
     {
       '@type': 'Question',
+      name: 'Why did my mortgage payment go up if my rate is fixed?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A fixed rate locks principal and interest, not escrow. Property taxes and homeowners insurance are collected monthly through escrow, so when either bill rises — or last year came up short — the total payment rises even though the loan itself never changed.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What happens if my escrow account has a surplus?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'If the annual analysis shows a surplus of $50 or more and your payments are current, the servicer generally must refund it within 30 days under Regulation X. Smaller surpluses may be credited toward next year instead.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Why did escrow jump in my first year in a new home?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'First-year jumps are common: a new build may first be taxed as an empty lot, then reassessed as a finished house, and a purchase can trigger reassessment at the sale price. The servicer collected for the smaller bill, so the catch-up and the higher ongoing amount land in the same statement.'
+      }
+    },
+    {
+      '@type': 'Question',
       name: 'Can I pay my escrow shortage upfront?',
       acceptedAnswer: {
         '@type': 'Answer',
@@ -99,6 +123,12 @@ const schema = {
       <p>A <strong>shortage</strong> is the gap between the account's current balance and its target balance at the analysis date — typically repaid over 12 months with no penalty. A <strong>deficiency</strong> is when an actual balance falls below zero, and it may need to be repaid faster or in a lump sum.</p>
       <h3>Can I avoid escrow entirely?</h3>
       <p>Sometimes. If your loan-to-value ratio is low enough (often below 80%) and your lender allows it, you may be able to waive escrow and pay taxes and insurance directly. You'll need to budget for those large bills yourself.</p>
+      <h3>Why did my payment go up if my rate is fixed?</h3>
+      <p>A fixed rate locks principal and interest, not escrow. Taxes and insurance ride along in the same monthly payment, so a higher tax bill, a pricier insurance renewal, or last year's shortfall raises the total even though the loan never changed. Shopping your homeowners insurance at renewal is often the one lever you control.</p>
+      <h3>What if my escrow account has a surplus instead?</h3>
+      <p>If the annual analysis shows a surplus of $50 or more and your payments are current, the servicer generally must refund it within 30 days under Regulation X. Smaller surpluses may be credited toward next year. If a refund you expected never arrives, ask the servicer for the analysis in writing.</p>
+      <h3>Why did escrow jump in my first year in a new home?</h3>
+      <p>First-year jumps are common. A new build may first be taxed as an empty lot, then reassessed as a finished house; a purchase can trigger reassessment at the sale price. The servicer collected for the smaller bill, so the catch-up shortage and the higher ongoing amount arrive in the same statement — which is why the increase can look like double the bill change.</p>
       <h3>Does my escrow payment go down when taxes or insurance drop?</h3>
       <p>Yes. If your tax bill or insurance premium falls, the annual escrow analysis should lower your payment. Many people forget to check for <em>decreases</em> — worth watching for.</p>
 
