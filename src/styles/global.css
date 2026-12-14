@@ -1271,3 +1271,117 @@ body.has-lang-banner { padding-bottom: 76px; }
 @media (max-width: 1020px) { .lang-switcher-current { display: none; } .lang-switcher summary { padding: 8px 12px; } }
 @media (max-width: 860px) { .lang-switcher { display: none; } }
 @media print { .lang-switcher { display: none !important; } }
+
+/* ============================================================
+   Phase 10: big-company design polish (visual walkthrough).
+   Benchmarks: Google Material 3 (state layers, motion easing),
+   Apple HIG (44pt targets, restrained depth, hairlines),
+   Microsoft Fluent (focus ring, elevation), Stripe/Linear
+   (quiet surfaces, tabular numbers, single action color).
+   Detail fixes only: no layout, palette or content change.
+   ============================================================ */
+:root {
+  --ease-out: cubic-bezier(.2, 0, 0, 1);
+  --dur-fast: 140ms;
+  --dur-med: 200ms;
+}
+html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 84px; }
+::selection { background: color-mix(in srgb, var(--primary) 24%, transparent); }
+
+/* Motion: named properties only (never `all`), one easing everywhere */
+.main-nav a, .topic-nav a, .btn, .tool-card, .related-card, .feature-card,
+.topic-grid a, .guide-card, .chip-row a, .faq-item summary::after,
+.lang-switcher summary, .lang-switcher .chevron-icon, .mobile-menu summary,
+.footer-col a, .header-search button {
+  transition-property: background-color, color, border-color, box-shadow, transform, opacity;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
+}
+/* Dropdowns/panels enter like Material menus: fade + 4px settle */
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.lang-switcher[open] .lang-switcher-panel,
+.mobile-menu[open] .mobile-menu-panel {
+  animation: menu-in var(--dur-med) var(--ease-out);
+  transform-origin: top right;
+}
+[dir="rtl"] .lang-switcher[open] .lang-switcher-panel,
+[dir="rtl"] .mobile-menu[open] .mobile-menu-panel { transform-origin: top left; }
+.lang-switcher[open] summary, .mobile-menu[open] summary { background: var(--market-soft); border-color: var(--primary); }
+
+/* Focus: one visible ring language (Fluent-style), no double outlines */
+a:focus-visible, button:focus-visible, summary:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.field input:focus, .field select:focus, .field textarea:focus,
+.header-search input:focus, .search-hero-form input:focus,
+.lang-switcher summary:focus-visible {
+  outline: none; border-color: var(--primary); box-shadow: var(--ring);
+}
+
+/* Buttons: state layers + pressed feedback + honest disabled state */
+.btn { user-select: none; }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-primary:active { transform: translateY(1px) scale(.99); filter: brightness(.98); }
+.btn-ghost:hover { background: var(--market-soft); color: var(--text); border-color: var(--primary); }
+.btn:disabled, .btn[aria-disabled="true"] {
+  opacity: .48; pointer-events: none; box-shadow: none; filter: grayscale(.3);
+}
+button:disabled { cursor: not-allowed; }
+
+/* Forms: hover affordance, quiet placeholders, disabled clarity */
+.field input:hover, .field select:hover, .field textarea:hover,
+.header-search input:hover, .mobile-search input:hover { border-color: var(--text-muted); }
+.field input:focus:hover, .field select:focus:hover, .field textarea:focus:hover { border-color: var(--primary); }
+::placeholder { color: var(--text-muted); opacity: .85; }
+.field input:disabled, .field select:disabled, .field textarea:disabled {
+  background: var(--surface-alt); color: var(--text-muted); cursor: not-allowed;
+}
+.field label { font-weight: 600; letter-spacing: -.005em; }
+
+/* Cards: restrained lift (-2px), keyboard focus gets the same respect */
+.tool-card:hover, .related-card:hover, .topic-grid a:hover, .guide-card:hover {
+  transform: translateY(-2px);
+}
+.tool-card:focus-visible, .related-card:focus-visible,
+.topic-grid a:focus-visible, .guide-card:focus-visible, .market-card:focus-visible {
+  outline: none; box-shadow: var(--ring), var(--shadow); border-color: var(--primary);
+}
+
+/* Nav: quieter hover, active stays market-tinted, no layout shift */
+.main-nav a:hover { background: var(--surface-alt); color: var(--text); }
+.topic-nav a { transition-property: color, border-color; }
+.logo:focus-visible { outline-offset: 4px; border-radius: 10px; }
+
+/* Header: Apple-style translucent hairline, saturate backdrop */
+.site-header {
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+}
+
+/* Footer: link affordance + heading rhythm */
+.footer-col h4 { letter-spacing: .07em; font-size: var(--text-xs); }
+.footer-col a { text-underline-offset: 4px; }
+.footer-col a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.footer-bottom { border-top-color: rgba(255,255,255,.12); }
+
+/* Tables & FAQ: numeric alignment, calmer summary hover */
+.data-table td.num, .ref-table td.num { text-align: right; }
+.faq-item summary:hover { color: var(--primary-dark); }
+.faq-item summary { border-radius: 8px; }
+@media (prefers-color-scheme: dark) { .faq-item summary:hover { color: var(--primary); } }
+
+/* Scrollbars: thin and quiet where horizontal rails exist */
+.topic-nav-inner, .main-nav { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-switcher[open] .lang-switcher-panel,
+  .mobile-menu[open] .mobile-menu-panel { animation: none; }
+  .tool-card:hover, .related-card:hover, .topic-grid a:hover, .guide-card:hover,
+  .btn-primary:active { transform: none; }
+}
