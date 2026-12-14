@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 ---
 <BaseLayout lang="th" title="คำนวณ VAT 7% และภาษีหัก ณ ที่จ่าย 3%" description="เครื่องคำนวณ VAT 7% แยกจากยอดรวมและบวกเพิ่ม พร้อมภาษีหัก ณ ที่จ่าย 3% และยอดรับสุทธิ สำหรับฟรีแลนซ์และร้านค้าไทย ฟรี ไม่ต้องสมัคร" schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'คำนวณ VAT และภาษีหัก ณ ที่จ่าย', url: 'https://www.kodatools.com/th/vat-withholding-calculator', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } }}>
   <section class="container page-head">
@@ -30,7 +31,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </div>
       </div>
     </div>
-    <p>รับเงินด้วย <a href="/th/promptpay-qr">QR พร้อมเพย์</a> · แปลง <a href="/th/buddhist-year-converter">ปี พ.ศ. เป็น ค.ศ.</a></p>
+    <AdSlot />
+    <div class="content-section">
+      <h2>วิธีคิด VAT 7% และภาษีหัก ณ ที่จ่าย</h2>
+      <p>ถ้ายอดที่ตกลงกันเป็นยอดรวม VAT แล้ว ให้หารด้วย 1.07 เพื่อแยกยอดก่อน VAT ออกมา ส่วนต่างคือ VAT 7% ถ้ายอดยังไม่รวม VAT ให้คูณด้วย 1.07 เพื่อบวก VAT เพิ่ม ภาษีหัก ณ ที่จ่ายคิดจากยอดก่อน VAT เสมอ ไม่ใช่ยอดรวม ดังนั้นต้องแยก VAT ออกก่อนแล้วจึงคำนวณภาษีที่ถูกหัก</p>
+      <p>ตัวอย่าง: ค่าบริการรวม VAT 10,700 บาท แยกได้เป็นยอดก่อน VAT 10,000 บาท และ VAT 700 บาท ถ้าถูกหัก ณ ที่จ่าย 3% จะถูกหัก 300 บาท ยอดรับสุทธิคือ 10,700 − 300 = 10,400 บาท ฟรีแลนซ์ที่ออกใบแจ้งหนี้ควรระบุทั้งสามตัวเลขนี้ให้ชัด ลูกค้าจะได้จ่ายและหักภาษีได้ตรงกัน</p>
+      <h2>คำถามที่พบบ่อย</h2>
+      <details class="faq-item"><summary>ภาษีหัก ณ ที่จ่ายควรใช้กี่เปอร์เซ็นต์?</summary><p class="faq-answer">อัตราขึ้นกับประเภทเงินได้ เช่น ค่าขนส่ง 1% ค่าบริการและวิชาชีพทั่วไป 3% เครื่องมือนี้มีตัวเลือก 0–5% ให้เลือกตามงานของคุณ อัตราที่ใช้จริงควรยืนยันกับนักบัญชีหรือกรมสรรพากรก่อนออกเอกสาร</p></details>
+      <details class="faq-item"><summary>ถูกหักภาษีแล้วต้องเก็บเอกสารอะไร?</summary><p class="faq-answer">ผู้จ่ายเงินต้องออกหนังสือรับรองการหักภาษี ณ ที่จ่าย (แบบ 50 ทวิ) ให้ผู้รับเงิน เก็บไว้ใช้เป็นเครดิตภาษีตอนยื่นภาษีเงินได้ประจำปี อย่ารับเงินโดยไม่มีเอกสารนี้</p></details>
+      <details class="faq-item"><summary>ยอดรับสุทธิคือเงินที่จะเข้าบัญชีใช่ไหม?</summary><p class="faq-answer">ใช่ ยอดรับสุทธิคือยอดรวมทั้งสิ้นลบภาษีหัก ณ ที่จ่าย เป็นยอดที่ผู้จ่ายโอนให้จริง ส่วน VAT เป็นภาษีที่ผู้ขายจดทะเบียนต้องนำส่งกรมสรรพากร ไม่ใช่รายได้ของร้าน</p></details>
+    </div>
+    <AdSlot />
+    <p>เครื่องมืออื่น: <a href="/th/promptpay-qr">สร้าง QR พร้อมเพย์</a> · <a href="/th/land-unit-converter">แปลงหน่วยที่ดินไทย</a> · <a href="/th/buddhist-year-converter">แปลงปี พ.ศ. เป็น ค.ศ.</a> · <a href="/th">เครื่องมือภาษาไทยทั้งหมด</a></p>
   </section>
 </BaseLayout>
 <script>

@@ -1,13 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import allTools from '../../data/tools.json';
 
 const tools = allTools.filter((tool) => tool.href.startsWith('/math/'));
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Math Calculators', url: 'https://www.kodatools.com/math' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Math', item: 'https://www.kodatools.com/math' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `https://www.kodatools.com${t.href}` })) },
+];
 ---
 
 <BaseLayout
   title="Math Calculators - Percentage, Fractions & Everyday Math"
   description="Free math calculators: percentage, fractions, averages and more. Instant, accurate results with formulas and examples. No sign-up."
+  schema={schema}
 >
   <div class="container">
     <div class="page-head">
@@ -26,9 +33,11 @@ const tools = allTools.filter((tool) => tool.href.startsWith('/math/'));
         </a>
       ))}
     </div>
+    <AdSlot />
     <section class="content-section" style="margin-top:32px;">
       <h2>Everyday Math, Simplified</h2>
       <p>Our math calculators handle the calculations you reach for most — percentages, fractions, averages and more — with clear formulas and step-by-step examples so the answer always makes sense.</p>
+      <p>For discounts, tips and percent change, use the <a href="/math/percentage-calculator">percentage calculator</a>. To add, subtract or simplify fractions, open the <a href="/math/fraction-calculator">fraction calculator</a>, and students can plan term results with the <a href="/math/gpa-calculator">GPA calculator</a> or find the mean of any set of numbers with the <a href="/math/average-calculator">average calculator</a>.</p>
     </section>
   </div>
 </BaseLayout>

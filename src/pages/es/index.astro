@@ -1,8 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Herramientas gratuitas en español, listas en un minuto', url: 'https://www.kodatools.com/es', inLanguage: 'es' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Convertir número a letra', url: 'https://www.kodatools.com/es/convertir-numero-a-letra' }, { '@type': 'ListItem', position: 2, name: 'Generador de facturas', url: 'https://www.kodatools.com/es/factura' }, { '@type': 'ListItem', position: 3, name: 'Generador de recibos', url: 'https://www.kodatools.com/es/recibo' }, { '@type': 'ListItem', position: 4, name: 'Carta de renuncia — Perú', url: 'https://www.kodatools.com/es/carta-de-renuncia-peru' }, { '@type': 'ListItem', position: 5, name: 'Carta de renuncia — México', url: 'https://www.kodatools.com/es/carta-de-renuncia-mexico' }, { '@type': 'ListItem', position: 6, name: 'Carta de renuncia — Colombia', url: 'https://www.kodatools.com/es/carta-de-renuncia-colombia' }, { '@type': 'ListItem', position: 7, name: 'Validar CURP', url: 'https://www.kodatools.com/es/validar-curp' }, { '@type': 'ListItem', position: 8, name: 'Validar CLABE', url: 'https://www.kodatools.com/es/validar-clabe' }] },
+];
 ---
-<BaseLayout lang="es" title="Herramientas gratuitas en español: facturas, cartas y conversores" description="Crea facturas y recibos, convierte números a letra, redacta tu carta de renuncia y valida tu CURP o CLABE. Gratis, sin registro y sin subir tus datos." alternates={[{ hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
+<BaseLayout lang="es" title="Herramientas gratuitas en español: facturas, cartas y conversores" description="Crea facturas y recibos, convierte números a letra, redacta tu carta de renuncia y valida tu CURP o CLABE. Gratis, sin registro y sin subir tus datos." alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={schema}>
   <section class="hero-band"><div class="container">
+    <nav class="breadcrumb"><a href="/">Inicio</a><span class="sep">/</span><span>Herramientas en español</span></nav>
     <p class="eyebrow">Español · Gratis · Sin registro</p>
     <h1>Herramientas gratuitas en español, listas en un minuto</h1>
     <p class="intro">Aquí puedes crear una factura o un recibo, pasar cualquier cantidad a letra para un cheque o contrato, redactar tu carta de renuncia para Perú, México o Colombia y comprobar que tu CURP o tu CLABE estén bien escritas. Todo funciona en tu navegador: no necesitas registrarte y tus datos no se envían a ningún servidor.</p>
@@ -17,6 +24,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 <article class="feature-card"><h3>Carta de renuncia — Colombia</h3><p>Modelo con el preaviso de 30 días calendario y formato de solicitud de permiso.</p><a href="/es/carta-de-renuncia-colombia">Abrir herramienta →</a></article>
 <article class="feature-card"><h3>Validar CURP</h3><p>Comprueba los 18 caracteres y el dígito verificador de tu CURP antes de un trámite.</p><a href="/es/validar-curp">Abrir herramienta →</a></article>
 <article class="feature-card"><h3>Validar CLABE</h3><p>Verifica el dígito de control de una CLABE interbancaria antes de transferir.</p><a href="/es/validar-clabe">Abrir herramienta →</a></article></div>
+    <AdSlot />
   </section>
   <section class="container" style="padding-bottom:56px"><div class="content-section">
     <h2>Preguntas frecuentes</h2>
@@ -24,6 +32,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <details class="faq-item"><summary>¿Mis datos se guardan en algún servidor?</summary><p class="faq-answer">No. Los cálculos y documentos se generan en tu propio navegador; al cerrar la página, la información desaparece.</p></details>
     <details class="faq-item"><summary>¿Sirven para mi país?</summary><p class="faq-answer">Factura, recibo y cantidad en letra permiten elegir moneda e impuesto según tu país. Las cartas están adaptadas a Perú, México y Colombia; CURP y CLABE son de México.</p></details>
     <details class="faq-item"><summary>¿Puedo imprimir o guardar en PDF?</summary><p class="faq-answer">Sí, cada herramienta incluye botones para copiar, imprimir o guardar como PDF desde tu navegador.</p></details>
+    <p>Empieza por la tarea que tengas entre manos: <a href="/es/convertir-numero-a-letra">convertir un número a letra</a> para un cheque, crear una factura con el <a href="/es/factura">generador de facturas</a>, redactar tu <a href="/es/carta-de-renuncia-peru">carta de renuncia</a> o <a href="/es/validar-curp">validar tu CURP</a> antes de un trámite.</p>
     <p class="source-note">Última revisión: 14 de diciembre de 2026.</p>
   </div></section>
 </BaseLayout>
+<style>
+  .hero-band .breadcrumb, .hero-band .breadcrumb a { color: rgba(255, 255, 255, 0.85); }
+  .hero-band .breadcrumb a:hover { color: #fff; text-decoration: underline; }
+</style>

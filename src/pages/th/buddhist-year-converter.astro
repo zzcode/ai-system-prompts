@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 ---
 <BaseLayout lang="th" title="แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ." description="แปลงปีพุทธศักราช (พ.ศ.) เป็นคริสต์ศักราช (ค.ศ.) และกลับกันทันที พร้อมคำนวณอายุจากปีเกิด ใช้กรอกเอกสารและเช็กปีเกิด ฟรี" schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'แปลงปี พ.ศ. ↔ ค.ศ.', url: 'https://www.kodatools.com/th/buddhist-year-converter', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } }}>
   <section class="container page-head">
@@ -23,7 +24,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </div>
       </div>
     </div>
-    <p>เครื่องมืออื่น: <a href="/th/land-unit-converter">แปลงหน่วยที่ดินไทย</a> · <a href="/th/vat-withholding-calculator">คำนวณ VAT</a></p>
+    <AdSlot />
+    <div class="content-section">
+      <h2>วิธีแปลงปี พ.ศ. เป็น ค.ศ.</h2>
+      <p>หลักการมีข้อเดียว: ปีพุทธศักราชลบด้วย 543 จะได้ปีคริสต์ศักราช และปีคริสต์ศักราชบวก 543 จะได้ปีพุทธศักราช เช่น พ.ศ. 2569 คือ ค.ศ. 2026 และปีเกิด พ.ศ. 2530 คือ ค.ศ. 1987 กรอกปีฝั่งใดฝั่งหนึ่งในเครื่องมือด้านบน อีกฝั่งจะแปลงให้ทันที พร้อมบอกอายุในปีปัจจุบันถ้าใช้ปีนั้นเป็นปีเกิด</p>
+      <p>ใช้บ่อยที่สุดตอนกรอกเอกสารที่ถามปีเกิดเป็น ค.ศ. เช็กอายุจากบัตรประชาชน หรือเทียบปีในเอกสารเก่ากับปีปัจจุบัน ข้อควรระวังคือเอกสารก่อน พ.ศ. 2484 ไทยยังขึ้นปีใหม่ในเดือนเมษายน ปีในเอกสารช่วงนั้นอาจเหลื่อมกับสูตรลบ 543 อยู่หนึ่งปี ควรตรวจสอบต้นฉบับก่อนนำไปใช้ทางการ</p>
+      <h2>คำถามที่พบบ่อย</h2>
+      <details class="faq-item"><summary>เกิด พ.ศ. 2540 คือ ค.ศ. อะไร อายุเท่าไร?</summary><p class="faq-answer">2540 − 543 = ค.ศ. 1997 อายุครบ 29 ปีในปี ค.ศ. 2026 ถ้ายังไม่ถึงวันเกิดในปีนั้น อายุจริงจะน้อยกว่านี้หนึ่งปี</p></details>
+      <details class="faq-item"><summary>ทำไมต้องลบ 543?</summary><p class="faq-answer">พุทธศักราชเริ่มนับก่อนคริสต์ศักราช 543 ปี ตัวเลขนี้จึงเป็นค่าคงที่ที่ใช้แปลงไปกลับระหว่างสองระบบได้ทุกปี</p></details>
+    </div>
+    <AdSlot />
+    <p>เครื่องมืออื่น: <a href="/th/land-unit-converter">แปลงหน่วยที่ดินไทย</a> · <a href="/th/vat-withholding-calculator">คำนวณ VAT และภาษีหัก ณ ที่จ่าย</a> · <a href="/th/promptpay-qr">สร้าง QR พร้อมเพย์</a> · <a href="/th">เครื่องมือภาษาไทยทั้งหมด</a></p>
   </section>
 </BaseLayout>
 <script>

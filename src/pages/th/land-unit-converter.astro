@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 ---
 <BaseLayout lang="th" title="แปลงหน่วยที่ดิน ไร่ งาน ตารางวา เป็นตารางเมตร" description="แปลงหน่วยที่ดินไทย: ไร่ งาน ตารางวา เป็นตารางเมตร ตารางกิโลเมตร และเอเคอร์ กรอกขนาดที่ดินแล้วเห็นผลทันที สำหรับเช็กโฉนดก่อนซื้อขาย" schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'แปลงหน่วยที่ดินไทย', url: 'https://www.kodatools.com/th/land-unit-converter', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } }}>
   <section class="container page-head">
@@ -28,7 +29,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </div>
       </div>
     </div>
-    <p>เครื่องมืออื่น: <a href="/th/promptpay-qr">สร้าง QR พร้อมเพย์</a> · <a href="/th/buddhist-year-converter">แปลงปี พ.ศ.</a></p>
+    <AdSlot />
+    <div class="content-section">
+      <h2>ตารางแปลงหน่วยที่ดินไทย</h2>
+      <table class="ref-table"><thead><tr><th>หน่วย</th><th>เท่ากับ</th><th>ตารางเมตร</th></tr></thead><tbody>
+      <tr><td>1 ไร่</td><td>4 งาน = 400 ตารางวา</td><td>1,600</td></tr>
+      <tr><td>1 งาน</td><td>100 ตารางวา</td><td>400</td></tr>
+      <tr><td>1 ตารางวา</td><td>4 ตารางเมตร</td><td>4</td></tr>
+      </tbody></table>
+      <p>ตัวอย่าง: ที่ดินในโฉนดระบุ 2 ไร่ 1 งาน 50 ตารางวา คิดเป็น 800 + 100 + 50 = 950 ตารางวา หรือ 3,800 ตารางเมตร กรอกตัวเลขทั้งสามช่องในเครื่องมือด้านบน จะเห็นผลรวมเป็นตารางเมตร ตารางวา เอเคอร์ และเฮกตาร์ทันที ใช้เทียบราคาต่อตารางวาระหว่างแปลงที่ประกาศขาย หรือเช็กว่าที่ดินกว้างพอสำหรับแผนปลูกบ้านหรือไม่</p>
+      <h2>คำถามที่พบบ่อย</h2>
+      <details class="faq-item"><summary>เทียบราคาที่ดินต่อตารางวาอย่างไร?</summary><p class="faq-answer">นำราคารวมหารด้วยจำนวนตารางวาทั้งหมดจากเครื่องมือนี้ จะได้ราคาต่อตารางวา ใช้เทียบแปลงที่ขนาดไม่เท่ากันได้ตรงกว่าเทียบราคารวมอย่างเดียว</p></details>
+      <details class="faq-item"><summary>ตัวเลขจากเครื่องมือนี้ใช้ซื้อขายได้เลยไหม?</summary><p class="faq-answer">ใช้เทียบขนาดเบื้องต้นเท่านั้น เนื้อที่จริงยึดตามโฉนดและการรังวัดของสำนักงานที่ดิน ก่อนวางมัดจำควรขอสำเนาโฉนดและเช็กแนวเขตจริงทุกครั้ง</p></details>
+    </div>
+    <AdSlot />
+    <p>เครื่องมืออื่น: <a href="/th/promptpay-qr">สร้าง QR พร้อมเพย์</a> · <a href="/th/vat-withholding-calculator">คำนวณ VAT และภาษีหัก ณ ที่จ่าย</a> · <a href="/th/buddhist-year-converter">แปลงปี พ.ศ. เป็น ค.ศ.</a> · <a href="/th">เครื่องมือภาษาไทยทั้งหมด</a></p>
   </section>
 </BaseLayout>
 <script>

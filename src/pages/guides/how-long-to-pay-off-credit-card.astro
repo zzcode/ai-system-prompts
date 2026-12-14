@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 
 const title = 'How Long Will It Take to Pay Off My Credit Card?';
 const description = 'Learn how minimum payments stretch out credit card debt, why extra payments matter so much, and how to estimate your payoff date.';
@@ -48,6 +49,8 @@ const schema = {
     <section class="content-section">
       <p>If you carry a credit card balance, one of the most useful numbers you can know is your <strong>payoff date</strong> — how long it will actually take to get to zero. For most people, the answer is a shock: making only minimum payments can stretch a debt out for a decade or more.</p>
 
+      <AdSlot />
+
       <h2>Why minimum payments take so long</h2>
       <p>A minimum payment is typically just <strong>1% to 3% of your balance</strong>, plus interest and fees. Because most of each payment goes toward interest, the principal barely moves. The smaller your payment, the longer the balance lingers — and the more total interest you pay.</p>
 
@@ -70,6 +73,8 @@ const schema = {
       <p>Pay the minimum on everything, and put extra toward the card with the <strong>smallest balance</strong> first. You clear debts quickly, which builds momentum and motivation.</p>
       <p>Both work. The avalanche method is mathematically optimal; the snowball method is psychologically easier for many people. The best method is the one you'll actually stick with.</p>
 
+      <AdSlot />
+
       <h2>Three ways to speed things up</h2>
       <ol>
         <li><strong>Stop new purchases</strong> — every new charge increases the balance you're fighting.</li>
@@ -89,6 +94,16 @@ const schema = {
       <p>No — paying down a balance generally <em>improves</em> your credit utilization, which can raise your score. The main caution is with closing accounts, not paying them off.</p>
 
       <p class="privacy-note">For education only, not financial advice. Actual payoff times depend on your card's exact terms and fees.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>More guides</h2>
+      <div class="related-grid">
+        <a href="/guides/how-does-compound-interest-work" class="related-card"><span class="rc-title">How does compound interest work?</span><span class="rc-desc">The same compounding that grows savings also grows card balances.</span></a>
+        <a href="/guides/how-much-unemployment-will-i-get" class="related-card"><span class="rc-title">How much unemployment will I get?</span><span class="rc-desc">How states calculate your weekly benefit amount if income stops.</span></a>
+        <a href="/finance/credit-card-payoff-calculator" class="related-card"><span class="rc-title">Credit card payoff calculator</span><span class="rc-desc">Find your payoff date and see how extra payments cut total interest.</span></a>
+      </div>
+      <p>Browse <a href="/guides">all money guides</a> for step-by-step answers to common money questions.</p>
     </section>
   </div>
 </BaseLayout>

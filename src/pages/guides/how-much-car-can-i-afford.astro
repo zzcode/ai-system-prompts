@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 
 const title = 'How Much Car Can I Afford?';
 const description = 'Learn how to set a realistic car budget using the 20/4/10 rule, how down payment and loan term affect your payment, and a worked example.';
@@ -48,6 +49,8 @@ const schema = {
     <section class="content-section">
       <p>Cars are one of the biggest purchases most people make, and one of the easiest to overspend on. A common mistake is focusing only on the monthly payment and ignoring the total cost. A better approach is the <strong>20/4/10 rule</strong>.</p>
 
+      <AdSlot />
+
       <h2>The 20/4/10 rule</h2>
       <ul>
         <li><strong>20% down</strong> — put at least 20% of the purchase price down to avoid being upside down on the loan.</li>
@@ -72,6 +75,8 @@ const schema = {
       <p class="privacy-note">*Example for a $20,000 loan at 7% APR. Actual figures vary.</p>
       <p>The longer term looks cheaper per month, but costs you thousands more in interest and keeps you in debt longer.</p>
 
+      <AdSlot />
+
       <h2>Don't forget the true cost of ownership</h2>
       <p>The sticker price isn't the whole story. Factor in <strong>insurance, fuel, maintenance, registration, and depreciation</strong>. A cheaper car with high insurance or poor fuel economy can cost more overall than a slightly pricier, more efficient one.</p>
 
@@ -87,6 +92,16 @@ const schema = {
       <p>Used cars generally offer better value because they've already absorbed the steepest depreciation. A reliable 2–3 year old car is often the best financial choice.</p>
 
       <p class="privacy-note">For education only, not financial advice.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>More guides</h2>
+      <div class="related-grid">
+        <a href="/guides/how-much-house-can-i-afford" class="related-card"><span class="rc-title">How much house can I afford?</span><span class="rc-desc">The 28/36 rule lenders use, and what you can comfortably spend.</span></a>
+        <a href="/guides/how-long-to-pay-off-credit-card" class="related-card"><span class="rc-title">How long to pay off my credit card?</span><span class="rc-desc">Clear card debt faster so it stops competing with the car payment.</span></a>
+        <a href="/finance/auto-loan-calculator" class="related-card"><span class="rc-title">Auto loan calculator</span><span class="rc-desc">Estimate the monthly payment, total interest, and total cost of any car loan.</span></a>
+      </div>
+      <p>Browse <a href="/guides">all money guides</a> for step-by-step answers to common money questions.</p>
     </section>
   </div>
 </BaseLayout>

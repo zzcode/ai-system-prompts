@@ -13,7 +13,7 @@ const related = [
   {href:'/converters/unit-converter',icon:'⇄',title:'Unit Converter',desc:'Convert measurements'}
 ];
 ---
-<CalculatorLayout title="Excel to JSON Converter: XLSX & CSV, No Upload" h1="Excel to JSON Converter" description="Convert XLSX or CSV to JSON in your browser. Export one worksheet or all sheets, preview the result and download JSON. Files stay on your device. No account or upload." subtitle="Choose a spreadsheet or paste CSV. Preview the JSON, then copy or download it. Your file stays on your device." category="Converters" categoryHref="/converters" appCategory="UtilitiesApplication" faqs={faqs} relatedTools={related} showAds={false}>
+<CalculatorLayout title="Excel to JSON Converter: XLSX & CSV, No Upload" h1="Excel to JSON Converter" description="Convert XLSX or CSV to JSON in your browser. Export one worksheet or all sheets, preview the result and download JSON. Files stay on your device. No account or upload." subtitle="Choose a spreadsheet or paste CSV. Preview the JSON, then copy or download it. Your file stays on your device." category="Converters" categoryHref="/converters" appCategory="UtilitiesApplication" faqs={faqs} relatedTools={related}>
   <div slot="calculator" class="xlsx-tool">
     <noscript><p>JavaScript is required to read files locally. No file is uploaded.</p></noscript>
     <div class="field"><label for="xj-file">Choose an XLSX or CSV file</label><input id="xj-file" type="file" accept=".xlsx,.csv" /><p class="hint">Up to 10 MB. Up to 10,000 data rows and 200 columns per sheet. Legacy .xls files must be saved as .xlsx first.</p></div>

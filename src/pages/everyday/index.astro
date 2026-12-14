@@ -1,13 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import allTools from '../../data/tools.json';
 
 const tools = allTools.filter((tool) => tool.href.startsWith('/everyday/'));
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Everyday Tools', url: 'https://www.kodatools.com/everyday' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Everyday', item: 'https://www.kodatools.com/everyday' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `https://www.kodatools.com${t.href}` })) },
+];
 ---
 
 <BaseLayout
   title="Everyday Tools - Word Counter, Text Tools & More"
   description="Free everyday tools: word counter, text tools and more. Count words, characters, and reading time instantly. No sign-up."
+  schema={schema}
 >
   <div class="container">
     <div class="page-head">
@@ -26,9 +33,11 @@ const tools = allTools.filter((tool) => tool.href.startsWith('/everyday/'));
         </a>
       ))}
     </div>
+    <AdSlot />
     <section class="content-section" style="margin-top:32px;">
       <h2>Simple Tools for Daily Tasks</h2>
       <p>Quick, reliable tools for the tasks you do every day — counting words, working with text, and more. No accounts, no downloads, always free.</p>
+      <p>Check an essay or post with the <a href="/everyday/word-counter">word counter</a>, create a strong login with the <a href="/everyday/password-generator">password generator</a>, or turn a link into a scannable code with the <a href="/everyday/qr-code-generator">QR code generator</a>.</p>
     </section>
   </div>
 </BaseLayout>

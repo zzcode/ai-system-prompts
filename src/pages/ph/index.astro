@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 const tools = [
   ['/ph/invoice-generator', 'Invoice Generator', 'Create a Philippine sales invoice with TIN and 12% VAT fields. Add items, see totals and amount in words, then print or save as PDF.'],
   ['/ph/official-receipt-template', 'Official Receipt Template', 'A clean official receipt (OR) layout for payments received — amount in words, payment method and signature lines included.'],
@@ -14,10 +15,16 @@ const tools = [
   ['/ph/zip-code', 'ZIP Code Finder', '4-digit postal codes for Metro Manila, Cebu, Davao and 40+ major cities.'],
   ['/ph/amount-in-words-pesos', 'Amount in Words (Pesos)', 'Convert any peso amount to words for cheques, receipts and contracts — with centavos, ready to copy.'],
 ];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Business documents, done right', url: 'https://www.kodatools.com/ph', inLanguage: 'en-PH' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
+];
 ---
-<BaseLayout lang="en-PH" title="Free Philippines Business Tools: Invoice, Receipt, Payslip | KodaTools" description="Free tools made for the Philippines: invoice generator with TIN and VAT, official receipt and quotation templates, payslip generator and peso amount-in-words. No sign-up, data stays on your device." alternates={[{ hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
+<BaseLayout lang="en-PH" title="Free Philippines Business Tools: Invoice, Receipt, Payslip | KodaTools" description="Free tools made for the Philippines: invoice generator with TIN and VAT, official receipt and quotation templates, payslip generator and peso amount-in-words. No sign-up, data stays on your device." alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={schema}>
   <section class="hero-band">
     <div class="container">
+      <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Philippines tools</span></nav>
       <p class="eyebrow">Philippines · Free · No sign-up</p>
       <h1>Business documents, done right</h1>
       <p class="intro">Invoices, official receipts, quotations and payslips with the fields Philippine businesses actually use — TIN, 12% VAT, SSS, PhilHealth and Pag-IBIG. Everything runs in your browser; nothing you type is uploaded.</p>
@@ -31,12 +38,18 @@ const tools = [
     <div class="feature-grid">
       {tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Open tool →</a></article>)}
     </div>
+    <AdSlot />
   </section>
   <section class="container" style="padding-bottom:56px">
     <div class="content-section">
       <h2>How these tools work</h2>
       <p>Fill in the form and the document preview updates instantly. Use <strong>Print / Save PDF</strong> to produce a file you can send through Messenger, Viber or email, or print for signing. Amounts are formatted in Philippine pesos (₱) and converted to words automatically where it matters.</p>
       <p>These are document templates, not BIR-registered official receipts or invoices. If you are a registered taxpayer, your printed invoices and receipts must follow your BIR Authority to Print and registered series. When in doubt, check the <a href="https://www.bir.gov.ph" rel="noopener">Bureau of Internal Revenue</a> guidance or ask your accountant. Content reviewed December 14, 2026.</p>
+      <p>Most people start with the <a href="/ph/invoice-generator">invoice generator</a> or the <a href="/ph/official-receipt-template">official receipt template</a>. For payroll, check take-home pay with the <a href="/ph/salary-calculator">salary calculator</a> and the year-end bonus with the <a href="/ph/13th-month-pay-calculator">13th month pay calculator</a>.</p>
     </div>
   </section>
 </BaseLayout>
+<style>
+  .hero-band .breadcrumb, .hero-band .breadcrumb a { color: rgba(255, 255, 255, 0.85); }
+  .hero-band .breadcrumb a:hover { color: #fff; text-decoration: underline; }
+</style>

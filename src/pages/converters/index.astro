@@ -1,14 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import allTools from '../../data/tools.json';
 import { conversions, formatNum } from '../../data/conversions.js';
 
 const tools = allTools.filter((tool) => tool.href.startsWith('/converters/') || tool.categoryHref === '/converters');
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'File & Unit Converters', url: 'https://www.kodatools.com/converters' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Converters', item: 'https://www.kodatools.com/converters' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `https://www.kodatools.com${t.href}` })) },
+];
 ---
 
 <BaseLayout
   title="Converters - Excel to JSON, Units & Measurements"
   description="Convert XLSX and CSV files to JSON locally, or convert length, weight and temperature. Free browser tools with no account required."
+  schema={schema}
 >
   <div class="container">
     <div class="page-head">
@@ -27,9 +34,11 @@ const tools = allTools.filter((tool) => tool.href.startsWith('/converters/') || 
         </a>
       ))}
     </div>
+    <AdSlot />
     <section class="content-section" style="margin-top:32px;">
       <h2>Fast, Accurate Conversions</h2>
       <p>Our converters handle the most common everyday conversions — length, weight, and temperature — with instant results as you type. Results update in real time and show the same value across several units at once.</p>
+      <p>Working with data instead? The <a href="/tools/excel-to-json">Excel to JSON converter</a> turns XLSX and CSV files into JSON right in your browser, and the <a href="/converters/unit-converter">unit converter</a> switches length, weight and temperature values as you type.</p>
     </section>
     <section class="content-section" aria-labelledby="conversion-directory">
       <h2 id="conversion-directory">Browse Common Conversions</h2>

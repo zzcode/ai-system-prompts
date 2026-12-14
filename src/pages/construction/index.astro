@@ -1,9 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import allTools from '../../data/tools.json';
 const tools = allTools.filter((tool) => tool.href.startsWith('/construction/'));
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Construction Calculators', url: 'https://www.kodatools.com/construction' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Construction', item: 'https://www.kodatools.com/construction' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `https://www.kodatools.com${t.href}` })) },
+];
 ---
-<BaseLayout showAds={false} title="Construction Calculators - Area & Materials" description="Free construction calculators: square footage, concrete, paint, tile, and more. Estimate materials and costs for DIY and construction projects. No sign-up.">
+<BaseLayout title="Construction Calculators - Area & Materials" description="Free construction calculators: square footage, concrete, paint, tile, and more. Estimate materials and costs for DIY and construction projects. No sign-up." schema={schema}>
   <div class="container">
     <div class="page-head">
       <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Construction</span></nav>
@@ -23,6 +29,7 @@ const tools = allTools.filter((tool) => tool.href.startsWith('/construction/'));
         </a>
       ))}
     </div>
+    <AdSlot />
     <section class="content-section" style="margin-top:32px;">
       <h2>Plan Your Projects Accurately</h2>
       <p>Our construction calculators help you estimate materials before you start — saving time, money, and trips to the hardware store. From concrete and paint to tiles and square footage, get instant, accurate estimates for any project size.</p>

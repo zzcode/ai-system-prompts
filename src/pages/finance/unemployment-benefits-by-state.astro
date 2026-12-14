@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { states, directory, federalGuide, dolSnapshot, checkedOn } from '../../data/unemployment-states.js';
 import { unemploymentStatePages } from '../../data/unemployment-state-pages.js';
 
@@ -9,7 +10,14 @@ const directoryUrl = (code: string) => `${directory}?location=${code}`;
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const confirmed = states.filter(state => state.weekly != null || state.weeks != null);
 ---
-<BaseLayout {title} {description} lang="en-US" showAds={false}>
+<BaseLayout {title} {description} lang="en-US" schema={[
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'U.S. Unemployment Benefits by State', url: 'https://www.kodatools.com/finance/unemployment-benefits-by-state', description },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com' },
+    { '@type': 'ListItem', position: 2, name: 'Finance', item: 'https://www.kodatools.com/finance' },
+    { '@type': 'ListItem', position: 3, name: 'Unemployment Benefits by State', item: 'https://www.kodatools.com/finance/unemployment-benefits-by-state' },
+  ] },
+]}>
   <div class="container lookup">
     <nav aria-label="Breadcrumb" class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Unemployment benefits</span></nav>
     <p class="kicker">U.S. ONLY · REGULAR UNEMPLOYMENT INSURANCE</p>
@@ -62,6 +70,8 @@ const confirmed = states.filter(state => state.weekly != null || state.weeks != 
       </div>
       <p>Weekly limits generally describe base benefits before applicable deductions. Some states offer dependent allowances. The maximum duration is an upper limit, not a guarantee or the length of the benefit year. Do not multiply both maximums to estimate what you will receive.</p>
     </section>
+
+    <AdSlot />
 
     <section class="content-section" aria-labelledby="next-title">
       <h2 id="next-title">What to check before you file</h2>

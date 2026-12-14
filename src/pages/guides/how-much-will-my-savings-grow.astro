@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 
 const title = 'How Much Will My Savings Grow?';
 const description = 'Learn how to project your savings growth using interest rate, monthly contributions, and time — with a worked example and key factors to consider.';
@@ -48,6 +49,8 @@ const schema = {
     <section class="content-section">
       <p>Whether you're building an emergency fund or saving for a goal, one question always comes up: <em>how much will my savings actually grow?</em> The answer depends on just a few variables, and understanding them helps you save smarter.</p>
 
+      <AdSlot />
+
       <h2>The four factors that determine growth</h2>
       <ol>
         <li><strong>Starting balance</strong> — what you begin with.</li>
@@ -78,6 +81,8 @@ const schema = {
         <li><strong>Variable income or dependents</strong> → aim for 6 months or more.</li>
       </ul>
 
+      <AdSlot />
+
       <h2>Where to keep your savings</h2>
       <p>For an emergency fund, a <strong>high-yield savings account</strong> is the sweet spot: it's safe (FDIC-insured), instantly accessible, and pays far more than a traditional savings account. For money you won't touch for years, investing may offer higher growth — but with more risk.</p>
 
@@ -93,6 +98,16 @@ const schema = {
       <p>Bank savings accounts are typically insured by the FDIC up to $250,000 per depositor, per bank. This makes them one of the safest places to keep money.</p>
 
       <p class="privacy-note">For education only, not financial advice. Interest rates and returns vary.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>More guides</h2>
+      <div class="related-grid">
+        <a href="/guides/how-does-compound-interest-work" class="related-card"><span class="rc-title">How does compound interest work?</span><span class="rc-desc">Interest on interest, explained with a simple worked example.</span></a>
+        <a href="/guides/how-much-unemployment-will-i-get" class="related-card"><span class="rc-title">How much unemployment will I get?</span><span class="rc-desc">Know what benefits would cover while your emergency fund does the rest.</span></a>
+        <a href="/finance/savings-calculator" class="related-card"><span class="rc-title">Savings calculator</span><span class="rc-desc">Project your balance from a starting amount, monthly deposits, and interest rate.</span></a>
+      </div>
+      <p>Browse <a href="/guides">all money guides</a> for step-by-step answers to common money questions.</p>
     </section>
   </div>
 </BaseLayout>

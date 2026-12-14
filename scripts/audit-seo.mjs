@@ -16,7 +16,7 @@ for(const file of walk('dist').filter(p=>p.endsWith('.html'))){
  assert.ok(!titles.has(title),`Duplicate title: ${route}`);titles.add(title);
  assert.ok(!descriptions.has(description),`Duplicate description: ${route}`);descriptions.add(description);
  // /convert/* numeric pages: GSC showed zero impressions (2026-12-14), noindexed but kept live.
- if(route!=='/404'&&!route.startsWith('/convert/'))assert.ok(!html.includes('noindex, follow'),`Unexpected noindex: ${route}`);
+ if(route!=='/404'&&route!=='/search'&&!route.startsWith('/convert/'))assert.ok(!html.includes('noindex, follow'),`Unexpected noindex: ${route}`); // /search: utility page, noindex by design (phase 5)
  if(route.startsWith('/convert/'))assert.ok(html.includes('noindex, follow'),`Conversion page must be noindex: ${route}`);
  rows.push({route,primaryTopic:h1s[0],title,description,structuredData:schema.map(s=>s['@type']),technicalSEO:'pass'});
 }

@@ -29,6 +29,10 @@ Free browser tools at https://www.kodatools.com. No sign-up; calculations run on
 ## Thailand (th)
 - Hub: /th (PromptPay QR, VAT/withholding, Buddhist year, land units)
 
+## Guides
+- Hub: /guides (escrow increases, unemployment, concrete/paint quantities, money basics)
+- On-site search: /search
+
 Sitemap: https://www.kodatools.com/sitemap.xml
 
 ## Spanish (es)

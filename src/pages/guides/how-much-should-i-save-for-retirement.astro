@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 
 const title = 'How Much Should I Save for Retirement?';
 const description = 'Estimate how much you need to retire comfortably using the 25x rule and the 4% rule, with a step-by-step example and key factors to adjust.';
@@ -48,6 +49,8 @@ const schema = {
     <section class="content-section">
       <p>"How much do I need to retire?" has no single answer — but there's a simple, widely used framework that gets you close. It's built on two rules of thumb that every saver should know.</p>
 
+      <AdSlot />
+
       <h2>Rule 1: The 4% rule</h2>
       <p>The <strong>4% rule</strong> says you can safely withdraw about <strong>4% of your retirement savings in the first year</strong>, then adjust that dollar amount for inflation each year, with a high likelihood your money lasts 30 years.</p>
       <p>It's not a guarantee — market returns vary — but it's the most common starting point for planning.</p>
@@ -69,6 +72,8 @@ const schema = {
       <p>A common target is to save <strong>15% of your gross income</strong> toward retirement, including any employer match. If you start early, compound growth does heavy lifting; if you start late, you'll need a higher percentage.</p>
       <p>For example, saving $500 a month at a 7% annual return for 30 years grows to roughly <strong>$600,000</strong>. Wait 10 years to start, and the same contribution over 20 years yields only about half that.</p>
 
+      <AdSlot />
+
       <h2>Key factors that change your number</h2>
       <ol>
         <li><strong>Your age and time horizon</strong> — the earlier you start, the less you need to save each month.</li>
@@ -89,6 +94,16 @@ const schema = {
       <p>The 4% rule is a guideline, not a promise. Many planners suggest a slightly lower initial withdrawal (3–3.5%) for added safety, especially with long retirements.</p>
 
       <p class="privacy-note">For education only, not financial advice. Investment returns are not guaranteed.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>More guides</h2>
+      <div class="related-grid">
+        <a href="/guides/how-does-compound-interest-work" class="related-card"><span class="rc-title">How does compound interest work?</span><span class="rc-desc">Why starting early beats starting big when returns compound.</span></a>
+        <a href="/guides/what-is-inflation" class="related-card"><span class="rc-title">What is inflation and how does it affect my money?</span><span class="rc-desc">How rising prices change what your retirement savings need to cover.</span></a>
+        <a href="/finance/retirement-calculator" class="related-card"><span class="rc-title">Retirement calculator</span><span class="rc-desc">Project your savings by retirement age, contributions, and expected return.</span></a>
+      </div>
+      <p>Browse <a href="/guides">all money guides</a> for step-by-step answers to common money questions.</p>
     </section>
   </div>
 </BaseLayout>

@@ -33,20 +33,26 @@ const siteUrl = 'https://www.kodatools.com';
 const canonicalUrl = canonical || new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', siteUrl).href;
 const fullTitle = title.includes('KodaTools') ? title : `${title} | KodaTools`;
 
-const navItems = focusedHome ? [
-  { href: '/finance/escrow-analysis-checker', label: 'Escrow' },
-  { href: '/finance/unemployment-benefits-by-state', label: 'Unemployment' },
-  { href: '/construction/material-planner', label: 'Materials' },
-  { href: '/ph', label: 'Philippines' },
-  { href: '/th', label: 'ภาษาไทย' },
-] : [
+// Phase 5 IA: one navigation language on every page. Markets are the
+// primary axis (where the visitor lives), topics the secondary axis.
+// Every hub is one click from any page; guides/search included.
+const marketItems = [
+  { href: '/finance', label: 'U.S. Money', prefixes: ['/finance', '/construction', '/guides'] },
+  { href: '/ph', label: 'Philippines', prefixes: ['/ph'] },
+  { href: '/th', label: 'ภาษาไทย', prefixes: ['/th'] },
+  { href: '/es', label: 'Español', prefixes: ['/es'] },
+  { href: '/ar', label: 'العربية', prefixes: ['/ar'] },
+  { href: '/uk', label: 'UK', prefixes: ['/uk'] },
+];
+const topicItems = [
   { href: '/finance', label: 'Finance' },
+  { href: '/construction', label: 'Construction' },
   { href: '/health', label: 'Health' },
   { href: '/math', label: 'Math' },
-  { href: '/construction', label: 'Construction' },
   { href: '/date-time', label: 'Date & Time' },
   { href: '/converters', label: 'Converters' },
   { href: '/everyday', label: 'Everyday' },
+  { href: '/guides', label: 'Guides' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -87,6 +93,8 @@ const dir = lang === 'ar' ? 'rtl' : 'ltr';
       : <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   )}
 
+  {externalServices && showAds && <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />}
+  {externalServices && <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />}
   <!-- Google AdSense -->
   {externalServices && showAds && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous" onerror="document.documentElement.dataset.adLoaderFailed = ''"></script>}
 
@@ -107,18 +115,42 @@ const dir = lang === 'ar' ? 'rtl' : 'ltr';
         <span class="logo-mark">K</span>
         Koda<span class="brand-accent">Tools</span>
       </a>
-      <nav class="main-nav" aria-label="Main categories">
-        {navItems.map((item) => (
-          <a
-            href={item.href}
-            class={currentPath.startsWith(item.href) ? 'active' : ''}
-            aria-current={currentPath.startsWith(item.href) ? 'location' : undefined}
-          >
-            {item.label}
-          </a>
-        ))}
+      <nav class="main-nav" aria-label="Tools by country">
+        {marketItems.map((item) => {
+          const active = item.prefixes.some((prefix) => currentPath.startsWith(prefix));
+          return (
+            <a href={item.href} class={active ? 'active' : ''} aria-current={active ? 'location' : undefined}>{item.label}</a>
+          );
+        })}
       </nav>
+      <form class="header-search" action="/search" method="get" role="search">
+        <label class="sr-only" for="site-search">Search tools</label>
+        <input id="site-search" type="search" name="q" placeholder="Search tools…" autocomplete="off" />
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+      <details class="mobile-menu">
+        <summary aria-label="Open menu">☰ Menu</summary>
+        <div class="mobile-menu-panel">
+          <form class="mobile-search" action="/search" method="get" role="search">
+            <label class="sr-only" for="site-search-mobile">Search tools</label>
+            <input id="site-search-mobile" type="search" name="q" placeholder="Search tools…" autocomplete="off" />
+            <button type="submit">Search</button>
+          </form>
+          <p class="menu-heading">By country</p>
+          {marketItems.map((item) => <a href={item.href}>{item.label}</a>)}
+          <p class="menu-heading">By topic</p>
+          {topicItems.map((item) => <a href={item.href}>{item.label}</a>)}
+        </div>
+      </details>
     </div>
+    <nav class="topic-nav" aria-label="Tool topics">
+      <div class="topic-nav-inner">
+        {topicItems.map((item) => (
+          <a href={item.href} class={currentPath.startsWith(item.href) ? 'active' : ''} aria-current={currentPath.startsWith(item.href) ? 'location' : undefined}>{item.label}</a>
+        ))}
+        <a href="/search" class={currentPath.startsWith('/search') ? 'active' : ''}>Search all tools</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main-content" tabindex="-1">
@@ -172,6 +204,8 @@ const dir = lang === 'ar' ? 'rtl' : 'ltr';
         </div>
         <div class="footer-col">
           <h4>Company</h4>
+          <a href="/guides">Guides</a>
+          <a href="/search">Search all tools</a>
           <a href="/about">About</a>
           <a href="/contact">Contact</a>
           <a href="/privacy-policy">Privacy Policy</a>
