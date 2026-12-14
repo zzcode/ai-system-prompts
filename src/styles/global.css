@@ -1385,3 +1385,6 @@ button:disabled { cursor: not-allowed; }
   .tool-card:hover, .related-card:hover, .topic-grid a:hover, .guide-card:hover,
   .btn-primary:active { transform: none; }
 }
+
+/* Phase 11: second heading inside a footer column (UK & Nigeria) */
+.footer-col h4.footer-subheading { margin-top: var(--space-4); }
