@@ -15,7 +15,9 @@ for(const file of walk('dist').filter(p=>p.endsWith('.html'))){
  assert.equal(canonical,'https://www.kodatools.com'+(route==='/404'?'/404.html':route),`Canonical: ${route}`);
  assert.ok(!titles.has(title),`Duplicate title: ${route}`);titles.add(title);
  assert.ok(!descriptions.has(description),`Duplicate description: ${route}`);descriptions.add(description);
- if(route!=='/404')assert.ok(!html.includes('noindex, follow'),`Unexpected noindex: ${route}`);
+ // /convert/* numeric pages: GSC showed zero impressions (2026-12-14), noindexed but kept live.
+ if(route!=='/404'&&!route.startsWith('/convert/'))assert.ok(!html.includes('noindex, follow'),`Unexpected noindex: ${route}`);
+ if(route.startsWith('/convert/'))assert.ok(html.includes('noindex, follow'),`Conversion page must be noindex: ${route}`);
  rows.push({route,primaryTopic:h1s[0],title,description,structuredData:schema.map(s=>s['@type']),technicalSEO:'pass'});
 }
 const tools=JSON.parse(fs.readFileSync('src/data/tools.json','utf8'));
