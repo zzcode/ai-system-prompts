@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { externalServicesEnabled, adClient } from '../config/advertising.js';
 import { LOCALE_HUBS, localeForLanguageTag, detectLocale, autoRedirectTarget } from '../lib/locale.js';
+import { menuI18nForMarket } from '../lib/menu-i18n.js';
 
 interface Props {
   title: string;
@@ -37,28 +38,30 @@ const fullTitle = title.includes('KodaTools') ? title : `${title} | KodaTools`;
 // Phase 5 IA: one navigation language on every page. Markets are the
 // primary axis (where the visitor lives), topics the secondary axis.
 // Every hub is one click from any page; guides/search included.
-const marketItems = [
-  { href: '/finance', code: 'us', label: 'U.S. Money', prefixes: ['/finance', '/construction', '/guides'] },
-  { href: '/ph', code: 'ph', label: 'Philippines', prefixes: ['/ph'] },
-  { href: '/th', code: 'th', label: 'ภาษาไทย', prefixes: ['/th'] },
-  { href: '/es', code: 'es', label: 'Español', prefixes: ['/es'] },
-  { href: '/ar', code: 'ar', label: 'العربية', prefixes: ['/ar'] },
-  { href: '/uk', code: 'uk', label: 'UK', prefixes: ['/uk'] },
-  { href: '/ng', code: 'ng', label: 'Nigeria', prefixes: ['/ng'] },
-];
-const topicItems = [
-  { href: '/finance', label: 'Finance' },
-  { href: '/construction', label: 'Construction' },
-  { href: '/health', label: 'Health' },
-  { href: '/math', label: 'Math' },
-  { href: '/date-time', label: 'Date & Time' },
-  { href: '/converters', label: 'Converters' },
-  { href: '/everyday', label: 'Everyday' },
-  { href: '/guides', label: 'Guides' },
-];
-
 const currentPath = Astro.url.pathname;
 const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/th') ? 'th' : currentPath.startsWith('/es') ? 'es' : currentPath.startsWith('/ar') ? 'ar' : currentPath.startsWith('/uk') ? 'uk' : currentPath.startsWith('/ng') ? 'ng' : 'us';
+// Phase 11: the menu follows the page language (th/es/ar native chrome;
+// English markets keep English with own-language market names).
+const t = menuI18nForMarket(market);
+const marketItems = [
+  { href: '/finance', code: 'us', prefixes: ['/finance', '/construction', '/guides'] },
+  { href: '/ph', code: 'ph', prefixes: ['/ph'] },
+  { href: '/th', code: 'th', prefixes: ['/th'] },
+  { href: '/es', code: 'es', prefixes: ['/es'] },
+  { href: '/ar', code: 'ar', prefixes: ['/ar'] },
+  { href: '/uk', code: 'uk', prefixes: ['/uk'] },
+  { href: '/ng', code: 'ng', prefixes: ['/ng'] },
+].map((item) => ({ ...item, label: t.markets[item.code] }));
+const topicItems = [
+  { href: '/finance', key: 'finance' },
+  { href: '/construction', key: 'construction' },
+  { href: '/health', key: 'health' },
+  { href: '/math', key: 'math' },
+  { href: '/date-time', key: 'dateTime' },
+  { href: '/converters', key: 'converters' },
+  { href: '/everyday', key: 'everyday' },
+  { href: '/guides', key: 'guides' },
+].map((item) => ({ ...item, label: t.topics[item.key] }));
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
 
 // Phase 9: top-right language/market switcher (the convention users expect
@@ -174,14 +177,14 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
   </script>}
 </head>
 <body data-market={market}>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content">{t.skip}</a>
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="logo">
         <span class="logo-mark">K</span>
         Koda<span class="brand-accent">Tools</span>
       </a>
-      <nav class="main-nav" aria-label="Tools by country">
+      <nav class="main-nav" aria-label={t.navByCountry}>
         {marketItems.map((item) => {
           const active = item.prefixes.some((prefix) => currentPath.startsWith(prefix));
           return (
@@ -190,9 +193,9 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
         })}
       </nav>
       <form class="header-search" action="/search" method="get" role="search">
-        <label class="sr-only" for="site-search">Search tools</label>
-        <input id="site-search" type="search" name="q" placeholder="Search tools…" autocomplete="off" />
-        <button type="submit" aria-label="Search">⌕</button>
+        <label class="sr-only" for="site-search">{t.searchLabel}</label>
+        <input id="site-search" type="search" name="q" placeholder={t.searchPlaceholder} autocomplete="off" />
+        <button type="submit" aria-label={t.searchButton}>⌕</button>
       </form>
       <details class="lang-switcher" id="lang-switcher">
         <summary aria-label={`Language and country: ${currentLocale.label}, ${currentLocale.region}. Change`} aria-haspopup="true" aria-expanded="false">
@@ -200,7 +203,7 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
           <span class="lang-switcher-current" lang={currentLocale.langAttr}>{currentLocale.short}</span>
           <svg class="chevron-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </summary>
-        <div class="lang-switcher-panel" role="menu" aria-label="Choose language and country">
+        <div class="lang-switcher-panel" role="menu" aria-label={t.chooseLanguage}>
           {locales.map((locale) => (
             <a
               href={localeHref(locale)}
@@ -219,18 +222,18 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
         </div>
       </details>
       <details class="mobile-menu">
-        <summary aria-label="Open menu">☰ Menu</summary>
+        <summary aria-label={t.openMenu}>☰ {t.menu}</summary>
         <div class="mobile-menu-panel">
           <form class="mobile-search" action="/search" method="get" role="search">
-            <label class="sr-only" for="site-search-mobile">Search tools</label>
-            <input id="site-search-mobile" type="search" name="q" placeholder="Search tools…" autocomplete="off" />
-            <button type="submit">Search</button>
+            <label class="sr-only" for="site-search-mobile">{t.searchLabel}</label>
+            <input id="site-search-mobile" type="search" name="q" placeholder={t.searchPlaceholder} autocomplete="off" />
+            <button type="submit">{t.searchButton}</button>
           </form>
-          <p class="menu-heading">By country</p>
+          <p class="menu-heading">{t.byCountry}</p>
           {marketItems.map((item) => <a href={item.href} data-locale-code={item.code}>{item.label}</a>)}
-          <p class="menu-heading">By topic</p>
+          <p class="menu-heading">{t.byTopic}</p>
           {topicItems.map((item) => <a href={item.href}>{item.label}</a>)}
-          <p class="menu-heading">🌐 Language / Country</p>
+          <p class="menu-heading">🌐 {t.languageCountry}</p>
           {locales.map((locale) => (
             <a
               href={localeHref(locale)}
@@ -248,12 +251,12 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
         </div>
       </details>
     </div>
-    <nav class="topic-nav" aria-label="Tool topics">
+    <nav class="topic-nav" aria-label={t.navTopics}>
       <div class="topic-nav-inner">
         {topicItems.map((item) => (
           <a href={item.href} class={currentPath.startsWith(item.href) ? 'active' : ''} aria-current={currentPath.startsWith(item.href) ? 'location' : undefined}>{item.label}</a>
         ))}
-        <a href="/search" class={currentPath.startsWith('/search') ? 'active' : ''}>Search all tools</a>
+        <a href="/search" class={currentPath.startsWith('/search') ? 'active' : ''}>{t.searchAll}</a>
       </div>
     </nav>
   </header>
@@ -270,58 +273,59 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
             <span class="logo-mark">K</span>
             Koda<span class="brand-accent">Tools</span>
           </a>
-          <p>{focusedHome ? 'Free tools for practical decisions. No sign-up required.' : 'Free online calculators and everyday tools. Fast, accurate, and always free. No sign-up required.'}</p>
+          <p>{focusedHome ? t.footerBrandFocused : t.footerBrand}</p>
         </div>
         <div class="footer-col">
-          <h4>United States</h4>
+          <h4>{t.footerHeadings.us}</h4>
           <a href="/finance/escrow-analysis-checker">Escrow Checker</a>
           <a href="/finance/unemployment-benefits-by-state">Unemployment by State</a>
           <a href="/finance/quarterly-estimated-tax-calculator">1099 Quarterly Tax</a>
           <a href="/construction/material-planner">Material Planner</a>
         </div>
         <div class="footer-col">
-          <h4>Philippines</h4>
+          <h4>{t.footerHeadings.ph}</h4>
           <a href="/ph/invoice-generator">Invoice Generator</a>
           <a href="/ph/payslip-generator">Payslip Generator</a>
           <a href="/ph/sss-contribution-table">SSS Contribution Table</a>
           <a href="/ph/holidays-2026">Holidays 2026</a>
         </div>
         <div class="footer-col">
-          <h4>ประเทศไทย</h4>
+          <h4>{t.footerHeadings.th}</h4>
           <a href="/th/promptpay-qr">สร้าง QR พร้อมเพย์</a>
           <a href="/th/vat-withholding-calculator">คำนวณ VAT / หัก ณ ที่จ่าย</a>
           <a href="/th/buddhist-year-converter">แปลงปี พ.ศ.</a>
           <a href="/th/land-unit-converter">แปลงหน่วยที่ดิน</a>
         </div>
         <div class="footer-col">
-          <h4>Español</h4>
+          <h4>{t.footerHeadings.es}</h4>
           <a href="/es/convertir-numero-a-letra">Número a letra</a>
           <a href="/es/factura">Generador de facturas</a>
           <a href="/es/carta-de-renuncia-peru">Carta de renuncia Perú</a>
           <a href="/es/validar-curp">Validar CURP</a>
         </div>
         <div class="footer-col">
-          <h4>العربية</h4>
+          <h4>{t.footerHeadings.ar}</h4>
           <a href="/ar/tafqit">تفقيط المبلغ</a>
           <a href="/ar/hasibat-al-zakat">حاسبة الزكاة</a>
+          <h4 class="footer-subheading">{t.footerHeadings.ukNg}</h4>
           <a href="/uk/amount-in-words">UK Amount in Words</a>
           <a href="/uk/statutory-maternity-pay-calculator">UK Maternity Pay</a>
           <a href="/ng/jamb-aggregate-calculator">Nigeria JAMB Aggregate</a>
           <a href="/ng/paye-salary-calculator">Nigeria PAYE 2026</a>
         </div>
         <div class="footer-col">
-          <h4>Company</h4>
-          <a href="/guides">Guides</a>
-          <a href="/search">Search all tools</a>
-          <a href="/about">About</a>
-          <a href="/contact">Contact</a>
-          <a href="/privacy-policy">Privacy Policy</a>
-          <a href="/terms">Terms of Service</a>
+          <h4>{t.footerHeadings.company}</h4>
+          <a href="/guides">{t.company.guides}</a>
+          <a href="/search">{t.company.searchAll}</a>
+          <a href="/about">{t.company.about}</a>
+          <a href="/contact">{t.company.contact}</a>
+          <a href="/privacy-policy">{t.company.privacy}</a>
+          <a href="/terms">{t.company.terms}</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; {new Date().getFullYear()} KodaTools. All rights reserved.</span>
-        <span>Made for everyone. Always free.</span>
+        <span>&copy; {new Date().getFullYear()} KodaTools. {t.rights}</span>
+        <span>{t.madeFor}</span>
       </div>
     </div>
   </footer>
@@ -330,7 +334,7 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
     <div class="container lang-banner-inner">
       <p id="lang-banner-text"></p>
       <a id="lang-banner-link" href="/ph"></a>
-      <button type="button" id="lang-banner-dismiss" aria-label="Dismiss">×</button>
+      <button type="button" id="lang-banner-dismiss" aria-label={t.dismiss}>×</button>
     </div>
   </div>
   <script is:inline>
