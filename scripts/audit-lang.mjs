@@ -1,0 +1,36 @@
+// Language consistency audit: every built page's <html lang>, menu chrome
+// and ad label must match the market language of its path (the switcher
+// language). Run after `npm run build`. Fails on mixed-language chrome.
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+const dist = 'dist';
+if (!existsSync(dist)) { console.error('dist/ missing — run npm run build first'); process.exit(1); }
+const rules = [
+  { prefix: '/th/', lang: 'th', menu: 'ค้นหาเครื่องมือ', ad: 'โฆษณา', forbid: ['Search tools', 'Advertisement', 'Skip to content'] },
+  { prefix: '/es/', lang: 'es', menu: 'Buscar herramientas', ad: 'Publicidad', forbid: ['Search tools', 'Advertisement', 'Skip to content'] },
+  { prefix: '/ar/', lang: 'ar', menu: 'ابحث عن الأدوات', ad: 'إعلان', forbid: ['Search tools', 'Advertisement', 'Skip to content'] },
+  { prefix: '/id/', lang: 'id', menu: 'Cari alat', ad: 'Iklan', forbid: ['Search tools', 'Advertisement', 'Skip to content'] },
+  { prefix: '/ke/', lang: 'en-KE', menu: 'Search tools', ad: 'Advertisement', forbid: [] },
+  { prefix: '/ng/', lang: 'en-NG', menu: 'Search tools', ad: 'Advertisement', forbid: [] },
+  { prefix: '/ph/', lang: 'en-PH', menu: 'Search tools', ad: 'Advertisement', forbid: [] },
+  { prefix: '/uk/', lang: 'en-GB', menu: 'Search tools', ad: 'Advertisement', forbid: [] },
+];
+let files = [];
+(function walk(d) { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith('.html')) files.push(p); } })(dist);
+let checked = 0; const problems = [];
+for (const f of files) {
+  const path = '/' + f.slice(dist.length + 1).replace(/index\.html$/, '');
+  const rule = rules.find((r) => path.startsWith(r.prefix) || path === r.prefix.slice(0, -1));
+  if (!rule) continue;
+  const html = readFileSync(f, 'utf8');
+  checked++;
+  const lang = (html.match(/<html lang="([^"]+)"/) || [])[1];
+  if (lang !== rule.lang) problems.push(`${path}: html lang=${lang}, expected ${rule.lang}`);
+  if (!html.includes(rule.menu)) problems.push(`${path}: menu chrome missing "${rule.menu}"`);
+  // Ad label only rendered when ads enabled in build env; check if present.
+  if (html.includes('display-placement-label') && !html.includes(`>${rule.ad}<`)) problems.push(`${path}: ad label not "${rule.ad}"`);
+  for (const bad of rule.forbid) if (html.includes(bad)) problems.push(`${path}: mixed-language chrome "${bad}"`);
+}
+console.log(`audit:lang checked ${checked} market pages`);
+if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+console.log('audit:lang OK — page language matches switcher language on every market page');

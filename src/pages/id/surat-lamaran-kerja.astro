@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/surat-lamaran-kerja';
+const faq = [
+  ["Berapa lama pemberitahuan sebelum resign?", "Untuk pengunduran diri atas kemauan sendiri, PP 35/2021 Pasal 36 huruf i mensyaratkan permohonan tertulis sekurang-kurangnya 30 hari sebelum tanggal pengunduran diri, tidak terikat ikatan dinas, dan tetap melaksanakan kewajiban selama masa pemberitahuan. Periksa juga peraturan perusahaan dan kontrak Anda; generator ini memberi peringatan bila tanggal terakhir kurang dari 30 hari."],
+  ["Apakah wajib menulis alasan resign?", "Tidak wajib rinci. Alasan umum seperti alasan pribadi atau mengembangkan karier sudah cukup dan lebih aman. Kolom alasan di generator ini boleh dikosongkan."],
+  ["Surat izin sakit perlu lampiran apa?", "Umumnya surat keterangan dokter bila sakit lebih dari satu hari, sesuai peraturan perusahaan. Sebutkan tanggal izin dengan jelas dan koordinasikan pekerjaan mendesak dengan tim sebelum atau sesudah mengirim surat."],
+  ["Apakah isi surat saya dikirim ke server?", "Tidak. Surat dibuat di browser Anda dan hanya disimpan di perangkat ini (localStorage) agar tidak hilang saat halaman dimuat ulang. Tidak dikirim ke server."],
+  ["Fresh graduate menulis apa di surat lamaran?", "Tekankan pendidikan, jurusan, pengalaman magang/organisasi, dan keterampilan yang relevan dengan posisi, lalu nyatakan kesiapan belajar. Aktifkan opsi fresh graduate di generator ini untuk paragraf pembuka yang sesuai."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Generator Surat Lamaran Kerja, Resign & Izin', url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: 'Generator Surat Lamaran, Resign & Izin', item: url }] },
+];
+---
+<BaseLayout lang="id" title="Generator Surat Lamaran Kerja, Resign & Izin Sakit" description="Buat surat lamaran kerja, surat resign (cek pemberitahuan 30 hari), dan surat izin sakit siap salin, versi WhatsApp, unduh .txt, atau cetak PDF. Tanpa daftar; data tidak dikirim ke server." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/id' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Generator Surat Lamaran, Resign &amp; Izin</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Generator Surat Lamaran Kerja, Resign &amp; Izin</h1>
+    <p class="subtitle">Isi kolomnya, surat langsung jadi: salin teksnya, kirim versi singkat ke WhatsApp, unduh .txt, atau cetak/simpan PDF (A4/F4). Untuk resign, alat ini mengecek pemberitahuan 30 hari menurut PP 35/2021. <strong>Tidak dikirim ke server.</strong></p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="jenis">Jenis surat</label><select id="jenis">
+          <option value="lamaran" selected>Surat lamaran kerja</option>
+          <option value="resign">Surat resign (pengunduran diri)</option>
+          <option value="izin">Surat izin sakit / tidak masuk kerja</option>
+        </select></div>
+        <div class="field"><label for="gaya">Gaya bahasa</label><select id="gaya">
+          <option value="formal" selected>Formal</option>
+          <option value="singkat">Singkat</option>
+        </select></div>
+        <div class="field"><label for="kota">Kota</label><input type="text" id="kota" placeholder="Jakarta"></div>
+        <div class="field"><label for="tanggal">Tanggal surat</label><input type="date" id="tanggal"></div>
+        <div class="field"><label for="kepada">Kepada Yth. (nama/jabatan penerima)</label><input type="text" id="kepada" placeholder="Kepala HRD"></div>
+        <div class="field"><label for="perusahaan">Nama perusahaan</label><input type="text" id="perusahaan" placeholder="PT Contoh Sejahtera"></div>
+        <div class="field"><label for="nama">Nama lengkap Anda</label><input type="text" id="nama" placeholder=""></div>
+        <div class="field" data-jenis="lamaran"><label for="posisi">Posisi yang dilamar</label><input type="text" id="posisi" placeholder="Staff Administrasi"></div>
+        <div class="field" data-jenis="lamaran"><label for="sumber">Sumber lowongan (opsional)</label><input type="text" id="sumber" placeholder="situs karier perusahaan"></div>
+        <div class="field" data-jenis="lamaran"><label for="pendidikan">Pendidikan terakhir</label><input type="text" id="pendidikan" placeholder="S1 Akuntansi, Universitas …"></div>
+        <div class="field" data-jenis="lamaran"><label for="pengalaman">Pengalaman (opsional)</label><input type="text" id="pengalaman" placeholder="2 tahun sebagai staff administrasi"></div>
+        <div class="field" data-jenis="lamaran"><label><input type="checkbox" id="fresh"> Saya fresh graduate</label></div>
+        <div class="field" data-jenis="lamaran"><label>Lampiran</label>
+          <label><input type="checkbox" class="lampiran" value="Curriculum Vitae (CV)"> CV</label>
+          <label><input type="checkbox" class="lampiran" value="Fotokopi ijazah dan transkrip nilai"> Ijazah &amp; transkrip</label>
+          <label><input type="checkbox" class="lampiran" value="Fotokopi KTP"> Fotokopi KTP</label>
+          <label><input type="checkbox" class="lampiran" value="Pas foto terbaru"> Pas foto</label>
+          <label><input type="checkbox" class="lampiran" value="Sertifikat pendukung"> Sertifikat pendukung</label>
+        </div>
+        <div class="field" data-jenis="resign izin"><label for="jabatan">Jabatan/divisi Anda</label><input type="text" id="jabatan" placeholder="Staff Administrasi, Divisi Operasional"></div>
+        <div class="field" data-jenis="resign"><label for="terakhir">Hari terakhir bekerja</label><input type="date" id="terakhir"><p class="hint" id="notice-hint"></p></div>
+        <div class="field" data-jenis="resign"><label for="alasan">Alasan umum (opsional)</label><input type="text" id="alasan" placeholder="alasan pribadi"></div>
+        <div class="field" data-jenis="izin"><label for="tanggal-izin">Tanggal izin</label><input type="date" id="tanggal-izin"></div>
+        <div class="field" data-jenis="izin"><label for="keperluan">Keperluan</label><input type="text" id="keperluan" placeholder="sakit dan perlu beristirahat"></div>
+        <div class="field" data-jenis="lamaran"><label for="telepon">No. HP/WhatsApp (opsional)</label><input type="text" id="telepon" placeholder="08…"></div>
+        <div class="field" data-jenis="lamaran"><label for="email">Email (opsional)</label><input type="text" id="email" placeholder="nama@email.com"></div>
+      </form>
+      <div class="result-panel doc-preview">
+        <div class="result-label">Pratinjau surat</div>
+        <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin teks surat</button>
+        <button type="button" class="btn btn-ghost no-print" id="copy-wa" style="width:100%">Salin versi WhatsApp (singkat)</button>
+        <button type="button" class="btn btn-ghost no-print" id="download-txt" style="width:100%">Unduh .txt</button>
+        <button type="button" class="btn btn-ghost no-print" onclick="window.print()" style="width:100%">Cetak / simpan PDF</button>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Bagikan:</span><a id="wa-share" href="#" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><a id="copy-link" href="#">Salin tautan</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Sebelum mengirim</h2>
+      <p><strong>Lamaran:</strong> sesuaikan paragraf pengalaman dengan posisi yang dilamar, dan pastikan berkas lampiran yang dicentang benar-benar terlampir. <strong>Resign:</strong> ajukan tertulis sekurang-kurangnya 30 hari sebelumnya (PP 35/2021 Pasal 36 huruf i), tetap bekerja dan selesaikan serah terima selama masa pemberitahuan, dan simpan salinan bertanda terima. <strong>Izin:</strong> kirim sebelum jam masuk bila memungkinkan dan lampirkan surat keterangan dokter bila diminta perusahaan.</p>
+      <h2>Contoh kerangka surat lamaran</h2>
+      <p>[Kota], [tanggal] — Kepada Yth. [jabatan penerima], [nama perusahaan], di tempat. Perihal: Lamaran pekerjaan untuk posisi [posisi]. Dengan hormat, berdasarkan informasi lowongan dari [sumber], saya [nama], lulusan [pendidikan], bermaksud melamar posisi [posisi]. Sebagai bahan pertimbangan saya lampirkan CV, fotokopi ijazah, dan fotokopi KTP. Saya berharap dapat menjelaskan kualifikasi saya dalam wawancara. Hormat saya, [nama lengkap].</p>
+      <p class="source-note">Diperiksa 14 Desember 2026. Templat ini contoh umum berbahasa Indonesia dan bukan nasihat hukum; ketentuan perusahaan dan kontrak Anda yang berlaku. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+    </div>
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Alat Indonesia lain: <a href="/id">pusat alat Indonesia</a> · <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> · <a href="/id/kalkulator-pph21-ter">kalkulator &amp; tabel PPh 21 TER</a> · <a href="/id/terbilang-rupiah">terbilang rupiah</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { buatSurat, suratWhatsApp, cekNoticeResign, formatTanggalId } from '../../lib/id-tools.js';
+const $ = (id) => document.getElementById(id);
+const ids = ['jenis','gaya','kota','tanggal','kepada','perusahaan','nama','posisi','sumber','pendidikan','pengalaman','fresh','jabatan','terakhir','alasan','tanggal-izin','keperluan','telepon','email'];
+try {
+  const saved = JSON.parse(localStorage.getItem('koda-surat-id') || '{}');
+  ids.forEach((id) => { if (saved[id] !== undefined) { if ($(id).type === 'checkbox') $(id).checked = saved[id]; else $(id).value = saved[id]; } });
+  document.querySelectorAll('.lampiran').forEach((c) => { c.checked = (saved.lampiran || []).includes(c.value); });
+} catch (e) {}
+if (!$('tanggal').value) $('tanggal').value = new Date().toISOString().slice(0, 10);
+function fields() {
+  return {
+    jenis: $('jenis').value, gaya: $('gaya').value, kota: $('kota').value,
+    tanggal: formatTanggalId($('tanggal').value), kepada: $('kepada').value,
+    perusahaan: $('perusahaan').value, nama: $('nama').value,
+    jabatan: $('jabatan').value, posisi: $('posisi').value,
+    sumberLowongan: $('sumber').value, pendidikan: $('pendidikan').value,
+    pengalaman: $('pengalaman').value, freshGraduate: $('fresh').checked,
+    tanggalTerakhir: formatTanggalId($('terakhir').value), alasan: $('alasan').value,
+    lampiran: [...document.querySelectorAll('.lampiran:checked')].map((c) => c.value),
+    tanggalIzin: formatTanggalId($('tanggal-izin').value), keperluan: $('keperluan').value,
+    telepon: $('telepon').value, email: $('email').value,
+  };
+}
+function render() {
+  const jenis = $('jenis').value;
+  document.querySelectorAll('[data-jenis]').forEach((el) => {
+    el.style.display = el.dataset.jenis.split(' ').includes(jenis) ? '' : 'none';
+  });
+  $('preview').textContent = buatSurat(fields());
+  const cek = cekNoticeResign($('tanggal').value, $('terakhir').value);
+  $('notice-hint').textContent = cek.hari === null ? 'PP 35/2021: ajukan sekurang-kurangnya 30 hari sebelumnya.'
+    : cek.cukup30 ? `✓ ${cek.hari} hari pemberitahuan — memenuhi ketentuan 30 hari.`
+    : `⚠ Baru ${cek.hari} hari — kurang dari 30 hari pemberitahuan (PP 35/2021). Surat tetap bisa dibuat; bicarakan dengan HRD.`;
+  try {
+    const saved = {};
+    ids.forEach((id) => { saved[id] = $(id).type === 'checkbox' ? $(id).checked : $(id).value; });
+    saved.lampiran = fields().lampiran;
+    localStorage.setItem('koda-surat-id', JSON.stringify(saved));
+  } catch (e) {}
+}
+document.querySelectorAll('#f input, #f select').forEach((i) => i.addEventListener('input', render));
+render();
+const salin = (teks, btn, label) => { navigator.clipboard && navigator.clipboard.writeText(teks); btn.textContent = 'Tersalin'; setTimeout(() => btn.textContent = label, 1400); };
+$('copy-btn').addEventListener('click', (e) => salin($('preview').textContent, e.target, 'Salin teks surat'));
+$('copy-wa').addEventListener('click', (e) => salin(suratWhatsApp(fields()), e.target, 'Salin versi WhatsApp (singkat)'));
+$('download-txt').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([$('preview').textContent], { type: 'text/plain;charset=utf-8' }));
+  a.download = `surat-${$('jenis').value}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById('wa-share').href = 'https://wa.me/?text=' + encodeURIComponent(document.title + ' ' + location.href);
+document.getElementById('copy-link').addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); e.target.textContent = 'Tautan tersalin'; });
+</script>

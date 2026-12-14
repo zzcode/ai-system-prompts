@@ -5,7 +5,7 @@
 // language; only headings and chrome strings localize.
 export const MENU_I18N = {
   en: {
-    markets: { us: 'U.S. Money', ph: 'Philippines', th: 'ภาษาไทย', es: 'Español', ar: 'العربية', uk: 'UK', ng: 'Nigeria' },
+    markets: { us: 'U.S. Money', ph: 'Philippines', th: 'ภาษาไทย', es: 'Español', ar: 'العربية', uk: 'UK', ng: 'Nigeria', ke: 'Kenya', id: 'Bahasa Indonesia' },
     topics: { finance: 'Finance', construction: 'Construction', health: 'Health', math: 'Math', dateTime: 'Date & Time', converters: 'Converters', everyday: 'Everyday', guides: 'Guides' },
     skip: 'Skip to content',
     navByCountry: 'Tools by country',
@@ -22,14 +22,15 @@ export const MENU_I18N = {
     chooseLanguage: 'Choose language and country',
     footerBrand: 'Free online calculators and everyday tools. Fast, accurate, and always free. No sign-up required.',
     footerBrandFocused: 'Free tools for practical decisions. No sign-up required.',
-    footerHeadings: { us: 'United States', ph: 'Philippines', th: 'ประเทศไทย', es: 'Español', ar: 'العربية', ukNg: 'UK & Nigeria', company: 'Company' },
+    footerHeadings: { us: 'United States', ph: 'Philippines', th: 'ประเทศไทย', es: 'Español', ar: 'العربية', ukNg: 'UK, Nigeria, Kenya & Indonesia', company: 'Company' },
     company: { guides: 'Guides', searchAll: 'Search all tools', about: 'About', contact: 'Contact', privacy: 'Privacy Policy', terms: 'Terms of Service' },
     rights: 'All rights reserved.',
     madeFor: 'Made for everyone. Always free.',
+    adLabel: 'Advertisement',
     dismiss: 'Dismiss',
   },
   th: {
-    markets: { us: 'สหรัฐฯ', ph: 'ฟิลิปปินส์', th: 'ภาษาไทย', es: 'Español', ar: 'العربية', uk: 'UK', ng: 'ไนจีเรีย' },
+    markets: { us: 'สหรัฐฯ', ph: 'ฟิลิปปินส์', th: 'ภาษาไทย', es: 'Español', ar: 'العربية', uk: 'UK', ng: 'ไนจีเรีย', ke: 'เคนยา', id: 'Bahasa Indonesia' },
     topics: { finance: 'การเงิน', construction: 'ก่อสร้าง', health: 'สุขภาพ', math: 'คณิตศาสตร์', dateTime: 'วันที่และเวลา', converters: 'ตัวแปลงหน่วย', everyday: 'ชีวิตประจำวัน', guides: 'คู่มือ' },
     skip: 'ข้ามไปยังเนื้อหา',
     navByCountry: 'เครื่องมือตามประเทศ',
@@ -46,14 +47,15 @@ export const MENU_I18N = {
     chooseLanguage: 'เลือกภาษาและประเทศ',
     footerBrand: 'เครื่องคำนวณและเครื่องมือออนไลน์ฟรี เร็ว แม่นยำ และฟรีตลอด ไม่ต้องสมัครสมาชิก',
     footerBrandFocused: 'เครื่องมือฟรีสำหรับการตัดสินใจในชีวิตจริง ไม่ต้องสมัครสมาชิก',
-    footerHeadings: { us: 'สหรัฐอเมริกา', ph: 'ฟิลิปปินส์', th: 'ประเทศไทย', es: 'Español', ar: 'العربية', ukNg: 'UK และไนจีเรีย', company: 'บริษัท' },
+    footerHeadings: { us: 'สหรัฐอเมริกา', ph: 'ฟิลิปปินส์', th: 'ประเทศไทย', es: 'Español', ar: 'العربية', ukNg: 'UK ไนจีเรีย เคนยา และอินโดนีเซีย', company: 'บริษัท' },
     company: { guides: 'คู่มือ', searchAll: 'ค้นหาเครื่องมือทั้งหมด', about: 'เกี่ยวกับเรา', contact: 'ติดต่อ', privacy: 'นโยบายความเป็นส่วนตัว', terms: 'เงื่อนไขการใช้บริการ' },
     rights: 'สงวนลิขสิทธิ์',
     madeFor: 'ทำเพื่อทุกคน ฟรีตลอด',
+    adLabel: 'โฆษณา',
     dismiss: 'ปิด',
   },
   es: {
-    markets: { us: 'EE. UU.', ph: 'Filipinas', th: 'ไทย', es: 'Español', ar: 'العربية', uk: 'Reino Unido', ng: 'Nigeria' },
+    markets: { us: 'EE. UU.', ph: 'Filipinas', th: 'ไทย', es: 'Español', ar: 'العربية', uk: 'Reino Unido', ng: 'Nigeria', ke: 'Kenya', id: 'Bahasa Indonesia' },
     topics: { finance: 'Finanzas', construction: 'Construcción', health: 'Salud', math: 'Matemáticas', dateTime: 'Fecha y hora', converters: 'Conversores', everyday: 'Vida diaria', guides: 'Guías' },
     skip: 'Saltar al contenido',
     navByCountry: 'Herramientas por país',
@@ -70,14 +72,15 @@ export const MENU_I18N = {
     chooseLanguage: 'Elegir idioma y país',
     footerBrand: 'Calculadoras y herramientas en línea gratis. Rápidas, precisas y siempre gratis. Sin registro.',
     footerBrandFocused: 'Herramientas gratis para decisiones prácticas. Sin registro.',
-    footerHeadings: { us: 'Estados Unidos', ph: 'Filipinas', th: 'ไทย', es: 'Español', ar: 'العربية', ukNg: 'Reino Unido y Nigeria', company: 'Empresa' },
+    footerHeadings: { us: 'Estados Unidos', ph: 'Filipinas', th: 'ไทย', es: 'Español', ar: 'العربية', ukNg: 'Reino Unido, Nigeria, Kenia e Indonesia', company: 'Empresa' },
     company: { guides: 'Guías', searchAll: 'Buscar todas las herramientas', about: 'Nosotros', contact: 'Contacto', privacy: 'Política de privacidad', terms: 'Términos de servicio' },
     rights: 'Todos los derechos reservados.',
     madeFor: 'Hecho para todos. Siempre gratis.',
+    adLabel: 'Publicidad',
     dismiss: 'Cerrar',
   },
   ar: {
-    markets: { us: 'أمريكا', ph: 'الفلبين', th: 'ไทย', es: 'Español', ar: 'العربية', uk: 'بريطانيا', ng: 'نيجيريا' },
+    markets: { us: 'أمريكا', ph: 'الفلبين', th: 'ไทย', es: 'Español', ar: 'العربية', uk: 'بريطانيا', ng: 'نيجيريا', ke: 'كينيا', id: 'Bahasa Indonesia' },
     topics: { finance: 'المالية', construction: 'البناء', health: 'الصحة', math: 'الرياضيات', dateTime: 'التاريخ والوقت', converters: 'المحولات', everyday: 'الحياة اليومية', guides: 'الأدلة' },
     skip: 'تخطَّ إلى المحتوى',
     navByCountry: 'الأدوات حسب الدولة',
@@ -94,11 +97,37 @@ export const MENU_I18N = {
     chooseLanguage: 'اختيار اللغة والدولة',
     footerBrand: 'حاسبات وأدوات مجانية على الإنترنت. سريعة ودقيقة ومجانية دائمًا. بدون تسجيل.',
     footerBrandFocused: 'أدوات مجانية لقرارات عملية. بدون تسجيل.',
-    footerHeadings: { us: 'الولايات المتحدة', ph: 'الفلبين', th: 'ไทย', es: 'Español', ar: 'العربية', ukNg: 'بريطانيا ونيجيريا', company: 'الشركة' },
+    footerHeadings: { us: 'الولايات المتحدة', ph: 'الفلبين', th: 'ไทย', es: 'Español', ar: 'العربية', ukNg: 'بريطانيا ونيجيريا وكينيا وإندونيسيا', company: 'الشركة' },
     company: { guides: 'الأدلة', searchAll: 'بحث كل الأدوات', about: 'من نحن', contact: 'اتصل بنا', privacy: 'سياسة الخصوصية', terms: 'شروط الخدمة' },
     rights: 'جميع الحقوق محفوظة.',
     madeFor: 'صُنع للجميع. مجانًا دائمًا.',
+    adLabel: 'إعلان',
     dismiss: 'إغلاق',
+  },
+  id: {
+    markets: { us: 'AS', ph: 'Filipina', th: 'ไทย', es: 'Español', ar: 'العربية', uk: 'Inggris', ng: 'Nigeria', ke: 'Kenya', id: 'Bahasa Indonesia' },
+    topics: { finance: 'Keuangan', construction: 'Konstruksi', health: 'Kesehatan', math: 'Matematika', dateTime: 'Tanggal & Waktu', converters: 'Konverter', everyday: 'Sehari-hari', guides: 'Panduan' },
+    skip: 'Lewati ke konten',
+    navByCountry: 'Alat per negara',
+    navTopics: 'Topik alat',
+    searchPlaceholder: 'Cari alat…',
+    searchLabel: 'Cari alat',
+    searchButton: 'Cari',
+    searchAll: 'Cari semua alat',
+    menu: 'Menu',
+    openMenu: 'Buka menu',
+    byCountry: 'Per negara',
+    byTopic: 'Per topik',
+    languageCountry: 'Bahasa / Negara',
+    chooseLanguage: 'Pilih bahasa dan negara',
+    footerBrand: 'Kalkulator dan alat online gratis. Cepat, akurat, dan selalu gratis. Tanpa pendaftaran.',
+    footerBrandFocused: 'Alat gratis untuk keputusan praktis. Tanpa pendaftaran.',
+    footerHeadings: { us: 'Amerika Serikat', ph: 'Filipina', th: 'ประเทศไทย', es: 'Español', ar: 'العربية', ukNg: 'Inggris, Nigeria, Kenya & Indonesia', company: 'Perusahaan' },
+    company: { guides: 'Panduan', searchAll: 'Cari semua alat', about: 'Tentang', contact: 'Kontak', privacy: 'Kebijakan Privasi', terms: 'Syarat Layanan' },
+    rights: 'Hak cipta dilindungi.',
+    madeFor: 'Dibuat untuk semua orang. Selalu gratis.',
+    adLabel: 'Iklan',
+    dismiss: 'Tutup',
   },
 };
 
@@ -106,5 +135,6 @@ export function menuI18nForMarket(market) {
   if (market === 'th') return MENU_I18N.th;
   if (market === 'es') return MENU_I18N.es;
   if (market === 'ar') return MENU_I18N.ar;
+  if (market === 'id') return MENU_I18N.id;
   return MENU_I18N.en;
 }

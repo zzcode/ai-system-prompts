@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/calculadora-indemnizacion-despido-colombia';
+const faq = [
+  ["¿Cuándo hay indemnización por despido en Colombia?", "Cuando el empleador termina el contrato sin justa causa, o cuando renuncias por culpa del empleador (despido indirecto). No hay indemnización si renuncias voluntariamente, si te despiden con justa causa o si el contrato termina al vencerse el plazo o la obra. En todos los casos sí se paga la liquidación de prestaciones: cesantías, prima, vacaciones y salario pendiente."],
+  ["¿Cómo se calcula en contrato a término indefinido?", "Si ganas menos de 10 salarios mínimos ($17.509.050 en 2026): 30 días de salario por el primer año y 20 días por cada año adicional, proporcional por fracción. Si ganas 10 salarios mínimos o más: 20 días el primer año y 15 por cada año adicional. La base es tu salario mensual sin auxilio de transporte."],
+  ["¿Y en contrato a término fijo u obra o labor?", "En término fijo, la indemnización son los salarios del tiempo que faltaba para terminar el contrato. En obra o labor, también el tiempo restante, pero con un mínimo de 15 días de salario."],
+  ["¿La indemnización reemplaza la liquidación?", "No, se suma. La liquidación (cesantías e intereses, prima proporcional, vacaciones no disfrutadas y salario pendiente) se paga siempre al terminar el contrato; la indemnización del artículo 64 es un monto adicional solo en despido sin justa causa. Calcula la liquidación completa en nuestra calculadora de liquidación laboral Colombia."],
+  ["¿El auxilio de transporte entra en la indemnización?", "No. La indemnización se calcula sobre el salario, sin el auxilio de transporte. El auxilio solo suma en la base de cesantías, intereses y prima de servicios."],
+  ["¿Qué hago si no me pagan la indemnización?", "Primero verifica el monto con esta calculadora y pide el desglose por escrito al empleador. Si no hay respuesta, presenta tu reclamación ante el Ministerio del Trabajo o un inspector de trabajo; no dejes pasar el tiempo, porque los derechos laborales prescriben. Guarda contrato, desprendibles de nómina y la carta de terminación."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora de indemnización por despido — Colombia', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'COP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Indemnización por despido Colombia', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Indemnización por despido sin justa causa Colombia 2026 (art. 64 CST)" description="Calcula la indemnización por despido sin justa causa en Colombia según el artículo 64 del CST: término indefinido (30+20 o 20+15 días), término fijo y obra o labor, con ejemplos 2026." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Indemnización por despido Colombia</nav>
+    <p class="eyebrow">Español · Colombia · Derechos laborales</p>
+    <h1>Indemnización por despido sin justa causa — Colombia</h1>
+    <p class="subtitle"><strong>Respuesta directa:</strong> Si te despidieron sin justa causa con salario de $3.000.000 y 3,5 años de servicio en contrato a término indefinido, la indemnización del artículo 64 es de <strong>$8.000.000</strong> (80 días de salario), además de tu liquidación de prestaciones. Ajusta tus datos abajo.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Salario mensual ($)</label><input type="number" id="salary" min="0" step="1000" value="3000000" inputmode="numeric"><p class="hint">Sin auxilio de transporte: la indemnización no lo incluye.</p></div>
+        <div class="field"><label for="contract">Tipo de contrato</label><select id="contract">
+          <option value="indefinido">Término indefinido</option>
+          <option value="fijo">Término fijo</option>
+          <option value="obra">Obra o labor</option>
+        </select></div>
+        <div class="field"><label for="years">Años de servicio (indefinido)</label><input type="number" id="years" min="0" step="0.1" value="3.5" inputmode="decimal"><p class="hint">Usa decimales para fracciones: 3,5 = tres años y medio.</p></div>
+        <div class="field"><label for="remaining">Días que faltaban del contrato (fijo/obra)</label><input type="number" id="remaining" min="0" step="1" value="90" inputmode="numeric"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Indemnización estimada</div><div class="result-value" id="r-total">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Días de indemnización</span><span class="rr-value" id="r-days">—</span></div>
+          <div class="result-row"><span class="rr-label">Salario diario (sin auxilio)</span><span class="rr-value" id="r-daily">—</span></div>
+          <div class="result-row"><span class="rr-label">Regla aplicada</span><span class="rr-value" id="r-rule">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Compartir:</span><a id="wa-share" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="copy-link" href="#">Copiar enlace</a><a id="copy-result" href="#">Copiar resultado</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>La tabla del artículo 64 del CST</h2>
+      <table class="ref-table"><thead><tr><th>Contrato</th><th>Condición</th><th>Indemnización</th></tr></thead><tbody>
+        <tr><td>Término indefinido</td><td>Salario menor a 10 SMMLV ($17.509.050 en 2026)</td><td>30 días el primer año + 20 días por año adicional</td></tr>
+        <tr><td>Término indefinido</td><td>Salario de 10 SMMLV o más</td><td>20 días el primer año + 15 días por año adicional</td></tr>
+        <tr><td>Término fijo</td><td>Despido antes del vencimiento</td><td>Salarios del tiempo restante</td></tr>
+        <tr><td>Obra o labor</td><td>Despido antes de terminar la obra</td><td>Salarios del tiempo restante, mínimo 15 días</td></tr>
+      </tbody></table>
+      <p>Las fracciones de año se pagan en proporción. El monto es salario ÷ 30 × días de indemnización, siempre sin auxilio de transporte. La reforma laboral de la Ley 2466 de 2025 no cambió esta tabla.</p>
+      <h2>Ejemplos</h2>
+      <p><strong>Indefinido, $3.000.000, 3,5 años:</strong> 30 + 20 × 2,5 = 80 días → $3.000.000 ÷ 30 × 80 = <strong>$8.000.000</strong>.</p>
+      <p><strong>Término fijo, $2.000.000, faltaban 90 días:</strong> $2.000.000 ÷ 30 × 90 = <strong>$6.000.000</strong>.</p>
+      <p><strong>Indefinido, $18.000.000 (10 SMMLV o más), 2 años:</strong> 20 + 15 = 35 días → $18.000.000 ÷ 30 × 35 = <strong>$21.000.000</strong>.</p>
+      <h2>Indemnización y liquidación se suman</h2>
+      <p>La indemnización no reemplaza la liquidación: cesantías e intereses, prima proporcional, vacaciones no disfrutadas y salario pendiente se pagan siempre, renuncies o te despidan. Si el despido fue sin justa causa, la indemnización va encima. Suma ambos montos en la <a href="/es/calculadora-liquidacion-colombia">calculadora de liquidación laboral Colombia</a>, que ya incluye este cálculo. Ten en cuenta que la calculadora oficial del Ministerio del Trabajo no calcula la indemnización; por eso esta página la estima por separado.</p>
+      <h2>Si no te la pagan</h2>
+      <p>Verifica el monto, pide el desglose por escrito y guarda contrato, desprendibles de nómina y carta de terminación. Si el empleador no responde, reclama ante el Ministerio del Trabajo o un inspector de trabajo. No dejes pasar el tiempo: los derechos laborales prescriben. Esta calculadora no incluye la sanción por mora del artículo 65 ni protecciones especiales (fuero, embarazo), que define un juez.</p>
+      <p>¿Buscas México? Allá el pago al terminar se llama finiquito: aguinaldo + prima vacacional. En Colombia la liquidación es cesantías + intereses del 12% + prima de servicios + vacaciones, y la indemnización se rige por el artículo 64 del CST. <a href="/es/calculadora-finiquito">Ir a la calculadora de México</a>.</p>
+      <p class="source-note">Verificado el 14 de diciembre de 2026 con base en el Código Sustantivo del Trabajo, artículo 64. Salario mínimo vigente $1.750.905 (Decreto 1469 de 2025); el decreto sigue demandado ante el Consejo de Estado, pero el valor aplicado no ha cambiado, así que el tramo de 10 SMMLV es $17.509.050. Estimación orientativa, no asesoría legal.</p>
+      <p>Relacionado: <a href="/es/calculadora-liquidacion-colombia">liquidación laboral Colombia</a> · <a href="/es/calculadora-prima-servicios-colombia">prima de servicios</a> · <a href="/es/carta-de-renuncia-colombia">carta de renuncia Colombia</a> · <a href="/es/carta-de-cobro-colombia">carta de cobro Colombia</a> · <a href="/es/convertir-numero-a-letra">cantidad en letra</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { indemnizacion } from '../../lib/co-tools.js';
+  const $ = (id) => document.getElementById(id);
+  const cop = (n) => '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const num = (id) => parseFloat($(id).value) || 0;
+  const rules = {
+    'indefinido-menos-10smmlv': '30 + 20 días (art. 64)',
+    'indefinido-10smmlv-o-mas': '20 + 15 días (art. 64)',
+    'fijo': 'Salarios del tiempo restante',
+    'obra': 'Tiempo restante, mínimo 15 días',
+  };
+  let lastText = '';
+  function render() {
+    const r = indemnizacion({
+      salarioMensual: num('salary'), tipoContrato: $('contract').value,
+      anosServicio: num('years'), diasRestantes: num('remaining'),
+    });
+    $('r-total').textContent = cop(r.monto);
+    $('r-sub').textContent = 'Además de tu liquidación de prestaciones (cesantías, prima, vacaciones).';
+    $('r-days').textContent = r.diasIndemnizacion.toFixed(1).replace('.', ',') + ' días';
+    $('r-daily').textContent = cop(r.salario / 30);
+    $('r-rule').textContent = rules[r.tramo] || '—';
+    lastText = 'Indemnización por despido sin justa causa (Colombia, art. 64): ' + cop(r.monto) + ' (' + r.diasIndemnizacion.toFixed(1).replace('.', ',') + ' días). ' + location.href;
+  }
+  ['salary', 'contract', 'years', 'remaining'].forEach((id) => $(id).addEventListener('input', render));
+  render();
+  const u = encodeURIComponent(location.href);
+  $('wa-share').href = 'https://wa.me/?text=' + u;
+  $('copy-link').addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); $('copy-link').textContent = 'Enlace copiado'; });
+  $('copy-result').addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(lastText); $('copy-result').textContent = 'Resultado copiado'; });
+</script>

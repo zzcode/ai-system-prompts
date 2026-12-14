@@ -17,6 +17,8 @@ export const LOCALE_HUBS = {
   ar: '/ar',
   uk: '/uk',
   ng: '/ng',
+  ke: '/ke',
+  id: '/id',
 };
 
 export function localeForLanguageTag(tag) {
@@ -28,6 +30,8 @@ export function localeForLanguageTag(tag) {
   if (lang.startsWith('tl') || lang.startsWith('fil') || lang === 'en-ph') return 'ph';
   if (lang === 'en-gb') return 'uk';
   if (lang === 'en-ng') return 'ng';
+  if (lang === 'en-ke') return 'ke';
+  if (lang.startsWith('id') || lang.startsWith('in')) return 'id';
   if (lang.startsWith('en')) return 'us';
   return null;
 }

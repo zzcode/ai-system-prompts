@@ -234,6 +234,9 @@
 | /date-time/time-calculator | Time Calculator | Time Calculator - Hours Between Times & Duration — KodaTools |
 | /es/calculadora-aguinaldo | Calculadora de aguinaldo — México | Calculadora de aguinaldo México — 15 días y parte proporcional — KodaTools |
 | /es/calculadora-finiquito | Calculadora de finiquito — México | Calculadora de finiquito México — renuncia y despido (LFT) — KodaTools |
+| /es/calculadora-indemnizacion-despido-colombia | Indemnización por despido sin justa causa — Colombia | Indemnización por despido sin justa causa Colombia 2026 (art. 64 CST) — KodaTools |
+| /es/calculadora-liquidacion-colombia | Calculadora de liquidación laboral — Colombia | Calculadora de liquidación laboral Colombia 2026: cesantías, prima y vacaciones — KodaTools |
+| /es/calculadora-prima-servicios-colombia | Calculadora de prima de servicios — Colombia | Calculadora de prima de servicios Colombia 2026: junio y diciembre — KodaTools |
 | /es/carta-de-cobro-colombia | Carta de cobro — Colombia | Carta de cobro en Colombia: modelo para factura vencida (Ley 2024 de 2020) — KodaTools |
 | /es/carta-de-cobro-espana | Carta de reclamación de deuda — España | Carta de reclamación de deuda en España: reclamar factura impagada (Ley 3/2004) — KodaTools |
 | /es/carta-de-cobro-peru | Carta de cobranza — Perú | Carta de cobranza en Perú: modelo para factura vencida (amable, formal y notarial) — KodaTools |
@@ -364,7 +367,17 @@
 | /health/sleep-calculator | Sleep Calculator | Sleep Calculator - Best Time to Sleep & Wake Up — KodaTools |
 | /health/tdee-calculator | TDEE Calculator | TDEE Calculator - Total Daily Energy Expenditure — KodaTools |
 | /health/water-intake-calculator | Water Intake Calculator | Water Intake Calculator - Daily Hydration Goal — KodaTools |
+| /id | Berapa gaji yang benar-benar masuk ke rekening? | Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah — KodaTools |
+| /id/kalkulator-gaji-bersih | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS — KodaTools |
+| /id/kalkulator-pph21-ter | Kalkulator PPh 21 TER & Tabel TER A, B, C | Kalkulator PPh 21 TER 2026 — Tabel TER Kategori A, B, C — KodaTools |
+| /id/surat-lamaran-kerja | Generator Surat Lamaran Kerja, Resign & Izin | Generator Surat Lamaran Kerja, Resign & Izin Sakit — KodaTools |
+| /id/terbilang-rupiah | Terbilang Rupiah Online — Angka ke Huruf | Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi — KodaTools |
 | / | Check the numbers behind big decisions | Free Online Tools by Country — KodaTools |
+| /ke/employer-cost-calculator | Kenya Employer Cost Calculator | Kenya Employer Cost Calculator — NSSF & Housing Levy on Top of Salary — KodaTools |
+| /ke | Kenya payslip & KCSE numbers, checked properly | Kenya Salary, PAYE & KCSE Tools — Net Pay, Employer Cost, KUCCPS — KodaTools |
+| /ke/kcse-points-calculator | KCSE Points & Mean Grade Calculator | KCSE Points & Mean Grade Calculator — 7 Subjects, out of 84 — KodaTools |
+| /ke/kuccps-cluster-calculator | KUCCPS Cluster Points Calculator | KUCCPS Cluster Points Calculator — Weighted Points out of 48 — KodaTools |
+| /ke/net-pay-calculator | Kenya Net Pay & PAYE Calculator 2026 | Kenya Net Pay & PAYE Calculator 2026 — NSSF, SHIF, Housing Levy — KodaTools |
 | /math/average-calculator | Average Calculator | Average Calculator - Mean, Median, Mode of Numbers — KodaTools |
 | /math/fraction-calculator | Fraction Calculator | Fraction Calculator - Add, Subtract, Multiply & Divide — KodaTools |
 | /math/gpa-calculator | GPA Calculator | GPA Calculator - Calculate Your Grade Point Average — KodaTools |

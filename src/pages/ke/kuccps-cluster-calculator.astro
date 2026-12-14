@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ke/kuccps-cluster-calculator';
+const grades = ['A','A-','B+','B','B-','C+','C','C-','D+','D','D-','E'];
+const defaults = ['A','A-','B+','B'];
+const faq = [
+  ["How are KUCCPS weighted cluster points calculated?", "C = square root of ((r / 48) x (t / 84)) x 48, where r is the sum of grade points for the four subjects in the programme's cluster (A = 12 down to E = 1, maximum 48) and t is your KCSE aggregate over the 7 counted subjects (maximum 84). The result is out of 48.000. For example, r = 42 and t = 66 gives 39.799."],
+  ["Which four subjects go into r?", "The four subjects named for that programme's cluster, which can include alternatives such as English or Kiswahili, Mathematics alternatives, or a subject from a stated group — plus minimum grade requirements for some programmes. Check the exact cluster subjects and minimums for your course on the KUCCPS portal, then enter those four grades here."],
+  ["Why is my portal figure slightly different?", "This page uses the widely published KUCCPS formula. The figure on the KUCCPS student portal is the one used for placement and prevails over any calculator, including this one. Small differences can come from cluster-subject selection or portal-side adjustments."],
+  ["Does a high cluster score guarantee placement?", "No. Cut-off points depend on the year's capacity and how many applicants choose each programme, so no calculator can promise placement. Use your weighted points to compare programmes and order your choices sensibly, not as an admission guarantee."],
+  ["Where do I get t, the KCSE aggregate?", "t is your 7-subject aggregate out of 84: Mathematics, the better of English/Kiswahili/Kenyan Sign Language, and your best five other subjects. Work it out in the KCSE points calculator and it carries across to this page."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'KUCCPS Cluster Points Calculator', url, applicationCategory: 'EducationApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'KES' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Kenya tools', item: 'https://www.kodatools.com/ke' }, { '@type': 'ListItem', position: 2, name: 'KUCCPS Cluster Points Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-KE" title="KUCCPS Cluster Points Calculator — Weighted Points out of 48" description="KUCCPS weighted cluster points calculator: C = sqrt((r/48) x (t/84)) x 48 from your four cluster subject grades and KCSE aggregate, shown step by step to 3 decimals." schema={schema} alternates={[{ hreflang: 'en-KE', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/ke' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ke">Kenya tools</a><span class="sep">/</span>KUCCPS Cluster Points Calculator</nav>
+    <p class="eyebrow">Kenya · Free · No sign-up</p>
+    <h1>KUCCPS Cluster Points Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> Weighted cluster points are <code>C = √((r ÷ 48) × (t ÷ 84)) × 48</code>, where r is your four cluster subjects' grade points (max 48) and t is your KCSE aggregate (max 84). With r = 42 and t = 66, C = <strong>39.799</strong> out of 48.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        {defaults.map((d, i) => (
+          <div class="field"><label for={`g${i + 1}`}>Cluster subject {i + 1} grade</label>
+          <select id={`g${i + 1}`}>{grades.map((g) => <option value={g} selected={g === d}>{g}</option>)}</select></div>
+        ))}
+        <div class="field"><label for="t">KCSE aggregate t (out of 84)</label><input type="number" id="t" min="7" max="84" step="1" value="66" inputmode="numeric"><p class="hint">Not sure? Work it out in the <a href="/ke/kcse-points-calculator">KCSE points calculator</a> first.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Weighted cluster points</div><div class="result-value" id="r-c">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Cluster points r (out of 48)</span><span class="rr-value" id="r-r">—</span></div>
+          <div class="result-row"><span class="rr-label">KCSE aggregate t (out of 84)</span><span class="rr-value" id="r-t">—</span></div>
+          <div class="result-row"><span class="rr-label">Step: (r ÷ 48) × (t ÷ 84)</span><span class="rr-value" id="r-step">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Grade points and worked examples</h2>
+      <table class="ref-table"><thead><tr><th>Grade</th><th>A</th><th>A-</th><th>B+</th><th>B</th><th>B-</th><th>C+</th><th>C</th><th>C-</th><th>D+</th><th>D</th><th>D-</th><th>E</th></tr></thead><tbody>
+      <tr><td>Points</td><td>12</td><td>11</td><td>10</td><td>9</td><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+      </tbody></table>
+      <table class="ref-table"><thead><tr><th>r (cluster subjects)</th><th>t (KCSE aggregate)</th><th>Weighted points C</th></tr></thead><tbody>
+      <tr><td>42</td><td>66</td><td>39.799</td></tr>
+      <tr><td>40</td><td>67</td><td>39.133</td></tr>
+      <tr><td>36</td><td>58</td><td>34.542</td></tr>
+      <tr><td>48</td><td>84</td><td>48.000</td></tr>
+      </tbody></table>
+      <p>Notice the weighting: a strong cluster can partly offset a weaker aggregate, and the reverse — that is the point of the square-root formula. This page does not publish cut-off points or predict placement; cut-offs move every year with capacity and demand.</p>
+      <p class="source-note">Widely published KUCCPS weighted cluster formula, checked December 14, 2026. Confirm your programme's cluster subjects and minimum grades on the KUCCPS student portal — the portal figure prevails over this estimate.</p>
+    </div>
+    <div class="share-row no-print"><span>Share:</span><a id="wa-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><a id="copy-link" href="#">Copy link</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>More Kenya tools: <a href="/ke">Kenya hub</a> · <a href="/ke/kcse-points-calculator">KCSE points &amp; mean grade</a> · <a href="/ke/net-pay-calculator">Net pay &amp; PAYE calculator</a> · <a href="/ke/employer-cost-calculator">Employer cost calculator</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { kuccpsCluster } from '../../lib/ke-tools.js';
+const $=(id)=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+if(params.get('t'))$('t').value=params.get('t');
+function render(){try{const grades=[1,2,3,4].map(i=>$('g'+i).value);const r=kuccpsCluster({clusterGrades:grades,t:Number($('t').value)});
+$('r-c').textContent=r.clusterPoints.toFixed(3);
+$('r-sub').textContent='out of 48.000 — portal figure prevails.';
+$('r-r').textContent=r.r;$('r-t').textContent=r.t;
+$('r-step').textContent=((r.r/48)*(r.t/84)).toFixed(4);
+}catch(e){$('r-c').textContent='—';$('r-sub').textContent=e.message;}}
+['g1','g2','g3','g4','t'].forEach(id=>$(id).addEventListener('input',render));render();
+document.getElementById('wa-share').href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href);document.getElementById('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);e.target.textContent='Link copied';});
+</script>

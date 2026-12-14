@@ -2765,6 +2765,42 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/es/calculadora-indemnizacion-despido-colombia",
+    "primaryTopic": "Indemnización por despido sin justa causa — Colombia",
+    "title": "Indemnización por despido sin justa causa Colombia 2026 (art. 64 CST) | KodaTools",
+    "description": "Calcula la indemnización por despido sin justa causa en Colombia según el artículo 64 del CST: término indefinido (30+20 o 20+15 días), término fijo y obra o labor, con ejemplos 2026.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/calculadora-liquidacion-colombia",
+    "primaryTopic": "Calculadora de liquidación laboral — Colombia",
+    "title": "Calculadora de liquidación laboral Colombia 2026: cesantías, prima y vacaciones | KodaTools",
+    "description": "Calcula tu liquidación laboral en Colombia 2026: cesantías e intereses del 12%, prima de servicios, vacaciones y salario pendiente, con salario mínimo de $1.750.905 y auxilio de transporte. Renuncia o despido.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/calculadora-prima-servicios-colombia",
+    "primaryTopic": "Calculadora de prima de servicios — Colombia",
+    "title": "Calculadora de prima de servicios Colombia 2026: junio y diciembre | KodaTools",
+    "description": "Calcula tu prima de servicios de junio y diciembre en Colombia 2026: (salario + auxilio de transporte) × días del semestre ÷ 360. Con salario mínimo, semestre completo = $1.000.000.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/es/carta-de-cobro-colombia",
     "primaryTopic": "Carta de cobro — Colombia",
     "title": "Carta de cobro en Colombia: modelo para factura vencida (Ley 2024 de 2020) | KodaTools",
@@ -4302,12 +4338,134 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id",
+    "primaryTopic": "Berapa gaji yang benar-benar masuk ke rekening?",
+    "title": "Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah | KodaTools",
+    "description": "Alat gratis Bahasa Indonesia: kalkulator gaji bersih (PPh 21 TER + BPJS), tabel TER A/B/C, generator surat lamaran/resign/izin, dan terbilang rupiah. Tanpa daftar, jalan di ponsel.",
+    "structuredData": [
+      "CollectionPage",
+      "FAQPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/id/kalkulator-gaji-bersih",
+    "primaryTopic": "Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS",
+    "title": "Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS | KodaTools",
+    "description": "Hitung take home pay pegawai tetap: gaji Rp8.000.000 status TK/0 bersih Rp7.554.552 setelah BPJS Rp320.000 dan PPh 21 TER Rp125.448. Termasuk THR/bonus dan pratinjau Desember.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/id/kalkulator-pph21-ter",
+    "primaryTopic": "Kalkulator PPh 21 TER & Tabel TER A, B, C",
+    "title": "Kalkulator PPh 21 TER 2026 — Tabel TER Kategori A, B, C | KodaTools",
+    "description": "Cek tarif TER PPh 21 dari penghasilan bruto dan status PTKP: bruto Rp8.363.200 status TK/0 kena 1,5% = Rp125.448. Tabel lengkap 125 lapisan PP 58/2023 dan penjelasan hitungan Desember.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/id/surat-lamaran-kerja",
+    "primaryTopic": "Generator Surat Lamaran Kerja, Resign & Izin",
+    "title": "Generator Surat Lamaran Kerja, Resign & Izin Sakit | KodaTools",
+    "description": "Buat surat lamaran kerja, surat resign (cek pemberitahuan 30 hari), dan surat izin sakit siap salin, versi WhatsApp, unduh .txt, atau cetak PDF. Tanpa daftar; data tidak dikirim ke server.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/id/terbilang-rupiah",
+    "primaryTopic": "Terbilang Rupiah Online — Angka ke Huruf",
+    "title": "Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi | KodaTools",
+    "description": "Ubah angka menjadi huruf Bahasa Indonesia: 1.250.500 = satu juta dua ratus lima puluh ribu lima ratus rupiah. Format kwitansi # … #, sen, huruf kapital, siap salin.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/",
     "primaryTopic": "Check the numbers behind big decisions",
     "title": "Free Online Tools by Country | KodaTools",
     "description": "Free tools by country: U.S. escrow and unemployment, Philippine invoices, Spanish letters, Arabic tafqit, Thai PromptPay. No sign-up, runs on your device.",
     "structuredData": [
       "WebSite"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ke/employer-cost-calculator",
+    "primaryTopic": "Kenya Employer Cost Calculator",
+    "title": "Kenya Employer Cost Calculator — NSSF & Housing Levy on Top of Salary | KodaTools",
+    "description": "True cost of a Kenya hire: gross salary plus matching NSSF (max KSh 6,480 from Feb 2026) and employer 1.5% Affordable Housing Levy, with employee net pay and remittance deadlines.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ke",
+    "primaryTopic": "Kenya payslip & KCSE numbers, checked properly",
+    "title": "Kenya Salary, PAYE & KCSE Tools — Net Pay, Employer Cost, KUCCPS | KodaTools",
+    "description": "Free Kenya tools: net pay and PAYE with NSSF, SHIF and Housing Levy in the right order, employer cost, KUCCPS cluster points and KCSE mean grade. No sign-up; runs on your phone.",
+    "structuredData": [
+      "CollectionPage",
+      "FAQPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ke/kcse-points-calculator",
+    "primaryTopic": "KCSE Points & Mean Grade Calculator",
+    "title": "KCSE Points & Mean Grade Calculator — 7 Subjects, out of 84 | KodaTools",
+    "description": "KCSE aggregate and mean grade under the 7-subject rule: Mathematics, your better language, best five others. Grade points A=12 to E=1, aggregate out of 84, ready for KUCCPS.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ke/kuccps-cluster-calculator",
+    "primaryTopic": "KUCCPS Cluster Points Calculator",
+    "title": "KUCCPS Cluster Points Calculator — Weighted Points out of 48 | KodaTools",
+    "description": "KUCCPS weighted cluster points calculator: C = sqrt((r/48) x (t/84)) x 48 from your four cluster subject grades and KCSE aggregate, shown step by step to 3 decimals.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ke/net-pay-calculator",
+    "primaryTopic": "Kenya Net Pay & PAYE Calculator 2026",
+    "title": "Kenya Net Pay & PAYE Calculator 2026 — NSSF, SHIF, Housing Levy | KodaTools",
+    "description": "Kenya net salary calculator for 2026: NSSF (Year 4 limits from Feb 2026), SHIF 2.75%, Housing Levy 1.5% deducted before PAYE, five PAYE bands and KSh 2,400 personal relief. Includes gross-from-net reverse mode.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "technicalSEO": "pass"
   },

@@ -74,3 +74,15 @@ Sitemap: https://www.kodatools.com/sitemap.xml
 - UI (Ibadan) aggregate calculator: /ng/ui-aggregate-calculator
 - O'Level points calculator: /ng/olevel-points-calculator
 - PAYE salary calculator 2026 (Nigeria Tax Act 2025): /ng/paye-salary-calculator
+
+## Kenya (en-KE)
+- /ke/net-pay-calculator — PAYE/NSSF/SHIF/AHL net pay, payroll-month NSSF limits, gross-from-net
+- /ke/employer-cost-calculator, /ke/kuccps-cluster-calculator, /ke/kcse-points-calculator
+
+## Indonesia (id)
+- /id/kalkulator-gaji-bersih — PPh 21 TER + BPJS net salary
+- /id/kalkulator-pph21-ter, /id/surat-lamaran-kerja, /id/terbilang-rupiah
+
+## Colombia (es)
+- /es/calculadora-liquidacion-colombia — cesantías, prima, vacaciones, indemnización (SMMLV 2026)
+- /es/calculadora-indemnizacion-despido-colombia, /es/calculadora-prima-servicios-colombia
