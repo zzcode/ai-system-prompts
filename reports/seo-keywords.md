@@ -273,7 +273,7 @@
 | /health/sleep-calculator | Sleep Calculator | Sleep Calculator - Best Time to Sleep & Wake Up — KodaTools |
 | /health/tdee-calculator | TDEE Calculator | TDEE Calculator - Total Daily Energy Expenditure — KodaTools |
 | /health/water-intake-calculator | Water Intake Calculator | Water Intake Calculator - Daily Hydration Goal — KodaTools |
-| / | Free online calculators | Free Calculators for Finance, Construction & Everyday Use — KodaTools |
+| / | Check the numbers behind big decisions | Free Calculators for Finance, Construction & Everyday Use — KodaTools |
 | /math/average-calculator | Average Calculator | Average Calculator - Mean, Median, Mode of Numbers — KodaTools |
 | /math/fraction-calculator | Fraction Calculator | Fraction Calculator - Add, Subtract, Multiply & Divide — KodaTools |
 | /math/gpa-calculator | GPA Calculator | GPA Calculator - Calculate Your Grade Point Average — KodaTools |
@@ -284,4 +284,9 @@
 | /math/scientific-calculator | Scientific Calculator | Scientific Calculator - Trig, Logs & Powers — KodaTools |
 | /privacy-policy | Privacy Policy | Privacy Policy — KodaTools |
 | /terms | Terms of Service | Terms of Service — KodaTools |
+| /th/buddhist-year-converter | แปลงปี พ.ศ. ↔ ค.ศ. | แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. — KodaTools |
+| /th | เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย | เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย — KodaTools |
+| /th/land-unit-converter | แปลงหน่วยที่ดินไทย | แปลงหน่วยที่ดิน ไร่ งาน ตารางวา เป็นตารางเมตร — KodaTools |
+| /th/promptpay-qr | สร้าง QR พร้อมเพย์ | สร้าง QR พร้อมเพย์ ฟรี ระบุยอดเงินได้ — KodaTools |
+| /th/vat-withholding-calculator | คำนวณ VAT และภาษีหัก ณ ที่จ่าย | คำนวณ VAT 7% และภาษีหัก ณ ที่จ่าย 3% — KodaTools |
 | /tools/excel-to-json | Excel to JSON Converter | Excel to JSON Converter: XLSX & CSV, No Upload — KodaTools |

@@ -11,7 +11,8 @@ interface Props {
   noindex?: boolean;
   showAds?: boolean;
   focusedHome?: boolean;
-  lang?: 'en' | 'en-US';
+  lang?: 'en' | 'en-US' | 'th';
+  alternates?: { hreflang: string; href: string }[];
 }
 
 const {
@@ -23,7 +24,8 @@ const {
   noindex = false,
   showAds = true,
   focusedHome = false,
-  lang = 'en'
+  lang = 'en',
+  alternates = []
 } = Astro.props;
 
 const externalServices = externalServicesEnabled({ ...import.meta.env, VERCEL_ENV: process.env.VERCEL_ENV });
@@ -34,6 +36,8 @@ const fullTitle = title.includes('KodaTools') ? title : `${title} | KodaTools`;
 const navItems = focusedHome ? [
   { href: '/finance/escrow-analysis-checker', label: 'Escrow' },
   { href: '/finance/unemployment-benefits-by-state', label: 'Unemployment' },
+  { href: '/construction/material-planner', label: 'Materials' },
+  { href: '/th', label: 'ภาษาไทย' },
 ] : [
   { href: '/finance', label: 'Finance' },
   { href: '/health', label: 'Health' },
@@ -55,6 +59,7 @@ const currentPath = Astro.url.pathname;
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
+  {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 
   {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}
   <meta name="theme-color" content="#0f766e" />
@@ -149,6 +154,7 @@ const currentPath = Astro.url.pathname;
           <a href="/contact">Contact</a>
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms">Terms of Service</a>
+          <a href="/th">เครื่องมือภาษาไทย</a>
         </div>
       </div>
       <div class="footer-bottom">

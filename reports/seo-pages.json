@@ -3177,7 +3177,7 @@
   },
   {
     "route": "/",
-    "primaryTopic": "Free online calculators",
+    "primaryTopic": "Check the numbers behind big decisions",
     "title": "Free Calculators for Finance, Construction & Everyday Use | KodaTools",
     "description": "Use free calculators for escrow payments, state unemployment benefits, Amazon seller margins and construction materials. Browse tools by topic.",
     "structuredData": [
@@ -3291,6 +3291,54 @@
     "title": "Terms of Service | KodaTools",
     "description": "KodaTools terms of service. Read the terms governing your use of our free online calculators and everyday tools.",
     "structuredData": [],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/buddhist-year-converter",
+    "primaryTopic": "แปลงปี พ.ศ. ↔ ค.ศ.",
+    "title": "แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. | KodaTools",
+    "description": "แปลงปีพุทธศักราช (พ.ศ.) เป็นคริสต์ศักราช (ค.ศ.) และกลับกันทันที พร้อมคำนวณอายุจากปีเกิด ใช้กรอกเอกสารและเช็กปีเกิด ฟรี",
+    "structuredData": [
+      "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th",
+    "primaryTopic": "เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย",
+    "title": "เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย | KodaTools",
+    "description": "เครื่องมือออนไลน์ฟรีภาษาไทย: สร้าง QR พร้อมเพย์ คำนวณ VAT และภาษีหัก ณ ที่จ่าย แปลงปี พ.ศ. และหน่วยที่ดิน คำนวณในเบราว์เซอร์ ไม่เก็บข้อมูล",
+    "structuredData": [],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/land-unit-converter",
+    "primaryTopic": "แปลงหน่วยที่ดินไทย",
+    "title": "แปลงหน่วยที่ดิน ไร่ งาน ตารางวา เป็นตารางเมตร | KodaTools",
+    "description": "แปลงหน่วยที่ดินไทย: ไร่ งาน ตารางวา เป็นตารางเมตร ตารางกิโลเมตร และเอเคอร์ กรอกขนาดที่ดินแล้วเห็นผลทันที สำหรับเช็กโฉนดก่อนซื้อขาย",
+    "structuredData": [
+      "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/promptpay-qr",
+    "primaryTopic": "สร้าง QR พร้อมเพย์",
+    "title": "สร้าง QR พร้อมเพย์ ฟรี ระบุยอดเงินได้ | KodaTools",
+    "description": "สร้าง QR Code พร้อมเพย์จากเบอร์มือถือหรือเลขบัตรประชาชน 13 หลัก ระบุยอดเงินได้ ดาวน์โหลด PNG ฟรี สร้างในเบราว์เซอร์ ไม่เก็บข้อมูล",
+    "structuredData": [
+      "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/vat-withholding-calculator",
+    "primaryTopic": "คำนวณ VAT และภาษีหัก ณ ที่จ่าย",
+    "title": "คำนวณ VAT 7% และภาษีหัก ณ ที่จ่าย 3% | KodaTools",
+    "description": "เครื่องคำนวณ VAT 7% แยกจากยอดรวมและบวกเพิ่ม พร้อมภาษีหัก ณ ที่จ่าย 3% และยอดรับสุทธิ สำหรับฟรีแลนซ์และร้านค้าไทย ฟรี ไม่ต้องสมัคร",
+    "structuredData": [
+      "WebApplication"
+    ],
     "technicalSEO": "pass"
   },
   {

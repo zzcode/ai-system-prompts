@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout lang="th" title="สร้าง QR พร้อมเพย์ ฟรี ระบุยอดเงินได้" description="สร้าง QR Code พร้อมเพย์จากเบอร์มือถือหรือเลขบัตรประชาชน 13 หลัก ระบุยอดเงินได้ ดาวน์โหลด PNG ฟรี สร้างในเบราว์เซอร์ ไม่เก็บข้อมูล" schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'สร้าง QR พร้อมเพย์', url: 'https://www.kodatools.com/th/promptpay-qr', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } }}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>QR พร้อมเพย์</nav>
+    <h1>สร้าง QR พร้อมเพย์</h1>
+    <p class="subtitle">กรอกเบอร์มือถือหรือเลขบัตรประชาชนที่ผูกพร้อมเพย์ไว้ ระบุยอดเงินหรือไม่ก็ได้ แล้วดาวน์โหลด QR ไปแปะหน้าร้านหรือส่งให้ลูกค้า</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell">
+      <div class="calc-grid">
+        <div>
+          <div class="field"><label for="pp-id">เบอร์มือถือ (10 หลัก) หรือเลขบัตรประชาชน (13 หลัก)</label>
+            <input type="text" id="pp-id" inputmode="numeric" autocomplete="off" placeholder="เช่น 0812345678" /></div>
+          <div class="field"><label for="pp-amount">ยอดเงิน (บาท) — เว้นว่างถ้าให้ลูกค้ากรอกเอง</label>
+            <input type="number" id="pp-amount" inputmode="decimal" min="0" step="0.01" placeholder="เช่น 250.00" /></div>
+          <p class="hint" id="pp-error" role="alert"></p>
+          <p>QR สร้างในเบราว์เซอร์ของคุณตามมาตรฐาน PromptPay (EMVCo) ข้อมูลไม่ถูกส่งออกจากเครื่อง ก่อนใช้จริงลองสแกนด้วยแอปธนาคารของคุณและเช็กชื่อผู้รับให้ถูกต้อง</p>
+        </div>
+        <div class="result-panel" style="text-align:center">
+          <canvas id="pp-canvas" width="280" height="280" style="max-width:100%;height:auto;background:#fff;border-radius:8px"></canvas>
+          <p class="result-sub" id="pp-caption">กรอกข้อมูลเพื่อสร้าง QR</p>
+          <a class="btn btn-primary" id="pp-download" download="promptpay-qr.png" style="display:none;margin-top:12px">ดาวน์โหลด PNG</a>
+        </div>
+      </div>
+    </div>
+    <p>เครื่องมืออื่น: <a href="/th/vat-withholding-calculator">คำนวณ VAT และภาษีหัก ณ ที่จ่าย</a> · <a href="/th/land-unit-converter">แปลงหน่วยที่ดิน</a></p>
+  </section>
+</BaseLayout>
+<script>
+  import QRCode from 'qrcode';
+  const idEl = document.getElementById('pp-id');
+  const amountEl = document.getElementById('pp-amount');
+  const errorEl = document.getElementById('pp-error');
+  const canvas = document.getElementById('pp-canvas');
+  const caption = document.getElementById('pp-caption');
+  const download = document.getElementById('pp-download');
+  const tlv = (id, value) => id + String(value.length).padStart(2, '0') + value;
+  function crc16(str) {
+    let crc = 0xffff;
+    for (let i = 0; i < str.length; i++) {
+      crc ^= str.charCodeAt(i) << 8;
+      for (let j = 0; j < 8; j++) crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
+    }
+    return crc.toString(16).toUpperCase().padStart(4, '0');
+  }
+  function payload(id, amount) {
+    const target = id.length === 10 ? tlv('01', '0066' + id.slice(1)) : tlv('02', id);
+    const merchant = tlv('00', 'A000000677010111') + target;
+    let p = tlv('00', '01') + tlv('01', amount ? '12' : '11') + tlv('29', merchant) + tlv('53', '764');
+    if (amount) p += tlv('54', amount.toFixed(2));
+    p += tlv('58', 'TH') + '6304';
+    return p + crc16(p);
+  }
+  async function render() {
+    const id = idEl.value.replace(/\D/g, '');
+    const amount = parseFloat(amountEl.value);
+    errorEl.textContent = '';
+    if (!id) { caption.textContent = 'กรอกข้อมูลเพื่อสร้าง QR'; download.style.display = 'none'; return; }
+    if (id.length !== 10 && id.length !== 13) {
+      errorEl.textContent = 'กรุณากรอกเบอร์มือถือ 10 หลัก หรือเลขบัตรประชาชน 13 หลัก';
+      download.style.display = 'none'; return;
+    }
+    const amt = Number.isFinite(amount) && amount > 0 ? amount : null;
+    await QRCode.toCanvas(canvas, payload(id, amt), { width: 280, margin: 2, errorCorrectionLevel: 'M' });
+    caption.textContent = amt ? `ยอดเงิน ${amt.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท` : 'ไม่ระบุยอดเงิน ลูกค้ากรอกเอง';
+    download.href = canvas.toDataURL('image/png');
+    download.style.display = 'inline-block';
+  }
+  idEl.addEventListener('input', render);
+  amountEl.addEventListener('input', render);
+</script>

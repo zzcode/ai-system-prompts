@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout lang="th" title="แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ." description="แปลงปีพุทธศักราช (พ.ศ.) เป็นคริสต์ศักราช (ค.ศ.) และกลับกันทันที พร้อมคำนวณอายุจากปีเกิด ใช้กรอกเอกสารและเช็กปีเกิด ฟรี" schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'แปลงปี พ.ศ. ↔ ค.ศ.', url: 'https://www.kodatools.com/th/buddhist-year-converter', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } }}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>แปลงปี พ.ศ.</nav>
+    <h1>แปลงปี พ.ศ. ↔ ค.ศ.</h1>
+    <p class="subtitle">ปี พ.ศ. ลบ 543 คือปี ค.ศ. กรอกปีฝั่งใดฝั่งหนึ่ง อีกฝั่งจะแปลงให้ทันที เหมาะกับกรอกเอกสารราชการและเช็กปีเกิดในบัตรประชาชน</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell">
+      <div class="calc-grid">
+        <div>
+          <div class="field"><label for="be">ปีพุทธศักราช (พ.ศ.)</label>
+            <input type="number" id="be" inputmode="numeric" value="2569" /></div>
+          <div class="field"><label for="ce">ปีคริสต์ศักราช (ค.ศ.)</label>
+            <input type="number" id="ce" inputmode="numeric" value="2026" /></div>
+          <p>หมายเหตุ: ไทยเปลี่ยนวันขึ้นปีใหม่เป็น 1 มกราคมตั้งแต่ พ.ศ. 2484 เอกสารเก่าก่อนหน้านั้นอาจมีปีเหลื่อมกัน ควรตรวจสอบต้นฉบับ</p>
+        </div>
+        <div class="result-panel">
+          <div class="result-main"><div class="result-label">ผลการแปลง</div><div class="result-value" id="out">พ.ศ. 2569 = ค.ศ. 2026</div></div>
+          <div class="result-rows"><div class="result-row"><span class="rr-label">ถ้าเกิดปีนี้ อายุในปีปัจจุบัน</span><span class="rr-value" id="age">—</span></div></div>
+        </div>
+      </div>
+    </div>
+    <p>เครื่องมืออื่น: <a href="/th/land-unit-converter">แปลงหน่วยที่ดินไทย</a> · <a href="/th/vat-withholding-calculator">คำนวณ VAT</a></p>
+  </section>
+</BaseLayout>
+<script>
+  const be = document.getElementById('be'), ce = document.getElementById('ce');
+  const out = document.getElementById('out'), age = document.getElementById('age');
+  function show() {
+    const b = parseInt(be.value, 10), c = parseInt(ce.value, 10);
+    if (!Number.isFinite(b) || !Number.isFinite(c)) { out.textContent = '—'; age.textContent = '—'; return; }
+    out.textContent = `พ.ศ. ${b} = ค.ศ. ${c}`;
+    const years = new Date().getFullYear() - c;
+    age.textContent = years >= 0 && years <= 130 ? `${years} ปี` : '—';
+  }
+  be.addEventListener('input', () => { const b = parseInt(be.value, 10); if (Number.isFinite(b)) ce.value = b - 543; show(); });
+  ce.addEventListener('input', () => { const c = parseInt(ce.value, 10); if (Number.isFinite(c)) be.value = c + 543; show(); });
+  show();
+</script>
