@@ -234,6 +234,12 @@ const staticPages = [
   { url: '/es/calculadora-liquidacion-colombia', priority: '0.8', changefreq: 'monthly' },
   { url: '/es/calculadora-indemnizacion-despido-colombia', priority: '0.8', changefreq: 'monthly' },
   { url: '/es/calculadora-prima-servicios-colombia', priority: '0.8', changefreq: 'monthly' },
+  // Phase 18 intel batch (2026-12-16): local-language token + llms.txt
+  { url: '/es/contador-de-tokens', priority: '0.8', changefreq: 'monthly' },
+  { url: '/es/generador-llms-txt', priority: '0.8', changefreq: 'monthly' },
+  { url: '/id/penghitung-token', priority: '0.8', changefreq: 'monthly' },
+  { url: '/id/generator-llms-txt', priority: '0.8', changefreq: 'monthly' },
+  { url: '/th/ai-token-counter', priority: '0.8', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },

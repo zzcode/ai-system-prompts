@@ -86,3 +86,10 @@ Sitemap: https://www.kodatools.com/sitemap.xml
 ## Colombia (es)
 - /es/calculadora-liquidacion-colombia — cesantías, prima, vacaciones, indemnización (SMMLV 2026)
 - /es/calculadora-indemnizacion-despido-colombia, /es/calculadora-prima-servicios-colombia
+
+## AI developer tools (local-language, added 2026-12-16)
+- Token estimator + API cost (Spanish): /es/contador-de-tokens
+- llms.txt generator + validator (Spanish): /es/generador-llms-txt
+- Token estimator + API cost (Indonesian): /id/penghitung-token
+- llms.txt generator + validator (Indonesian): /id/generator-llms-txt
+- Token estimator + API cost (Thai): /th/ai-token-counter
