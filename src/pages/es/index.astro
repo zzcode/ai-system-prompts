@@ -2,6 +2,17 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 const groups = [
+  ['Calculadoras y validadores', [
+    ['/es/calculadora-aguinaldo', 'Calculadora de aguinaldo — México', 'Pago antes del 20 de diciembre. 15 días de salario, parte proporcional y monto exento de ISR.'],
+    ['/es/calculadora-prima-servicios-colombia', 'Prima de servicios — Colombia', 'Prima de diciembre: a más tardar el 20 de diciembre. Proporcional a los días trabajados.'],
+    ['/es/calculadora-finiquito', 'Calculadora de finiquito — México', 'Salarios pendientes, aguinaldo y vacaciones proporcionales, prima e indemnización.'],
+    ['/es/calculadora-liquidacion-colombia', 'Calculadora de liquidación — Colombia', 'Cesantías, intereses, prima, vacaciones e indemnización con el SMMLV 2026.'],
+    ['/es/calculadora-indemnizacion-despido-colombia', 'Indemnización por despido — Colombia', 'Artículo 64: según tipo de contrato y salario.'],
+    ['/es/validar-curp', 'Validar CURP', 'Comprueba los 18 caracteres y el dígito verificador de tu CURP antes de un trámite.'],
+    ['/es/validar-clabe', 'Validar CLABE', 'Verifica el dígito de control de una CLABE interbancaria antes de transferir.'],
+    ['/es/contador-de-tokens', 'Contador de tokens IA', 'Estima tokens y costo de API de un texto en español, sin subirlo a ningún servidor.'],
+    ['/es/generador-llms-txt', 'Generador de llms.txt', 'Crea y valida el llms.txt de tu sitio para asistentes de IA.'],
+  ]],
   ['Cartas laborales', [
     ['/es/carta-de-renuncia-peru', 'Carta de renuncia — Perú', 'Modelo con el preaviso de 30 días y la solicitud de exoneración, listo para firmar.'],
     ['/es/carta-de-renuncia-mexico', 'Carta de renuncia — México', 'Formato breve y correcto para entregar a tu patrón, sin renunciar a tu finiquito.'],
@@ -22,15 +33,6 @@ const groups = [
     ['/es/carta-de-cobro-colombia', 'Carta de cobro — Colombia', 'Con los plazos justos de 45 días de la Ley 2024 de 2020.'],
     ['/es/carta-de-cobro-espana', 'Reclamación de deuda — España', 'Factura impagada entre empresas: mora automática, intereses y 40 € de costes.'],
     ['/es/convertir-numero-a-letra', 'Convertir número a letra', 'Escribe una cantidad y obtén cómo se escribe en pesos, euros o soles, con centavos.'],
-  ]],
-  ['Calculadoras y validadores', [
-    ['/es/calculadora-finiquito', 'Calculadora de finiquito — México', 'Salarios pendientes, aguinaldo y vacaciones proporcionales, prima e indemnización.'],
-    ['/es/calculadora-liquidacion-colombia', 'Calculadora de liquidación — Colombia', 'Cesantías, intereses, prima, vacaciones e indemnización con el SMMLV 2026.'],
-    ['/es/calculadora-indemnizacion-despido-colombia', 'Indemnización por despido — Colombia', 'Artículo 64: según tipo de contrato y salario.'],
-    ['/es/calculadora-prima-servicios-colombia', 'Prima de servicios — Colombia', 'Prima de junio y diciembre, proporcional a los días trabajados.'],
-    ['/es/calculadora-aguinaldo', 'Calculadora de aguinaldo — México', '15 días de salario, parte proporcional y monto exento de ISR.'],
-    ['/es/validar-curp', 'Validar CURP', 'Comprueba los 18 caracteres y el dígito verificador de tu CURP antes de un trámite.'],
-    ['/es/validar-clabe', 'Validar CLABE', 'Verifica el dígito de control de una CLABE interbancaria antes de transferir.'],
   ]],
 ];
 const allTools = groups.flatMap(([, tools]) => tools);

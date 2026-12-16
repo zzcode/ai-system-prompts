@@ -97,5 +97,10 @@ export const extraSearchEntries = [
   { href: '/es/calculadora-liquidacion-colombia', name: 'Calculadora de Liquidación Colombia', category: 'Español', desc: 'Cesantías, intereses, prima, vacaciones e indemnización 2026.', keywords: 'liquidacion colombia cesantias prima vacaciones calculadora' },
   { href: '/es/calculadora-indemnizacion-despido-colombia', name: 'Indemnización por Despido Colombia', category: 'Español', desc: 'Indemnización art. 64 según contrato y salario.', keywords: 'indemnizacion despido colombia articulo 64' },
   { href: '/es/calculadora-prima-servicios-colombia', name: 'Prima de Servicios Colombia', category: 'Español', desc: 'Prima de junio y diciembre proporcional.', keywords: 'prima servicios colombia junio diciembre' },
+  { href: '/es/contador-de-tokens', name: 'Contador de tokens IA', category: 'Español', desc: 'Estima tokens y costo de API en español.', keywords: 'contador tokens ia costo api prompt espanol' },
+  { href: '/es/generador-llms-txt', name: 'Generador de llms.txt', category: 'Español', desc: 'Crea y valida llms.txt para tu sitio.', keywords: 'llms.txt generador validador ia sitio web' },
+  { href: '/id/penghitung-token', name: 'Penghitung Token AI', category: 'Indonesia', desc: 'Estimasi token dan biaya API Bahasa Indonesia.', keywords: 'penghitung token ai biaya api prompt indonesia' },
+  { href: '/id/generator-llms-txt', name: 'Generator llms.txt', category: 'Indonesia', desc: 'Buat dan validasi llms.txt situs Anda.', keywords: 'llms.txt generator validator ai website' },
+  { href: '/th/ai-token-counter', name: 'นับโทเคน AI ภาษาไทย', category: 'ประเทศไทย', desc: 'ประมาณโทเคนและค่า API จากข้อความไทย', keywords: 'token counter thai ai โทเคน ค่า api' },
   { href: '/guides', name: 'Guides', category: 'Guides', desc: 'Plain-English guides to escrow, unemployment, renovation quantities and money basics.', keywords: 'guides how much why' },
 ];

@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/th/ai-token-counter';
+const faq = [
+  ["ตัวนับโทเคนนี้แม่นยำเป๊ะไหม?", "ไม่เป๊ะ แต่ละโมเดลมีตัวตัดโทเคนของตัวเอง เครื่องมือนี้ประมาณด้วยค่าสัมประสิทธิ์ตามชนิดตัวอักษร (ละติน มีเครื่องหมาย ไทย อาหรับ CJK) และแสดงเป็นช่วง ตั้งงบให้ใช้ขอบบน ส่วนตัวเลขเป๊ะให้ใช้ตัวตัดโทเคนทางการของผู้ให้บริการ"],
+  ["ทำไมภาษาไทยใช้โทเคนเยอะ?", "ตัวตัดโทเคนส่วนใหญ่ฝึกจากภาษาอังกฤษ ข้อความไทยจึงถูกตัดเป็นชิ้นเล็กกว่ามาก ข้อความเดียวกันมักใช้โทเคนมากกว่าฉบับภาษาอังกฤษหลายเท่า"],
+  ["ข้อความของฉันถูกส่งไปเซิร์ฟเวอร์ไหม?", "ไม่ การประมาณทำในเบราว์เซอร์ของคุณ ปิดหน้าแล้วข้อความหายไป"],
+  ["ควรใส่ราคาเท่าไหร่?", "ราคาขาเข้าต่อหนึ่งล้านโทเคนของโมเดลที่คุณใช้ จากหน้าราคาของผู้ให้บริการ ราคาเปลี่ยนบ่อย เราจึงไม่ตรึงไว้ที่นี่"]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'นับโทเคน AI ภาษาไทย', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เครื่องมือภาษาไทย', item: 'https://www.kodatools.com/th' }, { '@type': 'ListItem', position: 2, name: 'นับโทเคน AI ภาษาไทย', item: url }] },
+];
+---
+<BaseLayout lang="th" title="นับโทเคน AI ภาษาไทย — ประมาณโทเคนและค่า API" description="วางข้อความภาษาไทยแล้วประมาณจำนวนโทเคนและค่าใช้จ่าย API AI คำนวณในเบราว์เซอร์ ไม่ส่งข้อความออก แสดงผลเป็นช่วงต่ำ–สูง" schema={schema} alternates={[{ hreflang: 'th', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/th' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>นับโทเคน AI ภาษาไทย</nav>
+    <p class="eyebrow">ภาษาไทย · ฟรี · ไม่ต้องสมัคร</p>
+    <h1>นับโทเคน AI ภาษาไทย</h1>
+    <p class="subtitle">วางพรอมต์หรือเอกสารแล้วประมาณโทเคนก่อนส่งไป API: ช่วงต่ำ–สูง ค่าใช้จ่ายต่อครั้ง ต่อวัน และต่อเดือน พร้อมสัดส่วนของหน้าต่างบริบท ทั้งหมดคำนวณในเบราว์เซอร์ของคุณ</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">ข้อความหรือพรอมต์ของคุณ</label><textarea id="text" rows="9">เขียนพรอมต์ภาษาไทยที่นี่ ตัวอย่าง: สรุปเอกสารนี้เป็นห้าข้อ ใช้ภาษาชัดเจนและไม่ตัดตัวเลขสำคัญออก</textarea><p class="hint">ข้อความไม่ออกจากเบราว์เซอร์ของคุณ</p></div>
+        <div class="field"><label for="price">ราคาต่อ 1 ล้านโทเคนขาเข้า (USD)</label><input type="number" id="price" value="1" min="0" step="0.01" inputmode="decimal"><p class="hint">คัดลอกราคาจากผู้ให้บริการของคุณ แต่ละโมเดลไม่เท่ากัน</p></div>
+        <div class="field"><label for="req">จำนวนครั้งต่อวัน</label><input type="number" id="req" value="100" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="ctx">หน้าต่างบริบท (โทเคน)</label><input type="number" id="ctx" value="128000" min="0" step="1000" inputmode="numeric"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">โทเคนโดยประมาณ</div><div class="result-value" id="r-mid">—</div><div class="result-sub" id="r-range"></div></div>
+        <p id="r-stats"></p>
+        <p id="r-cost"></p>
+        <p id="r-ctx"></p>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">คัดลอกผลประมาณ</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>วิธีประมาณ (และทำไมเป็นช่วง)</h2>
+      <p>ตัวอักษรแต่ละตัวคิดตามชุดอักษร: ละตินพื้นฐานเบาที่สุด ละตินมีเครื่องหมายหนักขึ้นเล็กน้อย ส่วนอักษรไทย อาหรับ หรือ CJK หนักกว่ามากต่อตัว เรารวมค่าสัมประสิทธิ์ต่ำและสูงแล้วแสดงทั้งคู่ ถ้างบของคุณพอที่ขอบบน ส่วนใหญ่ก็พอสำหรับตัวตัดโทเคนจริง</p>
+      <p class="source-note">ตรวจทานวิธีประมาณ 16 ธันวาคม 2026 ไม่ใช่ตัวแทนตัวตัดโทเคนทางการของผู้ให้บริการรายใด เนื้อหาภาษาไทยอยู่ระหว่างการตรวจทานโดยเจ้าของภาษา</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>เครื่องมือที่เกี่ยวข้อง: <a href="/th">เครื่องมือภาษาไทย</a> · <a href="/th/invoice-generator">สร้างใบแจ้งหนี้</a> · <a href="/th/promptpay-qr">สร้าง QR พร้อมเพย์</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { estimateTokens, tokenCost } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Math.round(n).toLocaleString('th');
+const money = (n) => '$' + n.toLocaleString('th', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+function render() {
+  const r = estimateTokens($('text').value);
+  const price = parseFloat($('price').value) || 0;
+  const req = parseFloat($('req').value) || 0;
+  const ctx = parseFloat($('ctx').value) || 0;
+  const c = tokenCost(r.high, price, req);
+  $('r-mid').textContent = fmt(r.mid) + ' tokens';
+  $('r-range').textContent = 'ช่วงประมาณ: ' + fmt(r.low) + '–' + fmt(r.high);
+  $('r-stats').textContent = fmt(r.chars) + ' ตัวอักษร · ' + fmt(r.words) + ' คำ · ' + fmt(r.bytes) + ' bytes';
+  $('r-cost').textContent = 'ค่าใช้จ่ายที่ขอบบน: ' + money(c.perRequest) + ' / ครั้ง · ' + money(c.perDay) + ' / วัน · ' + money(c.perMonth) + ' / เดือน';
+  $('r-ctx').textContent = ctx > 0 ? 'การใช้หน้าต่างบริบท: ' + (r.high / ctx * 100).toFixed(1) + '%' : '';
+}
+['text','price','req','ctx'].forEach((id) => $(id).addEventListener('input', render));
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('r-mid').textContent + ' (' + $('r-range').textContent + ')'); e.target.textContent = 'คัดลอกแล้ว'; setTimeout(() => e.target.textContent = 'คัดลอกผลประมาณ', 1400); });
+</script>

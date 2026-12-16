@@ -248,8 +248,10 @@
 | /es/carta-de-renuncia-espana | Carta de renuncia en España (dimisión / baja voluntaria) | Carta de renuncia en España (dimisión / baja voluntaria): modelo con preaviso — KodaTools |
 | /es/carta-de-renuncia-mexico | Carta de renuncia — México | Carta de renuncia México: formato breve para imprimir — KodaTools |
 | /es/carta-de-renuncia-peru | Carta de renuncia — Perú | Carta de renuncia Perú: modelo con preaviso de 30 días — KodaTools |
+| /es/contador-de-tokens | Contador de tokens IA en español | Contador de tokens IA en español — estima tokens y costo de API — KodaTools |
 | /es/convertir-numero-a-letra | Convertir número a letra | Convertir número a letra: cantidad en letra para cheques y facturas — KodaTools |
 | /es/factura | Generador de facturas | Generador de facturas gratis en PDF, con IVA o IGV — KodaTools |
+| /es/generador-llms-txt | Generador y validador de llms.txt | Generador de llms.txt en español — crea y valida tu archivo — KodaTools |
 | /es | Herramientas gratuitas en español, listas en un minuto | Herramientas gratuitas en español: facturas, cartas y conversores — KodaTools |
 | /es/recibo | Generador de recibos de pago | Generador de recibos de pago gratis, con cantidad en letra — KodaTools |
 | /es/solicitud-permiso-laboral-colombia | Solicitud de permiso laboral — Colombia | Carta de permiso laboral en Colombia: modelo de licencia remunerada — KodaTools |
@@ -367,9 +369,11 @@
 | /health/sleep-calculator | Sleep Calculator | Sleep Calculator - Best Time to Sleep & Wake Up — KodaTools |
 | /health/tdee-calculator | TDEE Calculator | TDEE Calculator - Total Daily Energy Expenditure — KodaTools |
 | /health/water-intake-calculator | Water Intake Calculator | Water Intake Calculator - Daily Hydration Goal — KodaTools |
+| /id/generator-llms-txt | Generator & Validator llms.txt | Generator llms.txt Bahasa Indonesia — Buat & Validasi Berkas — KodaTools |
 | /id | Berapa gaji yang benar-benar masuk ke rekening? | Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah — KodaTools |
 | /id/kalkulator-gaji-bersih | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS — KodaTools |
 | /id/kalkulator-pph21-ter | Kalkulator PPh 21 TER & Tabel TER A, B, C | Kalkulator PPh 21 TER 2026 — Tabel TER Kategori A, B, C — KodaTools |
+| /id/penghitung-token | Penghitung Token AI Bahasa Indonesia | Penghitung Token AI Bahasa Indonesia — Estimasi Token & Biaya API — KodaTools |
 | /id/surat-lamaran-kerja | Generator Surat Lamaran Kerja, Resign & Izin | Generator Surat Lamaran Kerja, Resign & Izin Sakit — KodaTools |
 | /id/terbilang-rupiah | Terbilang Rupiah Online — Angka ke Huruf | Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi — KodaTools |
 | / | Check the numbers behind big decisions | Free Online Tools by Country — KodaTools |
@@ -413,6 +417,7 @@
 | /privacy-policy | Privacy Policy | Privacy Policy — KodaTools |
 | /search | Search by the task you have | Search All Free Tools — KodaTools |
 | /terms | Terms of Service | Terms of Service — KodaTools |
+| /th/ai-token-counter | นับโทเคน AI ภาษาไทย | นับโทเคน AI ภาษาไทย — ประมาณโทเคนและค่า API — KodaTools |
 | /th/baht-amount-in-words | เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน) | เขียนจำนวนเงินเป็นตัวอักษร บาทถ้วน สตางค์ — แปลงตัวเลขเป็นคำอ่านไทย — KodaTools |
 | /th/buddhist-year-converter | แปลงปี พ.ศ. ↔ ค.ศ. | แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. — KodaTools |
 | /th | เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย | เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย — KodaTools |

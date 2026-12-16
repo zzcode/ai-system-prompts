@@ -23,7 +23,8 @@ for(const file of walk('dist').filter(p=>p.endsWith('.html'))){
 const tools=JSON.parse(fs.readFileSync('src/data/tools.json','utf8'));
 const home=fs.readFileSync('dist/index.html','utf8');
 const newTools=['/finance/escrow-analysis-checker','/finance/unemployment-benefits-by-state'];
-const promoted=new Set([...newTools, '/construction/material-planner', '/finance/amazon-promotion-profit-calculator',
+// December seasonal featured (2026-12-16): Amazon card yields to 13th month/aguinaldo until January restore.
+const promoted=new Set([...newTools, '/construction/material-planner',
  // v4 footer market columns intentionally expose flagship tools per market
  '/finance/quarterly-estimated-tax-calculator', '/ph/invoice-generator', '/ph/payslip-generator',
  '/ph/sss-contribution-table', '/ph/holidays-2026', '/th/promptpay-qr', '/th/vat-withholding-calculator', '/th/buddhist-year-converter', '/th/land-unit-converter']);
@@ -37,6 +38,7 @@ for(const t of tools){
  assert.equal(hasLink(home,t.href),promoted.has(t.href),`Incorrect home exposure: ${t.href}`);
 }
 for(const route of promoted) assert.ok(hasLink(home,route),`Missing homepage link: ${route}`);
+for(const route of ['/ph/13th-month-pay-calculator','/es/calculadora-aguinaldo']) assert.ok(hasLink(home,route),`Missing seasonal homepage link: ${route}`);
 for(const name of ['sitemap.xml','sitemap-core.xml']) {
  const xml=fs.readFileSync(`dist/${name}`,'utf8');
  for(const route of newTools) assert.ok(xml.includes(`<loc>https://www.kodatools.com${route}</loc>`),`Missing URL in ${name}: ${route}`);
