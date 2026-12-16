@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/generador-tarjeta-2026';
+const faq = [
+  ["¿Necesito conectar una cuenta?", "No. Escribe tus números tú mismo; nada se sube y no se conecta ninguna cuenta de música, banco o red social."],
+  ["¿Qué tamaño tiene la tarjeta?", "1080 por 1350 píxeles, el formato vertical que encaja bien en publicaciones e historias de Facebook, Instagram y WhatsApp."],
+  ["¿Puedo usarla para mi negocio?", "Sí: clientes atendidos, pedidos enviados, reseñas de cinco estrellas: tres números para celebrar con tus clientes."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Generador de tarjeta Mi 2026', url, applicationCategory: 'DesignApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Generador de tarjeta Mi 2026', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Tarjeta Mi 2026: generador de resumen del año para compartir" description="Crea tu tarjeta Mi 2026 con tus tres números y descarga un PNG listo para compartir en WhatsApp, Facebook o Instagram. Gratis, sin registro, sin subir nada." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Generador de tarjeta Mi 2026</nav>
+    <p class="eyebrow">Español · Temporada · Gratis</p>
+    <h1>Generador de tarjeta Mi 2026</h1>
+    <p class="subtitle"><strong>Respuesta directa:</strong> escribe tus tres números de 2026, elige un tema y descarga una tarjeta vertical lista para publicar. Sin conectar cuentas, sin subir nada.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="w-name">Tu nombre o negocio</label><input type="text" id="w-name" value="Ana López"></div>
+        <div class="field"><label for="w-s1l">Etiqueta del dato 1</label><input type="text" id="w-s1l" value="Clientes atendidos"></div>
+        <div class="field"><label for="w-s1v">Valor del dato 1</label><input type="text" id="w-s1v" value="128"></div>
+        <div class="field"><label for="w-s2l">Etiqueta del dato 2</label><input type="text" id="w-s2l" value="Proyectos terminados"></div>
+        <div class="field"><label for="w-s2v">Valor del dato 2</label><input type="text" id="w-s2v" value="46"></div>
+        <div class="field"><label for="w-s3l">Etiqueta del dato 3</label><input type="text" id="w-s3l" value="Tazas de café"></div>
+        <div class="field"><label for="w-s3v">Valor del dato 3</label><input type="text" id="w-s3v" value="312"></div>
+        <div class="field"><label for="w-highlight">Lo mejor del año</label><input type="text" id="w-highlight" value="Abrí mi propio negocio"></div>
+        <div class="field"><label for="w-theme">Tema de la tarjeta</label><select id="w-theme">
+          <option value="green">Verde oscuro</option>
+          <option value="gold">Dorado</option>
+          <option value="ink">Tinta</option>
+        </select></div>
+      </form>
+      <div class="result-panel">
+        <canvas id="card" width="1080" height="1350" style="width:100%;height:auto;border-radius:16px" role="img" aria-label="Generador de tarjeta Mi 2026"></canvas>
+        <button type="button" class="btn btn-primary no-print" id="dl-btn" style="width:100%">Descargar tarjeta PNG</button>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Tu año, tus números</h2>
+      <p>Escribe tus tres números —clientes, proyectos, ventas, entrenamientos, lo que sea— y descarga una tarjeta lista para compartir. Nada se sube y no se conecta ninguna cuenta; la tarjeta se dibuja en tu navegador.</p>
+      <p class="source-note">Herramienta de temporada revisada el 16 de diciembre de 2026. Los datos son los que tú escribes; no los verificamos ni guardamos.</p>
+      <p>Relacionado: <a href="/es/factura">generador de facturas</a> · <a href="/es/recordatorio-de-pago">recordatorio de pago</a> · <a href="/es">herramientas en español</a></p>
+    </div>
+    <div class="content-section"><h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { wrappedLines } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const THEMES = { green: ['#0d3b33', '#146356', '#f5c86b'], gold: ['#3a2a08', '#8a6414', '#fff3d6'], ink: ['#14181d', '#2b3440', '#9fd8c9'] };
+function wrap(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = String(text).split(/\s+/); let line = ''; let yy = y;
+  for (const w of words) { const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxWidth && line) { ctx.fillText(line, x, yy); line = w; yy += lineHeight; } else line = test; }
+  if (line) ctx.fillText(line, x, yy);
+  return yy;
+}
+function draw() {
+  const w = wrappedLines({ name: $('w-name').value, stat1Label: $('w-s1l').value, stat1Value: $('w-s1v').value, stat2Label: $('w-s2l').value, stat2Value: $('w-s2v').value, stat3Label: $('w-s3l').value, stat3Value: $('w-s3v').value, highlight: $('w-highlight').value });
+  const [bg, mid, accent] = THEMES[$('w-theme').value] || THEMES.green;
+  const c = $('card'); const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, mid); g.addColorStop(1, bg);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = accent; ctx.font = '700 44px system-ui, sans-serif'; ctx.fillText('MI 2026 EN RESUMEN', 80, 140);
+  ctx.fillStyle = '#ffffff'; ctx.font = '800 96px system-ui, sans-serif';
+  let y = wrap(ctx, w.name || '2026', 80, 270, 920, 110);
+  y += 90;
+  for (const [label, value] of w.stats) {
+    ctx.fillStyle = accent; ctx.font = '800 110px system-ui, sans-serif'; ctx.fillText(value, 80, y); y += 70;
+    ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.font = '500 44px system-ui, sans-serif'; y = wrap(ctx, label, 80, y, 920, 56); y += 110;
+  }
+  if (w.highlight) { ctx.fillStyle = '#ffffff'; ctx.font = 'italic 500 48px system-ui, sans-serif'; wrap(ctx, '“' + w.highlight + '”', 80, Math.min(y + 20, 1180), 920, 62); }
+  ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '500 36px system-ui, sans-serif'; ctx.fillText('kodatools.com', 80, 1280);
+}
+document.querySelectorAll('#f input, #f select').forEach((i) => i.addEventListener('input', draw));
+draw();
+$('dl-btn').addEventListener('click', () => { const a = document.createElement('a'); a.download = 'my-2026-wrapped.png'; a.href = $('card').toDataURL('image/png'); a.click(); });
+</script>

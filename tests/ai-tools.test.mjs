@@ -41,3 +41,19 @@ test('llms.txt validator catches problems', () => {
   assert.ok(bad.includes('relative-url'));
   assert.ok(bad.includes('duplicate-url'));
 });
+
+import { receptionistCost, wrappedLines, RECEPTIONIST_PRESETS } from '../src/lib/ai-tools.js';
+test('receptionist cost: minutes, overage, saving', () => {
+  const r = receptionistCost({ callsPerDay: 20, minutesPerCall: 3, daysPerMonth: 26, aiMonthlyFee: 99, aiPerMinute: 0.2, includedMinutes: 500, humanHourly: 18, humanHoursPerDay: 8, humanDaysPerMonth: 22 });
+  assert.equal(r.minutes, 1560);
+  assert.equal(r.billable, 1060);
+  assert.ok(Math.abs(r.aiMonthly - 311) < 0.01);
+  assert.equal(r.humanMonthly, 3168);
+  assert.ok(r.saving > 0);
+  assert.ok(RECEPTIONIST_PRESETS.salon.callsPerDay > 0);
+});
+test('wrapped lines filter empty stats', () => {
+  const w = wrappedLines({ name: ' Ana ', stat1Label: 'Clientes', stat1Value: '42', stat2Label: '', stat2Value: 'x' });
+  assert.equal(w.name, 'Ana');
+  assert.deepEqual(w.stats, [['Clientes', '42']]);
+});

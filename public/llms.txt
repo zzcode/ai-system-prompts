@@ -93,3 +93,8 @@ Sitemap: https://www.kodatools.com/sitemap.xml
 - Token estimator + API cost (Indonesian): /id/penghitung-token
 - llms.txt generator + validator (Indonesian): /id/generator-llms-txt
 - Token estimator + API cost (Thai): /th/ai-token-counter
+
+## Intel batch 2 (added 2026-12-16)
+- Payment reminder generators (nine markets): /ph/payment-reminder-generator, /es/recordatorio-de-pago, /id/pengingat-pembayaran, /th/payment-reminder-generator, /ar/payment-reminder-generator, /finance/payment-reminder-generator, /uk/payment-reminder-generator, /ng/payment-reminder-generator, /ke/payment-reminder-generator
+- AI receptionist cost calculator (US/UK): /finance/ai-receptionist-cost-calculator, /uk/ai-receptionist-cost-calculator
+- 2026 Wrapped card generator (PH/ES/ID): /ph/2026-wrapped-card-generator, /es/generador-tarjeta-2026, /id/generator-kartu-2026

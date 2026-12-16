@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/th/payment-reminder-generator';
+const faq = [
+  ["ทวงใบแจ้งหนี้ที่เลยกำหนดอย่างไรไม่ให้เสียลูกค้า?", "ส่งข้อความสั้น ๆ ระบุเลขที่ใบแจ้งหนี้ ยอดเงิน และวันครบกำหนด ถามว่ามีอะไรติดขัดหรือไม่ และบอกวิธีชำระอีกครั้ง ค่อย ๆ เพิ่มน้ำหนัก: เตือนอย่างสุภาพ เตือนจริงจัง แล้วแจ้งครั้งสุดท้ายพร้อมกำหนดเวลา"],
+  ["คิดดอกเบี้ยผิดนัดได้ไหม?", "ได้เฉพาะเมื่อสัญญา ใบเสนอราคา หรือเงื่อนไขในใบแจ้งหนี้ตกลงไว้ล่วงหน้า ใส่อัตราต่อเดือนที่ตกลงไว้ด้านบน หากไม่มีข้อตกลงให้ใส่ 0"],
+  ["ควรส่งครั้งแรกเมื่อไหร่?", "ก่อนครบกำหนดไม่กี่วันเป็นข้อความแจ้งเตือน วันครบกำหนดอีกครั้ง แล้วทุกสัปดาห์ ส่วนใหญ่ล่าช้าเพราะขั้นตอนเอกสาร ไม่ใช่ปฏิเสธจ่าย ใส่รายละเอียดพร้อมเพย์ให้ชัดเจนจะจ่ายง่ายขึ้น"]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'สร้างข้อความทวงชำระเงิน', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เครื่องมือภาษาไทย', item: 'https://www.kodatools.com/th' }, { '@type': 'ListItem', position: 2, name: 'สร้างข้อความทวงชำระเงิน', item: url }] },
+];
+---
+<BaseLayout lang="th" title="ข้อความทวงชำระเงิน: ทวงใบแจ้งหนี้เลยกำหนดอย่างสุภาพ" description="สร้างข้อความทวงชำระเงินแบบสุภาพ จริงจัง หรือแจ้งครั้งสุดท้าย พร้อมคำนวณดอกเบี้ยผิดนัด คัดลอกไปใช้ใน LINE หรืออีเมลได้ฟรี" schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>ข้อความทวงชำระเงิน</nav>
+    <p class="eyebrow">ภาษาไทย · ฟรีแลนซ์และร้านค้า · รอตรวจทานโดยเจ้าของภาษา</p>
+    <h1>สร้างข้อความทวงชำระเงิน</h1>
+    <p class="subtitle"><strong>คำตอบตรง ๆ:</strong> ข้อความที่ได้ผลคือสั้น ชัดเจน และจ่ายง่าย: เลขที่ใบแจ้งหนี้ ยอดเงิน วันครบกำหนด รายละเอียดการชำระ และคำขอที่ชัดเจน เลือกน้ำเสียงแล้วคัดลอกไปใช้ได้เลย</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="f-client">ชื่อลูกค้า</label><input type="text" id="f-client" placeholder="คุณสมหญิง"></div>
+        <div class="field"><label for="f-invoice">เลขที่ใบแจ้งหนี้</label><input type="text" id="f-invoice" placeholder="INV-2026-014"></div>
+        <div class="field"><label for="f-amount">ยอดเงิน (บาท)</label><input type="number" id="f-amount" min="0" step="0.01" value="25000" inputmode="decimal"></div>
+        <div class="field"><label for="f-due">วันครบกำหนด</label><input type="text" id="f-due" placeholder="1 ธันวาคม 2569"></div>
+        <div class="field"><label for="f-days">เลยกำหนดกี่วัน</label><input type="number" id="f-days" min="0" step="1" value="13" inputmode="numeric"></div>
+        <div class="field"><label for="f-rate">ดอกเบี้ยผิดนัดที่ตกลงไว้ (%/เดือน, ไม่มีใส่ 0)</label><input type="number" id="f-rate" min="0" step="0.5" value="0" inputmode="decimal"></div>
+        <div class="field"><label for="f-tone">น้ำเสียง</label><select id="f-tone">
+          <option value="friendly">เตือนอย่างสุภาพ</option>
+          <option value="firm">เตือนจริงจัง</option>
+          <option value="final">แจ้งครั้งสุดท้าย</option>
+        </select></div>
+        <div class="field"><label for="f-pay">วิธีชำระเงิน</label><input type="text" id="f-pay" placeholder="พร้อมเพย์ 08X-XXX-XXXX / โอนธนาคาร"></div>
+        <div class="field"><label for="f-sender">ชื่อของคุณ / ร้านค้า</label><input type="text" id="f-sender" placeholder="สมชาย"></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">ตัวอย่างข้อความ</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">คัดลอกข้อความ</button></div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>ลำดับการทวงที่รักษาลูกค้าไว้ได้</h2>
+      <p>แจ้งเตือนก่อนครบกำหนดไม่กี่วัน ส่งข้อความสุภาพในวันครบกำหนด แล้วเตือนจริงจังทุกสัปดาห์ ทุกข้อความให้ระบุข้อเท็จจริง เลขที่ใบแจ้งหนี้ ยอดเงิน วันครบกำหนด และวิธีชำระ และถามว่ามีอะไรติดขัดหรือไม่ กล่าวถึงดอกเบี้ยเฉพาะเมื่อตกลงกันไว้ก่อนเท่านั้น</p>
+      <p class="source-note">แบบข้อความตรวจทาน 16 ธันวาคม 2569 เป็นคำแนะนำการสื่อสารธุรกิจทั่วไป ไม่ใช่คำปรึกษากฎหมาย ยอดใหญ่หรือค้างนานควรปรึกษาผู้เชี่ยวชาญ</p>
+      <p>เครื่องมือที่เกี่ยวข้อง: <a href="/th/invoice-generator">สร้างใบแจ้งหนี้</a> · <a href="/th/promptpay-qr">สร้าง QR พร้อมเพย์</a> · <a href="/th/baht-amount-in-words">เขียนจำนวนเงินเป็นตัวอักษร</a></p>
+    </div>
+    <div class="content-section"><h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { latePayment } from '../../lib/ph-payroll.js';
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const baht=(n)=>n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})+' บาท';
+  function render(){ const amount=parseFloat($('f-amount').value)||0;
+    const days=parseFloat($('f-days').value)||0;
+    const rate=parseFloat($('f-rate').value)||0;
+    const r=latePayment({ amount, daysOverdue:days, monthlyRatePercent:rate });
+    const client=val('f-client','[ลูกค้า]'), inv=val('f-invoice','[ใบแจ้งหนี้]'),
+      due=val('f-due','[วันครบกำหนด]'), pay=val('f-pay','[รายละเอียดการชำระ]'), sender=val('f-sender','[ชื่อของคุณ]');
+    const interestLine=rate>0?`\nตามที่ตกลงไว้ ดอกเบี้ยผิดนัด ${rate}%/เดือน เป็นเงิน ${baht(r.interest)} รวมทั้งสิ้น ${baht(r.total)}`:'';
+    const bodies={
+      friendly:`หัวข้อ: เตือนอย่างสุภาพ ใบแจ้งหนี้ ${inv} ครบกำหนด ${due}\n\nสวัสดีครับ/ค่ะ ${client}\n\nขอเตือนอย่างสุภาพว่าใบแจ้งหนี้ ${inv} ยอด ${baht(amount)} ครบกำหนดเมื่อ ${due}\n\nชำระได้ทาง ${pay} หากโอนแล้วโปรดมองข้ามข้อความนี้ ขอบคุณครับ/ค่ะ\n\n${sender}`,
+      firm:`หัวข้อ: เตือนชำระ ใบแจ้งหนี้ ${inv} เลยกำหนด ${days} วัน\n\nสวัสดีครับ/ค่ะ ${client}\n\nใบแจ้งหนี้ ${inv} ยอด ${baht(amount)} ครบกำหนด ${due} ยังไม่ได้รับการชำระ (เลยกำหนด ${days} วัน)${interestLine}\n\nกรุณาชำระทาง ${pay} หรือแจ้งหากมีอะไรติดขัด เพื่อจะได้แก้ไขภายในสัปดาห์นี้\n\n${sender}`,
+      final:`หัวข้อ: แจ้งครั้งสุดท้าย ใบแจ้งหนี้ ${inv} โปรดชำระเงิน\n\nสวัสดีครับ/ค่ะ ${client}\n\nแม้จะเตือนหลายครั้ง ใบแจ้งหนี้ ${inv} ยอด ${baht(amount)} (ครบกำหนด ${due} เลยกำหนด ${days} วัน) ยังไม่ได้รับการชำระ${interestLine}\n\nกรุณาชำระยอดเต็มทาง ${pay} ภายใน 7 วัน หากไม่ได้รับการติดต่อกลับ จะขอหยุดงานเพิ่มเติมและพิจารณาขั้นตอนติดตามอย่างเป็นทางการ\n\n${sender}`,
+    };
+    $('preview').textContent=bodies[$('f-tone').value]; }
+  document.querySelectorAll('#f input, #f select').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='คัดลอกแล้ว';setTimeout(()=>$('copy-btn').textContent='คัดลอกข้อความ',1400);});
+</script>

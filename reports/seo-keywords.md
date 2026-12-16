@@ -9,6 +9,7 @@
 | /ar/hasibat-al-zakat | حاسبة الزكاة | حاسبة الزكاة: زكاة المال والذهب والفضة ونصابها — KodaTools |
 | /ar | أدوات مالية مجانية بالعربية | أدوات مجانية بالعربية: تفقيط المبلغ وحاسبة الزكاة — KodaTools |
 | /ar/invoice-amount-in-words | مبلغ الفاتورة بالحروف وضريبة القيمة المضافة | مبلغ الفاتورة بالحروف مع ضريبة القيمة المضافة 15٪ — تفقيط الإجمالي — KodaTools |
+| /ar/payment-reminder-generator | مولّد رسائل تذكير بالدفع | رسالة تذكير بالدفع: طالب بفاتورة متأخرة بأدب — KodaTools |
 | /ar/tafqit | تفقيط المبلغ بالحروف | تفقيط المبلغ: كتابة المبلغ بالحروف بالريال والهللة — KodaTools |
 | /construction/concrete-calculator | Concrete Bag Calculator | Concrete Bag Calculator for Slabs & Fence Post Holes — KodaTools |
 | /construction/deck-board-calculator | How Many Deck Boards Do I Need? | How Many Deck Boards Do I Need for a 12×16 Deck? Deck Board Calculator — KodaTools |
@@ -252,8 +253,10 @@
 | /es/convertir-numero-a-letra | Convertir número a letra | Convertir número a letra: cantidad en letra para cheques y facturas — KodaTools |
 | /es/factura | Generador de facturas | Generador de facturas gratis en PDF, con IVA o IGV — KodaTools |
 | /es/generador-llms-txt | Generador y validador de llms.txt | Generador de llms.txt en español — crea y valida tu archivo — KodaTools |
+| /es/generador-tarjeta-2026 | Generador de tarjeta Mi 2026 | Tarjeta Mi 2026: generador de resumen del año para compartir — KodaTools |
 | /es | Herramientas gratuitas en español, listas en un minuto | Herramientas gratuitas en español: facturas, cartas y conversores — KodaTools |
 | /es/recibo | Generador de recibos de pago | Generador de recibos de pago gratis, con cantidad en letra — KodaTools |
+| /es/recordatorio-de-pago | Generador de recordatorio de pago | Recordatorio de pago: cobra una factura vencida sin sonar agresivo — KodaTools |
 | /es/solicitud-permiso-laboral-colombia | Solicitud de permiso laboral — Colombia | Carta de permiso laboral en Colombia: modelo de licencia remunerada — KodaTools |
 | /es/solicitud-permiso-laboral-espana | Solicitud de permiso retribuido — España | Solicitud de permiso retribuido en España: modelo con días por motivo — KodaTools |
 | /es/solicitud-permiso-laboral-peru | Solicitud de permiso laboral — Perú | Solicitud de permiso laboral en Perú: modelo con licencia por fallecimiento y vacaciones — KodaTools |
@@ -267,6 +270,7 @@
 | /everyday/random-number-generator | Random Number Generator | Random Number Generator - Pick Random Numbers Online — KodaTools |
 | /everyday/word-counter | Word Counter | Word Counter - Count Words, Characters & Reading Time — KodaTools |
 | /finance/1099-tax-deadlines-2026 | 1099 Tax Deadlines 2026: Quarterly Due Dates | 1099 Tax Deadlines 2026 — Quarterly Estimated Tax Due Dates & Safe Harbor — KodaTools |
+| /finance/ai-receptionist-cost-calculator | AI Receptionist Cost Calculator | AI Receptionist Cost Calculator — AI vs Hiring a Receptionist — KodaTools |
 | /finance/amazon-promotion-profit-calculator | Amazon break-even ACoS & promotion profit calculator | Amazon Break-Even ACoS & Promotion Profit Calculator — KodaTools |
 | /finance/amortization-calculator | Amortization Calculator | Amortization Calculator - Loan Payment Schedule — KodaTools |
 | /finance/auto-loan-calculator | Auto Loan Calculator | Auto Loan Calculator - Car Payment & Total Cost — KodaTools |
@@ -284,6 +288,7 @@
 | /finance/mileage-deduction-calculator | Mileage Deduction Calculator 2026 | Mileage Deduction Calculator 2026: 72.5¢ / 76¢ IRS Rates — KodaTools |
 | /finance/mortgage-calculator | Mortgage Calculator | Mortgage Calculator - Monthly Payment & Amortization — KodaTools |
 | /finance/net-worth-calculator | Net Worth Calculator | Net Worth Calculator - Calculate Your Net Worth — KodaTools |
+| /finance/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator (US) — Chase Overdue Invoices Politely — KodaTools |
 | /finance/quarterly-estimated-tax-calculator | Quarterly Estimated Tax Calculator 2026 | Quarterly Estimated Tax Calculator 2026 for 1099 & Self-Employed — KodaTools |
 | /finance/retirement-calculator | Retirement Calculator | Retirement Calculator - Project Your Retirement Savings — KodaTools |
 | /finance/salary-calculator | Salary Calculator | Salary Calculator - Convert Annual, Monthly, Hourly Pay — KodaTools |
@@ -369,11 +374,13 @@
 | /health/sleep-calculator | Sleep Calculator | Sleep Calculator - Best Time to Sleep & Wake Up — KodaTools |
 | /health/tdee-calculator | TDEE Calculator | TDEE Calculator - Total Daily Energy Expenditure — KodaTools |
 | /health/water-intake-calculator | Water Intake Calculator | Water Intake Calculator - Daily Hydration Goal — KodaTools |
+| /id/generator-kartu-2026 | Generator Kartu Rangkuman 2026 | Kartu Rangkuman 2026: Buat Kartu Kilas Balik Tahun Ini — KodaTools |
 | /id/generator-llms-txt | Generator & Validator llms.txt | Generator llms.txt Bahasa Indonesia — Buat & Validasi Berkas — KodaTools |
 | /id | Berapa gaji yang benar-benar masuk ke rekening? | Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah — KodaTools |
 | /id/kalkulator-gaji-bersih | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS — KodaTools |
 | /id/kalkulator-pph21-ter | Kalkulator PPh 21 TER & Tabel TER A, B, C | Kalkulator PPh 21 TER 2026 — Tabel TER Kategori A, B, C — KodaTools |
 | /id/penghitung-token | Penghitung Token AI Bahasa Indonesia | Penghitung Token AI Bahasa Indonesia — Estimasi Token & Biaya API — KodaTools |
+| /id/pengingat-pembayaran | Generator Pengingat Pembayaran | Pengingat Pembayaran: Tagih Invoice Jatuh Tempo dengan Sopan — KodaTools |
 | /id/surat-lamaran-kerja | Generator Surat Lamaran Kerja, Resign & Izin | Generator Surat Lamaran Kerja, Resign & Izin Sakit — KodaTools |
 | /id/terbilang-rupiah | Terbilang Rupiah Online — Angka ke Huruf | Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi — KodaTools |
 | / | Check the numbers behind big decisions | Free Online Tools by Country — KodaTools |
@@ -382,6 +389,7 @@
 | /ke/kcse-points-calculator | KCSE Points & Mean Grade Calculator | KCSE Points & Mean Grade Calculator — 7 Subjects, out of 84 — KodaTools |
 | /ke/kuccps-cluster-calculator | KUCCPS Cluster Points Calculator | KUCCPS Cluster Points Calculator — Weighted Points out of 48 — KodaTools |
 | /ke/net-pay-calculator | Kenya Net Pay & PAYE Calculator 2026 | Kenya Net Pay & PAYE Calculator 2026 — NSSF, SHIF, Housing Levy — KodaTools |
+| /ke/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator (Kenya) — Chase Overdue Invoices — KodaTools |
 | /math/average-calculator | Average Calculator | Average Calculator - Mean, Median, Mode of Numbers — KodaTools |
 | /math/fraction-calculator | Fraction Calculator | Fraction Calculator - Add, Subtract, Multiply & Divide — KodaTools |
 | /math/gpa-calculator | GPA Calculator | GPA Calculator - Calculate Your Grade Point Average — KodaTools |
@@ -394,9 +402,11 @@
 | /ng/jamb-aggregate-calculator | JAMB Aggregate Score Calculator | JAMB Aggregate Score Calculator 2026/2027 — UTME + Post-UTME Formula — KodaTools |
 | /ng/olevel-points-calculator | O'Level Points Calculator | O'Level Points Calculator for Admission Aggregate (WAEC/NECO Grades) — KodaTools |
 | /ng/paye-salary-calculator | Nigeria PAYE Salary Calculator 2026 | Nigeria PAYE Salary Calculator 2026 — New Tax Act Bands, Pension & Rent Relief — KodaTools |
+| /ng/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator (Nigeria) — Chase Overdue Invoices — KodaTools |
 | /ng/post-utme-score-needed | What Post-UTME Score Do I Need? | What Post-UTME Score Do I Need? Target Aggregate Calculator — KodaTools |
 | /ng/ui-aggregate-calculator | University of Ibadan (UI) Aggregate Score Calculator | UI Aggregate Score Calculator — University of Ibadan UTME ÷ 8 + Post-UTME ÷ 2 — KodaTools |
 | /ph/13th-month-pay-calculator | 13th Month Pay Calculator | 13th Month Pay Calculator Philippines 2026 — Pro-Rated & Tax-Free Limit — KodaTools |
+| /ph/2026-wrapped-card-generator | 2026 Wrapped Card Generator | 2026 Wrapped Card Generator — Make Your Year-in-Review Card — KodaTools |
 | /ph/amount-in-words-pesos | Amount in Words — Philippine Pesos | Amount in Words Philippines: Pesos & Centavos Converter — KodaTools |
 | /ph/contributions-calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026 — Employee vs Employer — KodaTools |
 | /ph/final-pay-calculator | Philippines Final Pay Calculator | Final Pay Calculator Philippines — Last Pay, 13th Month & SIL Conversion — KodaTools |
@@ -423,15 +433,18 @@
 | /th | เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย | เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย — KodaTools |
 | /th/invoice-generator | สร้างใบแจ้งหนี้และใบกำกับภาษี | สร้างใบแจ้งหนี้ / ใบกำกับภาษีออนไลน์ ฟรี — มี VAT และหัก ณ ที่จ่าย — KodaTools |
 | /th/land-unit-converter | แปลงหน่วยที่ดินไทย | แปลงหน่วยที่ดิน ไร่ งาน ตารางวา เป็นตารางเมตร — KodaTools |
+| /th/payment-reminder-generator | สร้างข้อความทวงชำระเงิน | ข้อความทวงชำระเงิน: ทวงใบแจ้งหนี้เลยกำหนดอย่างสุภาพ — KodaTools |
 | /th/promptpay-qr | สร้าง QR พร้อมเพย์ | สร้าง QR พร้อมเพย์ ฟรี ระบุยอดเงินได้ — KodaTools |
 | /th/salary-withholding-calculator | คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน | คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน — ภาษีเงินได้บุคคลธรรมดาและประกันสังคม — KodaTools |
 | /th/social-security-calculator | คำนวณเงินสมทบประกันสังคม | คำนวณเงินสมทบประกันสังคม มาตรา 33 — ลูกจ้างและนายจ้าง (เพดาน 17,500 บาท) — KodaTools |
 | /th/vat-withholding-calculator | คำนวณ VAT และภาษีหัก ณ ที่จ่าย | คำนวณ VAT 7% และภาษีหัก ณ ที่จ่าย 3% — KodaTools |
 | /tools/excel-to-json | Excel to JSON Converter | Excel to JSON Converter: XLSX & CSV, No Upload — KodaTools |
+| /uk/ai-receptionist-cost-calculator | AI Receptionist Cost Calculator (UK) | AI Receptionist Cost Calculator UK — AI vs Hiring a Receptionist — KodaTools |
 | /uk/amount-in-words | Amount in Words (Pounds & Pence) | Amount in Words — Pounds and Pence Converter for Cheques — KodaTools |
 | /uk/child-benefit-tax-charge-calculator | How Much Child Benefit Will I Pay Back? | High Income Child Benefit Charge Calculator 2026/27 — £60,000 to £80,000 — KodaTools |
 | /uk | UK numbers, checked properly | Free UK Tools: Amount in Words & Maternity Pay — KodaTools |
 | /uk/maternity-allowance-calculator | Maternity Allowance Calculator 2026/27 | Maternity Allowance Calculator 2026/27 — SMP vs MA vs Occupational Pay — KodaTools |
+| /uk/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator (UK) — Chase Overdue Invoices Politely — KodaTools |
 | /uk/statutory-maternity-pay-calculator | Statutory Maternity Pay Calculator | Statutory Maternity Pay Calculator 2026/27 — SMP at 90% Then £194.32 — KodaTools |
 | /uk/student-loan-repayment-calculator | How Much Student Loan Will I Repay? | UK Student Loan Repayment Calculator 2026/27 — Plan 1, 2, 4, 5 & Postgraduate — KodaTools |
 | /uk/take-home-pay-calculator | UK Take-Home Pay Calculator 2026/27 | UK Take-Home Pay Calculator 2026/27 — Salary After Tax, NI, Pension & Student Loan — KodaTools |

@@ -67,6 +67,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ar/payment-reminder-generator",
+    "primaryTopic": "مولّد رسائل تذكير بالدفع",
+    "title": "رسالة تذكير بالدفع: طالب بفاتورة متأخرة بأدب | KodaTools",
+    "description": "أنشئ رسالة تذكير بالدفع ودودة أو حازمة أو أخيرة لفاتورة متأخرة، مع احتساب اختياري لغرامة التأخير. مجانًا وجاهزة للنسخ إلى واتساب أو البريد.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ar/tafqit",
     "primaryTopic": "تفقيط المبلغ بالحروف",
     "title": "تفقيط المبلغ: كتابة المبلغ بالحروف بالريال والهللة | KodaTools",
@@ -2981,6 +2993,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/es/generador-tarjeta-2026",
+    "primaryTopic": "Generador de tarjeta Mi 2026",
+    "title": "Tarjeta Mi 2026: generador de resumen del año para compartir | KodaTools",
+    "description": "Crea tu tarjeta Mi 2026 con tus tres números y descarga un PNG listo para compartir en WhatsApp, Facebook o Instagram. Gratis, sin registro, sin subir nada.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/es",
     "primaryTopic": "Herramientas gratuitas en español, listas en un minuto",
     "title": "Herramientas gratuitas en español: facturas, cartas y conversores | KodaTools",
@@ -2998,6 +3022,18 @@
     "primaryTopic": "Generador de recibos de pago",
     "title": "Generador de recibos de pago gratis, con cantidad en letra | KodaTools",
     "description": "Crea un recibo de pago con la cantidad en número y en letra, concepto, fecha y firma. Listo para imprimir o guardar en PDF, sin registro.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/recordatorio-de-pago",
+    "primaryTopic": "Generador de recordatorio de pago",
+    "title": "Recordatorio de pago: cobra una factura vencida sin sonar agresivo | KodaTools",
+    "description": "Genera un recordatorio de pago amable, firme o final para una factura vencida, con cálculo opcional de intereses de mora. Gratis y listo para copiar a WhatsApp o correo.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3156,6 +3192,18 @@
     "description": "2026 quarterly estimated tax due dates for 1099 and self-employed workers: Apr 15, Jun 15, Sep 15 and Jan 15, 2027. Safe harbor 90/100/110% rules and the new $2,000 1099-NEC threshold.",
     "structuredData": [
       "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/ai-receptionist-cost-calculator",
+    "primaryTopic": "AI Receptionist Cost Calculator",
+    "title": "AI Receptionist Cost Calculator — AI vs Hiring a Receptionist | KodaTools",
+    "description": "Compare an AI receptionist plan (monthly fee, included minutes, overage) with hiring a human receptionist, plus the value of missed calls. Enter your own vendor quote.",
+    "structuredData": [
+      "WebApplication",
       "FAQPage",
       "BreadcrumbList"
     ],
@@ -3356,6 +3404,18 @@
     "primaryTopic": "Net Worth Calculator",
     "title": "Net Worth Calculator - Calculate Your Net Worth | KodaTools",
     "description": "Free net worth calculator. Add up your assets and liabilities to find your net worth. See your financial position instantly. No sign-up.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/payment-reminder-generator",
+    "primaryTopic": "Payment Reminder Email Generator",
+    "title": "Payment Reminder Email Generator (US) — Chase Overdue Invoices Politely | KodaTools",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in the United States.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4362,6 +4422,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/generator-kartu-2026",
+    "primaryTopic": "Generator Kartu Rangkuman 2026",
+    "title": "Kartu Rangkuman 2026: Buat Kartu Kilas Balik Tahun Ini | KodaTools",
+    "description": "Buat kartu Rangkuman 2026 dengan tiga angka Anda dan unduh PNG siap bagikan ke WhatsApp, Facebook, atau Instagram. Gratis, tanpa daftar, tanpa unggah.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id/generator-llms-txt",
     "primaryTopic": "Generator & Validator llms.txt",
     "title": "Generator llms.txt Bahasa Indonesia — Buat & Validasi Berkas | KodaTools",
@@ -4415,6 +4487,18 @@
     "primaryTopic": "Penghitung Token AI Bahasa Indonesia",
     "title": "Penghitung Token AI Bahasa Indonesia — Estimasi Token & Biaya API | KodaTools",
     "description": "Tempel teks Bahasa Indonesia dan perkirakan jumlah token serta biaya API AI. Dihitung lokal di browser, teks tidak diunggah, hasil berupa rentang.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/id/pengingat-pembayaran",
+    "primaryTopic": "Generator Pengingat Pembayaran",
+    "title": "Pengingat Pembayaran: Tagih Invoice Jatuh Tempo dengan Sopan | KodaTools",
+    "description": "Buat pengingat pembayaran ramah, tegas, atau terakhir untuk invoice yang jatuh tempo, dengan hitungan bunga keterlambatan opsional. Gratis, siap salin ke WhatsApp atau email.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4510,6 +4594,18 @@
     "primaryTopic": "Kenya Net Pay & PAYE Calculator 2026",
     "title": "Kenya Net Pay & PAYE Calculator 2026 — NSSF, SHIF, Housing Levy | KodaTools",
     "description": "Kenya net salary calculator for 2026: NSSF (Year 4 limits from Feb 2026), SHIF 2.75%, Housing Levy 1.5% deducted before PAYE, five PAYE bands and KSh 2,400 personal relief. Includes gross-from-net reverse mode.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ke/payment-reminder-generator",
+    "primaryTopic": "Payment Reminder Email Generator",
+    "title": "Payment Reminder Email Generator (Kenya) — Chase Overdue Invoices | KodaTools",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in Kenya.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4663,6 +4759,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ng/payment-reminder-generator",
+    "primaryTopic": "Payment Reminder Email Generator",
+    "title": "Payment Reminder Email Generator (Nigeria) — Chase Overdue Invoices | KodaTools",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in Nigeria.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ng/post-utme-score-needed",
     "primaryTopic": "What Post-UTME Score Do I Need?",
     "title": "What Post-UTME Score Do I Need? Target Aggregate Calculator | KodaTools",
@@ -4691,6 +4799,18 @@
     "primaryTopic": "13th Month Pay Calculator",
     "title": "13th Month Pay Calculator Philippines 2026 — Pro-Rated & Tax-Free Limit | KodaTools",
     "description": "Compute your 13th month pay the DOLE way: total basic salary earned in the year divided by 12. Handles mid-year hires, resignations and the ₱90,000 tax-free limit.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/2026-wrapped-card-generator",
+    "primaryTopic": "2026 Wrapped Card Generator",
+    "title": "2026 Wrapped Card Generator — Make Your Year-in-Review Card | KodaTools",
+    "description": "Create a 2026 Wrapped card with your own three numbers and download a share-ready PNG for Facebook or Messenger. Free, no sign-up, nothing uploaded.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4991,6 +5111,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/th/payment-reminder-generator",
+    "primaryTopic": "สร้างข้อความทวงชำระเงิน",
+    "title": "ข้อความทวงชำระเงิน: ทวงใบแจ้งหนี้เลยกำหนดอย่างสุภาพ | KodaTools",
+    "description": "สร้างข้อความทวงชำระเงินแบบสุภาพ จริงจัง หรือแจ้งครั้งสุดท้าย พร้อมคำนวณดอกเบี้ยผิดนัด คัดลอกไปใช้ใน LINE หรืออีเมลได้ฟรี",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/th/promptpay-qr",
     "primaryTopic": "สร้าง QR พร้อมเพย์",
     "title": "สร้าง QR พร้อมเพย์ ฟรี ระบุยอดเงินได้ | KodaTools",
@@ -5047,6 +5179,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/uk/ai-receptionist-cost-calculator",
+    "primaryTopic": "AI Receptionist Cost Calculator (UK)",
+    "title": "AI Receptionist Cost Calculator UK — AI vs Hiring a Receptionist | KodaTools",
+    "description": "Compare an AI receptionist plan (monthly fee, included minutes, overage) with hiring a human receptionist in the UK, plus the value of missed calls. Enter your own vendor quote.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/uk/amount-in-words",
     "primaryTopic": "Amount in Words (Pounds & Pence)",
     "title": "Amount in Words — Pounds and Pence Converter for Cheques | KodaTools",
@@ -5088,6 +5232,18 @@
     "primaryTopic": "Maternity Allowance Calculator 2026/27",
     "title": "Maternity Allowance Calculator 2026/27 — SMP vs MA vs Occupational Pay | KodaTools",
     "description": "Compare Statutory Maternity Pay, Maternity Allowance (£194.32/week, tax-free) and occupational maternity pay for 2026/27, and plan savings for time off with a baby.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk/payment-reminder-generator",
+    "primaryTopic": "Payment Reminder Email Generator",
+    "title": "Payment Reminder Email Generator (UK) — Chase Overdue Invoices Politely | KodaTools",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in the United Kingdom.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

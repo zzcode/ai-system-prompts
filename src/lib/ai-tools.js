@@ -110,3 +110,43 @@ export function validateLlmsTxt(text) {
   if (text.length > 200_000) issues.push('too-large');
   return [...new Set(issues)];
 }
+
+// ---- AI receptionist vs human cost (2026-12-16 intel batch 2) ----
+// All prices are user-entered: vendor pricing changes monthly and we do
+// not hard-code unverified figures. Industry presets only set call
+// volume assumptions, labelled as editable starting points on the page.
+export const RECEPTIONIST_PRESETS = {
+  salon: { callsPerDay: 18, minutesPerCall: 2.5 },
+  clinic: { callsPerDay: 35, minutesPerCall: 3.5 },
+  trades: { callsPerDay: 22, minutesPerCall: 3 },
+  restaurant: { callsPerDay: 40, minutesPerCall: 2 },
+  office: { callsPerDay: 25, minutesPerCall: 3 },
+};
+
+export function receptionistCost({
+  callsPerDay = 0, minutesPerCall = 0, daysPerMonth = 26,
+  aiMonthlyFee = 0, aiPerMinute = 0, includedMinutes = 0,
+  humanHourly = 0, humanHoursPerDay = 8, humanDaysPerMonth = 22,
+  missedCallValue = 0, missedPercent = 0,
+} = {}) {
+  const n = (v) => Math.max(0, Number(v) || 0);
+  const minutes = n(callsPerDay) * n(minutesPerCall) * n(daysPerMonth);
+  const billable = Math.max(0, minutes - n(includedMinutes));
+  const aiMonthly = n(aiMonthlyFee) + billable * n(aiPerMinute);
+  const humanMonthly = n(humanHourly) * n(humanHoursPerDay) * n(humanDaysPerMonth);
+  const missedMonthly = n(callsPerDay) * n(daysPerMonth) * (Math.min(100, n(missedPercent)) / 100) * n(missedCallValue);
+  return {
+    minutes, billable, aiMonthly, humanMonthly, missedMonthly,
+    saving: humanMonthly - aiMonthly,
+    aiPerCall: n(callsPerDay) * n(daysPerMonth) > 0 ? aiMonthly / (n(callsPerDay) * n(daysPerMonth)) : 0,
+    breakEvenMinutes: n(aiPerMinute) > 0 ? Math.max(0, (humanMonthly - n(aiMonthlyFee)) / n(aiPerMinute) + n(includedMinutes)) : null,
+  };
+}
+
+// ---- 2026 Wrapped card (seasonal, manual stats, local PNG) ----
+export function wrappedLines({ name = '', stat1Label = '', stat1Value = '', stat2Label = '', stat2Value = '', stat3Label = '', stat3Value = '', highlight = '' } = {}) {
+  const stats = [[stat1Label, stat1Value], [stat2Label, stat2Value], [stat3Label, stat3Value]]
+    .map(([l, v]) => [String(l).trim(), String(v).trim()])
+    .filter(([l, v]) => l && v);
+  return { name: String(name).trim(), stats, highlight: String(highlight).trim() };
+}

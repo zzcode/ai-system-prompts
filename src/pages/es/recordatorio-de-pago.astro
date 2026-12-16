@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/recordatorio-de-pago';
+const faq = [
+  ["¿Cómo cobro una factura vencida sin perder al cliente?", "Envía un recordatorio breve con número de factura, monto y fecha de vencimiento, pregunta si algo bloquea el pago y repite cómo pagar. Sube el tono poco a poco: aviso amable, recordatorio firme y aviso final con plazo."],
+  ["¿Puedo cobrar intereses de mora?", "Solo si tu contrato, cotización o factura lo acordó antes. Escribe la tasa mensual acordada arriba; si no hubo acuerdo, déjala en 0 y apóyate en el recordatorio."],
+  ["¿Cuándo envío el primer recordatorio?", "Unos días antes del vencimiento como aviso, el día del vencimiento y luego cada semana. La mayoría de los atrasos son trámites, no negativas: facilita el pago con datos claros de transferencia."],
+  ["¿Sirve para WhatsApp?", "Sí: copia el texto y pégalo en WhatsApp o en un correo. El tono amable funciona como mensaje corto; el aviso final mejor por correo para que quede constancia."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Generador de recordatorio de pago', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Generador de recordatorio de pago', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Recordatorio de pago: cobra una factura vencida sin sonar agresivo" description="Genera un recordatorio de pago amable, firme o final para una factura vencida, con cálculo opcional de intereses de mora. Gratis y listo para copiar a WhatsApp o correo." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Recordatorio de pago</nav>
+    <p class="eyebrow">Español · Freelancers y pequeños negocios</p>
+    <h1>Generador de recordatorio de pago</h1>
+    <p class="subtitle"><strong>Respuesta directa:</strong> el recordatorio que funciona es corto, específico y fácil de pagar: número de factura, monto, vencimiento, datos de pago y una petición clara. Elige el tono y copia el texto.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="f-client">Nombre del cliente</label><input type="text" id="f-client" placeholder="Sra. Martínez"></div>
+        <div class="field"><label for="f-invoice">Número de factura</label><input type="text" id="f-invoice" placeholder="F-2026-014"></div>
+        <div class="field"><label for="f-amount">Monto</label><input type="number" id="f-amount" min="0" step="0.01" value="15000" inputmode="decimal"></div>
+        <div class="field"><label for="f-currency">Moneda</label><input type="text" id="f-currency" value="$"></div>
+        <div class="field"><label for="f-due">Fecha de vencimiento</label><input type="text" id="f-due" placeholder="1 de diciembre de 2026"></div>
+        <div class="field"><label for="f-days">Días de atraso</label><input type="number" id="f-days" min="0" step="1" value="13" inputmode="numeric"></div>
+        <div class="field"><label for="f-rate">Interés de mora acordado (%/mes, 0 si no hay)</label><input type="number" id="f-rate" min="0" step="0.5" value="0" inputmode="decimal"></div>
+        <div class="field"><label for="f-tone">Tono</label><select id="f-tone">
+          <option value="friendly">Aviso amable</option>
+          <option value="firm">Recordatorio firme</option>
+          <option value="final">Aviso final</option>
+        </select></div>
+        <div class="field"><label for="f-pay">Cómo pagar</label><input type="text" id="f-pay" placeholder="Transferencia a CLABE 012… / Yape / Nequi"></div>
+        <div class="field"><label for="f-sender">Tu nombre o negocio</label><input type="text" id="f-sender" placeholder="Ana López"></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">Vista previa</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar texto</button></div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Una secuencia que cobra y cuida al cliente</h2>
+      <p>Avisa unos días antes del vencimiento, manda un aviso amable el día y un recordatorio firme cada semana. Mantén cada mensaje factual —factura, monto, vencimiento, datos de pago— y pregunta si algo bloquea el pago; la mayoría de los atrasos son papeles faltantes, no negativas. Menciona intereses solo si se acordaron antes.</p>
+      <p class="source-note">Plantillas revisadas el 16 de diciembre de 2026. Ayuda general de comunicación comercial, no asesoría legal; para montos grandes o muy vencidos considera una carta de cobro formal.</p>
+      <p>Relacionado: <a href="/es/factura">generador de facturas</a> · <a href="/es/recibo">generador de recibos</a> · <a href="/es/convertir-numero-a-letra">convertir número a letra</a></p>
+    </div>
+    <div class="content-section"><h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { latePayment } from '../../lib/ph-payroll.js';
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  function render(){ const amount=parseFloat($('f-amount').value)||0;
+    const days=parseFloat($('f-days').value)||0;
+    const rate=parseFloat($('f-rate').value)||0;
+    const cur=val('f-currency','$');
+    const money=(n)=>cur+n.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const r=latePayment({ amount, daysOverdue:days, monthlyRatePercent:rate });
+    const client=val('f-client','[cliente]'), inv=val('f-invoice','[factura]'),
+      due=val('f-due','[vencimiento]'), pay=val('f-pay','[datos de pago]'), sender=val('f-sender','[tu nombre]');
+    const interestLine=rate>0?`\nSegún lo acordado, el interés de mora del ${rate}%/mes suma ${money(r.interest)}, para un total de ${money(r.total)}.`:'';
+    const bodies={
+      friendly:`Asunto: Recordatorio amable: factura ${inv} venció el ${due}\n\nHola ${client}:\n\nEspero que estés bien. Solo un recordatorio amable de que la factura ${inv} por ${money(amount)} venció el ${due}.\n\nPuedes pagar mediante ${pay}. Si el pago ya va en camino, ignora este mensaje. ¡Gracias!\n\nSaludos,\n${sender}`,
+      firm:`Asunto: Recordatorio: la factura ${inv} lleva ${days} días de atraso\n\nHola ${client}:\n\nLa factura ${inv} por ${money(amount)}, con vencimiento el ${due}, sigue sin pagarse (${days} días de atraso).${interestLine}\n\nPor favor realiza el pago mediante ${pay}, o dime si algo lo está bloqueando para resolverlo esta semana.\n\nSaludos,\n${sender}`,
+      final:`Asunto: Aviso final: factura ${inv} — pago requerido\n\nHola ${client}:\n\nA pesar de los recordatorios anteriores, la factura ${inv} por ${money(amount)} (vencimiento ${due}, ${days} días de atraso) sigue sin pagarse.${interestLine}\n\nPor favor liquida el monto completo mediante ${pay} en un plazo de 7 días. Si no tengo respuesta, pausaré el trabajo y consideraré pasos formales de cobro.\n\n${sender}`,
+    };
+    $('preview').textContent=bodies[$('f-tone').value]; }
+  document.querySelectorAll('#f input, #f select').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Texto copiado';setTimeout(()=>$('copy-btn').textContent='Copiar texto',1400);});
+</script>
