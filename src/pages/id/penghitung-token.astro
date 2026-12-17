@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/penghitung-token';
+const faq = [
+  ["Apakah penghitung token ini akurat persis?", "Tidak: setiap model punya tokenizer sendiri. Alat ini mengestimasi dengan koefisien per jenis karakter (Latin, beraksen, Thai, Arab, CJK) dan menampilkan rentang. Untuk anggaran pakai batas atas; untuk angka persis gunakan tokenizer resmi penyedia Anda."],
+  ["Kenapa teks Bahasa Indonesia bisa lebih mahal?", "Tokenizer dilatih terutama dengan Bahasa Inggris, jadi kata Bahasa Indonesia yang panjang sering terpecah menjadi lebih banyak potongan. Teks yang sama biasanya memakai lebih banyak token daripada versi Inggrisnya."],
+  ["Apakah teks saya dikirim ke server?", "Tidak. Estimasi berjalan di browser Anda; teks hilang saat halaman ditutup."],
+  ["Harga apa yang harus saya isi?", "Harga input per satu juta token untuk model yang Anda pakai, dari halaman harga penyedia. Harga sering berubah, jadi tidak kami kunci di sini."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Penghitung Token AI Bahasa Indonesia', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: 'Penghitung Token AI Bahasa Indonesia', item: url }] },
+];
+---
+<BaseLayout lang="id" title="Penghitung Token AI Bahasa Indonesia — Estimasi Token & Biaya API" description="Tempel teks Bahasa Indonesia dan perkirakan jumlah token serta biaya API AI. Dihitung lokal di browser, teks tidak diunggah, hasil berupa rentang." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/id' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Penghitung Token AI Bahasa Indonesia</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Penghitung Token AI Bahasa Indonesia</h1>
+    <p class="subtitle">Tempel prompt atau dokumen dan perkirakan token sebelum dikirim ke API: rentang rendah–tinggi, biaya per permintaan, per hari, dan per bulan, plus porsi jendela konteks. Semua dihitung di browser Anda.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">Teks atau prompt Anda</label><textarea id="text" rows="9">Tulis prompt Bahasa Indonesia di sini. Contoh: ringkas dokumen ini menjadi lima poin, dengan bahasa yang jelas dan tanpa menghilangkan angka penting.</textarea><p class="hint">Teks tidak keluar dari browser Anda.</p></div>
+        <div class="field"><label for="price">Harga per 1 juta token input (USD)</label><input type="number" id="price" value="1" min="0" step="0.01" inputmode="decimal"><p class="hint">Salin harga dari penyedia Anda; berbeda tiap model.</p></div>
+        <div class="field"><label for="req">Permintaan per hari</label><input type="number" id="req" value="100" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="ctx">Jendela konteks (token)</label><input type="number" id="ctx" value="128000" min="0" step="1000" inputmode="numeric"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Estimasi token</div><div class="result-value" id="r-mid">—</div><div class="result-sub" id="r-range"></div></div>
+        <p id="r-stats"></p>
+        <p id="r-cost"></p>
+        <p id="r-ctx"></p>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin estimasi</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Cara estimasi (dan kenapa berupa rentang)</h2>
+      <p>Setiap karakter dihitung menurut aksaranya: Latin dasar paling ringan, Latin beraksen sedikit lebih berat, dan aksara Thai, Arab, atau CJK jauh lebih berat per karakter. Kami menjumlahkan koefisien rendah dan tinggi lalu menampilkan keduanya: jika anggaran Anda cukup untuk batas atas, biasanya cukup untuk tokenizer aslinya.</p>
+      <p class="source-note">Estimasi diperiksa 16 Desember 2026. Bukan pengganti tokenizer resmi penyedia mana pun. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Alat terkait: <a href="/id/generator-llms-txt">generator llms.txt</a> · <a href="/id">alat Indonesia</a> · <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { estimateTokens, tokenCost } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Math.round(n).toLocaleString('id');
+const money = (n) => '$' + n.toLocaleString('id', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+function render() {
+  const r = estimateTokens($('text').value);
+  const price = parseFloat($('price').value) || 0;
+  const req = parseFloat($('req').value) || 0;
+  const ctx = parseFloat($('ctx').value) || 0;
+  const c = tokenCost(r.high, price, req);
+  $('r-mid').textContent = fmt(r.mid) + ' tokens';
+  $('r-range').textContent = 'Rentang estimasi: ' + fmt(r.low) + '–' + fmt(r.high);
+  $('r-stats').textContent = fmt(r.chars) + ' karakter · ' + fmt(r.words) + ' kata · ' + fmt(r.bytes) + ' bytes';
+  $('r-cost').textContent = 'Biaya pada batas atas: ' + money(c.perRequest) + ' / permintaan · ' + money(c.perDay) + ' / hari · ' + money(c.perMonth) + ' / bulan';
+  $('r-ctx').textContent = ctx > 0 ? 'Pemakaian jendela konteks: ' + (r.high / ctx * 100).toFixed(1) + '%' : '';
+}
+['text','price','req','ctx'].forEach((id) => $(id).addEventListener('input', render));
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('r-mid').textContent + ' (' + $('r-range').textContent + ')'); e.target.textContent = 'Estimasi tersalin'; setTimeout(() => e.target.textContent = 'Salin estimasi', 1400); });
+</script>

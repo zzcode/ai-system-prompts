@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/pengingat-pembayaran';
+const faq = [
+  ["Bagaimana menagih invoice yang jatuh tempo tanpa kehilangan klien?", "Kirim pengingat singkat berisi nomor invoice, jumlah, dan tanggal jatuh tempo, tanyakan apakah ada yang menghambat pembayaran, lalu ulangi cara bayarnya. Naikkan nada bertahap: pengingat ramah, pengingat tegas, lalu pemberitahuan terakhir dengan batas waktu."],
+  ["Bolehkah mengenakan bunga keterlambatan?", "Hanya jika kontrak, penawaran, atau invoice menyepakatinya di awal. Isi tarif bulanan yang disepakati di atas; tanpa kesepakatan, biarkan 0 dan andalkan pengingatnya."],
+  ["Kapan pengingat pertama dikirim?", "Beberapa hari sebelum jatuh tempo sebagai pemberitahuan, pada hari jatuh tempo, lalu tiap minggu. Kebanyakan keterlambatan adalah proses administrasi, bukan penolakan: permudah pembayaran dengan detail transfer yang jelas."],
+  ["Apakah bisa untuk WhatsApp?", "Bisa: salin teksnya dan tempel ke WhatsApp atau email. Nada ramah cocok sebagai pesan singkat; pemberitahuan terakhir lebih baik lewat email agar ada bukti tertulis."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Generator Pengingat Pembayaran', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: 'Generator Pengingat Pembayaran', item: url }] },
+];
+---
+<BaseLayout lang="id" title="Pengingat Pembayaran: Tagih Invoice Jatuh Tempo dengan Sopan" description="Buat pengingat pembayaran ramah, tegas, atau terakhir untuk invoice yang jatuh tempo, dengan hitungan bunga keterlambatan opsional. Gratis, siap salin ke WhatsApp atau email." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Pengingat Pembayaran</nav>
+    <p class="eyebrow">Indonesia · Freelancer & usaha kecil · Menunggu tinjauan penutur asli</p>
+    <h1>Generator Pengingat Pembayaran</h1>
+    <p class="subtitle"><strong>Jawaban langsung:</strong> pengingat yang berhasil itu singkat, spesifik, dan mudah dibayar: nomor invoice, jumlah, jatuh tempo, detail pembayaran, satu permintaan jelas. Pilih nadanya lalu salin teksnya.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="f-client">Nama klien</label><input type="text" id="f-client" placeholder="Ibu Sari"></div>
+        <div class="field"><label for="f-invoice">Nomor invoice</label><input type="text" id="f-invoice" placeholder="INV-2026-014"></div>
+        <div class="field"><label for="f-amount">Jumlah (Rp)</label><input type="number" id="f-amount" min="0" step="1000" value="5000000" inputmode="numeric"></div>
+        <div class="field"><label for="f-due">Tanggal jatuh tempo</label><input type="text" id="f-due" placeholder="1 Desember 2026"></div>
+        <div class="field"><label for="f-days">Hari keterlambatan</label><input type="number" id="f-days" min="0" step="1" value="13" inputmode="numeric"></div>
+        <div class="field"><label for="f-rate">Bunga keterlambatan yang disepakati (%/bulan, 0 jika tidak ada)</label><input type="number" id="f-rate" min="0" step="0.5" value="0" inputmode="decimal"></div>
+        <div class="field"><label for="f-tone">Nada</label><select id="f-tone">
+          <option value="friendly">Pengingat ramah</option>
+          <option value="firm">Pengingat tegas</option>
+          <option value="final">Pemberitahuan terakhir</option>
+        </select></div>
+        <div class="field"><label for="f-pay">Cara membayar</label><input type="text" id="f-pay" placeholder="Transfer BCA 1234567890 / QRIS"></div>
+        <div class="field"><label for="f-sender">Nama Anda / usaha</label><input type="text" id="f-sender" placeholder="Budi Santoso"></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">Pratinjau</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin teks</button></div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Urutan pengingat yang menagih tanpa merusak hubungan</h2>
+      <p>Beri tahu beberapa hari sebelum jatuh tempo, kirim pengingat ramah pada harinya, lalu pengingat tegas tiap minggu. Jaga setiap pesan tetap faktual —invoice, jumlah, jatuh tempo, detail pembayaran— dan tanyakan apakah ada yang menghambat; kebanyakan keterlambatan adalah dokumen yang kurang, bukan penolakan. Sebut bunga hanya jika disepakati sebelumnya.</p>
+      <p class="source-note">Templat ditinjau 16 Desember 2026. Bantuan komunikasi bisnis umum, bukan nasihat hukum; untuk jumlah besar atau sangat lama, pertimbangkan surat tagihan resmi.</p>
+      <p>Terkait: <a href="/id/terbilang-rupiah">terbilang rupiah</a> · <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> · <a href="/id/surat-lamaran-kerja">generator surat</a></p>
+    </div>
+    <div class="content-section"><h2>Pertanyaan yang sering diajukan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { latePayment } from '../../lib/ph-payroll.js';
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const rp=(n)=>'Rp'+Math.round(n).toLocaleString('id-ID');
+  function render(){ const amount=parseFloat($('f-amount').value)||0;
+    const days=parseFloat($('f-days').value)||0;
+    const rate=parseFloat($('f-rate').value)||0;
+    const r=latePayment({ amount, daysOverdue:days, monthlyRatePercent:rate });
+    const client=val('f-client','[klien]'), inv=val('f-invoice','[invoice]'),
+      due=val('f-due','[jatuh tempo]'), pay=val('f-pay','[detail pembayaran]'), sender=val('f-sender','[nama Anda]');
+    const interestLine=rate>0?`\nSesuai kesepakatan, bunga keterlambatan ${rate}%/bulan menambah ${rp(r.interest)}, sehingga totalnya ${rp(r.total)}.`:'';
+    const bodies={
+      friendly:`Subjek: Pengingat ramah: invoice ${inv} jatuh tempo ${due}\n\nHalo ${client},\n\nSemoga sehat selalu. Sekadar pengingat ramah bahwa invoice ${inv} sebesar ${rp(amount)} jatuh tempo pada ${due}.\n\nPembayaran dapat dilakukan melalui ${pay}. Jika sudah dalam proses, abaikan pesan ini. Terima kasih!\n\nSalam,\n${sender}`,
+      firm:`Subjek: Pengingat: invoice ${inv} terlambat ${days} hari\n\nHalo ${client},\n\nInvoice ${inv} sebesar ${rp(amount)} yang jatuh tempo ${due} belum terbayar (terlambat ${days} hari).${interestLine}\n\nMohon lakukan pembayaran melalui ${pay}, atau beri tahu saya jika ada yang menghambat agar bisa diselesaikan minggu ini.\n\nSalam,\n${sender}`,
+      final:`Subjek: Pemberitahuan terakhir: invoice ${inv} — pembayaran diperlukan\n\nHalo ${client},\n\nMeskipun sudah diingatkan sebelumnya, invoice ${inv} sebesar ${rp(amount)} (jatuh tempo ${due}, terlambat ${days} hari) masih belum terbayar.${interestLine}\n\nMohon lunasi jumlah penuh melalui ${pay} dalam 7 hari. Jika tidak ada kabar, saya akan menghentikan pekerjaan dan mempertimbangkan langkah penagihan resmi.\n\n${sender}`,
+    };
+    $('preview').textContent=bodies[$('f-tone').value]; }
+  document.querySelectorAll('#f input, #f select').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Teks tersalin';setTimeout(()=>$('copy-btn').textContent='Salin teks',1400);});
+</script>

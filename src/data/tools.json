@@ -739,5 +739,33 @@
     "name": "Carta de reclamación de deuda España",
     "desc": "Reclamar factura impagada: mora automática, intereses y 40 € (Ley 3/2004).",
     "icon": "✉️"
+  },
+  {
+    "href": "/finance/ai-receptionist-cost-calculator",
+    "title": "AI Receptionist Cost Calculator — AI vs Hiring",
+    "description": "Compare an AI receptionist plan with hiring a human receptionist, plus missed-call value. Enter your own vendor quote.",
+    "category": "Finance",
+    "name": "AI Receptionist Cost Calculator",
+    "desc": "AI receptionist plan vs hiring a receptionist, plus missed-call value.",
+    "icon": "$"
+  },
+  {
+    "href": "/finance/payment-reminder-generator",
+    "title": "Payment Reminder Email Generator",
+    "description": "Polite, firm or final reminder for overdue invoices, with late-interest calculation.",
+    "category": "Finance",
+    "name": "Payment Reminder Email",
+    "desc": "Chase overdue invoices politely, with late-interest calculation.",
+    "icon": "$"
+  },
+  {
+    "href": "/tools/skill-md-validator",
+    "title": "SKILL.md Validator — Check Agent Skills Against the Spec",
+    "description": "Paste a SKILL.md and check name and description limits, allowed fields, folder match, body size and risky patterns. Runs in your browser.",
+    "category": "Converters",
+    "categoryHref": "/converters",
+    "name": "SKILL.md Validator",
+    "desc": "Check agent skills against the Agent Skills specification, locally.",
+    "icon": "✓"
   }
 ]

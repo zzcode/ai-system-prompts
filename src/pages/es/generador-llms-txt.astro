@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/generador-llms-txt';
+const faq = [
+  ["¿Dónde subo el archivo llms.txt?", "En la raíz de tu dominio, accesible como https://tusitio.com/llms.txt, igual que robots.txt. No sustituye a robots.txt ni al sitemap: es una guía breve para asistentes de IA."],
+  ["¿Qué páginas debo incluir?", "Las páginas que mejor explican tu sitio: inicio, servicios o herramientas principales, precios y contacto. Mejor 10 enlaces claros con descripción que 200 sin explicar."],
+  ["¿Garantiza que la IA me cite?", "No. Es una propuesta abierta (llmstxt.org) que algunos asistentes ya leen; ayuda a que entiendan tu sitio, pero nadie garantiza citas ni posiciones."],
+  ["¿Mis datos se suben a un servidor?", "No. La generación y la validación corren en tu navegador."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Generador y validador de llms.txt', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Generador y validador de llms.txt', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Generador de llms.txt en español — crea y valida tu archivo" description="Crea un llms.txt válido para tu sitio: título, resumen y enlaces clave para asistentes de IA. Valida también un archivo existente. Gratis y local." schema={schema} alternates={[{ hreflang: 'es', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/es' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Generador y validador de llms.txt</nav>
+    <p class="eyebrow">Español · Gratis · Sin registro</p>
+    <h1>Generador y validador de llms.txt</h1>
+    <p class="subtitle">Completa el nombre, el resumen y tus páginas clave: generamos el llms.txt listo para subir a la raíz de tu sitio y comprobamos que sigue el formato. También puedes pegar un archivo existente para validarlo.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="name">Nombre del sitio</label><input type="text" id="name" value="Mi sitio"></div>
+        <div class="field"><label for="base">URL base</label><input type="text" id="base" value="https://example.com" inputmode="url"></div>
+        <div class="field"><label for="summary">Resumen en una o dos frases</label><textarea id="summary" rows="3">Herramientas gratuitas en español para pequeños negocios.</textarea></div>
+        <div class="field"><label for="section">Título de la sección</label><input type="text" id="section" value="Páginas principales"></div>
+        <div class="field"><label for="links">Enlaces (uno por línea)</label><textarea id="links" rows="7">Inicio | / | Página principal
+Servicios | /servicios | Qué ofrecemos
+Contacto | /contacto | Escríbenos</textarea><p class="hint">Formato: Título | URL | Descripción. Las rutas relativas se completan con la URL base.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">llms.txt</div></div>
+        <textarea id="out" rows="14" readonly style="width:100%"></textarea>
+        <p id="check"></p>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar llms.txt</button>
+        <button type="button" class="btn no-print" id="dl-btn" style="width:100%">Descargar llms.txt</button>
+      </div>
+    </div></div>
+    <div class="calc-shell">
+      <form id="vf">
+        <div class="field"><label for="vin">Validar un llms.txt existente</label><textarea id="vin" rows="8" placeholder="# Mi sitio"></textarea><p class="hint">Pega aquí el contenido de tu archivo y revisamos el formato al instante.</p></div>
+      </form>
+      <p id="vout" aria-live="polite"></p>
+    </div>
+    <div class="content-section">
+      <h2>Qué es llms.txt y dónde va</h2>
+      <p>El formato llms.txt (llmstxt.org) pide: un título H1 con el nombre del sitio, un resumen en cita (&gt; …), y secciones H2 con enlaces en Markdown y una descripción breve de cada página. Este generador produce exactamente eso y el validador marca lo que falte.</p>
+      <p class="source-note">Formato revisado el 16 de diciembre de 2026 contra llmstxt.org. KodaTools publica su propio llms.txt con esta misma estructura.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Herramientas relacionadas: <a href="/es/contador-de-tokens">contador de tokens IA</a> · <a href="/es">herramientas en español</a> · <a href="/es/factura">generador de facturas</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { parseLinkLines, buildLlmsTxt, validateLlmsTxt } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const msgs = {
+  'empty': 'El archivo está vacío.',
+  'missing-h1': 'Falta el título H1 (# Nombre).',
+  'multiple-h1': 'Hay más de un título H1.',
+  'missing-summary': 'Falta el resumen en cita (> …).',
+  'missing-section': 'Falta una sección H2 (## …).',
+  'missing-links': 'No hay enlaces en lista.',
+  'bad-link-format': 'Algún enlace no sigue el formato - [Título](URL).',
+  'relative-url': 'Usa URLs absolutas (https://…), no relativas.',
+  'duplicate-url': 'Hay URLs repetidas.',
+  'too-large': 'El archivo es demasiado grande.'
+};
+function render() {
+  const links = parseLinkLines($('links').value, $('base').value.trim());
+  const txt = buildLlmsTxt({ name: $('name').value, summary: $('summary').value, sectionTitle: $('section').value, links });
+  $('out').value = txt;
+  const issues = validateLlmsTxt(txt);
+  $('check').textContent = issues.length ? issues.map((i) => msgs[i] || i).join(' ') : 'Formato correcto: listo para subir.';
+}
+['name','base','summary','section','links'].forEach((id) => $(id).addEventListener('input', render));
+render();
+$('vin').addEventListener('input', () => {
+  const v = $('vin').value;
+  if (!v.trim()) { $('vout').textContent = ''; return; }
+  const issues = validateLlmsTxt(v);
+  $('vout').textContent = issues.length ? issues.map((i) => msgs[i] || i).join(' ') : 'Formato correcto: listo para subir.';
+});
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('out').value); e.target.textContent = 'Copiado'; setTimeout(() => e.target.textContent = 'Copiar llms.txt', 1400); });
+$('dl-btn').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([$('out').value], { type: 'text/plain' }));
+  a.download = 'llms.txt'; a.click(); URL.revokeObjectURL(a.href);
+});
+</script>

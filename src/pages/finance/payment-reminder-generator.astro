@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/finance/payment-reminder-generator';
+const faq = [
+  ["How do I politely chase an overdue invoice?", "Send a short reminder with the invoice number, amount and due date, ask if anything is blocking payment, and restate how to pay. Escalate tone gradually: friendly nudge, firm reminder, final notice with a deadline."],
+  ["Can I charge late-payment interest?", "Only if your contract, quotation or invoice terms agreed it in advance. Enter the agreed monthly rate above; without an agreed rate, keep it at 0 and rely on the reminder itself."],
+  ["When should I send the first reminder?", "A few days before the due date as a heads-up, then on the due date, then weekly. Most late payments are process delays, not refusals — make paying easy with clear payment details."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Payment Reminder Email Generator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Finance', item: 'https://www.kodatools.com/finance' }, { '@type': 'ListItem', position: 2, name: 'Payment Reminder Email Generator', item: url }] },
+];
+---
+<BaseLayout lang="en-US" title="Payment Reminder Email Generator (US) — Chase Overdue Invoices Politely" description="Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in the United States." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/finance">Finance</a><span class="sep">/</span>Payment Reminder Generator</nav>
+    <p class="eyebrow">United States · Freelancers & small business</p>
+    <h1>Payment Reminder Email Generator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> the reminder that works is short, specific and easy to act on: invoice number, amount, due date, payment details, one clear ask. Pick a tone below and copy the text.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="f-client">Client name</label><input type="text" id="f-client" placeholder="Ms. Smith"></div>
+        <div class="field"><label for="f-invoice">Invoice number</label><input type="text" id="f-invoice" placeholder="INV-2026-014"></div>
+        <div class="field"><label for="f-amount">Amount ($)</label><input type="number" id="f-amount" min="0" step="0.01" value="2500" inputmode="decimal"></div>
+        <div class="field"><label for="f-due">Due date</label><input type="text" id="f-due" placeholder="December 1, 2026"></div>
+        <div class="field"><label for="f-days">Days overdue</label><input type="number" id="f-days" min="0" step="1" value="13" inputmode="numeric"></div>
+        <div class="field"><label for="f-rate">Agreed late interest (%/month, 0 if none)</label><input type="number" id="f-rate" min="0" step="0.5" value="0" inputmode="decimal"></div>
+        <div class="field"><label for="f-tone">Tone</label><select id="f-tone">
+          <option value="friendly">Friendly nudge</option>
+          <option value="firm">Firm reminder</option>
+          <option value="final">Final notice</option>
+        </select></div>
+        <div class="field"><label for="f-pay">How to pay</label><input type="text" id="f-pay" placeholder="ACH / Zelle / card link"></div>
+        <div class="field"><label for="f-sender">Your name / business</label><input type="text" id="f-sender" placeholder="Alex Carter"></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">Preview</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copy text</button></div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>A reminder sequence that keeps clients</h2>
+      <p>Send a heads-up a few days before the due date, a friendly nudge on the day, then a firm reminder weekly. Keep every message factual — invoice number, amount, due date, payment details — and ask whether anything is blocking payment. Only mention late interest if your quotation or contract agreed it beforehand.</p>
+      <p class="source-note">Templates reviewed December 16, 2026. General business communication help, not legal advice; for large or long-overdue amounts, consider formal collection advice.</p>
+      <p>Related: <a href="/finance/ai-receptionist-cost-calculator">AI receptionist cost calculator</a> · <a href="/finance/quarterly-estimated-tax-calculator">quarterly estimated tax</a></p>
+    </div>
+    <div class="content-section"><h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { latePayment } from '../../lib/ph-payroll.js';
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const money=(n)=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function render(){ const amount=parseFloat($('f-amount').value)||0;
+    const days=parseFloat($('f-days').value)||0;
+    const rate=parseFloat($('f-rate').value)||0;
+    const r=latePayment({ amount, daysOverdue:days, monthlyRatePercent:rate });
+    const client=val('f-client','[Client name]'), inv=val('f-invoice','[invoice number]'),
+      due=val('f-due','[due date]'), pay=val('f-pay','[payment details]'), sender=val('f-sender','[Your name]');
+    const interestLine=rate>0?`\nAs agreed in our terms, late interest of ${rate}%/month adds ${money(r.interest)}, for a total of ${money(r.total)}.`:'';
+    const bodies={
+      friendly:`Subject: Friendly reminder: Invoice ${inv} due ${due}\n\nHi ${client},\n\nHope you're well. Just a friendly reminder that invoice ${inv} for ${money(amount)} was due on ${due}.\n\nYou can settle via ${pay}. If payment is already on its way, please disregard this note — and thank you!\n\nBest regards,\n${sender}`,
+      firm:`Subject: Reminder: Invoice ${inv} is ${days} days overdue\n\nHi ${client},\n\nInvoice ${inv} for ${money(amount)}, due ${due}, remains unpaid (${days} days overdue).${interestLine}\n\nPlease arrange payment via ${pay}, or let me know if anything is blocking it so we can resolve it this week.\n\nRegards,\n${sender}`,
+      final:`Subject: Final notice: Invoice ${inv} — payment required\n\nHi ${client},\n\nDespite previous reminders, invoice ${inv} for ${money(amount)} (due ${due}, now ${days} days overdue) is still unpaid.${interestLine}\n\nPlease settle the full amount via ${pay} within 7 days. If I don't hear from you, I will pause further work and consider formal collection steps.\n\n${sender}`,
+    };
+    $('preview').textContent=bodies[$('f-tone').value]; }
+  document.querySelectorAll('#f input, #f select').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='Copied';setTimeout(()=>$('copy-btn').textContent='Copy text',1400);});
+</script>

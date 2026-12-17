@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/uk/ai-receptionist-cost-calculator';
+const faq = [
+  ["How much does an AI receptionist cost?", "It depends on the vendor and your call volume: most plans combine a monthly fee, included minutes and a per-minute overage. Enter the quote you received above — we deliberately do not hard-code vendor prices because they change often."],
+  ["Is an AI receptionist cheaper than hiring?", "Usually for answering and booking calls, yes: compare the monthly AI cost above with a part-time or full-time hire at your local hourly rate. The break-even line shows how many minutes you could use before the AI costs as much as the hire."],
+  ["What about missed calls?", "If calls go to voicemail today, add the average value of a booked job and the share of calls you miss. That recovered revenue often matters more than the fee itself."],
+  ["Which businesses use this?", "Salons, clinics, trades, restaurants and small offices that need every call answered, appointments booked and messages taken outside opening hours. Pick a preset to start, then adjust the numbers to your real call log."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'AI Receptionist Cost Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'AI Receptionist Cost Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-GB" title="AI Receptionist Cost Calculator UK — AI vs Hiring a Receptionist" description="Compare an AI receptionist plan (monthly fee, included minutes, overage) with hiring a human receptionist in the UK, plus the value of missed calls. Enter your own vendor quote." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>AI Receptionist Cost Calculator</nav>
+    <p class="eyebrow">United Kingdom · Small business · Free</p>
+    <h1>AI Receptionist Cost Calculator (UK)</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> multiply your calls by their average length, price the minutes beyond your plan bundle, and compare with the hours a person would cover. Enter your vendor quote below — no price is guessed for you.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="preset">Business type (starting point)</label><select id="preset">
+          <option value="salon">Salon / barbers</option>
+          <option value="clinic">Clinic / dental</option>
+          <option value="trades">Trades / home services</option>
+          <option value="restaurant">Restaurant / takeaway</option>
+          <option value="office">Small office</option>
+        </select><p class="hint">Presets only set call volume. Adjust to your real call log.</p></div>
+        <div class="field"><label for="calls">Calls per day</label><input type="number" id="calls" value="18" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="mins">Average minutes per call</label><input type="number" id="mins" value="2.5" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="days">Open days per month</label><input type="number" id="days" value="26" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="fee">AI plan monthly fee (£)</label><input type="number" id="fee" value="79" min="0" step="1" inputmode="decimal"><p class="hint">Copy from the vendor quote you received.</p></div>
+        <div class="field"><label for="included">Included minutes per month</label><input type="number" id="included" value="500" min="0" step="50" inputmode="numeric"></div>
+        <div class="field"><label for="permin">Overage price per minute (£)</label><input type="number" id="permin" value="0.18" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field"><label for="hourly">Human receptionist hourly pay (£)</label><input type="number" id="hourly" value="13" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="hours">Human hours per day</label><input type="number" id="hours" value="8" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="missed">Calls missed today (%)</label><input type="number" id="missed" value="15" min="0" max="100" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="jobvalue">Average value of a booked job (£)</label><input type="number" id="jobvalue" value="90" min="0" step="1" inputmode="decimal"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">AI receptionist / month</div><div class="result-value" id="r-ai">—</div><div class="result-sub" id="r-save"></div></div>
+        <p id="r-minutes"></p>
+        <p id="r-human"></p>
+        <p id="r-missed"></p>
+        <p id="r-breakeven"></p>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copy comparison</button>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>How to compare fairly</h2>
+      <p>Use one month of your real call log: calls per day and average length drive everything. Compare the AI total (fee plus overage minutes beyond the included bundle) with the fully loaded cost of the hours a person would cover — and remember the AI also answers at night and on weekends, which the human figure above does not. If you miss calls today, the recovered-booking line is often the deciding number.</p>
+      <p class="source-note">Method reviewed December 16, 2026. All prices are entered by you from vendor quotes; no vendor price is hard-coded here because plans change frequently.</p>
+      <p>Related: <a href="/uk/take-home-pay-calculator">take-home pay calculator</a> · <a href="/uk/amount-in-words">amount in words</a> · <a href="/uk">UK tools</a></p>
+    </div>
+    <div class="content-section"><h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { receptionistCost, RECEPTIONIST_PRESETS } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const money = (n) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function render() {
+  const r = receptionistCost({
+    callsPerDay: parseFloat($('calls').value) || 0,
+    minutesPerCall: parseFloat($('mins').value) || 0,
+    daysPerMonth: parseFloat($('days').value) || 0,
+    aiMonthlyFee: parseFloat($('fee').value) || 0,
+    includedMinutes: parseFloat($('included').value) || 0,
+    aiPerMinute: parseFloat($('permin').value) || 0,
+    humanHourly: parseFloat($('hourly').value) || 0,
+    humanHoursPerDay: parseFloat($('hours').value) || 0,
+    missedPercent: parseFloat($('missed').value) || 0,
+    missedCallValue: parseFloat($('jobvalue').value) || 0,
+  });
+  $('r-ai').textContent = money(r.aiMonthly);
+  $('r-save').textContent = r.saving >= 0 ? 'Saves ' + money(r.saving) + ' / month vs the human cover above' : 'Costs ' + money(-r.saving) + ' / month more than the human cover above';
+  $('r-minutes').textContent = Math.round(r.minutes).toLocaleString('en-GB') + ' call minutes / month · ' + Math.round(r.billable).toLocaleString('en-GB') + ' billable after included minutes · ' + money(r.aiPerCall) + ' per call';
+  $('r-human').textContent = 'Human cover: ' + money(r.humanMonthly) + ' / month (22 days)';
+  $('r-missed').textContent = 'Missed-call value at stake: ' + money(r.missedMonthly) + ' / month';
+  $('r-breakeven').textContent = r.breakEvenMinutes !== null ? 'Break-even: about ' + Math.round(r.breakEvenMinutes).toLocaleString('en-GB') + ' minutes / month before AI costs as much as the hire' : '';
+}
+$('preset').addEventListener('change', () => { const p = RECEPTIONIST_PRESETS[$('preset').value]; if (p) { $('calls').value = p.callsPerDay; $('mins').value = p.minutesPerCall; } render(); });
+document.querySelectorAll('#f input').forEach((i) => i.addEventListener('input', render));
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText('AI receptionist: ' + $('r-ai').textContent + '/month. ' + $('r-save').textContent + '. ' + $('r-human').textContent); e.target.textContent = 'Comparison copied'; setTimeout(() => e.target.textContent = 'Copy comparison', 1400); });
+</script>

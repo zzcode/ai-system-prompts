@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/th/ai-voice-agent-cost-calculator';
+const faq = [
+  [
+    "เอเจนต์เสียง AI ในไทยคิดต่อนาทีเท่าไหร่?",
+    "ขึ้นอยู่กับชั้นต้นทุน: แพลตฟอร์ม การถอดเสียง โมเดล การสังเคราะห์เสียง และค่าโทรเข้าเบอร์ไทย ใส่แต่ละชั้นจากใบเสนอราคาด้านบน บรรทัดต้นทุนรวมจะแสดงตัวเลขต่อนาทีจริง"
+  ],
+  [
+    "AI จะแทนพนักงานของเราไหม?",
+    "การเทียบที่ซื่อสัตย์คือต้นทุนต่อนาทีที่รับสายได้จริงที่อัตราปิดเคสสมจริง ไม่ใช่คำสัญญาเรื่องจำนวนคน ส่วนใหญ่เริ่มจากสายนอกเวลางาน สายล้นคิว และธุรกรรมง่าย ๆ ส่วนบทสนทนาซับซ้อนยังให้คนดูแล"
+  ],
+  [
+    "อัตราปิดเคสเองคืออะไร?",
+    "สัดส่วนนาทีสายที่ AI จบเองโดยไม่ส่งต่อให้คน ถ้าครึ่งหนึ่งยังต้องส่งต่อ นาทีที่ออกจากคิวคนมีเพียงครึ่งเดียว แต่คุณจ่ายนาที AI ทั้งหมด"
+  ],
+  [
+    "ควรเริ่มอัตโนมัติกับสายแบบใดก่อน?",
+    "สายสั้น มีสคริปต์ และปริมาณสูง: เตือนนัดหมาย สถานะคำสั่งซื้อ สอบถามยอดหรือตาราง และรับสายนอกเวลางาน วัดอัตราปิดเคสตรงนั้นก่อนแตะเรื่องร้องเรียนหรือทวงหนี้"
+  ]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "คำนวณต้นทุนเอเจนต์เสียง AI", url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "เครื่องมือภาษาไทย", item: 'https://www.kodatools.com/th' }, { '@type': 'ListItem', position: 2, name: "คำนวณต้นทุนเอเจนต์เสียง AI", item: url }] },
+];
+---
+<BaseLayout lang="th" title="คำนวณต้นทุนเอเจนต์เสียง AI — ค่าใช้จ่ายต่อนาทีเทียบพนักงาน" description="คำนวณต้นทุนเอเจนต์เสียง AI เป็นบาท: ค่าต่อนาทีของแพลตฟอร์มและค่าโทร นาทีที่รวมในแพ็กเกจ อัตราปิดเคสเอง เทียบกับต้นทุนทีมพนักงาน ใส่ใบเสนอราคาของคุณ" schema={schema} alternates={[{ hreflang: 'th', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/th' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>คำนวณต้นทุนเอเจนต์เสียง AI</nav>
+    <p class="eyebrow">ประเทศไทย · คอลเซ็นเตอร์ · ฟรี</p>
+    <h1>คำนวณต้นทุนเอเจนต์เสียง AI</h1>
+    <p class="subtitle">สำหรับคอลเซ็นเตอร์และทีมบริการในไทย: รวมต้นทุนต่อนาทีทุกชั้น — แพลตฟอร์ม การถอดเสียง โมเดล เสียงพูด และค่าโทร — แล้วเทียบยอดรายเดือนกับต้นทุนทีมพนักงาน ใส่ใบเสนอราคาที่ได้รับ ค่าตัวอย่างเป็นเพียงจุดเริ่มต้น</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="calls">จำนวนสายต่อวัน</label><input type="number" id="calls" value="500" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="mins">นาทีเฉลี่ยต่อสาย</label><input type="number" id="mins" value="4" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="days">วันทำการต่อเดือน</label><input type="number" id="days" value="26" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="ai">แพลตฟอร์ม AI + โมเดล + เสียง (บาทต่อนาที)</label><input type="number" id="ai" value="4" min="0" step="0.01" inputmode="decimal"><p class="hint">คัดลอกจากใบเสนอราคา ราคาต่อนาทีที่โฆษณามักไม่รวมค่าโทร</p></div>
+        <div class="field"><label for="tel">ค่าโทร (บาทต่อนาที)</label><input type="number" id="tel" value="1" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field"><label for="fee">ค่าแพลตฟอร์มรายเดือน (บาท)</label><input type="number" id="fee" value="0" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="included">นาทีที่รวมในแพ็กเกจต่อเดือน</label><input type="number" id="included" value="0" min="0" step="50" inputmode="decimal"></div>
+        <div class="field"><label for="containment">สายที่ AI ปิดเองได้ (%)</label><input type="number" id="containment" value="60" min="0" step="1" inputmode="decimal"><p class="hint">สัดส่วนนาทีที่ AI จบสายเองโดยไม่ส่งต่อคน เริ่มจากตัวเลขระมัดระวัง</p></div>
+        <div class="field"><label for="agents">พนักงานในคิวนี้ (คน)</label><input type="number" id="agents" value="10" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="human">ต้นทุนเต็มต่อคน / เดือน (บาท)</label><input type="number" id="human" value="28000" min="0" step="1" inputmode="decimal"><p class="hint">เงินเดือนรวมประกันสังคม สวัสดิการ และค่าหัวหน้างาน — ตัวเลขเต็มจริงของคุณ</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">เอเจนต์เสียง AI / เดือน</div><div class="result-value" id="r-ai">—</div><div class="result-sub" id="r-save"></div></div>
+        <p id="r-minutes"></p>
+        <p id="r-human"></p>
+        <p id="r-allin"></p>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">คัดลอกผลเปรียบเทียบ</button>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>วิธีเทียบอย่างเป็นธรรม</h2>
+      <p>ใช้ข้อมูลคิวจริงหนึ่งเดือน: จำนวนสายต่อวันและระยะเวลาเฉลี่ยคือตัวกำหนดทุกอย่าง คิดต้นทุนทุกชั้น ไม่ใช่แค่ราคาแพลตฟอร์มที่โฆษณา — ค่าโทรเข้าเบอร์ไทยอาจแพงกว่า AI เอง จึงแยกบรรทัดไว้ด้านบน ใช้อัตราปิดเคสเองที่ป้องกันได้: นาทีที่ AI แค่ทักทายแล้วส่งต่อยังต้องจ่าย ขณะที่คนทำงานจริง ฝั่งพนักงานใช้ต้นทุนเต็มต่อคนรวมประกันสังคมและสวัสดิการ ไม่ใช่แค่เงินเดือนพื้นฐาน ทดลองกับคิวเดียวก่อน แล้วแทนค่าตัวอย่างทุกตัวด้วยตัวเลขที่วัดจริงก่อนขยาย</p>
+      <p class="source-note">ตรวจทานวิธีคำนวณ 17 ธันวาคม 2026 ราคาทั้งหมดคุณใส่จากใบเสนอราคา ค่าตัวอย่างเป็นจุดเริ่มต้นที่แก้ได้ ไม่ใช่ราคาตลาด เพราะแพ็กเกจเปลี่ยนบ่อย เนื้อหาภาษาไทยอยู่ระหว่างการตรวจทานโดยเจ้าของภาษา</p>
+      <p>ที่เกี่ยวข้อง: <a href="/th/payment-reminder-generator">สร้างข้อความทวงชำระเงิน</a> · <a href="/th/salary-withholding-calculator">คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน</a> · <a href="/th">เครื่องมือภาษาไทย</a></p>
+    </div>
+    <div class="content-section"><h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { voiceAgentCost } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const L = {"save": "ประหยัด {x} / เดือน เทียบทีมพนักงานด้านบน", "more": "แพงกว่า {x} / เดือน เทียบทีมพนักงานด้านบน", "minutes": "{minutes} นาทีสาย / เดือน · AI รับ {ai} นาที · {percall} ต่อสาย", "human_line": "ทีมพนักงาน: {x} / เดือน · {permin} ต่อนาทีสาย", "allin": "ต้นทุน AI รวมทุกชั้น: {x} ต่อนาทีที่ AI รับเอง", "copied": "คัดลอกแล้ว", "copy": "คัดลอกผลเปรียบเทียบ"};
+const money = (n) => '฿' + n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = (n) => Math.round(n).toLocaleString('th-TH');
+function render() {
+  const v = (id) => parseFloat($(id).value) || 0;
+  const r = voiceAgentCost({ callsPerDay: v('calls'), minutesPerCall: v('mins'), daysPerMonth: v('days'), aiPerMinute: v('ai'), telephonyPerMinute: v('tel'), aiMonthlyFee: v('fee'), includedMinutes: v('included'), containmentPercent: v('containment'), humanAgents: v('agents'), humanMonthlyPerAgent: v('human') });
+  $('r-ai').textContent = money(r.aiMonthly);
+  $('r-save').textContent = (r.saving >= 0 ? L.save : L.more).replace('{x}', money(Math.abs(r.saving)));
+  $('r-minutes').textContent = L.minutes.replace('{minutes}', num(r.minutes)).replace('{ai}', num(r.aiMinutes)).replace('{percall}', money(r.aiPerCall));
+  $('r-human').textContent = L.human_line.replace('{x}', money(r.humanMonthly)).replace('{permin}', money(r.humanPerMinute));
+  $('r-allin').textContent = L.allin.replace('{x}', money(r.aiPerMinuteAllIn));
+}
+document.querySelectorAll('#f input').forEach((i) => i.addEventListener('input', render));
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('r-ai').textContent + ' — ' + $('r-save').textContent + '. ' + $('r-human').textContent); e.target.textContent = L.copied; setTimeout(() => e.target.textContent = L.copy, 1400); });
+</script>

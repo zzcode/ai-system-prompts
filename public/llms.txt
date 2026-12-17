@@ -86,3 +86,19 @@ Sitemap: https://www.kodatools.com/sitemap.xml
 ## Colombia (es)
 - /es/calculadora-liquidacion-colombia — cesantías, prima, vacaciones, indemnización (SMMLV 2026)
 - /es/calculadora-indemnizacion-despido-colombia, /es/calculadora-prima-servicios-colombia
+
+## AI developer tools (local-language, added 2026-12-16)
+- Token estimator + API cost (Spanish): /es/contador-de-tokens
+- llms.txt generator + validator (Spanish): /es/generador-llms-txt
+- Token estimator + API cost (Indonesian): /id/penghitung-token
+- llms.txt generator + validator (Indonesian): /id/generator-llms-txt
+- Token estimator + API cost (Thai): /th/ai-token-counter
+
+## Intel batch 2 (added 2026-12-16)
+- Payment reminder generators (nine markets): /ph/payment-reminder-generator, /es/recordatorio-de-pago, /id/pengingat-pembayaran, /th/payment-reminder-generator, /ar/payment-reminder-generator, /finance/payment-reminder-generator, /uk/payment-reminder-generator, /ng/payment-reminder-generator, /ke/payment-reminder-generator
+- AI receptionist cost calculator (US/UK): /finance/ai-receptionist-cost-calculator, /uk/ai-receptionist-cost-calculator
+- 2026 Wrapped card generator (PH/ES/ID): /ph/2026-wrapped-card-generator, /es/generador-tarjeta-2026, /id/generator-kartu-2026
+
+## Intel batch 3 (added 2026-12-17)
+- SKILL.md validator (Agent Skills spec): /tools/skill-md-validator, /es/validador-skill-md, /id/validator-skill-md, /th/skill-md-validator
+- AI voice agent cost calculator (PH/ID/TH): /ph/ai-voice-agent-cost-calculator, /id/kalkulator-biaya-agen-suara-ai, /th/ai-voice-agent-cost-calculator

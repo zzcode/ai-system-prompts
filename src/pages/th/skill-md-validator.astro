@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/th/skill-md-validator';
+const faq = [
+  [
+    "ทำไม description ถึงสำคัญมาก?",
+    "เอเจนต์เห็น name และ description ของทุก skill ที่ติดตั้ง และจะโหลด SKILL.md เต็มเฉพาะเมื่อ description ตรงกับคำขอ description ที่ไม่มีประโยคบอกเงื่อนไขชัดเจน (\"ใช้เมื่อ…\") คือสาเหตุอันดับหนึ่งที่ skill ไม่ถูกเรียกใช้เลย"
+  ],
+  [
+    "SKILL.md ของฉันถูกอัปโหลดไหม?",
+    "ไม่ การตรวจทำด้วย JavaScript ในเบราว์เซอร์ของคุณ ปิดหน้าแล้วข้อความหายไป"
+  ],
+  [
+    "คำเตือนรูปแบบเสี่ยงหมายถึงอะไร?",
+    "เนื้อหามีรูปแบบที่ควรอ่านก่อนเชื่อ skill เช่น ดาวน์โหลดสคริปต์แล้วรันทันที หรือลบไฟล์จากโฟลเดอร์ราก เป็นคำเตือนเชิงคาดการณ์ ไม่ใช่หลักฐานอันตราย และไม่พบรูปแบบเสี่ยงก็ไม่รับประกันว่า skill ปลอดภัย"
+  ],
+  [
+    "เอเจนต์ใดอ่าน SKILL.md บ้าง?",
+    "รูปแบบเปิด Agent Skills ถูกอ่านโดย coding agent จำนวนมากขึ้นเรื่อย ๆ โฟลเดอร์เดียวกันควรใช้ได้ทุกตัวหากทำตามสเปกที่ตรวจที่นี่"
+  ]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "ตรวจ SKILL.md", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "เครื่องมือภาษาไทย", item: 'https://www.kodatools.com/th' }, { '@type': 'ListItem', position: 2, name: "ตรวจ SKILL.md", item: url }] },
+];
+---
+<BaseLayout lang="th" title="ตรวจ SKILL.md ภาษาไทย — เช็ก skill ของเอเจนต์ตามสเปก" description="วาง SKILL.md แล้วตรวจตามสเปก Agent Skills: ขีดจำกัด name และ description ฟิลด์ที่อนุญาต ชื่อโฟลเดอร์ต้องตรง ขนาดเนื้อหา และรูปแบบคำสั่งเสี่ยง คำนวณในเบราว์เซอร์" schema={schema} alternates={[{ hreflang: 'th', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/th' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>ตรวจ SKILL.md</nav>
+    <p class="eyebrow">ภาษาไทย · ฟรี · ไม่ต้องสมัคร</p>
+    <h1>ตรวจ SKILL.md</h1>
+    <p class="subtitle">วาง SKILL.md ก่อนเผยแพร่หรือติดตั้ง เราตรวจกฎที่เอเจนต์บังคับใช้จริง: รูปแบบและความยาวของ name ขีดจำกัด description และประโยคบอกเงื่อนไขการเรียกใช้ ฟิลด์ที่อนุญาต และชื่อโฟลเดอร์ต้องตรงกับ name รวมถึงขนาดเนื้อหาและรูปแบบคำสั่งเสี่ยง ไม่มีการอัปโหลด</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">SKILL.md ของคุณ</label><textarea id="text" rows="14" spellcheck="false">---
+name: invoice-helper
+description: Creates and checks invoices with tax lines and totals. Use when the user asks to bill a client, fix an invoice, or check a tax amount.
+license: MIT
+---
+
+# ผู้ช่วยใบแจ้งหนี้
+
+## ขั้นตอน
+1. อ่านรายการและอัตราภาษี
+2. ตรวจยอดรวมก่อนส่ง
+</textarea><p class="hint">ตรวจในเบราว์เซอร์ของคุณ ไม่ส่งออกไปไหน</p></div>
+        <div class="field"><label for="folder">ชื่อโฟลเดอร์ (ไม่บังคับ)</label><input type="text" id="folder" value="invoice-helper" autocomplete="off"><p class="hint">สเปกกำหนดให้ name ตรงกับโฟลเดอร์ที่ SKILL.md อยู่</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">ผลการตรวจ</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-stats"></div></div>
+        <ul id="r-issues"></ul>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">คัดลอกรายงาน</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>สเปกกำหนดอะไรบ้าง</h2>
+      <p>Agent Skill คือโฟลเดอร์ที่มี SKILL.md: ส่วนหัว YAML ตามด้วยคำสั่ง Markdown ฟิลด์ส่วนหัวที่อนุญาตมีเพียงหกฟิลด์ คือ name, description, license, compatibility, metadata และ allowed-tools อย่างอื่นต้องอยู่ใต้ metadata ชื่อ name ยาว 1–64 ตัวอักษร เป็นตัวพิมพ์เล็ก ตัวเลข และขีดกลางเดี่ยว และต้องตรงกับชื่อโฟลเดอร์ description ยาว 1–1,024 ตัวอักษร ต้องบอกว่า skill ทำอะไรและใช้เมื่อใด เพราะเอเจนต์ตัดสินใจโหลด skill จากข้อความนี้เท่านั้น compatibility ถ้ามี ยาวไม่เกิน 500 ตัวอักษร เนื้อหาควรต่ำกว่า 500 บรรทัดและราว 5,000 โทเคน รายละเอียดให้ย้ายไปไฟล์อ้างอิง</p>
+      <p class="source-note">ตรวจกฎตามสเปก Agent Skills (agentskills.io) เมื่อ 17 ธันวาคม 2026 เครื่องมือนี้เป็นตัวตรวจอิสระ ไม่ใช่ตัวตรวจทางการ ผ่านการตรวจไม่ได้แปลว่า skill ปลอดภัยหรือใช้ได้ผล เนื้อหาภาษาไทยอยู่ระหว่างการตรวจทานโดยเจ้าของภาษา</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>ที่เกี่ยวข้อง: <a href="/th/ai-token-counter">นับโทเคน AI ภาษาไทย</a> · <a href="/th">เครื่องมือภาษาไทย</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { validateSkillMd } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const MSGS = {"empty": "ไฟล์ว่างเปล่า", "missing-frontmatter": "ไม่มีส่วนหัว YAML: ไฟล์ต้องเริ่มด้วยบรรทัด ---", "unclosed-frontmatter": "ส่วนหัวไม่ถูกปิดด้วยบรรทัด --- ที่สอง", "missing-name": "ขาดฟิลด์บังคับ: name", "name-too-long": "name ยาวเกิน 64 ตัวอักษร", "name-format": "name ต้องเป็นตัวพิมพ์เล็ก ตัวเลข และขีดกลางเดี่ยว ไม่มีขีดกลางหัวท้าย", "name-folder-mismatch": "name ไม่ตรงกับชื่อโฟลเดอร์ ({detail})", "missing-description": "ขาดฟิลด์บังคับ: description", "description-too-long": "description ยาวเกิน 1,024 ตัวอักษร", "description-xml": "description ต้องไม่มีแท็ก XML/HTML", "description-short": "description สั้นมาก เอเจนต์อาจจับคู่กับคำขอไม่ได้", "description-no-trigger": "description ไม่บอกว่าใช้ skill เมื่อใด เพิ่มประโยคเงื่อนไข เช่น \"ใช้เมื่อ…\"", "compatibility-too-long": "compatibility ยาวเกิน 500 ตัวอักษร", "unknown-field": "ฟิลด์ที่ไม่อนุญาต: {detail} อนุญาตเฉพาะ name, description, license, compatibility, metadata และ allowed-tools", "body-empty": "เนื้อหาหลังส่วนหัวว่างเปล่า", "body-too-long": "เนื้อหาเกิน 500 บรรทัด ย้ายรายละเอียดไปไฟล์อ้างอิง", "body-token-budget": "ขนาดโดยประมาณเกินราว 5,000 โทเคน ตัดทอนหรือแยกไปไฟล์อ้างอิง", "body-no-headings": "เนื้อหาไม่มีหัวข้อ Markdown โครงสร้างช่วยให้เอเจนต์ทำตามขั้นตอน", "risky-pattern": "พบรูปแบบเสี่ยง (เช่น ดาวน์โหลดแล้วรัน หรือลบแบบเรียกซ้ำ) อ่านบรรทัดเหล่านั้นก่อนเชื่อ skill นี้"};
+const L = {"ok": "ถูกต้อง ไม่มีข้อผิดพลาด", "warn": "ถูกต้อง แต่มีคำเตือน", "bad": "ยังไม่ถูกต้อง", "stats": "{lines} บรรทัด · name {name}/64 · description {desc}/1024 · ประมาณ {tokens} โทเคน (ค่าประมาณ)", "noissues": "ไม่พบปัญหา แต่ควรทดสอบ skill กับคำขอจริงเสมอ: ไฟล์ที่ถูกต้องอาจถูกเรียกใช้ผิดจังหวะได้", "copied": "คัดลอกรายงานแล้ว", "copy": "คัดลอกรายงาน"};
+let report = '';
+function render() {
+  const r = validateSkillMd($('text').value, $('folder').value);
+  const errors = r.issues.filter((i) => i.level === 'error').length;
+  $('r-verdict').textContent = errors ? L.bad : (r.issues.length ? L.warn : L.ok);
+  $('r-stats').textContent = L.stats.replace('{lines}', r.stats.lines).replace('{name}', r.stats.nameChars).replace('{desc}', r.stats.descChars).replace('{tokens}', r.stats.estTokens.toLocaleString());
+  const items = r.issues.length ? r.issues.map((i) => (i.level === 'error' ? '✗ ' : '⚠ ') + (MSGS[i.code] || i.code).replace('{detail}', i.detail)) : [L.noissues];
+  $('r-issues').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-issues').appendChild(li); }
+  report = $('r-verdict').textContent + '\n' + $('r-stats').textContent + '\n' + items.join('\n');
+}
+['text','folder'].forEach((id) => $(id).addEventListener('input', render));
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(report); e.target.textContent = L.copied; setTimeout(() => e.target.textContent = L.copy, 1400); });
+</script>

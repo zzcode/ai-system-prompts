@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ar/payment-reminder-generator';
+const faq = [
+  ["كيف أطالب بفاتورة متأخرة دون خسارة العميل؟", "أرسل تذكيرًا قصيرًا برقم الفاتورة والمبلغ وتاريخ الاستحقاق، واسأل إن كان شيء يعيق الدفع، وكرر طريقة السداد. ارفع النبرة تدريجيًا: تذكير ودود، ثم تذكير حازم، ثم إشعار أخير بمهلة محددة."],
+  ["هل يمكنني احتساب غرامة تأخير؟", "فقط إذا اتفق العقد أو عرض السعر أو شروط الفاتورة على ذلك مسبقًا. أدخل النسبة الشهرية المتفق عليها أعلاه؛ ودون اتفاق اتركها صفرًا."],
+  ["متى أرسل التذكير الأول؟", "قبل الاستحقاق بأيام كتنبيه، ثم في يوم الاستحقاق، ثم أسبوعيًا. أغلب التأخير إجراءات إدارية لا رفض للدفع، فاجعل السداد سهلًا ببيانات تحويل واضحة."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'مولّد رسائل تذكير بالدفع', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'SAR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'الأدوات العربية', item: 'https://www.kodatools.com/ar' }, { '@type': 'ListItem', position: 2, name: 'مولّد رسائل تذكير بالدفع', item: url }] },
+];
+---
+<BaseLayout lang="ar" title="رسالة تذكير بالدفع: طالب بفاتورة متأخرة بأدب" description="أنشئ رسالة تذكير بالدفع ودودة أو حازمة أو أخيرة لفاتورة متأخرة، مع احتساب اختياري لغرامة التأخير. مجانًا وجاهزة للنسخ إلى واتساب أو البريد." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ar">الأدوات العربية</a><span class="sep">/</span>رسالة تذكير بالدفع</nav>
+    <p class="eyebrow">العربية · المستقلون والمنشآت الصغيرة · قيد المراجعة اللغوية</p>
+    <h1>مولّد رسائل تذكير بالدفع</h1>
+    <p class="subtitle"><strong>الإجابة المباشرة:</strong> التذكير الناجح قصير ومحدد وسهل التنفيذ: رقم الفاتورة والمبلغ وتاريخ الاستحقاق وبيانات السداد وطلب واضح واحد. اختر النبرة وانسخ النص.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="f-client">اسم العميل</label><input type="text" id="f-client" placeholder="أستاذة سارة"></div>
+        <div class="field"><label for="f-invoice">رقم الفاتورة</label><input type="text" id="f-invoice" placeholder="INV-2026-014"></div>
+        <div class="field"><label for="f-amount">المبلغ (ريال)</label><input type="number" id="f-amount" min="0" step="0.01" value="15000" inputmode="decimal"></div>
+        <div class="field"><label for="f-due">تاريخ الاستحقاق</label><input type="text" id="f-due" placeholder="1 ديسمبر 2026"></div>
+        <div class="field"><label for="f-days">أيام التأخير</label><input type="number" id="f-days" min="0" step="1" value="13" inputmode="numeric"></div>
+        <div class="field"><label for="f-rate">غرامة التأخير المتفق عليها (%/شهر، صفر إن لم توجد)</label><input type="number" id="f-rate" min="0" step="0.5" value="0" inputmode="decimal"></div>
+        <div class="field"><label for="f-tone">النبرة</label><select id="f-tone">
+          <option value="friendly">تذكير ودود</option>
+          <option value="firm">تذكير حازم</option>
+          <option value="final">إشعار أخير</option>
+        </select></div>
+        <div class="field"><label for="f-pay">طريقة السداد</label><input type="text" id="f-pay" placeholder="تحويل بنكي / آيبان"></div>
+        <div class="field"><label for="f-sender">اسمك / منشأتك</label><input type="text" id="f-sender" placeholder="محمد العتيبي"></div>
+      </form>
+      <div class="result-panel doc-preview"><div class="result-label">معاينة الرسالة</div>
+      <pre id="preview" style="white-space:pre-wrap;font:inherit;line-height:1.7"></pre>
+      <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">نسخ النص</button></div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>تسلسل تذكير يحفظ العميل</h2>
+      <p>نبّه قبل الاستحقاق بأيام، ثم تذكير ودود في يومه، ثم تذكير حازم أسبوعيًا. اجعل كل رسالة واقعية: رقم الفاتورة والمبلغ والاستحقاق وبيانات السداد، واسأل إن كان شيء يعيق الدفع. لا تذكر غرامة التأخير إلا إذا اتُّفق عليها مسبقًا.</p>
+      <p class="source-note">قوالب رُوجعت في 16 ديسمبر 2026. مساعدة عامة في التواصل التجاري وليست استشارة قانونية؛ للمبالغ الكبيرة أو المتأخرة طويلًا استشر مختصًا.</p>
+      <p>أدوات ذات صلة: <a href="/ar/invoice-amount-in-words">مبلغ الفاتورة بالحروف</a> · <a href="/ar/tafqit">تفقيط المبلغ</a> · <a href="/ar/gosi-salary-calculator">حاسبة التأمينات والراتب</a></p>
+    </div>
+    <div class="content-section"><h2>الأسئلة الشائعة</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { latePayment } from '../../lib/ph-payroll.js';
+  const $=(id)=>document.getElementById(id);
+  const val=(id,ph)=>($(id).value.trim()||ph);
+  const sar=(n)=>n.toLocaleString('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2})+' ريال';
+  function render(){ const amount=parseFloat($('f-amount').value)||0;
+    const days=parseFloat($('f-days').value)||0;
+    const rate=parseFloat($('f-rate').value)||0;
+    const r=latePayment({ amount, daysOverdue:days, monthlyRatePercent:rate });
+    const client=val('f-client','[العميل]'), inv=val('f-invoice','[الفاتورة]'),
+      due=val('f-due','[الاستحقاق]'), pay=val('f-pay','[بيانات السداد]'), sender=val('f-sender','[اسمك]');
+    const interestLine=rate>0?`\nوفقًا لما اتفقنا عليه، تضيف غرامة التأخير ${rate}%/شهر مبلغ ${sar(r.interest)} ليصبح الإجمالي ${sar(r.total)}.`:'';
+    const bodies={
+      friendly:`الموضوع: تذكير ودود: الفاتورة ${inv} استحقت في ${due}\n\nمرحبًا ${client}،\n\nأرجو أن تكون بخير. هذا تذكير ودود بأن الفاتورة ${inv} بمبلغ ${sar(amount)} استحقت في ${due}.\n\nيمكنك السداد عبر ${pay}. وإن كان الدفع في طريقه إلينا فتجاهل هذه الرسالة، وشكرًا لك.\n\nمع التحية،\n${sender}`,
+      firm:`الموضوع: تذكير: الفاتورة ${inv} متأخرة ${days} يومًا\n\nمرحبًا ${client}،\n\nالفاتورة ${inv} بمبلغ ${sar(amount)} المستحقة في ${due} لم تُسدد بعد (متأخرة ${days} يومًا).${interestLine}\n\nيرجى السداد عبر ${pay}، أو إخباري إن كان شيء يعيق الدفع لنحله هذا الأسبوع.\n\nمع التحية،\n${sender}`,
+      final:`الموضوع: إشعار أخير: الفاتورة ${inv} — يلزم السداد\n\nمرحبًا ${client}،\n\nرغم التذكيرات السابقة، ما تزال الفاتورة ${inv} بمبلغ ${sar(amount)} (الاستحقاق ${due}، متأخرة ${days} يومًا) دون سداد.${interestLine}\n\nيرجى سداد المبلغ كاملًا عبر ${pay} خلال 7 أيام. وإن لم يصلني رد فسأوقف العمل الإضافي وأدرس خطوات التحصيل الرسمية.\n\n${sender}`,
+    };
+    $('preview').textContent=bodies[$('f-tone').value]; }
+  document.querySelectorAll('#f input, #f select').forEach(i=>i.addEventListener('input',render)); render();
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('preview').textContent);$('copy-btn').textContent='تم النسخ';setTimeout(()=>$('copy-btn').textContent='نسخ النص',1400);});
+</script>

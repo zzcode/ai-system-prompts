@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/generator-llms-txt';
+const faq = [
+  ["Di mana llms.txt diunggah?", "Di akar domain Anda, bisa diakses sebagai https://situsanda.com/llms.txt, sama seperti robots.txt. Berkas ini tidak menggantikan robots.txt atau sitemap: ini panduan singkat untuk asisten AI."],
+  ["Halaman apa saja yang dimasukkan?", "Halaman yang paling menjelaskan situs Anda: beranda, layanan atau alat utama, harga, dan kontak. Sepuluh tautan jelas dengan deskripsi lebih baik daripada 200 tanpa penjelasan."],
+  ["Apakah menjamin AI mengutip situs saya?", "Tidak. Ini usulan terbuka (llmstxt.org) yang sudah dibaca sebagian asisten; membantu mereka memahami situs Anda, tetapi tidak ada jaminan kutipan atau peringkat."],
+  ["Apakah data saya dikirim ke server?", "Tidak. Pembuatan dan validasi berjalan di browser Anda."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Generator & Validator llms.txt', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: 'Generator & Validator llms.txt', item: url }] },
+];
+---
+<BaseLayout lang="id" title="Generator llms.txt Bahasa Indonesia — Buat & Validasi Berkas" description="Buat llms.txt yang valid untuk situs Anda: judul, ringkasan, dan tautan penting untuk asisten AI. Validasi berkas yang sudah ada. Gratis dan lokal." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/id' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Generator & Validator llms.txt</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Generator & Validator llms.txt</h1>
+    <p class="subtitle">Isi nama situs, ringkasan, dan halaman penting Anda: kami buat llms.txt siap unggah ke akar situs dan memeriksa formatnya. Anda juga bisa menempel berkas yang sudah ada untuk divalidasi.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="name">Nama situs</label><input type="text" id="name" value="Situs saya"></div>
+        <div class="field"><label for="base">URL dasar</label><input type="text" id="base" value="https://example.com" inputmode="url"></div>
+        <div class="field"><label for="summary">Ringkasan satu-dua kalimat</label><textarea id="summary" rows="3">Alat gratis Bahasa Indonesia untuk usaha kecil.</textarea></div>
+        <div class="field"><label for="section">Judul bagian</label><input type="text" id="section" value="Halaman utama"></div>
+        <div class="field"><label for="links">Tautan (satu per baris)</label><textarea id="links" rows="7">Beranda | / | Halaman utama
+Layanan | /layanan | Yang kami tawarkan
+Kontak | /kontak | Hubungi kami</textarea><p class="hint">Format: Judul | URL | Deskripsi. Jalur relatif dilengkapi dengan URL dasar.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">llms.txt</div></div>
+        <textarea id="out" rows="14" readonly style="width:100%"></textarea>
+        <p id="check"></p>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin llms.txt</button>
+        <button type="button" class="btn no-print" id="dl-btn" style="width:100%">Unduh llms.txt</button>
+      </div>
+    </div></div>
+    <div class="calc-shell">
+      <form id="vf">
+        <div class="field"><label for="vin">Validasi llms.txt yang sudah ada</label><textarea id="vin" rows="8" placeholder="# Situs saya"></textarea><p class="hint">Tempel isi berkas Anda di sini, formatnya langsung diperiksa.</p></div>
+      </form>
+      <p id="vout" aria-live="polite"></p>
+    </div>
+    <div class="content-section">
+      <h2>Apa itu llms.txt dan di mana letaknya</h2>
+      <p>Format llms.txt (llmstxt.org) meminta: judul H1 berisi nama situs, ringkasan dalam kutipan (&gt; …), dan bagian H2 berisi tautan Markdown dengan deskripsi singkat tiap halaman. Generator ini menghasilkan persis itu dan validator menandai yang kurang.</p>
+      <p class="source-note">Format diperiksa 16 Desember 2026 terhadap llmstxt.org. KodaTools menerbitkan llms.txt sendiri dengan struktur yang sama. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Alat terkait: <a href="/id/penghitung-token">penghitung token AI</a> · <a href="/id">alat Indonesia</a> · <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { parseLinkLines, buildLlmsTxt, validateLlmsTxt } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const msgs = {
+  'empty': 'Berkas kosong.',
+  'missing-h1': 'Judul H1 (# Nama) belum ada.',
+  'multiple-h1': 'Ada lebih dari satu judul H1.',
+  'missing-summary': 'Ringkasan kutipan (> …) belum ada.',
+  'missing-section': 'Bagian H2 (## …) belum ada.',
+  'missing-links': 'Belum ada daftar tautan.',
+  'bad-link-format': 'Ada tautan yang tidak mengikuti format - [Judul](URL).',
+  'relative-url': 'Pakai URL absolut (https://…), bukan relatif.',
+  'duplicate-url': 'Ada URL yang berulang.',
+  'too-large': 'Berkas terlalu besar.'
+};
+function render() {
+  const links = parseLinkLines($('links').value, $('base').value.trim());
+  const txt = buildLlmsTxt({ name: $('name').value, summary: $('summary').value, sectionTitle: $('section').value, links });
+  $('out').value = txt;
+  const issues = validateLlmsTxt(txt);
+  $('check').textContent = issues.length ? issues.map((i) => msgs[i] || i).join(' ') : 'Format benar: siap diunggah.';
+}
+['name','base','summary','section','links'].forEach((id) => $(id).addEventListener('input', render));
+render();
+$('vin').addEventListener('input', () => {
+  const v = $('vin').value;
+  if (!v.trim()) { $('vout').textContent = ''; return; }
+  const issues = validateLlmsTxt(v);
+  $('vout').textContent = issues.length ? issues.map((i) => msgs[i] || i).join(' ') : 'Format benar: siap diunggah.';
+});
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('out').value); e.target.textContent = 'Tersalin'; setTimeout(() => e.target.textContent = 'Salin llms.txt', 1400); });
+$('dl-btn').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([$('out').value], { type: 'text/plain' }));
+  a.download = 'llms.txt'; a.click(); URL.revokeObjectURL(a.href);
+});
+</script>

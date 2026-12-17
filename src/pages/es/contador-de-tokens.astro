@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/contador-de-tokens';
+const faq = [
+  ["¿Es exacto este contador de tokens?", "No: cada modelo usa su propio tokenizador. Esta herramienta estima con coeficientes por tipo de carácter (latino, acentuado, tailandés, árabe, CJK) y muestra un rango. Para presupuestar usa el extremo alto; para el número exacto usa el tokenizador oficial de tu proveedor."],
+  ["¿Por qué el español usa más tokens que el inglés?", "Los tokenizadores se entrenan sobre todo con inglés, así que las palabras en español —y más con acentos y eñes— se parten en más piezas. El mismo texto suele costar más tokens en español que en inglés."],
+  ["¿Mi texto se envía a un servidor?", "No. La estimación corre en tu navegador; al cerrar la página el texto desaparece."],
+  ["¿Qué precio debo poner?", "El precio de entrada por millón de tokens del modelo que uses, desde la página de precios de tu proveedor. Los precios cambian seguido, por eso no lo fijamos aquí."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Contador de tokens IA en español', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Contador de tokens IA en español', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Contador de tokens IA en español — estima tokens y costo de API" description="Pega tu texto en español y estima cuántos tokens usa y cuánto costaría en una API de IA. Cálculo local, sin subir tu texto, con rango bajo y alto." schema={schema} alternates={[{ hreflang: 'es', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/es' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Contador de tokens IA en español</nav>
+    <p class="eyebrow">Español · Gratis · Sin registro</p>
+    <h1>Contador de tokens IA en español</h1>
+    <p class="subtitle">Pega un prompt o documento y estima los tokens antes de enviarlo a una API: rango bajo–alto, costo por petición, por día y por mes, y cuánto ocupa de tu ventana de contexto. Todo se calcula en tu navegador.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">Tu texto o prompt</label><textarea id="text" rows="9">Escribe aquí tu prompt en español. Por ejemplo: resume este documento en cinco puntos, con un tono claro y sin perder las cifras importantes.</textarea><p class="hint">Tu texto no sale de tu navegador.</p></div>
+        <div class="field"><label for="price">Precio por 1 millón de tokens de entrada (USD)</label><input type="number" id="price" value="1" min="0" step="0.01" inputmode="decimal"><p class="hint">Copia el precio de tu proveedor; cambia según el modelo.</p></div>
+        <div class="field"><label for="req">Peticiones por día</label><input type="number" id="req" value="100" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="ctx">Ventana de contexto (tokens)</label><input type="number" id="ctx" value="128000" min="0" step="1000" inputmode="numeric"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Tokens estimados</div><div class="result-value" id="r-mid">—</div><div class="result-sub" id="r-range"></div></div>
+        <p id="r-stats"></p>
+        <p id="r-cost"></p>
+        <p id="r-ctx"></p>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar estimación</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Cómo se estima (y por qué es un rango)</h2>
+      <p>Cada carácter suma según su alfabeto: el latino básico cuenta menos, el latino acentuado un poco más, y los alfabetos tailandés, árabe o CJK bastante más por carácter. Sumamos un coeficiente bajo y uno alto y mostramos ambos: si tu presupuesto aguanta el extremo alto, aguanta el tokenizador real en la mayoría de los casos.</p>
+      <p class="source-note">Estimación revisada el 16 de diciembre de 2026. No sustituye el tokenizador oficial de ningún proveedor.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Herramientas relacionadas: <a href="/es/generador-llms-txt">generador de llms.txt</a> · <a href="/es">herramientas en español</a> · <a href="/es/factura">generador de facturas</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { estimateTokens, tokenCost } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Math.round(n).toLocaleString('es');
+const money = (n) => '$' + n.toLocaleString('es', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+function render() {
+  const r = estimateTokens($('text').value);
+  const price = parseFloat($('price').value) || 0;
+  const req = parseFloat($('req').value) || 0;
+  const ctx = parseFloat($('ctx').value) || 0;
+  const c = tokenCost(r.high, price, req);
+  $('r-mid').textContent = fmt(r.mid) + ' tokens';
+  $('r-range').textContent = 'Rango estimado: ' + fmt(r.low) + '–' + fmt(r.high);
+  $('r-stats').textContent = fmt(r.chars) + ' caracteres · ' + fmt(r.words) + ' palabras · ' + fmt(r.bytes) + ' bytes';
+  $('r-cost').textContent = 'Costo con el extremo alto: ' + money(c.perRequest) + ' / petición · ' + money(c.perDay) + ' / día · ' + money(c.perMonth) + ' / mes';
+  $('r-ctx').textContent = ctx > 0 ? 'Uso de la ventana de contexto: ' + (r.high / ctx * 100).toFixed(1) + '%' : '';
+}
+['text','price','req','ctx'].forEach((id) => $(id).addEventListener('input', render));
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('r-mid').textContent + ' (' + $('r-range').textContent + ')'); e.target.textContent = 'Estimación copiada'; setTimeout(() => e.target.textContent = 'Copiar estimación', 1400); });
+</script>

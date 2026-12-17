@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/tools/skill-md-validator';
+const faq = [
+  [
+    "Why does the description matter so much?",
+    "Agents see the name and description of every installed skill and load the full SKILL.md only when the description matches the request. A description without clear trigger wording (\"Use when…\") is the most common reason a skill never fires."
+  ],
+  [
+    "Is my SKILL.md uploaded anywhere?",
+    "No. The check runs in JavaScript in your browser. Close the page and the text is gone."
+  ],
+  [
+    "What does the risky-pattern warning mean?",
+    "The body contains a pattern worth reading before you trust the skill, such as piping a downloaded script into a shell or deleting from the root folder. It is a heuristic warning, not proof of harm — and finding none does not prove a skill is safe."
+  ],
+  [
+    "Which agents read SKILL.md?",
+    "The open Agent Skills format is read by a growing list of coding agents. The same folder should work across them if it follows the specification checked here."
+  ]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "SKILL.md Validator", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "Developer tools", item: 'https://www.kodatools.com/tools/excel-to-json' }, { '@type': 'ListItem', position: 2, name: "SKILL.md Validator", item: url }] },
+];
+---
+<BaseLayout lang="en-US" title="SKILL.md Validator — Check Agent Skills Against the Spec" description="Paste a SKILL.md and check it against the Agent Skills specification: name and description limits, allowed fields, folder match, body size and risky patterns. Runs in your browser." schema={schema} >
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/tools/excel-to-json">Developer tools</a><span class="sep">/</span>SKILL.md Validator</nav>
+    <p class="eyebrow">Developer tools · Free · No sign-up</p>
+    <h1>SKILL.md Validator</h1>
+    <p class="subtitle">Paste your SKILL.md before you publish or install it. We check the frontmatter rules agents actually enforce — name format and length, description limit and trigger wording, allowed fields, folder-name match — plus body size and risky command patterns. Nothing is uploaded.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">Your SKILL.md</label><textarea id="text" rows="14" spellcheck="false">---
+name: invoice-helper
+description: Creates and checks invoices with tax lines and totals. Use when the user asks to bill a client, fix an invoice, or check a tax amount.
+license: MIT
+---
+
+# Invoice helper
+
+## Steps
+1. Read the items and tax rate.
+2. Check the total before sending.
+</textarea><p class="hint">Checked locally in your browser; nothing is uploaded.</p></div>
+        <div class="field"><label for="folder">Folder name (optional)</label><input type="text" id="folder" value="invoice-helper" autocomplete="off"><p class="hint">The spec requires name to match the folder the SKILL.md sits in.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Verdict</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-stats"></div></div>
+        <ul id="r-issues"></ul>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copy report</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>What the specification requires</h2>
+      <p>An Agent Skill is a folder with a SKILL.md: YAML frontmatter, then Markdown instructions. Only six frontmatter fields are allowed — name, description, license, compatibility, metadata and allowed-tools; anything else belongs under metadata. The name is 1–64 characters of lowercase letters, digits and single hyphens, and must match the folder name. The description is 1–1,024 characters and must say what the skill does and when to use it, because agents decide whether to load the skill from that text alone. Compatibility, if present, is at most 500 characters. Keep the body under 500 lines and roughly 5,000 tokens; move detail into reference files the agent loads only when needed.</p>
+      <p class="source-note">Rules checked against the Agent Skills specification (agentskills.io) on December 17, 2026. This is an independent checker, not an official validator, and passing does not prove a skill is safe or effective.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Related: <a href="/tools/excel-to-json">Excel to JSON converter</a> · <a href="/es/generador-llms-txt">llms.txt generator (Spanish)</a> · <a href="/">all tools</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { validateSkillMd } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const MSGS = {"empty": "The file is empty.", "missing-frontmatter": "No YAML frontmatter: the file must start with a --- line.", "unclosed-frontmatter": "The frontmatter is never closed with a second --- line.", "missing-name": "Missing required field: name.", "name-too-long": "name is longer than 64 characters.", "name-format": "name must be lowercase letters, digits and single hyphens, with no hyphen at either end.", "name-folder-mismatch": "name does not match the folder name ({detail}).", "missing-description": "Missing required field: description.", "description-too-long": "description is longer than 1,024 characters.", "description-xml": "description must not contain XML/HTML tags.", "description-short": "description is very short; agents may not match it to requests.", "description-no-trigger": "description does not say when to use the skill. Add trigger wording such as \"Use when…\".", "compatibility-too-long": "compatibility is longer than 500 characters.", "unknown-field": "Unknown frontmatter field: {detail}. Only name, description, license, compatibility, metadata and allowed-tools are allowed.", "body-empty": "The body after the frontmatter is empty.", "body-too-long": "Body is over 500 lines; move detail into reference files.", "body-token-budget": "Estimated size is over about 5,000 tokens; trim or split into references.", "body-no-headings": "The body has no Markdown headings; structure helps agents follow steps.", "risky-pattern": "Risky pattern found (for example download-and-run or recursive delete). Read those lines before trusting this skill."};
+const L = {"ok": "Valid — no errors", "warn": "Valid, with warnings", "bad": "Not valid yet", "stats": "{lines} lines · name {name}/64 · description {desc}/1024 · about {tokens} tokens (estimate)", "noissues": "No problems found. Still test the skill on real requests: a valid file can still trigger at the wrong time.", "copied": "Report copied", "copy": "Copy report"};
+let report = '';
+function render() {
+  const r = validateSkillMd($('text').value, $('folder').value);
+  const errors = r.issues.filter((i) => i.level === 'error').length;
+  $('r-verdict').textContent = errors ? L.bad : (r.issues.length ? L.warn : L.ok);
+  $('r-stats').textContent = L.stats.replace('{lines}', r.stats.lines).replace('{name}', r.stats.nameChars).replace('{desc}', r.stats.descChars).replace('{tokens}', r.stats.estTokens.toLocaleString());
+  const items = r.issues.length ? r.issues.map((i) => (i.level === 'error' ? '✗ ' : '⚠ ') + (MSGS[i.code] || i.code).replace('{detail}', i.detail)) : [L.noissues];
+  $('r-issues').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-issues').appendChild(li); }
+  report = $('r-verdict').textContent + '\n' + $('r-stats').textContent + '\n' + items.join('\n');
+}
+['text','folder'].forEach((id) => $(id).addEventListener('input', render));
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(report); e.target.textContent = L.copied; setTimeout(() => e.target.textContent = L.copy, 1400); });
+</script>

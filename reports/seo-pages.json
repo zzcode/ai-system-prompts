@@ -67,6 +67,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ar/payment-reminder-generator",
+    "primaryTopic": "مولّد رسائل تذكير بالدفع",
+    "title": "رسالة تذكير بالدفع: طالب بفاتورة متأخرة بأدب | KodaTools",
+    "description": "أنشئ رسالة تذكير بالدفع ودودة أو حازمة أو أخيرة لفاتورة متأخرة، مع احتساب اختياري لغرامة التأخير. مجانًا وجاهزة للنسخ إلى واتساب أو البريد.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ar/tafqit",
     "primaryTopic": "تفقيط المبلغ بالحروف",
     "title": "تفقيط المبلغ: كتابة المبلغ بالحروف بالريال والهللة | KodaTools",
@@ -2933,6 +2945,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/es/contador-de-tokens",
+    "primaryTopic": "Contador de tokens IA en español",
+    "title": "Contador de tokens IA en español — estima tokens y costo de API | KodaTools",
+    "description": "Pega tu texto en español y estima cuántos tokens usa y cuánto costaría en una API de IA. Cálculo local, sin subir tu texto, con rango bajo y alto.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/es/convertir-numero-a-letra",
     "primaryTopic": "Convertir número a letra",
     "title": "Convertir número a letra: cantidad en letra para cheques y facturas | KodaTools",
@@ -2949,6 +2973,30 @@
     "primaryTopic": "Generador de facturas",
     "title": "Generador de facturas gratis en PDF, con IVA o IGV | KodaTools",
     "description": "Crea tu factura en minutos: datos del emisor y del cliente, impuesto según tu país (IVA, IGV), total en número y en letra. Descarga en PDF o imprime, sin registro.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/generador-llms-txt",
+    "primaryTopic": "Generador y validador de llms.txt",
+    "title": "Generador de llms.txt en español — crea y valida tu archivo | KodaTools",
+    "description": "Crea un llms.txt válido para tu sitio: título, resumen y enlaces clave para asistentes de IA. Valida también un archivo existente. Gratis y local.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/generador-tarjeta-2026",
+    "primaryTopic": "Generador de tarjeta Mi 2026",
+    "title": "Tarjeta Mi 2026: generador de resumen del año para compartir | KodaTools",
+    "description": "Crea tu tarjeta Mi 2026 con tus tres números y descarga un PNG listo para compartir en WhatsApp, Facebook o Instagram. Gratis, sin registro, sin subir nada.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2974,6 +3022,18 @@
     "primaryTopic": "Generador de recibos de pago",
     "title": "Generador de recibos de pago gratis, con cantidad en letra | KodaTools",
     "description": "Crea un recibo de pago con la cantidad en número y en letra, concepto, fecha y firma. Listo para imprimir o guardar en PDF, sin registro.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/recordatorio-de-pago",
+    "primaryTopic": "Generador de recordatorio de pago",
+    "title": "Recordatorio de pago: cobra una factura vencida sin sonar agresivo | KodaTools",
+    "description": "Genera un recordatorio de pago amable, firme o final para una factura vencida, con cálculo opcional de intereses de mora. Gratis y listo para copiar a WhatsApp o correo.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3010,6 +3070,18 @@
     "primaryTopic": "Solicitud de permiso laboral — Perú",
     "title": "Solicitud de permiso laboral en Perú: modelo con licencia por fallecimiento y vacaciones | KodaTools",
     "description": "Modelo de solicitud de permiso laboral para Perú: 5 días por fallecimiento de familiar (Ley 31602), vacaciones de 30 días y permiso personal negociado. Completa tus datos y descarga la carta.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/validador-skill-md",
+    "primaryTopic": "Validador de SKILL.md",
+    "title": "Validador de SKILL.md en español — revisa tu skill de agente | KodaTools",
+    "description": "Pega tu SKILL.md y revísalo contra la especificación Agent Skills: límites de name y description, campos permitidos, coincidencia con la carpeta, tamaño y patrones de riesgo. En tu navegador.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3132,6 +3204,18 @@
     "description": "2026 quarterly estimated tax due dates for 1099 and self-employed workers: Apr 15, Jun 15, Sep 15 and Jan 15, 2027. Safe harbor 90/100/110% rules and the new $2,000 1099-NEC threshold.",
     "structuredData": [
       "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/ai-receptionist-cost-calculator",
+    "primaryTopic": "AI Receptionist Cost Calculator",
+    "title": "AI Receptionist Cost Calculator — AI vs Hiring a Receptionist | KodaTools",
+    "description": "Compare an AI receptionist plan (monthly fee, included minutes, overage) with hiring a human receptionist, plus the value of missed calls. Enter your own vendor quote.",
+    "structuredData": [
+      "WebApplication",
       "FAQPage",
       "BreadcrumbList"
     ],
@@ -3332,6 +3416,18 @@
     "primaryTopic": "Net Worth Calculator",
     "title": "Net Worth Calculator - Calculate Your Net Worth | KodaTools",
     "description": "Free net worth calculator. Add up your assets and liabilities to find your net worth. See your financial position instantly. No sign-up.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/finance/payment-reminder-generator",
+    "primaryTopic": "Payment Reminder Email Generator",
+    "title": "Payment Reminder Email Generator (US) — Chase Overdue Invoices Politely | KodaTools",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in the United States.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4338,6 +4434,30 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/generator-kartu-2026",
+    "primaryTopic": "Generator Kartu Rangkuman 2026",
+    "title": "Kartu Rangkuman 2026: Buat Kartu Kilas Balik Tahun Ini | KodaTools",
+    "description": "Buat kartu Rangkuman 2026 dengan tiga angka Anda dan unduh PNG siap bagikan ke WhatsApp, Facebook, atau Instagram. Gratis, tanpa daftar, tanpa unggah.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/id/generator-llms-txt",
+    "primaryTopic": "Generator & Validator llms.txt",
+    "title": "Generator llms.txt Bahasa Indonesia — Buat & Validasi Berkas | KodaTools",
+    "description": "Buat llms.txt yang valid untuk situs Anda: judul, ringkasan, dan tautan penting untuk asisten AI. Validasi berkas yang sudah ada. Gratis dan lokal.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id",
     "primaryTopic": "Berapa gaji yang benar-benar masuk ke rekening?",
     "title": "Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah | KodaTools",
@@ -4347,6 +4467,18 @@
       "FAQPage",
       "BreadcrumbList",
       "ItemList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/id/kalkulator-biaya-agen-suara-ai",
+    "primaryTopic": "Kalkulator Biaya Agen Suara AI",
+    "title": "Kalkulator Biaya Agen Suara AI — Biaya per Menit vs Agen Manusia | KodaTools",
+    "description": "Hitung biaya agen suara AI dalam rupiah: tarif per menit platform dan teleponi, menit termasuk, tingkat containment, dibandingkan biaya tim agen manusia. Isi penawaran vendor Anda.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "technicalSEO": "pass"
   },
@@ -4375,6 +4507,30 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/penghitung-token",
+    "primaryTopic": "Penghitung Token AI Bahasa Indonesia",
+    "title": "Penghitung Token AI Bahasa Indonesia — Estimasi Token & Biaya API | KodaTools",
+    "description": "Tempel teks Bahasa Indonesia dan perkirakan jumlah token serta biaya API AI. Dihitung lokal di browser, teks tidak diunggah, hasil berupa rentang.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/id/pengingat-pembayaran",
+    "primaryTopic": "Generator Pengingat Pembayaran",
+    "title": "Pengingat Pembayaran: Tagih Invoice Jatuh Tempo dengan Sopan | KodaTools",
+    "description": "Buat pengingat pembayaran ramah, tegas, atau terakhir untuk invoice yang jatuh tempo, dengan hitungan bunga keterlambatan opsional. Gratis, siap salin ke WhatsApp atau email.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id/surat-lamaran-kerja",
     "primaryTopic": "Generator Surat Lamaran Kerja, Resign & Izin",
     "title": "Generator Surat Lamaran Kerja, Resign & Izin Sakit | KodaTools",
@@ -4391,6 +4547,18 @@
     "primaryTopic": "Terbilang Rupiah Online — Angka ke Huruf",
     "title": "Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi | KodaTools",
     "description": "Ubah angka menjadi huruf Bahasa Indonesia: 1.250.500 = satu juta dua ratus lima puluh ribu lima ratus rupiah. Format kwitansi # … #, sen, huruf kapital, siap salin.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/id/validator-skill-md",
+    "primaryTopic": "Validator SKILL.md",
+    "title": "Validator SKILL.md Bahasa Indonesia — Cek Skill Agent Anda | KodaTools",
+    "description": "Tempel SKILL.md dan periksa terhadap spesifikasi Agent Skills: batas name dan description, field yang diizinkan, kesesuaian folder, ukuran isi, dan pola berisiko. Jalan di browser.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4462,6 +4630,18 @@
     "primaryTopic": "Kenya Net Pay & PAYE Calculator 2026",
     "title": "Kenya Net Pay & PAYE Calculator 2026 — NSSF, SHIF, Housing Levy | KodaTools",
     "description": "Kenya net salary calculator for 2026: NSSF (Year 4 limits from Feb 2026), SHIF 2.75%, Housing Levy 1.5% deducted before PAYE, five PAYE bands and KSh 2,400 personal relief. Includes gross-from-net reverse mode.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ke/payment-reminder-generator",
+    "primaryTopic": "Payment Reminder Email Generator",
+    "title": "Payment Reminder Email Generator (Kenya) — Chase Overdue Invoices | KodaTools",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in Kenya.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4615,6 +4795,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ng/payment-reminder-generator",
+    "primaryTopic": "Payment Reminder Email Generator",
+    "title": "Payment Reminder Email Generator (Nigeria) — Chase Overdue Invoices | KodaTools",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in Nigeria.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ng/post-utme-score-needed",
     "primaryTopic": "What Post-UTME Score Do I Need?",
     "title": "What Post-UTME Score Do I Need? Target Aggregate Calculator | KodaTools",
@@ -4643,6 +4835,30 @@
     "primaryTopic": "13th Month Pay Calculator",
     "title": "13th Month Pay Calculator Philippines 2026 — Pro-Rated & Tax-Free Limit | KodaTools",
     "description": "Compute your 13th month pay the DOLE way: total basic salary earned in the year divided by 12. Handles mid-year hires, resignations and the ₱90,000 tax-free limit.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/2026-wrapped-card-generator",
+    "primaryTopic": "2026 Wrapped Card Generator",
+    "title": "2026 Wrapped Card Generator — Make Your Year-in-Review Card | KodaTools",
+    "description": "Create a 2026 Wrapped card with your own three numbers and download a share-ready PNG for Facebook or Messenger. Free, no sign-up, nothing uploaded.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/ai-voice-agent-cost-calculator",
+    "primaryTopic": "AI Voice Agent Cost Calculator (Philippines)",
+    "title": "AI Voice Agent Cost Calculator Philippines — Peso Cost per Minute vs Agents | KodaTools",
+    "description": "Price an AI voice agent in pesos: per-minute platform and telephony rates, included minutes, containment rate, compared with your human agent team cost. Enter your vendor quote.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4874,6 +5090,30 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/th/ai-token-counter",
+    "primaryTopic": "นับโทเคน AI ภาษาไทย",
+    "title": "นับโทเคน AI ภาษาไทย — ประมาณโทเคนและค่า API | KodaTools",
+    "description": "วางข้อความภาษาไทยแล้วประมาณจำนวนโทเคนและค่าใช้จ่าย API AI คำนวณในเบราว์เซอร์ ไม่ส่งข้อความออก แสดงผลเป็นช่วงต่ำ–สูง",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/ai-voice-agent-cost-calculator",
+    "primaryTopic": "คำนวณต้นทุนเอเจนต์เสียง AI",
+    "title": "คำนวณต้นทุนเอเจนต์เสียง AI — ค่าใช้จ่ายต่อนาทีเทียบพนักงาน | KodaTools",
+    "description": "คำนวณต้นทุนเอเจนต์เสียง AI เป็นบาท: ค่าต่อนาทีของแพลตฟอร์มและค่าโทร นาทีที่รวมในแพ็กเกจ อัตราปิดเคสเอง เทียบกับต้นทุนทีมพนักงาน ใส่ใบเสนอราคาของคุณ",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/th/baht-amount-in-words",
     "primaryTopic": "เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน)",
     "title": "เขียนจำนวนเงินเป็นตัวอักษร บาทถ้วน สตางค์ — แปลงตัวเลขเป็นคำอ่านไทย | KodaTools",
@@ -4931,6 +5171,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/th/payment-reminder-generator",
+    "primaryTopic": "สร้างข้อความทวงชำระเงิน",
+    "title": "ข้อความทวงชำระเงิน: ทวงใบแจ้งหนี้เลยกำหนดอย่างสุภาพ | KodaTools",
+    "description": "สร้างข้อความทวงชำระเงินแบบสุภาพ จริงจัง หรือแจ้งครั้งสุดท้าย พร้อมคำนวณดอกเบี้ยผิดนัด คัดลอกไปใช้ใน LINE หรืออีเมลได้ฟรี",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/th/promptpay-qr",
     "primaryTopic": "สร้าง QR พร้อมเพย์",
     "title": "สร้าง QR พร้อมเพย์ ฟรี ระบุยอดเงินได้ | KodaTools",
@@ -4945,6 +5197,18 @@
     "primaryTopic": "คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน",
     "title": "คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน — ภาษีเงินได้บุคคลธรรมดาและประกันสังคม | KodaTools",
     "description": "คำนวณภาษีเงินเดือนที่ถูกหัก ณ ที่จ่ายรายเดือน หลังหักค่าใช้จ่าย ค่าลดหย่อนส่วนตัว และประกันสังคม ตามอัตราภาษีเงินได้บุคคลธรรมดา ฟรี ไม่ต้องสมัคร",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/skill-md-validator",
+    "primaryTopic": "ตรวจ SKILL.md",
+    "title": "ตรวจ SKILL.md ภาษาไทย — เช็ก skill ของเอเจนต์ตามสเปก | KodaTools",
+    "description": "วาง SKILL.md แล้วตรวจตามสเปก Agent Skills: ขีดจำกัด name และ description ฟิลด์ที่อนุญาต ชื่อโฟลเดอร์ต้องตรง ขนาดเนื้อหา และรูปแบบคำสั่งเสี่ยง คำนวณในเบราว์เซอร์",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4979,6 +5243,30 @@
     "primaryTopic": "Excel to JSON Converter",
     "title": "Excel to JSON Converter: XLSX & CSV, No Upload | KodaTools",
     "description": "Convert XLSX or CSV to JSON in your browser. Export one worksheet or all sheets, preview the result and download JSON. Files stay on your device. No account or upload.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/tools/skill-md-validator",
+    "primaryTopic": "SKILL.md Validator",
+    "title": "SKILL.md Validator — Check Agent Skills Against the Spec | KodaTools",
+    "description": "Paste a SKILL.md and check it against the Agent Skills specification: name and description limits, allowed fields, folder match, body size and risky patterns. Runs in your browser.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk/ai-receptionist-cost-calculator",
+    "primaryTopic": "AI Receptionist Cost Calculator (UK)",
+    "title": "AI Receptionist Cost Calculator UK — AI vs Hiring a Receptionist | KodaTools",
+    "description": "Compare an AI receptionist plan (monthly fee, included minutes, overage) with hiring a human receptionist in the UK, plus the value of missed calls. Enter your own vendor quote.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5028,6 +5316,18 @@
     "primaryTopic": "Maternity Allowance Calculator 2026/27",
     "title": "Maternity Allowance Calculator 2026/27 — SMP vs MA vs Occupational Pay | KodaTools",
     "description": "Compare Statutory Maternity Pay, Maternity Allowance (£194.32/week, tax-free) and occupational maternity pay for 2026/27, and plan savings for time off with a baby.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk/payment-reminder-generator",
+    "primaryTopic": "Payment Reminder Email Generator",
+    "title": "Payment Reminder Email Generator (UK) — Chase Overdue Invoices Politely | KodaTools",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in the United Kingdom.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

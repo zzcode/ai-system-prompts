@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/validator-skill-md';
+const faq = [
+  [
+    "Kenapa description sangat penting?",
+    "Agent melihat name dan description setiap skill terpasang dan hanya memuat SKILL.md lengkap bila description cocok dengan permintaan. Description tanpa kalimat pemicu yang jelas (\"Gunakan saat…\") adalah penyebab paling umum skill tidak pernah terpicu."
+  ],
+  [
+    "Apakah SKILL.md saya diunggah?",
+    "Tidak. Pemeriksaan berjalan dengan JavaScript di browser Anda. Tutup halaman, teksnya hilang."
+  ],
+  [
+    "Apa arti peringatan pola berisiko?",
+    "Isi berkas mengandung pola yang perlu dibaca sebelum mempercayai skill, misalnya menjalankan skrip unduhan atau menghapus dari folder root. Ini peringatan heuristik, bukan bukti bahaya; dan tidak menemukan pola tidak menjamin skill aman."
+  ],
+  [
+    "Agent apa saja yang membaca SKILL.md?",
+    "Format terbuka Agent Skills dibaca makin banyak coding agent. Folder yang sama seharusnya bekerja di semuanya bila mengikuti spesifikasi yang diperiksa di sini."
+  ]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Validator SKILL.md", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "Alat Indonesia", item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: "Validator SKILL.md", item: url }] },
+];
+---
+<BaseLayout lang="id" title="Validator SKILL.md Bahasa Indonesia — Cek Skill Agent Anda" description="Tempel SKILL.md dan periksa terhadap spesifikasi Agent Skills: batas name dan description, field yang diizinkan, kesesuaian folder, ukuran isi, dan pola berisiko. Jalan di browser." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/id' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Validator SKILL.md</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Validator SKILL.md</h1>
+    <p class="subtitle">Tempel SKILL.md sebelum Anda menerbitkan atau memasangnya. Kami memeriksa aturan yang benar-benar diterapkan agent: format dan panjang name, batas description dan kalimat pemicunya, field yang diizinkan, serta kesesuaian dengan nama folder — plus ukuran isi dan pola perintah berisiko. Tidak ada yang diunggah.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">SKILL.md Anda</label><textarea id="text" rows="14" spellcheck="false">---
+name: invoice-helper
+description: Membuat dan memeriksa invoice beserta pajak dan totalnya. Gunakan saat pengguna meminta menagih klien, memperbaiki invoice, atau memeriksa jumlah pajak.
+license: MIT
+---
+
+# Pembantu invoice
+
+## Langkah
+1. Baca item dan tarif pajak.
+2. Periksa total sebelum mengirim.
+</textarea><p class="hint">Diperiksa lokal di browser Anda; tidak diunggah.</p></div>
+        <div class="field"><label for="folder">Nama folder (opsional)</label><input type="text" id="folder" value="invoice-helper" autocomplete="off"><p class="hint">Spesifikasi mewajibkan name sama dengan folder tempat SKILL.md berada.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Hasil</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-stats"></div></div>
+        <ul id="r-issues"></ul>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin laporan</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Yang diwajibkan spesifikasi</h2>
+      <p>Agent Skill adalah folder berisi SKILL.md: frontmatter YAML, lalu instruksi Markdown. Hanya enam field frontmatter yang diizinkan — name, description, license, compatibility, metadata, dan allowed-tools; selebihnya masuk ke metadata. Name terdiri dari 1–64 karakter huruf kecil, angka, dan tanda hubung tunggal, serta harus sama dengan nama folder. Description 1–1.024 karakter dan harus menjelaskan apa yang dilakukan skill dan kapan menggunakannya, karena agent memutuskan memuat skill hanya dari teks itu. Compatibility, bila ada, maksimal 500 karakter. Jaga isi di bawah 500 baris dan sekitar 5.000 token; pindahkan detail ke berkas referensi.</p>
+      <p class="source-note">Aturan diperiksa terhadap spesifikasi Agent Skills (agentskills.io) pada 17 Desember 2026. Ini pemeriksa independen, bukan validator resmi; lolos pemeriksaan tidak membuktikan skill aman atau efektif. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Terkait: <a href="/id/penghitung-token">penghitung token AI</a> · <a href="/id/generator-llms-txt">generator llms.txt</a> · <a href="/id">alat Indonesia</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { validateSkillMd } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const MSGS = {"empty": "Berkas kosong.", "missing-frontmatter": "Tidak ada frontmatter YAML: berkas harus diawali baris ---.", "unclosed-frontmatter": "Frontmatter tidak pernah ditutup dengan baris --- kedua.", "missing-name": "Field wajib hilang: name.", "name-too-long": "name lebih dari 64 karakter.", "name-format": "name hanya boleh huruf kecil, angka, dan tanda hubung tunggal, tanpa tanda hubung di awal/akhir.", "name-folder-mismatch": "name tidak sama dengan nama folder ({detail}).", "missing-description": "Field wajib hilang: description.", "description-too-long": "description lebih dari 1.024 karakter.", "description-xml": "description tidak boleh mengandung tag XML/HTML.", "description-short": "description sangat pendek; agent mungkin tidak mencocokkannya dengan permintaan.", "description-no-trigger": "description tidak menyebut kapan skill digunakan. Tambahkan kalimat pemicu seperti \"Gunakan saat…\".", "compatibility-too-long": "compatibility lebih dari 500 karakter.", "unknown-field": "Field tidak diizinkan: {detail}. Hanya name, description, license, compatibility, metadata, dan allowed-tools.", "body-empty": "Isi setelah frontmatter kosong.", "body-too-long": "Isi lebih dari 500 baris; pindahkan detail ke berkas referensi.", "body-token-budget": "Estimasi ukuran lebih dari sekitar 5.000 token; pangkas atau bagi ke referensi.", "body-no-headings": "Isi tidak punya judul Markdown; struktur membantu agent mengikuti langkah.", "risky-pattern": "Pola berisiko ditemukan (misalnya unduh-lalu-jalankan atau hapus rekursif). Baca baris itu sebelum mempercayai skill ini."};
+const L = {"ok": "Valid: tanpa error", "warn": "Valid, dengan peringatan", "bad": "Belum valid", "stats": "{lines} baris · name {name}/64 · description {desc}/1024 · sekitar {tokens} token (estimasi)", "noissues": "Tidak ada masalah. Tetap uji skill dengan permintaan nyata: berkas yang valid bisa terpicu pada saat yang salah.", "copied": "Laporan tersalin", "copy": "Salin laporan"};
+let report = '';
+function render() {
+  const r = validateSkillMd($('text').value, $('folder').value);
+  const errors = r.issues.filter((i) => i.level === 'error').length;
+  $('r-verdict').textContent = errors ? L.bad : (r.issues.length ? L.warn : L.ok);
+  $('r-stats').textContent = L.stats.replace('{lines}', r.stats.lines).replace('{name}', r.stats.nameChars).replace('{desc}', r.stats.descChars).replace('{tokens}', r.stats.estTokens.toLocaleString());
+  const items = r.issues.length ? r.issues.map((i) => (i.level === 'error' ? '✗ ' : '⚠ ') + (MSGS[i.code] || i.code).replace('{detail}', i.detail)) : [L.noissues];
+  $('r-issues').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-issues').appendChild(li); }
+  report = $('r-verdict').textContent + '\n' + $('r-stats').textContent + '\n' + items.join('\n');
+}
+['text','folder'].forEach((id) => $(id).addEventListener('input', render));
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(report); e.target.textContent = L.copied; setTimeout(() => e.target.textContent = L.copy, 1400); });
+</script>

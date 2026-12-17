@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/kalkulator-biaya-agen-suara-ai';
+const faq = [
+  [
+    "Berapa biaya agen suara AI per menit di Indonesia?",
+    "Tergantung tumpukannya: platform, speech-to-text, model, text-to-speech, dan teleponi ke nomor Indonesia. Isi setiap lapisan dari penawaran Anda di atas — baris biaya menyeluruh menunjukkan angka per menit yang sebenarnya."
+  ],
+  [
+    "Apakah AI akan menggantikan agen kami?",
+    "Perbandingan yang jujur adalah biaya per menit yang ditangani pada tingkat containment realistis, bukan janji jumlah karyawan. Kebanyakan operasi mulai dari panggilan di luar jam kerja, limpahan antrean, dan transaksi sederhana, sementara manusia menangani percakapan kompleks."
+  ],
+  [
+    "Apa itu tingkat containment?",
+    "Porsi menit panggilan yang diselesaikan AI tanpa mengalihkan ke manusia. Bila separuh panggilan tetap dialihkan, hanya separuh menit yang keluar dari antrean manusia, tetapi menit AI dibayar untuk semuanya."
+  ],
+  [
+    "Panggilan apa yang sebaiknya diotomatiskan dulu?",
+    "Panggilan singkat, terstruktur, dan bervolume tinggi: pengingat janji, status pesanan, cek saldo atau jadwal, dan menjawab di luar jam kerja. Ukur containment di sana sebelum menyentuh keluhan atau penagihan."
+  ]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Kalkulator Biaya Agen Suara AI", url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "Alat Indonesia", item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: "Kalkulator Biaya Agen Suara AI", item: url }] },
+];
+---
+<BaseLayout lang="id" title="Kalkulator Biaya Agen Suara AI — Biaya per Menit vs Agen Manusia" description="Hitung biaya agen suara AI dalam rupiah: tarif per menit platform dan teleponi, menit termasuk, tingkat containment, dibandingkan biaya tim agen manusia. Isi penawaran vendor Anda." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/id' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Kalkulator Biaya Agen Suara AI</nav>
+    <p class="eyebrow">Indonesia · Call center · Gratis</p>
+    <h1>Kalkulator Biaya Agen Suara AI</h1>
+    <p class="subtitle">Untuk call center dan tim layanan di Indonesia: jumlahkan seluruh tumpukan biaya per menit — platform, pengenalan suara, model, suara, dan teleponi — lalu bandingkan tagihan bulanannya dengan biaya tim agen. Isi penawaran yang Anda terima; nilai contoh hanya titik awal.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="calls">Panggilan per hari</label><input type="number" id="calls" value="500" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="mins">Rata-rata menit per panggilan</label><input type="number" id="mins" value="4" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="days">Hari operasi per bulan</label><input type="number" id="days" value="26" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="ai">Platform AI + model + suara (Rp per menit)</label><input type="number" id="ai" value="1800" min="0" step="0.01" inputmode="decimal"><p class="hint">Salin dari penawaran vendor. Tarif per menit utama sering belum termasuk teleponi.</p></div>
+        <div class="field"><label for="tel">Teleponi (Rp per menit)</label><input type="number" id="tel" value="500" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field"><label for="fee">Biaya platform bulanan (Rp)</label><input type="number" id="fee" value="0" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="included">Menit termasuk per bulan</label><input type="number" id="included" value="0" min="0" step="50" inputmode="decimal"></div>
+        <div class="field"><label for="containment">Panggilan selesai oleh AI (%)</label><input type="number" id="containment" value="60" min="0" step="1" inputmode="decimal"><p class="hint">Porsi menit panggilan yang diselesaikan AI tanpa manusia. Mulai dari angka konservatif.</p></div>
+        <div class="field"><label for="agents">Agen manusia di antrean ini</label><input type="number" id="agents" value="10" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="human">Biaya penuh per agen / bulan (Rp)</label><input type="number" id="human" value="6500000" min="0" step="1" inputmode="decimal"><p class="hint">Gaji plus BPJS dan tunjangan serta supervisi — angka penuh Anda yang sebenarnya.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Agen suara AI / bulan</div><div class="result-value" id="r-ai">—</div><div class="result-sub" id="r-save"></div></div>
+        <p id="r-minutes"></p>
+        <p id="r-human"></p>
+        <p id="r-allin"></p>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin perbandingan</button>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Cara membandingkan secara adil</h2>
+      <p>Pakai data antrean nyata satu bulan: panggilan per hari dan rata-rata durasi menentukan segalanya. Hitung setiap lapisan biaya, bukan hanya tarif platform utama — teleponi ke nomor Indonesia bisa lebih mahal dari AI-nya sendiri, jadi ada baris tersendiri di atas. Gunakan tingkat containment yang bisa Anda pertahankan: menit saat AI hanya menyapa lalu mengalihkan tetap berbayar sementara manusia yang bekerja. Di sisi manusia gunakan biaya penuh per agen termasuk BPJS dan tunjangan, bukan gaji pokok saja. Uji dulu di satu antrean dan ganti semua nilai contoh dengan angka terukur sebelum memperluas.</p>
+      <p class="source-note">Metode diperiksa 17 Desember 2026. Semua harga Anda isi dari penawaran vendor; nilai contoh adalah titik awal yang bisa diubah, bukan tarif pasar, karena paket sering berubah. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+      <p>Terkait: <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> · <a href="/id/pengingat-pembayaran">pengingat pembayaran</a> · <a href="/id">alat Indonesia</a></p>
+    </div>
+    <div class="content-section"><h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { voiceAgentCost } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const L = {"save": "Hemat {x} / bulan vs tim agen di atas", "more": "Lebih mahal {x} / bulan dari tim agen di atas", "minutes": "{minutes} menit panggilan / bulan · {ai} ditangani AI · {percall} per panggilan", "human_line": "Tim manusia: {x} / bulan · {permin} per menit panggilan", "allin": "Biaya AI menyeluruh: {x} per menit yang ditangani AI", "copied": "Perbandingan tersalin", "copy": "Salin perbandingan"};
+const money = (n) => 'Rp' + n.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = (n) => Math.round(n).toLocaleString('id-ID');
+function render() {
+  const v = (id) => parseFloat($(id).value) || 0;
+  const r = voiceAgentCost({ callsPerDay: v('calls'), minutesPerCall: v('mins'), daysPerMonth: v('days'), aiPerMinute: v('ai'), telephonyPerMinute: v('tel'), aiMonthlyFee: v('fee'), includedMinutes: v('included'), containmentPercent: v('containment'), humanAgents: v('agents'), humanMonthlyPerAgent: v('human') });
+  $('r-ai').textContent = money(r.aiMonthly);
+  $('r-save').textContent = (r.saving >= 0 ? L.save : L.more).replace('{x}', money(Math.abs(r.saving)));
+  $('r-minutes').textContent = L.minutes.replace('{minutes}', num(r.minutes)).replace('{ai}', num(r.aiMinutes)).replace('{percall}', money(r.aiPerCall));
+  $('r-human').textContent = L.human_line.replace('{x}', money(r.humanMonthly)).replace('{permin}', money(r.humanPerMinute));
+  $('r-allin').textContent = L.allin.replace('{x}', money(r.aiPerMinuteAllIn));
+}
+document.querySelectorAll('#f input').forEach((i) => i.addEventListener('input', render));
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('r-ai').textContent + ' — ' + $('r-save').textContent + '. ' + $('r-human').textContent); e.target.textContent = L.copied; setTimeout(() => e.target.textContent = L.copy, 1400); });
+</script>

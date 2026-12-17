@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/generator-kartu-2026';
+const faq = [
+  ["Apakah saya perlu menghubungkan akun?", "Tidak. Ketik angka Anda sendiri; tidak ada yang diunggah dan tidak ada akun musik, bank, atau media sosial yang terhubung."],
+  ["Berapa ukuran kartunya?", "1080 kali 1350 piksel, format potret yang cocok untuk postingan dan cerita Facebook, Instagram, dan WhatsApp."],
+  ["Bisakah untuk usaha saya?", "Bisa: klien dilayani, pesanan terkirim, ulasan bintang lima — tiga angka untuk dirayakan bersama pelanggan."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Generator Kartu Rangkuman 2026', url, applicationCategory: 'DesignApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: 'Generator Kartu Rangkuman 2026', item: url }] },
+];
+---
+<BaseLayout lang="id" title="Kartu Rangkuman 2026: Buat Kartu Kilas Balik Tahun Ini" description="Buat kartu Rangkuman 2026 dengan tiga angka Anda dan unduh PNG siap bagikan ke WhatsApp, Facebook, atau Instagram. Gratis, tanpa daftar, tanpa unggah." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Generator Kartu Rangkuman 2026</nav>
+    <p class="eyebrow">Indonesia · Musiman · Gratis · Menunggu tinjauan penutur asli</p>
+    <h1>Generator Kartu Rangkuman 2026</h1>
+    <p class="subtitle"><strong>Jawaban langsung:</strong> ketik tiga angka 2026 Anda, pilih tema, lalu unduh kartu potret siap posting. Tanpa menghubungkan akun, tanpa unggah apa pun.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="w-name">Nama Anda atau usaha</label><input type="text" id="w-name" value="Budi Santoso"></div>
+        <div class="field"><label for="w-s1l">Label data 1</label><input type="text" id="w-s1l" value="Klien dilayani"></div>
+        <div class="field"><label for="w-s1v">Nilai data 1</label><input type="text" id="w-s1v" value="128"></div>
+        <div class="field"><label for="w-s2l">Label data 2</label><input type="text" id="w-s2l" value="Proyek selesai"></div>
+        <div class="field"><label for="w-s2v">Nilai data 2</label><input type="text" id="w-s2v" value="46"></div>
+        <div class="field"><label for="w-s3l">Label data 3</label><input type="text" id="w-s3l" value="Cangkir kopi"></div>
+        <div class="field"><label for="w-s3v">Nilai data 3</label><input type="text" id="w-s3v" value="312"></div>
+        <div class="field"><label for="w-highlight">Sorotan tahun ini</label><input type="text" id="w-highlight" value="Membuka usaha sendiri"></div>
+        <div class="field"><label for="w-theme">Tema kartu</label><select id="w-theme">
+          <option value="green">Hijau tua</option>
+          <option value="gold">Emas</option>
+          <option value="ink">Tinta</option>
+        </select></div>
+      </form>
+      <div class="result-panel">
+        <canvas id="card" width="1080" height="1350" style="width:100%;height:auto;border-radius:16px" role="img" aria-label="Generator Kartu Rangkuman 2026"></canvas>
+        <button type="button" class="btn btn-primary no-print" id="dl-btn" style="width:100%">Unduh kartu PNG</button>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Tahun Anda, angka Anda</h2>
+      <p>Ketik tiga angka Anda sendiri —klien, proyek, penjualan, olahraga, apa pun— lalu unduh kartu siap bagikan. Tidak ada yang diunggah dan tidak ada akun yang terhubung; kartu digambar di browser Anda.</p>
+      <p class="source-note">Alat musiman ditinjau 16 Desember 2026. Data adalah yang Anda ketik; kami tidak memverifikasi atau menyimpannya.</p>
+      <p>Terkait: <a href="/id/pengingat-pembayaran">pengingat pembayaran</a> · <a href="/id/terbilang-rupiah">terbilang rupiah</a> · <a href="/id">alat Indonesia</a></p>
+    </div>
+    <div class="content-section"><h2>Pertanyaan yang sering diajukan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { wrappedLines } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const THEMES = { green: ['#0d3b33', '#146356', '#f5c86b'], gold: ['#3a2a08', '#8a6414', '#fff3d6'], ink: ['#14181d', '#2b3440', '#9fd8c9'] };
+function wrap(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = String(text).split(/\s+/); let line = ''; let yy = y;
+  for (const w of words) { const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxWidth && line) { ctx.fillText(line, x, yy); line = w; yy += lineHeight; } else line = test; }
+  if (line) ctx.fillText(line, x, yy);
+  return yy;
+}
+function draw() {
+  const w = wrappedLines({ name: $('w-name').value, stat1Label: $('w-s1l').value, stat1Value: $('w-s1v').value, stat2Label: $('w-s2l').value, stat2Value: $('w-s2v').value, stat3Label: $('w-s3l').value, stat3Value: $('w-s3v').value, highlight: $('w-highlight').value });
+  const [bg, mid, accent] = THEMES[$('w-theme').value] || THEMES.green;
+  const c = $('card'); const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, mid); g.addColorStop(1, bg);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = accent; ctx.font = '700 44px system-ui, sans-serif'; ctx.fillText('RANGKUMAN 2026 SAYA', 80, 140);
+  ctx.fillStyle = '#ffffff'; ctx.font = '800 96px system-ui, sans-serif';
+  let y = wrap(ctx, w.name || '2026', 80, 270, 920, 110);
+  y += 90;
+  for (const [label, value] of w.stats) {
+    ctx.fillStyle = accent; ctx.font = '800 110px system-ui, sans-serif'; ctx.fillText(value, 80, y); y += 70;
+    ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.font = '500 44px system-ui, sans-serif'; y = wrap(ctx, label, 80, y, 920, 56); y += 110;
+  }
+  if (w.highlight) { ctx.fillStyle = '#ffffff'; ctx.font = 'italic 500 48px system-ui, sans-serif'; wrap(ctx, '“' + w.highlight + '”', 80, Math.min(y + 20, 1180), 920, 62); }
+  ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '500 36px system-ui, sans-serif'; ctx.fillText('kodatools.com', 80, 1280);
+}
+document.querySelectorAll('#f input, #f select').forEach((i) => i.addEventListener('input', draw));
+draw();
+$('dl-btn').addEventListener('click', () => { const a = document.createElement('a'); a.download = 'my-2026-wrapped.png'; a.href = $('card').toDataURL('image/png'); a.click(); });
+</script>
