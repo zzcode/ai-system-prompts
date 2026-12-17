@@ -98,3 +98,7 @@ Sitemap: https://www.kodatools.com/sitemap.xml
 - Payment reminder generators (nine markets): /ph/payment-reminder-generator, /es/recordatorio-de-pago, /id/pengingat-pembayaran, /th/payment-reminder-generator, /ar/payment-reminder-generator, /finance/payment-reminder-generator, /uk/payment-reminder-generator, /ng/payment-reminder-generator, /ke/payment-reminder-generator
 - AI receptionist cost calculator (US/UK): /finance/ai-receptionist-cost-calculator, /uk/ai-receptionist-cost-calculator
 - 2026 Wrapped card generator (PH/ES/ID): /ph/2026-wrapped-card-generator, /es/generador-tarjeta-2026, /id/generator-kartu-2026
+
+## Intel batch 3 (added 2026-12-17)
+- SKILL.md validator (Agent Skills spec): /tools/skill-md-validator, /es/validador-skill-md, /id/validator-skill-md, /th/skill-md-validator
+- AI voice agent cost calculator (PH/ID/TH): /ph/ai-voice-agent-cost-calculator, /id/kalkulator-biaya-agen-suara-ai, /th/ai-voice-agent-cost-calculator

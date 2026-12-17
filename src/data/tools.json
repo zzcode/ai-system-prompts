@@ -757,5 +757,15 @@
     "name": "Payment Reminder Email",
     "desc": "Chase overdue invoices politely, with late-interest calculation.",
     "icon": "$"
+  },
+  {
+    "href": "/tools/skill-md-validator",
+    "title": "SKILL.md Validator — Check Agent Skills Against the Spec",
+    "description": "Paste a SKILL.md and check name and description limits, allowed fields, folder match, body size and risky patterns. Runs in your browser.",
+    "category": "Converters",
+    "categoryHref": "/converters",
+    "name": "SKILL.md Validator",
+    "desc": "Check agent skills against the Agent Skills specification, locally.",
+    "icon": "✓"
   }
 ]

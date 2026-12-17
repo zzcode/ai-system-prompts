@@ -3078,6 +3078,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/es/validador-skill-md",
+    "primaryTopic": "Validador de SKILL.md",
+    "title": "Validador de SKILL.md en español — revisa tu skill de agente | KodaTools",
+    "description": "Pega tu SKILL.md y revísalo contra la especificación Agent Skills: límites de name y description, campos permitidos, coincidencia con la carpeta, tamaño y patrones de riesgo. En tu navegador.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/es/validar-clabe",
     "primaryTopic": "Validar CLABE",
     "title": "Validar CLABE interbancaria: dígito verificador y código de institución | KodaTools",
@@ -4459,6 +4471,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/kalkulator-biaya-agen-suara-ai",
+    "primaryTopic": "Kalkulator Biaya Agen Suara AI",
+    "title": "Kalkulator Biaya Agen Suara AI — Biaya per Menit vs Agen Manusia | KodaTools",
+    "description": "Hitung biaya agen suara AI dalam rupiah: tarif per menit platform dan teleponi, menit termasuk, tingkat containment, dibandingkan biaya tim agen manusia. Isi penawaran vendor Anda.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id/kalkulator-gaji-bersih",
     "primaryTopic": "Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS",
     "title": "Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS | KodaTools",
@@ -4523,6 +4547,18 @@
     "primaryTopic": "Terbilang Rupiah Online — Angka ke Huruf",
     "title": "Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi | KodaTools",
     "description": "Ubah angka menjadi huruf Bahasa Indonesia: 1.250.500 = satu juta dua ratus lima puluh ribu lima ratus rupiah. Format kwitansi # … #, sen, huruf kapital, siap salin.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/id/validator-skill-md",
+    "primaryTopic": "Validator SKILL.md",
+    "title": "Validator SKILL.md Bahasa Indonesia — Cek Skill Agent Anda | KodaTools",
+    "description": "Tempel SKILL.md dan periksa terhadap spesifikasi Agent Skills: batas name dan description, field yang diizinkan, kesesuaian folder, ukuran isi, dan pola berisiko. Jalan di browser.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4819,6 +4855,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ph/ai-voice-agent-cost-calculator",
+    "primaryTopic": "AI Voice Agent Cost Calculator (Philippines)",
+    "title": "AI Voice Agent Cost Calculator Philippines — Peso Cost per Minute vs Agents | KodaTools",
+    "description": "Price an AI voice agent in pesos: per-minute platform and telephony rates, included minutes, containment rate, compared with your human agent team cost. Enter your vendor quote.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ph/amount-in-words-pesos",
     "primaryTopic": "Amount in Words — Philippine Pesos",
     "title": "Amount in Words Philippines: Pesos & Centavos Converter | KodaTools",
@@ -5054,6 +5102,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/th/ai-voice-agent-cost-calculator",
+    "primaryTopic": "คำนวณต้นทุนเอเจนต์เสียง AI",
+    "title": "คำนวณต้นทุนเอเจนต์เสียง AI — ค่าใช้จ่ายต่อนาทีเทียบพนักงาน | KodaTools",
+    "description": "คำนวณต้นทุนเอเจนต์เสียง AI เป็นบาท: ค่าต่อนาทีของแพลตฟอร์มและค่าโทร นาทีที่รวมในแพ็กเกจ อัตราปิดเคสเอง เทียบกับต้นทุนทีมพนักงาน ใส่ใบเสนอราคาของคุณ",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/th/baht-amount-in-words",
     "primaryTopic": "เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน)",
     "title": "เขียนจำนวนเงินเป็นตัวอักษร บาทถ้วน สตางค์ — แปลงตัวเลขเป็นคำอ่านไทย | KodaTools",
@@ -5145,6 +5205,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/th/skill-md-validator",
+    "primaryTopic": "ตรวจ SKILL.md",
+    "title": "ตรวจ SKILL.md ภาษาไทย — เช็ก skill ของเอเจนต์ตามสเปก | KodaTools",
+    "description": "วาง SKILL.md แล้วตรวจตามสเปก Agent Skills: ขีดจำกัด name และ description ฟิลด์ที่อนุญาต ชื่อโฟลเดอร์ต้องตรง ขนาดเนื้อหา และรูปแบบคำสั่งเสี่ยง คำนวณในเบราว์เซอร์",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/th/social-security-calculator",
     "primaryTopic": "คำนวณเงินสมทบประกันสังคม",
     "title": "คำนวณเงินสมทบประกันสังคม มาตรา 33 — ลูกจ้างและนายจ้าง (เพดาน 17,500 บาท) | KodaTools",
@@ -5171,6 +5243,18 @@
     "primaryTopic": "Excel to JSON Converter",
     "title": "Excel to JSON Converter: XLSX & CSV, No Upload | KodaTools",
     "description": "Convert XLSX or CSV to JSON in your browser. Export one worksheet or all sheets, preview the result and download JSON. Files stay on your device. No account or upload.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/tools/skill-md-validator",
+    "primaryTopic": "SKILL.md Validator",
+    "title": "SKILL.md Validator — Check Agent Skills Against the Spec | KodaTools",
+    "description": "Paste a SKILL.md and check it against the Agent Skills specification: name and description limits, allowed fields, folder match, body size and risky patterns. Runs in your browser.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

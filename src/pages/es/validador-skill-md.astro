@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/validador-skill-md';
+const faq = [
+  [
+    "¿Por qué importa tanto la description?",
+    "El agente ve el name y la description de cada skill instalada y solo carga el SKILL.md completo cuando la description encaja con la petición. Una description sin frase de activación clara («Úsala cuando…») es la causa más común de que una skill nunca se active."
+  ],
+  [
+    "¿Mi SKILL.md se sube a algún servidor?",
+    "No. La revisión corre con JavaScript en tu navegador. Al cerrar la página, el texto desaparece."
+  ],
+  [
+    "¿Qué significa la advertencia de patrón riesgoso?",
+    "El cuerpo contiene un patrón que conviene leer antes de confiar en la skill, como ejecutar un script descargado o borrar desde la raíz. Es una advertencia heurística, no una prueba de daño; y no encontrar ninguno no garantiza que la skill sea segura."
+  ],
+  [
+    "¿Qué agentes leen SKILL.md?",
+    "El formato abierto Agent Skills lo leen cada vez más agentes de código. La misma carpeta debería funcionar en todos si sigue la especificación que revisamos aquí."
+  ]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Validador de SKILL.md", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "Herramientas en español", item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: "Validador de SKILL.md", item: url }] },
+];
+---
+<BaseLayout lang="es" title="Validador de SKILL.md en español — revisa tu skill de agente" description="Pega tu SKILL.md y revísalo contra la especificación Agent Skills: límites de name y description, campos permitidos, coincidencia con la carpeta, tamaño y patrones de riesgo. En tu navegador." schema={schema} alternates={[{ hreflang: 'es', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/es' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Validador de SKILL.md</nav>
+    <p class="eyebrow">Español · Gratis · Sin registro</p>
+    <h1>Validador de SKILL.md</h1>
+    <p class="subtitle">Pega tu SKILL.md antes de publicarlo o instalarlo. Revisamos las reglas que los agentes sí aplican: formato y longitud del name, límite y frase de activación de la description, campos permitidos y coincidencia con el nombre de la carpeta, además del tamaño del cuerpo y patrones de comandos riesgosos. Nada se sube a un servidor.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">Tu SKILL.md</label><textarea id="text" rows="14" spellcheck="false">---
+name: invoice-helper
+description: Crea y revisa facturas con impuestos y totales. Úsala cuando el usuario pida facturar a un cliente, corregir una factura o comprobar un impuesto.
+license: MIT
+---
+
+# Ayudante de facturas
+
+## Pasos
+1. Lee los conceptos y el impuesto.
+2. Comprueba el total antes de enviar.
+</textarea><p class="hint">Se revisa localmente en tu navegador; nada se sube.</p></div>
+        <div class="field"><label for="folder">Nombre de la carpeta (opcional)</label><input type="text" id="folder" value="invoice-helper" autocomplete="off"><p class="hint">La especificación exige que name coincida con la carpeta que contiene el SKILL.md.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Resultado</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-stats"></div></div>
+        <ul id="r-issues"></ul>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar informe</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Qué exige la especificación</h2>
+      <p>Una skill de agente es una carpeta con un SKILL.md: encabezado YAML y luego instrucciones en Markdown. Solo se permiten seis campos: name, description, license, compatibility, metadata y allowed-tools; todo lo demás va dentro de metadata. El name tiene de 1 a 64 caracteres en minúsculas, dígitos y guiones simples, y debe coincidir con el nombre de la carpeta. La description tiene de 1 a 1.024 caracteres y debe decir qué hace la skill y cuándo usarla, porque el agente decide si cargarla solo con ese texto. Compatibility, si existe, admite hasta 500 caracteres. Mantén el cuerpo por debajo de 500 líneas y unos 5.000 tokens; mueve el detalle a archivos de referencia.</p>
+      <p class="source-note">Reglas revisadas contra la especificación Agent Skills (agentskills.io) el 17 de diciembre de 2026. Es un validador independiente, no oficial; pasar la revisión no prueba que una skill sea segura o eficaz.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Relacionado: <a href="/es/contador-de-tokens">contador de tokens IA</a> · <a href="/es/generador-llms-txt">generador de llms.txt</a> · <a href="/es">herramientas en español</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { validateSkillMd } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const MSGS = {"empty": "El archivo está vacío.", "missing-frontmatter": "Sin encabezado YAML: el archivo debe empezar con una línea ---.", "unclosed-frontmatter": "El encabezado nunca se cierra con una segunda línea ---.", "missing-name": "Falta el campo obligatorio: name.", "name-too-long": "name supera los 64 caracteres.", "name-format": "name solo admite minúsculas, dígitos y guiones simples, sin guion al principio ni al final.", "name-folder-mismatch": "name no coincide con el nombre de la carpeta ({detail}).", "missing-description": "Falta el campo obligatorio: description.", "description-too-long": "description supera los 1.024 caracteres.", "description-xml": "description no debe contener etiquetas XML/HTML.", "description-short": "description es muy corta; el agente puede no relacionarla con las peticiones.", "description-no-trigger": "description no dice cuándo usar la skill. Añade una frase de activación como «Úsala cuando…».", "compatibility-too-long": "compatibility supera los 500 caracteres.", "unknown-field": "Campo no permitido: {detail}. Solo se permiten name, description, license, compatibility, metadata y allowed-tools.", "body-empty": "El cuerpo tras el encabezado está vacío.", "body-too-long": "El cuerpo supera las 500 líneas; mueve el detalle a archivos de referencia.", "body-token-budget": "El tamaño estimado supera unos 5.000 tokens; recorta o divide en referencias.", "body-no-headings": "El cuerpo no tiene títulos Markdown; la estructura ayuda al agente a seguir los pasos.", "risky-pattern": "Patrón riesgoso encontrado (por ejemplo descargar y ejecutar, o borrado recursivo). Lee esas líneas antes de confiar en esta skill."};
+const L = {"ok": "Válido: sin errores", "warn": "Válido, con advertencias", "bad": "Todavía no es válido", "stats": "{lines} líneas · name {name}/64 · description {desc}/1024 · unos {tokens} tokens (estimación)", "noissues": "Sin problemas. Aun así prueba la skill con peticiones reales: un archivo válido puede activarse en el momento equivocado.", "copied": "Informe copiado", "copy": "Copiar informe"};
+let report = '';
+function render() {
+  const r = validateSkillMd($('text').value, $('folder').value);
+  const errors = r.issues.filter((i) => i.level === 'error').length;
+  $('r-verdict').textContent = errors ? L.bad : (r.issues.length ? L.warn : L.ok);
+  $('r-stats').textContent = L.stats.replace('{lines}', r.stats.lines).replace('{name}', r.stats.nameChars).replace('{desc}', r.stats.descChars).replace('{tokens}', r.stats.estTokens.toLocaleString());
+  const items = r.issues.length ? r.issues.map((i) => (i.level === 'error' ? '✗ ' : '⚠ ') + (MSGS[i.code] || i.code).replace('{detail}', i.detail)) : [L.noissues];
+  $('r-issues').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-issues').appendChild(li); }
+  report = $('r-verdict').textContent + '\n' + $('r-stats').textContent + '\n' + items.join('\n');
+}
+['text','folder'].forEach((id) => $(id).addEventListener('input', render));
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(report); e.target.textContent = L.copied; setTimeout(() => e.target.textContent = L.copy, 1400); });
+</script>

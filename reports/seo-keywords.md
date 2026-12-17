@@ -260,6 +260,7 @@
 | /es/solicitud-permiso-laboral-colombia | Solicitud de permiso laboral — Colombia | Carta de permiso laboral en Colombia: modelo de licencia remunerada — KodaTools |
 | /es/solicitud-permiso-laboral-espana | Solicitud de permiso retribuido — España | Solicitud de permiso retribuido en España: modelo con días por motivo — KodaTools |
 | /es/solicitud-permiso-laboral-peru | Solicitud de permiso laboral — Perú | Solicitud de permiso laboral en Perú: modelo con licencia por fallecimiento y vacaciones — KodaTools |
+| /es/validador-skill-md | Validador de SKILL.md | Validador de SKILL.md en español — revisa tu skill de agente — KodaTools |
 | /es/validar-clabe | Validar CLABE | Validar CLABE interbancaria: dígito verificador y código de institución — KodaTools |
 | /es/validar-curp | Validar CURP | Validar CURP: comprueba los 18 caracteres y el dígito verificador — KodaTools |
 | /everyday/case-converter | Case Converter | Case Converter - Uppercase, Lowercase & Title Case — KodaTools |
@@ -377,12 +378,14 @@
 | /id/generator-kartu-2026 | Generator Kartu Rangkuman 2026 | Kartu Rangkuman 2026: Buat Kartu Kilas Balik Tahun Ini — KodaTools |
 | /id/generator-llms-txt | Generator & Validator llms.txt | Generator llms.txt Bahasa Indonesia — Buat & Validasi Berkas — KodaTools |
 | /id | Berapa gaji yang benar-benar masuk ke rekening? | Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah — KodaTools |
+| /id/kalkulator-biaya-agen-suara-ai | Kalkulator Biaya Agen Suara AI | Kalkulator Biaya Agen Suara AI — Biaya per Menit vs Agen Manusia — KodaTools |
 | /id/kalkulator-gaji-bersih | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS — KodaTools |
 | /id/kalkulator-pph21-ter | Kalkulator PPh 21 TER & Tabel TER A, B, C | Kalkulator PPh 21 TER 2026 — Tabel TER Kategori A, B, C — KodaTools |
 | /id/penghitung-token | Penghitung Token AI Bahasa Indonesia | Penghitung Token AI Bahasa Indonesia — Estimasi Token & Biaya API — KodaTools |
 | /id/pengingat-pembayaran | Generator Pengingat Pembayaran | Pengingat Pembayaran: Tagih Invoice Jatuh Tempo dengan Sopan — KodaTools |
 | /id/surat-lamaran-kerja | Generator Surat Lamaran Kerja, Resign & Izin | Generator Surat Lamaran Kerja, Resign & Izin Sakit — KodaTools |
 | /id/terbilang-rupiah | Terbilang Rupiah Online — Angka ke Huruf | Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi — KodaTools |
+| /id/validator-skill-md | Validator SKILL.md | Validator SKILL.md Bahasa Indonesia — Cek Skill Agent Anda — KodaTools |
 | / | Check the numbers behind big decisions | Free Online Tools by Country — KodaTools |
 | /ke/employer-cost-calculator | Kenya Employer Cost Calculator | Kenya Employer Cost Calculator — NSSF & Housing Levy on Top of Salary — KodaTools |
 | /ke | Kenya payslip & KCSE numbers, checked properly | Kenya Salary, PAYE & KCSE Tools — Net Pay, Employer Cost, KUCCPS — KodaTools |
@@ -407,6 +410,7 @@
 | /ng/ui-aggregate-calculator | University of Ibadan (UI) Aggregate Score Calculator | UI Aggregate Score Calculator — University of Ibadan UTME ÷ 8 + Post-UTME ÷ 2 — KodaTools |
 | /ph/13th-month-pay-calculator | 13th Month Pay Calculator | 13th Month Pay Calculator Philippines 2026 — Pro-Rated & Tax-Free Limit — KodaTools |
 | /ph/2026-wrapped-card-generator | 2026 Wrapped Card Generator | 2026 Wrapped Card Generator — Make Your Year-in-Review Card — KodaTools |
+| /ph/ai-voice-agent-cost-calculator | AI Voice Agent Cost Calculator (Philippines) | AI Voice Agent Cost Calculator Philippines — Peso Cost per Minute vs Agents — KodaTools |
 | /ph/amount-in-words-pesos | Amount in Words — Philippine Pesos | Amount in Words Philippines: Pesos & Centavos Converter — KodaTools |
 | /ph/contributions-calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026 — Employee vs Employer — KodaTools |
 | /ph/final-pay-calculator | Philippines Final Pay Calculator | Final Pay Calculator Philippines — Last Pay, 13th Month & SIL Conversion — KodaTools |
@@ -428,6 +432,7 @@
 | /search | Search by the task you have | Search All Free Tools — KodaTools |
 | /terms | Terms of Service | Terms of Service — KodaTools |
 | /th/ai-token-counter | นับโทเคน AI ภาษาไทย | นับโทเคน AI ภาษาไทย — ประมาณโทเคนและค่า API — KodaTools |
+| /th/ai-voice-agent-cost-calculator | คำนวณต้นทุนเอเจนต์เสียง AI | คำนวณต้นทุนเอเจนต์เสียง AI — ค่าใช้จ่ายต่อนาทีเทียบพนักงาน — KodaTools |
 | /th/baht-amount-in-words | เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน) | เขียนจำนวนเงินเป็นตัวอักษร บาทถ้วน สตางค์ — แปลงตัวเลขเป็นคำอ่านไทย — KodaTools |
 | /th/buddhist-year-converter | แปลงปี พ.ศ. ↔ ค.ศ. | แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. — KodaTools |
 | /th | เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย | เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย — KodaTools |
@@ -436,9 +441,11 @@
 | /th/payment-reminder-generator | สร้างข้อความทวงชำระเงิน | ข้อความทวงชำระเงิน: ทวงใบแจ้งหนี้เลยกำหนดอย่างสุภาพ — KodaTools |
 | /th/promptpay-qr | สร้าง QR พร้อมเพย์ | สร้าง QR พร้อมเพย์ ฟรี ระบุยอดเงินได้ — KodaTools |
 | /th/salary-withholding-calculator | คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน | คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน — ภาษีเงินได้บุคคลธรรมดาและประกันสังคม — KodaTools |
+| /th/skill-md-validator | ตรวจ SKILL.md | ตรวจ SKILL.md ภาษาไทย — เช็ก skill ของเอเจนต์ตามสเปก — KodaTools |
 | /th/social-security-calculator | คำนวณเงินสมทบประกันสังคม | คำนวณเงินสมทบประกันสังคม มาตรา 33 — ลูกจ้างและนายจ้าง (เพดาน 17,500 บาท) — KodaTools |
 | /th/vat-withholding-calculator | คำนวณ VAT และภาษีหัก ณ ที่จ่าย | คำนวณ VAT 7% และภาษีหัก ณ ที่จ่าย 3% — KodaTools |
 | /tools/excel-to-json | Excel to JSON Converter | Excel to JSON Converter: XLSX & CSV, No Upload — KodaTools |
+| /tools/skill-md-validator | SKILL.md Validator | SKILL.md Validator — Check Agent Skills Against the Spec — KodaTools |
 | /uk/ai-receptionist-cost-calculator | AI Receptionist Cost Calculator (UK) | AI Receptionist Cost Calculator UK — AI vs Hiring a Receptionist — KodaTools |
 | /uk/amount-in-words | Amount in Words (Pounds & Pence) | Amount in Words — Pounds and Pence Converter for Cheques — KodaTools |
 | /uk/child-benefit-tax-charge-calculator | How Much Child Benefit Will I Pay Back? | High Income Child Benefit Charge Calculator 2026/27 — £60,000 to £80,000 — KodaTools |

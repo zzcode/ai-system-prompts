@@ -115,5 +115,12 @@ export const extraSearchEntries = [
   { href: '/ph/2026-wrapped-card-generator', name: '2026 Wrapped Card', category: 'Philippines', desc: 'Year-in-review card PNG.', keywords: '2026 wrapped card year in review' },
   { href: '/es/generador-tarjeta-2026', name: 'Tarjeta Mi 2026', category: 'Español', desc: 'Resumen del año para compartir.', keywords: 'mi 2026 tarjeta resumen ano wrapped' },
   { href: '/id/generator-kartu-2026', name: 'Kartu Rangkuman 2026', category: 'Indonesia', desc: 'Kilas balik tahun ini siap bagikan.', keywords: 'rangkuman 2026 kartu wrapped kilas balik' },
+  { href: '/tools/skill-md-validator', name: 'SKILL.md Validator', category: 'Developer tools', desc: 'Check agent skills against the spec.', keywords: 'skill.md validator agent skills frontmatter checker' },
+  { href: '/es/validador-skill-md', name: 'Validador de SKILL.md', category: 'Español', desc: 'Revisa tu skill de agente contra la especificación.', keywords: 'validador skill.md habilidades agente ia' },
+  { href: '/id/validator-skill-md', name: 'Validator SKILL.md', category: 'Indonesia', desc: 'Periksa skill agent terhadap spesifikasi.', keywords: 'validator skill.md agent skills' },
+  { href: '/th/skill-md-validator', name: 'ตรวจ SKILL.md', category: 'ประเทศไทย', desc: 'เช็ก skill ของเอเจนต์ตามสเปก', keywords: 'ตรวจ skill.md agent skills' },
+  { href: '/ph/ai-voice-agent-cost-calculator', name: 'AI Voice Agent Cost Calculator', category: 'Philippines', desc: 'Peso cost per minute vs human agents.', keywords: 'ai voice agent cost calculator philippines bpo call center peso' },
+  { href: '/id/kalkulator-biaya-agen-suara-ai', name: 'Kalkulator Biaya Agen Suara AI', category: 'Indonesia', desc: 'Biaya per menit vs agen manusia.', keywords: 'kalkulator biaya agen suara ai call center' },
+  { href: '/th/ai-voice-agent-cost-calculator', name: 'คำนวณต้นทุนเอเจนต์เสียง AI', category: 'ประเทศไทย', desc: 'ค่าใช้จ่ายต่อนาทีเทียบพนักงาน', keywords: 'ต้นทุนเอเจนต์เสียง ai คอลเซ็นเตอร์ ต่อนาที' },
   { href: '/guides', name: 'Guides', category: 'Guides', desc: 'Plain-English guides to escrow, unemployment, renovation quantities and money basics.', keywords: 'guides how much why' },
 ];

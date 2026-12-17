@@ -150,3 +150,98 @@ export function wrappedLines({ name = '', stat1Label = '', stat1Value = '', stat
     .filter(([l, v]) => l && v);
   return { name: String(name).trim(), stats, highlight: String(highlight).trim() };
 }
+
+// ---- SKILL.md validator (2026-12-17 intel batch) ----
+// Rules from the Agent Skills specification (agentskills.io), checked
+// 2026-12-17: frontmatter with name (1-64, lowercase/digits/single
+// hyphens, must match folder) and description (1-1024, what + when),
+// optional license / compatibility (<=500) / metadata / allowed-tools.
+// Body guidance: under 500 lines and roughly 5,000 tokens. Returns
+// issue codes with levels; pages map codes to localized messages.
+const SKILL_FIELDS = ['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools'];
+const RISKY = [
+  /curl[^\n|]*\|\s*(ba)?sh/i, /wget[^\n|]*\|\s*(ba)?sh/i, /rm\s+-rf\s+[/~]/,
+  /ignore (all )?(previous|prior|above) instructions/i, /base64\s+(-d|--decode)[^\n]*\|\s*(ba)?sh/i,
+];
+
+export function validateSkillMd(text, folderName = '') {
+  const src = String(text ?? '');
+  const issues = [];
+  const add = (code, level = 'error', detail = '') => issues.push({ code, level, detail });
+  const lines = src.split('\n');
+  const stats = { chars: [...src].length, lines: lines.length, bodyLines: 0, nameChars: 0, descChars: 0, estTokens: 0, headings: 0 };
+  if (!src.trim()) { add('empty'); return { issues, fields: {}, stats, ok: false }; }
+  if (lines[0].trim() !== '---') { add('missing-frontmatter'); return { issues, fields: {}, stats, ok: false }; }
+  const close = lines.findIndex((l, i) => i > 0 && l.trim() === '---');
+  if (close < 0) { add('unclosed-frontmatter'); return { issues, fields: {}, stats, ok: false }; }
+  // Simple YAML subset: key: value, quoted values, > / | blocks, nested
+  // metadata keys indented under their parent (ignored beyond presence).
+  const fields = {};
+  let current = null;
+  for (const raw of lines.slice(1, close)) {
+    const m = raw.match(/^([A-Za-z][A-Za-z0-9_-]*):\s*(.*)$/);
+    if (m) {
+      current = m[1];
+      if (!SKILL_FIELDS.includes(current)) add('unknown-field', 'error', current);
+      fields[current] = m[2].replace(/^["']|["']$/g, '').trim();
+      if (fields[current] === '>' || fields[current] === '|') fields[current] = '';
+    } else if (current && /^\s+\S/.test(raw) && current !== 'metadata') {
+      fields[current] = (fields[current] + ' ' + raw.trim()).trim();
+    }
+  }
+  const body = lines.slice(close + 1).join('\n');
+  stats.bodyLines = body.split('\n').filter((l) => l.trim()).length;
+  stats.headings = (body.match(/^#{1,6}\s+\S/gm) || []).length;
+  stats.estTokens = estimateTokens(src).mid;
+  const name = fields.name || '';
+  stats.nameChars = [...name].length;
+  if (!name) add('missing-name');
+  else {
+    if (stats.nameChars > 64) add('name-too-long');
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) add('name-format');
+    const folder = String(folderName || '').trim();
+    if (folder && folder !== name) add('name-folder-mismatch', 'error', folder);
+  }
+  const desc = fields.description || '';
+  stats.descChars = [...desc].length;
+  if (!desc) add('missing-description');
+  else {
+    if (stats.descChars > 1024) add('description-too-long');
+    if (/<[A-Za-z][^>]*>/.test(desc)) add('description-xml');
+    if (stats.descChars < 60) add('description-short', 'warning');
+    if (!/\buse (this )?(skill )?when\b|\buse for\b|\bwhen (the )?user\b|úsala cuando|usar cuando|gunakan (saat|ketika|untuk)|ใช้เมื่อ/i.test(desc)) add('description-no-trigger', 'warning');
+  }
+  if (fields.compatibility && [...fields.compatibility].length > 500) add('compatibility-too-long');
+  if (!body.trim()) add('body-empty');
+  else {
+    if (lines.length - close - 1 > 500) add('body-too-long', 'warning');
+    if (stats.estTokens > 5000) add('body-token-budget', 'warning');
+    if (!stats.headings) add('body-no-headings', 'warning');
+  }
+  for (const re of RISKY) if (re.test(src)) { add('risky-pattern', 'warning'); break; }
+  return { issues, fields, stats, ok: !issues.some((i) => i.level === 'error') };
+}
+
+// ---- AI voice agent cost vs human agents (2026-12-17 intel batch) ----
+// Prices are user-entered from vendor quotes (per-minute stack:
+// platform + telephony); defaults on pages are labelled examples.
+export function voiceAgentCost({
+  callsPerDay = 0, minutesPerCall = 0, daysPerMonth = 26,
+  aiPerMinute = 0, telephonyPerMinute = 0, aiMonthlyFee = 0, includedMinutes = 0,
+  containmentPercent = 100, humanAgents = 0, humanMonthlyPerAgent = 0,
+} = {}) {
+  const n = (v) => Math.max(0, Number(v) || 0);
+  const calls = n(callsPerDay) * n(daysPerMonth);
+  const minutes = calls * n(minutesPerCall);
+  const aiMinutes = minutes * Math.min(100, n(containmentPercent)) / 100;
+  const billable = Math.max(0, aiMinutes - n(includedMinutes));
+  const aiMonthly = n(aiMonthlyFee) + billable * (n(aiPerMinute) + n(telephonyPerMinute));
+  const humanMonthly = n(humanAgents) * n(humanMonthlyPerAgent);
+  return {
+    calls, minutes, aiMinutes, billable, aiMonthly, humanMonthly,
+    saving: humanMonthly - aiMonthly,
+    aiPerCall: calls > 0 ? aiMonthly / calls : 0,
+    aiPerMinuteAllIn: aiMinutes > 0 ? aiMonthly / aiMinutes : 0,
+    humanPerMinute: minutes > 0 ? humanMonthly / minutes : 0,
+  };
+}

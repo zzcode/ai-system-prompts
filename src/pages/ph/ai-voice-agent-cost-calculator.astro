@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ph/ai-voice-agent-cost-calculator';
+const faq = [
+  [
+    "How much does an AI voice agent cost per minute in the Philippines?",
+    "It depends on the stack: platform, speech-to-text, model, text-to-speech and telephony to Philippine numbers. Enter each layer from your quote above — the all-in line shows the true per-minute figure."
+  ],
+  [
+    "Will AI replace our agents?",
+    "The honest comparison is cost per handled minute at a realistic containment rate, not headcount promises. Most operations start with after-hours, overflow and simple transactional calls, and keep humans for complex or regulated conversations."
+  ],
+  [
+    "What is containment rate?",
+    "The share of call minutes the AI completes without transferring to a person. If half your calls still transfer, only half the minutes leave the human queue, but you pay AI minutes on all of them."
+  ],
+  [
+    "Which calls should we automate first?",
+    "Short, scripted, high-volume calls: appointment reminders, order status, balance or schedule inquiries, and after-hours answering. Measure containment there before touching complaints or collections."
+  ]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "AI Voice Agent Cost Calculator (Philippines)", url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "Philippines tools", item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: "AI Voice Agent Cost Calculator (Philippines)", item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title="AI Voice Agent Cost Calculator Philippines — Peso Cost per Minute vs Agents" description="Price an AI voice agent in pesos: per-minute platform and telephony rates, included minutes, containment rate, compared with your human agent team cost. Enter your vendor quote." schema={schema} alternates={[{ hreflang: 'en-PH', href: url }, { hreflang: 'x-default', href: 'https://www.kodatools.com/ph' }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>AI Voice Agent Cost Calculator (Philippines)</nav>
+    <p class="eyebrow">Philippines · BPO & call centers · Free</p>
+    <h1>AI Voice Agent Cost Calculator (Philippines)</h1>
+    <p class="subtitle">Philippine BPO and in-house teams: add up the full per-minute stack — platform, speech, model, voice and telephony — then compare the monthly bill with the agent team it would support. Enter the quote you received; example values are only starting points.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="calls">Calls per day</label><input type="number" id="calls" value="500" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="mins">Average minutes per call</label><input type="number" id="mins" value="4" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="days">Operating days per month</label><input type="number" id="days" value="26" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="ai">AI platform + model + voice (₱ per minute)</label><input type="number" id="ai" value="7" min="0" step="0.01" inputmode="decimal"><p class="hint">Copy from your vendor quote. Headline per-minute rates often exclude telephony.</p></div>
+        <div class="field"><label for="tel">Telephony (₱ per minute)</label><input type="number" id="tel" value="2" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field"><label for="fee">Monthly platform fee (₱)</label><input type="number" id="fee" value="0" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="included">Included minutes per month</label><input type="number" id="included" value="0" min="0" step="50" inputmode="decimal"></div>
+        <div class="field"><label for="containment">Calls fully handled by AI (%)</label><input type="number" id="containment" value="60" min="0" step="1" inputmode="decimal"><p class="hint">Share of call minutes the AI finishes without a human. Start conservative.</p></div>
+        <div class="field"><label for="agents">Human agents on this queue</label><input type="number" id="agents" value="10" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="human">Fully loaded cost per agent / month (₱)</label><input type="number" id="human" value="45000" min="0" step="1" inputmode="decimal"><p class="hint">Salary plus SSS, PhilHealth, Pag-IBIG, night differential and supervision — your real loaded figure.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">AI voice agent / month</div><div class="result-value" id="r-ai">—</div><div class="result-sub" id="r-save"></div></div>
+        <p id="r-minutes"></p>
+        <p id="r-human"></p>
+        <p id="r-allin"></p>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copy comparison</button>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>How to compare fairly in a Philippine operation</h2>
+      <p>Use one month of real queue data: calls per day and average handle time drive everything. Price every layer of the stack, not just the headline platform rate — telephony to Philippine numbers can cost more than the AI itself, so it gets its own line above. Apply a containment rate you can defend: minutes the AI only greets and transfers still cost money while a human does the work. On the human side use the fully loaded cost per agent, including mandatory contributions and night differential, not basic salary alone. Then pilot on one queue and replace every example value with measured numbers before scaling.</p>
+      <p class="source-note">Method reviewed December 17, 2026. All prices are entered by you from vendor quotes; example values are editable starting points, not market rates, because plans change frequently.</p>
+      <p>Related: <a href="/ph/salary-calculator">salary calculator</a> · <a href="/ph/contributions-calculator">SSS, PhilHealth &amp; Pag-IBIG contributions</a> · <a href="/ph/payment-reminder-generator">payment reminder generator</a></p>
+    </div>
+    <div class="content-section"><h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { voiceAgentCost } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const L = {"save": "Saves {x} / month vs the agent team above", "more": "Costs {x} / month more than the agent team above", "minutes": "{minutes} call minutes / month · {ai} handled by AI · {percall} per call", "human_line": "Human team: {x} / month · {permin} per call minute", "allin": "All-in AI cost: {x} per AI-handled minute", "copied": "Comparison copied", "copy": "Copy comparison"};
+const money = (n) => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = (n) => Math.round(n).toLocaleString('en-PH');
+function render() {
+  const v = (id) => parseFloat($(id).value) || 0;
+  const r = voiceAgentCost({ callsPerDay: v('calls'), minutesPerCall: v('mins'), daysPerMonth: v('days'), aiPerMinute: v('ai'), telephonyPerMinute: v('tel'), aiMonthlyFee: v('fee'), includedMinutes: v('included'), containmentPercent: v('containment'), humanAgents: v('agents'), humanMonthlyPerAgent: v('human') });
+  $('r-ai').textContent = money(r.aiMonthly);
+  $('r-save').textContent = (r.saving >= 0 ? L.save : L.more).replace('{x}', money(Math.abs(r.saving)));
+  $('r-minutes').textContent = L.minutes.replace('{minutes}', num(r.minutes)).replace('{ai}', num(r.aiMinutes)).replace('{percall}', money(r.aiPerCall));
+  $('r-human').textContent = L.human_line.replace('{x}', money(r.humanMonthly)).replace('{permin}', money(r.humanPerMinute));
+  $('r-allin').textContent = L.allin.replace('{x}', money(r.aiPerMinuteAllIn));
+}
+document.querySelectorAll('#f input').forEach((i) => i.addEventListener('input', render));
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('r-ai').textContent + ' — ' + $('r-save').textContent + '. ' + $('r-human').textContent); e.target.textContent = L.copied; setTimeout(() => e.target.textContent = L.copy, 1400); });
+</script>

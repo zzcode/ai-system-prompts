@@ -255,6 +255,15 @@ const staticPages = [
   { url: '/ph/2026-wrapped-card-generator', priority: '0.7', changefreq: 'monthly' },
   { url: '/es/generador-tarjeta-2026', priority: '0.7', changefreq: 'monthly' },
   { url: '/id/generator-kartu-2026', priority: '0.7', changefreq: 'monthly' },
+  // Phase 20 intel batch (2026-12-17): SKILL.md validator en/es/id/th,
+  // AI voice agent cost PH/ID/TH
+  { url: '/tools/skill-md-validator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/es/validador-skill-md', priority: '0.8', changefreq: 'monthly' },
+  { url: '/id/validator-skill-md', priority: '0.8', changefreq: 'monthly' },
+  { url: '/th/skill-md-validator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ph/ai-voice-agent-cost-calculator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/id/kalkulator-biaya-agen-suara-ai', priority: '0.8', changefreq: 'monthly' },
+  { url: '/th/ai-voice-agent-cost-calculator', priority: '0.8', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },
