@@ -170,8 +170,12 @@ for (const file of walk('src')) {
     if (!definedVars.has(m[1])) problems.push(`${file}: var(${m[1]}) is never defined in global.css`);
   }
 }
-// 9. Global: no duplicate element ids on any built page.
+// 9. Global: no duplicate element ids on any built page; hreflang
+// alternates must be reciprocal (2026-12-16 Ahrefs: 27 URLs missing
+// return-tag — ke/id hubs lacked the full alternate set and tool pages
+// pointed x-default at their market hub, which cannot link back).
 let builtPages = 0;
+const alternatesByCanonical = new Map();
 for (const file of walk(dist).filter((f) => f.endsWith('index.html'))) {
   builtPages++;
   const html = readFileSync(file, 'utf8');
@@ -179,6 +183,20 @@ for (const file of walk(dist).filter((f) => f.endsWith('index.html'))) {
   for (const m of html.matchAll(/\bid="([^"]+)"/g)) {
     if (seen.has(m[1])) problems.push(`${file}: duplicate id "${m[1]}"`);
     seen.add(m[1]);
+  }
+  const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+  if (canonical) {
+    const norm = (u) => u.replace(/\/+$/, '') || 'https://www.kodatools.com';
+    alternatesByCanonical.set(norm(canonical),
+      [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
+        .map((m) => [m[1], norm(m[2])]));
+  }
+}
+for (const [url, alternates] of alternatesByCanonical) {
+  for (const [hreflang, href] of alternates) {
+    const back = alternatesByCanonical.get(href);
+    if (!back) problems.push(`hreflang: ${url} -> ${hreflang} ${href} target not in build`);
+    else if (!back.some(([, h]) => h === url)) problems.push(`hreflang: ${url} -> ${hreflang} ${href} has no return-tag`);
   }
 }
 
