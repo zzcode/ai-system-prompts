@@ -129,3 +129,35 @@ test('hidden scanner decodes tag message and cleans', () => {
   assert.equal(r.lookalikes, 1); assert.equal(r.cleaned, 'halo dunia  paypal');
   assert.equal(scanHiddenText('teks biasa saja').total, 0);
 });
+
+import { buildAgentsMd, validateAgentsMd, buildDesignMd } from '../src/lib/ai-tools.js';
+test('agents.md generator emits commands, rules, never section', () => {
+  const md = buildAgentsMd({ name: 'TokoKu', desc: 'Aplikasi kasir UMKM.', stack: 'Astro, TypeScript', install: 'npm install', test: 'npm test', rules: 'Tulis UI dalam Bahasa Indonesia', never: 'Jangan ubah folder dist/' });
+  assert.match(md, /^# TokoKu/);
+  assert.match(md, /- Test: `npm test`/);
+  assert.match(md, /Never commit secrets/);
+  assert.equal(validateAgentsMd(md).ok, true);
+  assert.deepEqual(validateAgentsMd(md).issues, []);
+});
+test('agents.md validator catches secret, hidden text, missing commands', () => {
+  const bad = '# X\n\nkunci ' + 'sk-' + 'a'.repeat(24) + ' dan TODO perbaiki\n' + 'a\u200bb';
+  const codes = validateAgentsMd(bad).issues.map((i) => i.code);
+  for (const c of ['secret', 'hidden-text', 'todo', 'no-commands']) assert.ok(codes.includes(c), c);
+  assert.equal(validateAgentsMd('').issues[0].code, 'empty');
+  assert.ok(validateAgentsMd('# X\n' + 'baris\n'.repeat(210)).issues.some((i) => i.code === 'too-long'));
+});
+test('design.md generator emits tokens and canonical sections', () => {
+  const md = buildDesignMd({ name: 'Warung Catat', desc: 'Catatan penjualan warung.', primary: '#0b5fa5', background: '#ffffff', text: '#111111', accent: 'bukan-hex', font: 'Plus Jakarta Sans', spacing: 4, radius: 12 });
+  assert.match(md, /version: alpha/);
+  assert.match(md, /primary: "#0B5FA5"/);
+  assert.match(md, /accent: "#0B5FA5"/); // invalid hex falls back to primary
+  assert.ok(md.indexOf('## Overview') < md.indexOf('## Colors'));
+  assert.ok(md.indexOf('## Colors') < md.indexOf('## Typography'));
+  assert.match(md, /unit: 4px/);
+});
+
+test('design.md thai output is thai, not indonesian', () => {
+  const md = buildDesignMd({ lang: 'th', name: 'ร้านจดยอด', primary: '#146356' });
+  assert.match(md, /การกระทำหลัก/);
+  assert.doesNotMatch(md, /aksi utama|satu sistem visual/);
+});

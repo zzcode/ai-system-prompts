@@ -339,3 +339,115 @@ export function scanHiddenText(text) {
   }
   return { counts, total, decoded, lookalikes, cleaned, chars: [...src].length };
 }
+
+// AGENTS.md generator + validator (open format stewarded by the Agentic AI
+// Foundation; read by Codex, Cursor, Copilot and others). The validator is
+// static and deterministic: length, commands, secrets, hidden text, TODOs.
+export function buildAgentsMd(f = {}) {
+  const lines = (v) => String(v ?? '').split('\n').map((s) => s.trim()).filter(Boolean);
+  const name = String(f.name || '').trim() || 'Proyek Saya';
+  const out = [`# ${name}`, ''];
+  if (f.desc) out.push(String(f.desc).trim(), '');
+  if (f.stack) out.push('## Stack', '', String(f.stack).trim(), '');
+  const cmds = [['Install', f.install], ['Dev', f.dev], ['Test', f.test], ['Lint', f.lint], ['Build', f.build]].filter(([, v]) => String(v || '').trim());
+  if (cmds.length) {
+    out.push('## Commands', '');
+    for (const [label, v] of cmds) out.push(`- ${label}: \`${String(v).trim()}\``);
+    out.push('');
+  }
+  const rules = lines(f.rules);
+  if (rules.length) out.push('## Rules', '', ...rules.map((r) => `- ${r}`), '');
+  const never = lines(f.never);
+  out.push('## Never', '', '- Never commit secrets, API keys, or .env files.', ...never.map((r) => `- ${r}`), '');
+  out.push('## Done means', '', '- Run the test command above and report its real result before saying work is complete.', '');
+  return out.join('\n');
+}
+
+export function validateAgentsMd(text) {
+  const src = String(text ?? '');
+  const issues = [];
+  const add = (code, level) => issues.push({ code, level });
+  if (!src.trim()) { add('empty', 'error'); return { issues, stats: { lines: 0, bytes: 0 }, ok: false }; }
+  const lineCount = src.split('\n').length;
+  if (lineCount > 200) add('too-long', 'warning');
+  if (!/^#\s+\S/m.test(src)) add('no-title', 'warning');
+  if (!/(^|\n)#{1,3}\s*(commands|perintah|setup|build|test)/i.test(src) && !/`(npm|pnpm|yarn|bun|pytest|go test|cargo|make)\b/.test(src)) add('no-commands', 'warning');
+  if (SECRET_RE.test(src)) add('secret', 'error');
+  if (scanHiddenText(src).total > 0) add('hidden-text', 'error');
+  if (/<!--/.test(src)) add('html-comment', 'warning');
+  if (/\b(TODO|TBD|FIXME|lorem ipsum)\b/i.test(src)) add('todo', 'warning');
+  const headings = [...src.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1].trim().toLowerCase());
+  if (new Set(headings).size !== headings.length) add('duplicate-heading', 'warning');
+  return { issues, stats: { lines: lineCount, bytes: new TextEncoder().encode(src).length }, ok: !issues.some((i) => i.level === 'error') };
+}
+
+// DESIGN.md generator (Google Stitch open format, alpha): YAML design tokens
+// in front matter plus markdown rationale sections in canonical order.
+const HEX_RE = /^#[0-9a-fA-F]{6}$/;
+export function buildDesignMd(f = {}) {
+  const th = f.lang === 'th';
+  const T = th ? { overview: (n) => `${n}: ระบบภาพเดียวที่ใช้สม่ำเสมอทุกหน้าจอ`, primary: 'การกระทำหลักและลิงก์สำคัญ', background: 'พื้นหลังหน้า', text: 'ตัวอักษรหลักบนพื้นหลัง', accent: 'เน้นอย่างประหยัด ไม่ใช้เต็มหน้าจอ', typo: (font) => `${font} สำหรับข้อความ UI ทั้งหมด ขนาดพื้นฐาน 16px line-height 1.6 (เหลือที่ให้สระบนและวรรณยุกต์ไทย)`, layout: (u) => `ระยะห่างใช้ทวีคูณ ${u}px อย่าใช้ค่าสุ่มนอกสเกล`, shapes: (r) => `มุมโค้งมาตรฐาน ${r}px สำหรับการ์ด ปุ่ม และช่องกรอก`, do: 'ใช้ token ข้างบนตามค่าจริง อย่าสร้างสีหรือขนาดใหม่', dont: 'อย่าใช้สีเน้นกับข้อความยาวหรือพื้นหลังขนาดใหญ่' } : { overview: (n) => `${n}: satu sistem visual yang dipakai konsisten di semua layar.`, primary: 'aksi utama dan tautan penting.', background: 'latar halaman.', text: 'teks utama di atas latar.', accent: 'penekanan hemat, bukan untuk memenuhi layar.', typo: (font) => `${font} untuk semua teks antarmuka; ukuran dasar 16px, line-height 1.6.`, layout: (u) => `Jarak memakai kelipatan ${u}px; jangan memakai nilai acak di luar skala.`, shapes: (r) => `Radius sudut standar ${r}px untuk kartu, tombol, dan input.`, do: 'pakai token di atas persis; jangan mengarang warna atau ukuran baru.', dont: 'jangan memakai warna aksen untuk teks panjang atau latar besar.' };
+  const hex = (v, fallback) => (HEX_RE.test(String(v || '').trim()) ? String(v).trim().toUpperCase() : fallback);
+  const name = String(f.name || '').trim() || 'Produk Saya';
+  const desc = String(f.desc || '').trim();
+  const primary = hex(f.primary, '#146356');
+  const background = hex(f.background, '#FAFAF7');
+  const text = hex(f.text, '#1C2420');
+  const accent = hex(f.accent, primary);
+  const font = String(f.font || '').trim() || 'Inter';
+  const spacing = Math.max(2, Math.min(16, Number(f.spacing) || 4));
+  const radius = Math.max(0, Math.min(32, Number(f.radius) || 8));
+  const voice = String(f.voice || '').trim();
+  const yamlName = name.replace(/"/g, '');
+  return [
+    '---',
+    'version: alpha',
+    `name: "${yamlName}"`,
+    ...(desc ? [`description: "${desc.replace(/"/g, '')}"`] : []),
+    'colors:',
+    `  primary: "${primary}"`,
+    `  background: "${background}"`,
+    `  text: "${text}"`,
+    `  accent: "${accent}"`,
+    'typography:',
+    '  body-md:',
+    `    fontFamily: "${font.replace(/"/g, '')}"`,
+    '    fontSize: 16px',
+    '    lineHeight: 1.6',
+    'rounded:',
+    `  md: ${radius}px`,
+    'spacing:',
+    `  unit: ${spacing}px`,
+    '---',
+    '',
+    '## Overview',
+    '',
+    desc || T.overview(name),
+    '',
+    '## Colors',
+    '',
+    `- Primary ${primary}: ${T.primary}`,
+    `- Background ${background}: ${T.background}`,
+    `- Text ${text}: ${T.text}`,
+    `- Accent ${accent}: ${T.accent}`,
+    '',
+    '## Typography',
+    '',
+    `- ${T.typo(font)}`,
+    '',
+    '## Layout',
+    '',
+    `- ${T.layout(spacing)}`,
+    '',
+    '## Shapes',
+    '',
+    `- ${T.shapes(radius)}`,
+    '',
+    "## Do's and Don'ts",
+    '',
+    `- Do: ${T.do}`,
+    `- Don't: ${T.dont}`,
+    ...(voice ? ['', '## Voice & Content Strategy', '', voice] : []),
+    '',
+  ].join('\n');
+}

@@ -126,5 +126,8 @@ export const extraSearchEntries = [
   { href: '/th/mcp-config-validator', name: 'ตรวจไฟล์ตั้งค่า MCP', category: 'ประเทศไทย', desc: 'เช็ก mcp.json ทำไมเซิร์ฟเวอร์ไม่โหลด', keywords: 'ตรวจ mcp.json ตั้งค่า mcp เซิร์ฟเวอร์ไม่โหลด' },
   { href: '/id/detektor-karakter-tersembunyi', name: 'Detektor Karakter Tersembunyi', category: 'Indonesia', desc: 'Temukan teks tak terlihat dan bersihkan.', keywords: 'detektor karakter tersembunyi teks tak terlihat unicode' },
   { href: '/th/hidden-character-detector', name: 'ตรวจอักขระล่องหน', category: 'ประเทศไทย', desc: 'หาข้อความล่องหนและล้างออก', keywords: 'ตรวจอักขระล่องหน ข้อความซ่อน unicode' },
+  { href: '/id/generator-agents-md', name: 'Generator AGENTS.md', category: 'Indonesia', desc: 'Buat dan validasi AGENTS.md untuk coding agent.', keywords: 'generator agents.md validator coding agent codex cursor' },
+  { href: '/id/generator-design-md', name: 'Generator DESIGN.md', category: 'Indonesia', desc: 'Token desain YAML untuk AI coding agent.', keywords: 'generator design.md design token ai agent stitch' },
+  { href: '/th/design-md-generator', name: 'ตัวสร้างไฟล์ DESIGN.md', category: 'ประเทศไทย', desc: 'design token YAML สำหรับ AI coding agent', keywords: 'สร้าง design.md design token ai agent stitch' },
   { href: '/guides', name: 'Guides', category: 'Guides', desc: 'Plain-English guides to escrow, unemployment, renovation quantities and money basics.', keywords: 'guides how much why' },
 ];

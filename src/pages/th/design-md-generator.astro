@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/th/design-md-generator';
+const faq = [
+  ["DESIGN.md คืออะไร?", "DESIGN.md คือไฟล์ข้อความที่บอก AI design agent และ coding agent ว่าผลิตภัณฑ์ของคุณควรมีหน้าตาอย่างไร: design token ที่ exact (สี ฟอนต์ ระยะห่าง มุมโค้ง) ใน YAML ด้านบนไฟล์ พร้อมคำอธิบาย Markdown ว่าทำไมเลือกค่าเหล่านั้น ฟอร์แมตนี้ Google เปิดตัวใน Stitch และปล่อยเป็นสเปกเปิดเมื่อเดือนเมษายน 2026 สถานะยังเป็น alpha"],
+  ["ต่างจาก AGENTS.md อย่างไร?", "AGENTS.md บอก agent ว่าสร้างโปรเจกต์อย่างไร (คำสั่ง กฎโค้ด) ส่วน DESIGN.md บอกว่าผลลัพธ์ควรหน้าตาเป็นอย่างไร (สี ตัวอักษร ระยะห่าง คอมโพเนนต์) ทั้งสองไฟล์วางที่ root ของโปรเจกต์และเสริมกัน"],
+  ["agent อ่าน DESIGN.md เองอัตโนมัติไหม?", "ยังไม่เสมอไป coding agent ส่วนใหญ่ยังไม่โหลดไฟล์นี้เอง ต้องชี้ให้ชัด: เพิ่มบรรทัดหนึ่งใน AGENTS.md หรือ CLAUDE.md สั่งให้ agent ทำตาม DESIGN.md ทุกครั้งที่สร้าง UI"],
+  ["เว็บภาษาไทยต้องระวังอะไรเป็นพิเศษ?", "ฟอนต์ต้องมีอักษรไทยจริง และ line-height ต้องเหลือที่ให้สระบนกับวรรณยุกต์ ค่าเริ่มต้นในเครื่องมือนี้ใช้ line-height 1.6 และคุณควรเลือกฟอนต์ที่รองรับไทยครบ เช่น Prompt, Kanit หรือ Noto Sans Thai"],
+  ["ตรวจไฟล์อย่างไร?", "Google มี CLI ทางการ: npx @google/design.md lint DESIGN.md ตรวจโครงสร้างและ token ส่วนคำสั่ง export แปลง token เป็นฟอร์แมต Tailwind หรือ W3C design token เครื่องมือนี้เขียน token และหัวข้อตามลำดับมาตรฐานของฟอร์แมต"],
+  ["ข้อมูลของฉันถูกอัปโหลดไหม?", "ไม่ ไฟล์สร้างด้วย JavaScript ในเบราว์เซอร์ของคุณ ไม่มีการส่งไปเซิร์ฟเวอร์"],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "ตัวสร้างไฟล์ DESIGN.md", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "เครื่องมือภาษาไทย", item: 'https://www.kodatools.com/th' }, { '@type': 'ListItem', position: 2, name: "ตัวสร้างไฟล์ DESIGN.md", item: url }] },
+];
+---
+<BaseLayout lang="th" title="ตัวสร้างไฟล์ DESIGN.md ภาษาไทย — Design Token สำหรับ AI Agent" description="สร้าง DESIGN.md ฟอร์แมตเปิดของ Google: token สี ตัวอักษร ระยะห่าง มุมโค้ง ใน YAML พร้อมคำอธิบาย Markdown ให้ AI coding agent เลิกเดาสีและขนาดเอง ทำงานในเบราว์เซอร์" schema={schema} alternates={[{ hreflang: 'th', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>ตัวสร้างไฟล์ DESIGN.md</nav>
+    <p class="eyebrow">ฟรี · ไม่ต้องสมัคร · คำนวณในเครื่องของคุณ</p>
+    <h1>ตัวสร้างไฟล์ DESIGN.md</h1>
+    <p class="subtitle">ถ้าไม่มีทิศทางดีไซน์เขียนไว้ AI coding agent จะเดาสี เดาขนาดฟอนต์ และทุกหน้าเกิดมาหน้าตาไม่เหมือนกัน DESIGN.md หยุดเรื่องนั้น: ไฟล์เดียวที่ root ของโปรเจกต์ เก็บ design token ที่ exact ใน YAML — สี ตัวอักษร ระยะห่าง มุมโค้ง — พร้อมคำอธิบาย Markdown ว่าทำไมเลือกค่าเหล่านั้น ในฟอร์แมตเปิดของ Google Stitch เลือกสีและฟอนต์ของคุณ คัดลอกหรือดาวน์โหลดไฟล์ แล้วชี้จาก AGENTS.md ให้ agent อ่าน ทุกอย่างทำงานในเบราว์เซอร์ของคุณ</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="name">ชื่อผลิตภัณฑ์</label><input id="name" type="text" value="ร้านจดยอด"></div>
+        <div class="field"><label for="desc">คำอธิบายสั้น ๆ</label><input id="desc" type="text" value="แอปจดยอดขาย เงินสด และสต็อกสำหรับร้านค้าเล็ก ๆ"></div>
+        <div class="field"><label for="primary">สีหลัก (hex)</label><input id="primary" type="text" value="#146356"></div>
+        <div class="field"><label for="background">สีพื้นหลัง (hex)</label><input id="background" type="text" value="#FAFAF7"></div>
+        <div class="field"><label for="text">สีตัวอักษร (hex)</label><input id="text" type="text" value="#1C2420"></div>
+        <div class="field"><label for="accent">สีเน้น (hex)</label><input id="accent" type="text" value="#E8B06A"></div>
+        <div class="field"><label for="font">ฟอนต์ UI (ต้องรองรับอักษรไทย)</label><input id="font" type="text" value="Prompt"></div>
+        <div class="field"><label for="spacing">หน่วยระยะห่าง (px)</label><input id="spacing" type="number" value="4" min="2" max="16"></div>
+        <div class="field"><label for="radius">มุมโค้ง (px)</label><input id="radius" type="number" value="8" min="0" max="32"></div>
+        <div class="field"><label for="voice">น้ำเสียงข้อความ (ไม่บังคับ)</label><textarea id="voice" rows="2">ภาษาไทยสุภาพ ตรงไปตรงมา ไม่ใช้ศัพท์เทคนิค</textarea></div>
+        <p class="hint">สี hex ที่ไม่ถูกต้องจะถูกแทนด้วยค่าที่ปลอดภัยและแจ้งในผลลัพธ์ ตรวจในเครื่องของคุณ ไม่มีการอัปโหลด</p>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">DESIGN.md ของคุณ</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-stats"></div></div>
+        <div class="field"><label for="out">ผลลัพธ์</label><textarea id="out" rows="18" readonly style="width:100%"></textarea></div>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">คัดลอก DESIGN.md</button>
+        <button type="button" class="btn no-print" id="dl-btn" style="width:100%;margin-top:8px">ดาวน์โหลด DESIGN.md</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>ทำไมต้องเป็น token ไม่ใช่แค่คำบรรยาย</h2>
+      <p>คำบรรยายอย่าง "สีเขียวสงบ ๆ" จะถูก agent ตีความใหม่ทุกหน้า token ตัดการตีความนั้นออก: ค่า exact อย่าง #146356 และระยะห่างทวีคูณ 4px หยิบไปใช้ได้เลย ส่วน Markdown อธิบายว่าใช้ค่าไหนเมื่อไร นี่คือเหตุผลที่ฟอร์แมตของ Google แบ่งไฟล์เป็นสองชั้น — YAML front matter เก็บค่าที่เครื่องอ่านได้ (colors, typography, rounded, spacing, components โดยอย่างน้อยต้องมีสี primary) แล้วตามด้วยหัวข้อ ## ตามลำดับมาตรฐาน: Overview, Colors, Typography, Layout, Elevation &amp; Depth, Shapes, Motion, Voice, Components และ Do's and Don'ts ข้ามหัวข้อได้ แต่หัวข้อที่มีต้องเรียงตามลำดับนี้</p>
+      <p>สำหรับเว็บภาษาไทย ฟอนต์ต้องมีอักษรไทยจริง และ line-height ต้องเหลือพื้นที่ให้สระบนกับวรรณยุกต์ ไม่เช่นนั้นตัวอักษรจะเบียดกันเมื่อ agent สร้าง UI จริง เมื่อไฟล์เสร็จ วางไว้ที่ root ของโปรเจกต์และชี้จาก AGENTS.md หรือ CLAUDE.md ให้ชัด เพราะ agent ส่วนใหญ่ยังไม่โหลด DESIGN.md เอง ตรวจโครงสร้างด้วย CLI ทางการของ Google คือ npx @google/design.md lint DESIGN.md ซึ่ง export token เป็น Tailwind หรือ W3C design token ได้ด้วย ฟอร์แมตยังเป็น alpha กฎอาจเปลี่ยนระหว่างเวอร์ชัน เครื่องมือนี้ทำตามโครงสร้างที่เผยแพร่ ณ วันที่สร้างหน้านี้</p>
+      <p class="source-note">ฟอร์แมตตรวจเทียบสเปก DESIGN.md ของ Google Labs และเอกสาร CLI ที่เผยแพร่ 18 ธันวาคม 2026 เครื่องมือนี้เป็นตัวสร้างอิสระ ไม่ใช่ผลิตภัณฑ์ของ Google ข้อความภาษาไทยในหน้านี้รอการตรวจจากเจ้าของภาษา</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>ที่เกี่ยวข้อง: <a href="/th/skill-md-validator">ตรวจ SKILL.md</a> · <a href="/th/mcp-config-validator">ตรวจไฟล์ตั้งค่า MCP</a> · <a href="/th/hidden-character-detector">ตรวจอักขระล่องหน</a> · <a href="/th">เครื่องมือภาษาไทย</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { buildDesignMd } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const HEX = /^#[0-9a-fA-F]{6}$/;
+function render() {
+  const md = buildDesignMd({ lang: 'th', name: $('name').value, desc: $('desc').value, primary: $('primary').value, background: $('background').value, text: $('text').value, accent: $('accent').value, font: $('font').value, spacing: $('spacing').value, radius: $('radius').value, voice: $('voice').value });
+  $('out').value = md;
+  const bad = ['primary','background','text','accent'].filter((id) => !HEX.test($(id).value.trim()));
+  $('r-verdict').textContent = bad.length ? 'พร้อมใช้ สีถูกแทนด้วยค่าปลอดภัย' : 'พร้อมใช้';
+  $('r-stats').textContent = md.split('\n').length + ' บรรทัด · วางที่ root โปรเจกต์ ชี้จาก AGENTS.md';
+}
+for (const id of ['name','desc','primary','background','text','accent','font','spacing','radius','voice']) $(id).addEventListener('input', render);
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('out').value); e.target.textContent = 'คัดลอกแล้ว'; setTimeout(() => e.target.textContent = 'คัดลอก DESIGN.md', 1400); });
+$('dl-btn').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('out').value], { type: 'text/markdown' })); a.download = 'DESIGN.md'; a.click(); URL.revokeObjectURL(a.href); });
+</script>

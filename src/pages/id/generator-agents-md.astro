@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/generator-agents-md';
+const faq = [
+  ["Apa itu AGENTS.md?", "AGENTS.md adalah berkas Markdown di akar repository yang memberi tahu AI coding agent cara bekerja di proyek Anda: perintah install/build/test yang persis, stack, aturan, dan hal yang tidak boleh disentuh. Format terbuka ini dibaca Codex, Cursor, GitHub Copilot, dan banyak agent lain; Claude Code membacanya bila tidak ada CLAUDE.md."],
+  ["Di mana berkasnya ditaruh?", "Di akar repository, sejajar README.md, lalu di-commit agar semua agent dan rekan tim memakai aturan yang sama. Di monorepo, tambahkan AGENTS.md di tiap paket; berkas terdekat dengan kode yang diubah yang berlaku."],
+  ["Seberapa panjang yang ideal?", "Pendek. Berkas ini dibaca di awal setiap sesi dan dibayar dengan token setiap kali; panduan yang umum dipakai adalah di bawah 200 baris. Tulis hanya yang tidak bisa ditebak agent dari kode: perintah persis, konvensi yang menyimpang, dan larangan."],
+  ["Bolehkah menulis API key di AGENTS.md?", "Tidak boleh. Berkas ini masuk Git dan dikirim ke penyedia model di setiap permintaan. Validator di halaman ini menandai pola kunci/token yang terdeteksi; putar kunci yang sudah terlanjur ter-commit."],
+  ["Apakah data saya diunggah?", "Tidak. Pembuatan dan pemeriksaan berjalan dengan JavaScript di browser Anda; tidak ada yang dikirim ke server."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Generator & Validator AGENTS.md", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "Alat Indonesia", item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: "Generator AGENTS.md", item: url }] },
+];
+---
+<BaseLayout lang="id" title="Generator AGENTS.md Bahasa Indonesia — Buat & Validasi Berkas" description="Buat AGENTS.md untuk Codex, Cursor, Copilot, dan Claude Code dari formulir sederhana, lalu validasi berkas yang sudah ada: panjang, perintah, token bocor, teks tersembunyi. Jalan di browser." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Generator AGENTS.md</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Generator &amp; Validator AGENTS.md</h1>
+    <p class="subtitle">AI coding agent mulai setiap sesi tanpa tahu proyek Anda, lalu menebak perintah build dan test — tebakan itu dibayar dengan token Anda. AGENTS.md di akar repository menghentikannya: satu berkas Markdown berisi perintah persis, stack, aturan, dan larangan, dibaca Codex, Cursor, Copilot, dan agent lain. Isi formulirnya, salin atau unduh berkasnya, commit. Punya berkas yang sudah jadi? Tempel di kotak pemeriksaan untuk mengecek panjang, perintah, token bocor, dan teks tersembunyi. Semua jalan di browser Anda.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="name">Nama proyek</label><input id="name" type="text" value="TokoKu"></div>
+        <div class="field"><label for="desc">Deskripsi singkat</label><input id="desc" type="text" value="Aplikasi kasir dan stok untuk warung dan kedai kecil."></div>
+        <div class="field"><label for="stack">Stack</label><input id="stack" type="text" value="Astro, TypeScript, npm"></div>
+        <div class="field"><label for="install">Perintah install</label><input id="install" type="text" value="npm install"></div>
+        <div class="field"><label for="dev">Perintah dev</label><input id="dev" type="text" value="npm run dev"></div>
+        <div class="field"><label for="test">Perintah test</label><input id="test" type="text" value="npm test"></div>
+        <div class="field"><label for="build">Perintah build</label><input id="build" type="text" value="npm run build"></div>
+        <div class="field"><label for="rules">Aturan proyek (satu per baris)</label><textarea id="rules" rows="3">Teks antarmuka dalam Bahasa Indonesia
+Uang selalu dalam rupiah bulat, tanpa sen</textarea></div>
+        <div class="field"><label for="never">Larangan (satu per baris)</label><textarea id="never" rows="2">Jangan ubah berkas hasil generate di dist/</textarea></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">AGENTS.md Anda</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-stats"></div></div>
+        <div class="field"><label for="out">Hasil</label><textarea id="out" rows="16" readonly style="width:100%"></textarea></div>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin AGENTS.md</button>
+        <button type="button" class="btn no-print" id="dl-btn" style="width:100%;margin-top:8px">Unduh AGENTS.md</button>
+      </div>
+    </div></div>
+    <div class="calc-shell" style="margin-top:24px"><div class="calc-grid">
+      <form id="f2">
+        <div class="field"><label for="check">Periksa AGENTS.md yang sudah ada</label><textarea id="check" rows="10" spellcheck="false" placeholder="Tempel isi AGENTS.md Anda di sini"></textarea><p class="hint">Diperiksa lokal di browser Anda; tidak diunggah. Hapus token asli sebelum menempel di mana pun.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Hasil pemeriksaan</div><div class="result-value" id="c-verdict">—</div><div class="result-sub" id="c-stats"></div></div>
+        <ul id="c-issues"></ul>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Apa yang layak masuk AGENTS.md</h2>
+      <p>Tulis yang tidak bisa disimpulkan agent dari membaca kode: perintah install, dev, test, lint, dan build yang persis beserta flag-nya; stack beserta versinya; konvensi yang menyimpang dari bawaan alat; dan larangan yang jelas seperti folder hasil generate atau migrasi yang sudah ter-merge. Lewati pohon direktori lengkap dan nasihat umum — agent bisa membaca struktur sendiri, dan setiap baris dibayar token di setiap sesi. Batas yang umum dipakai adalah di bawah 200 baris untuk berkas akar; aturan khusus satu bagian taruh di AGENTS.md subfolder atau berkas referensi yang ditunjuk.</p>
+      <p>AGENTS.md adalah format terbuka yang dikelola Agentic AI Foundation di bawah Linux Foundation. Codex, Cursor, dan GitHub Copilot membacanya langsung; Claude Code membacanya bila repository tidak punya CLAUDE.md (atau buat CLAUDE.md berisi satu baris @AGENTS.md agar satu berkas melayani semua). Berkas ini konteks, bukan sistem izin: agent tetap bisa menjalankan perintah apa pun, jadi aturan berisiko tetap perlu hook atau aturan izin di alat Anda.</p>
+      <p class="source-note">Format dan perilaku pembacaan diperiksa terhadap dokumentasi AGENTS.md dan alat coding agent yang diterbitkan, 18 Desember 2026. Validator ini statis dan deterministik; lolos pemeriksaan tidak membuktikan instruksinya akan dipatuhi setiap agent. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Terkait: <a href="/id/generator-design-md">generator DESIGN.md</a> · <a href="/id/validator-skill-md">validator SKILL.md</a> · <a href="/id/validator-konfigurasi-mcp">validator konfigurasi MCP</a> · <a href="/id/generator-llms-txt">generator llms.txt</a> · <a href="/id">alat Indonesia</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { buildAgentsMd, validateAgentsMd } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const MSGS = {"empty":"Berkas kosong.","too-long":"Lebih dari 200 baris: berkas ini dibaca di setiap sesi. Pangkas ke aturan yang tidak bisa ditebak agent, sisanya pindah ke berkas referensi.","no-title":"Tidak ada judul # di awal berkas.","no-commands":"Tidak ada perintah install/build/test yang terdeteksi. Agent akan menebak — tulis perintah persisnya.","secret":"Terdeteksi pola kunci/token asli. Jangan commit berkas ini; pindahkan ke variabel lingkungan dan putar kunci yang sudah terlanjur dibagikan.","hidden-text":"Ada karakter tersembunyi/tak terlihat. Hapus sebelum commit; teks seperti ini bisa menyelundupkan instruksi ke agent.","html-comment":"Ada komentar HTML: tak terlihat saat dirender, tetapi dibaca agent. Pastikan isinya memang untuk agent.","todo":"Masih ada TODO/TBD/FIXME atau teks contoh yang belum diganti.","duplicate-heading":"Ada judul bagian ## yang berulang; agent bisa mengikuti salah satunya."};
+function render() {
+  const md = buildAgentsMd({ name: $('name').value, desc: $('desc').value, stack: $('stack').value, install: $('install').value, dev: $('dev').value, test: $('test').value, build: $('build').value, rules: $('rules').value, never: $('never').value });
+  $('out').value = md;
+  const r = validateAgentsMd(md);
+  $('r-verdict').textContent = r.issues.length ? 'Siap, dengan catatan' : 'Siap di-commit';
+  $('r-stats').textContent = r.stats.lines + ' baris · ' + r.stats.bytes + ' byte · taruh di akar repository';
+}
+function renderCheck() {
+  const v = $('check').value;
+  if (!v.trim()) { $('c-verdict').textContent = '—'; $('c-stats').textContent = 'Tempel berkas untuk memeriksa.'; $('c-issues').innerHTML = ''; return; }
+  const r = validateAgentsMd(v);
+  const errors = r.issues.filter((i) => i.level === 'error').length;
+  $('c-verdict').textContent = errors ? 'Ada masalah serius' : (r.issues.length ? 'Lolos, dengan peringatan' : 'Lolos pemeriksaan');
+  $('c-stats').textContent = r.stats.lines + ' baris · ' + r.stats.bytes + ' byte';
+  const items = r.issues.length ? r.issues.map((i) => (i.level === 'error' ? '✗ ' : '⚠ ') + (MSGS[i.code] || i.code)) : ['Tidak ada masalah ditemukan. Tetap baca ulang isinya: validator tidak bisa menilai apakah aturannya benar untuk proyek Anda.'];
+  $('c-issues').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('c-issues').appendChild(li); }
+}
+for (const id of ['name','desc','stack','install','dev','test','build','rules','never']) $(id).addEventListener('input', render);
+$('check').addEventListener('input', renderCheck);
+render(); renderCheck();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('out').value); e.target.textContent = 'Tersalin'; setTimeout(() => e.target.textContent = 'Salin AGENTS.md', 1400); });
+$('dl-btn').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('out').value], { type: 'text/markdown' })); a.download = 'AGENTS.md'; a.click(); URL.revokeObjectURL(a.href); });
+</script>

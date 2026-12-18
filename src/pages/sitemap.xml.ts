@@ -268,6 +268,9 @@ const staticPages = [
   { url: '/th/mcp-config-validator', priority: '0.8', changefreq: 'monthly' },
   { url: '/id/detektor-karakter-tersembunyi', priority: '0.8', changefreq: 'monthly' },
   { url: '/th/hidden-character-detector', priority: '0.8', changefreq: 'monthly' },
+  { url: '/id/generator-agents-md', priority: '0.8', changefreq: 'monthly' },
+  { url: '/id/generator-design-md', priority: '0.8', changefreq: 'monthly' },
+  { url: '/th/design-md-generator', priority: '0.8', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },

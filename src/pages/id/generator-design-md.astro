@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/generator-design-md';
+const faq = [
+  ["Apa itu DESIGN.md?", "DESIGN.md adalah berkas teks yang memberi tahu AI design dan coding agent rupa produk Anda: token desain persis (warna, huruf, jarak, radius) dalam YAML di bagian atas, plus penjelasan Markdown kenapa nilai itu dipilih. Format ini diperkenalkan Google di Stitch dan dirilis sebagai spesifikasi terbuka pada April 2026; statusnya masih alpha."],
+  ["Apa bedanya dengan AGENTS.md?", "AGENTS.md memberi tahu agent cara membangun proyek (perintah, aturan kode). DESIGN.md memberi tahu agent rupa hasilnya (warna, tipografi, jarak, komponen). Keduanya ditaruh di akar proyek dan saling melengkapi."],
+  ["Apakah agent otomatis membaca DESIGN.md?", "Belum tentu. Kebanyakan coding agent tidak memuatnya sendiri, jadi tunjuk secara eksplisit: tambahkan satu baris di AGENTS.md atau CLAUDE.md yang menyuruh agent mengikuti DESIGN.md untuk setiap antarmuka yang dibuat."],
+  ["Bagaimana memeriksa berkasnya?", "Google menerbitkan CLI resmi: npx @google/design.md lint DESIGN.md memeriksa struktur dan token, dan perintah export mengubah token menjadi format Tailwind atau design token W3C. Generator ini menulis token dan bagian dalam urutan kanonis format tersebut."],
+  ["Apakah data saya diunggah?", "Tidak. Berkas dibuat dengan JavaScript di browser Anda; tidak ada yang dikirim ke server."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Generator DESIGN.md", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "Alat Indonesia", item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: "Generator DESIGN.md", item: url }] },
+];
+---
+<BaseLayout lang="id" title="Generator DESIGN.md Bahasa Indonesia — Token Desain untuk AI Agent" description="Buat DESIGN.md format terbuka Google: token warna, tipografi, jarak, dan radius dalam YAML plus penjelasan Markdown, agar AI coding agent berhenti mengarang warna dan ukuran. Jalan di browser." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Generator DESIGN.md</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Generator DESIGN.md</h1>
+    <p class="subtitle">Tanpa arahan desain tertulis, AI coding agent mengarang warna, menebak ukuran huruf, dan setiap halaman lahir dengan rupa berbeda. DESIGN.md menghentikannya: satu berkas di akar proyek berisi token desain persis dalam YAML — warna, tipografi, jarak, radius — plus penjelasan Markdown kenapa nilai itu dipilih, dalam format terbuka Google Stitch. Pilih warna dan huruf Anda, salin atau unduh berkasnya, lalu tunjuk dari AGENTS.md agar agent membacanya. Semua jalan di browser Anda.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="name">Nama produk</label><input id="name" type="text" value="Warung Catat"></div>
+        <div class="field"><label for="desc">Deskripsi singkat</label><input id="desc" type="text" value="Aplikasi pencatatan penjualan, kas, dan stok untuk warung dan kedai kecil."></div>
+        <div class="field"><label for="primary">Warna utama (hex)</label><input id="primary" type="text" value="#146356"></div>
+        <div class="field"><label for="background">Warna latar (hex)</label><input id="background" type="text" value="#FAFAF7"></div>
+        <div class="field"><label for="text">Warna teks (hex)</label><input id="text" type="text" value="#1C2420"></div>
+        <div class="field"><label for="accent">Warna aksen (hex)</label><input id="accent" type="text" value="#E8B06A"></div>
+        <div class="field"><label for="font">Huruf antarmuka</label><input id="font" type="text" value="Plus Jakarta Sans"></div>
+        <div class="field"><label for="spacing">Satuan jarak (px)</label><input id="spacing" type="number" value="4" min="2" max="16"></div>
+        <div class="field"><label for="radius">Radius sudut (px)</label><input id="radius" type="number" value="8" min="0" max="32"></div>
+        <div class="field"><label for="voice">Gaya bahasa (opsional)</label><textarea id="voice" rows="2">Bahasa Indonesia sehari-hari yang sopan dan langsung, tanpa istilah teknis.</textarea></div>
+        <p class="hint">Warna hex yang tidak valid diganti nilai aman dan ditandai di hasil. Diperiksa lokal; tidak diunggah.</p>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">DESIGN.md Anda</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-stats"></div></div>
+        <div class="field"><label for="out">Hasil</label><textarea id="out" rows="18" readonly style="width:100%"></textarea></div>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin DESIGN.md</button>
+        <button type="button" class="btn no-print" id="dl-btn" style="width:100%;margin-top:8px">Unduh DESIGN.md</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Kenapa token, bukan sekadar deskripsi</h2>
+      <p>Deskripsi seperti "warna hijau yang tenang" ditafsirkan ulang agent di setiap halaman. Token menghapus tafsir itu: nilai persis seperti #146356 dan jarak kelipatan 4px tinggal dipakai, dan bagian Markdown menjelaskan kapan tiap nilai dipakai. Itulah sebabnya format Google membagi berkas menjadi dua lapis — YAML front matter untuk nilai yang bisa dibaca mesin (colors, typography, rounded, spacing, components; minimal warna primary wajib ada), lalu bagian ## dalam urutan kanonis: Overview, Colors, Typography, Layout, Elevation &amp; Depth, Shapes, Motion, Voice, Components, dan Do's and Don'ts. Bagian boleh dilewati, tetapi yang ada harus mengikuti urutan itu.</p>
+      <p>Setelah berkas jadi, taruh di akar proyek dan tunjuk secara eksplisit dari AGENTS.md atau CLAUDE.md — kebanyakan agent belum memuat DESIGN.md sendiri. Periksa strukturnya dengan CLI resmi Google, npx @google/design.md lint DESIGN.md, yang juga bisa mengekspor token ke Tailwind atau format design token W3C. Formatnya masih alpha, jadi aturan bisa berubah antarversi; generator ini mengikuti struktur yang diterbitkan saat halaman ini dibuat.</p>
+      <p class="source-note">Format diperiksa terhadap spesifikasi DESIGN.md Google Labs dan dokumentasi CLI yang diterbitkan, 18 Desember 2026. Ini generator independen, bukan produk Google. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Terkait: <a href="/id/generator-agents-md">generator AGENTS.md</a> · <a href="/id/validator-skill-md">validator SKILL.md</a> · <a href="/id/generator-llms-txt">generator llms.txt</a> · <a href="/id">alat Indonesia</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { buildDesignMd } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const HEX = /^#[0-9a-fA-F]{6}$/;
+function render() {
+  const md = buildDesignMd({ name: $('name').value, desc: $('desc').value, primary: $('primary').value, background: $('background').value, text: $('text').value, accent: $('accent').value, font: $('font').value, spacing: $('spacing').value, radius: $('radius').value, voice: $('voice').value });
+  $('out').value = md;
+  const bad = ['primary','background','text','accent'].filter((id) => !HEX.test($(id).value.trim()));
+  $('r-verdict').textContent = bad.length ? 'Siap, warna diganti nilai aman' : 'Siap dipakai';
+  $('r-stats').textContent = md.split('\n').length + ' baris · taruh di akar proyek, tunjuk dari AGENTS.md';
+}
+for (const id of ['name','desc','primary','background','text','accent','font','spacing','radius','voice']) $(id).addEventListener('input', render);
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('out').value); e.target.textContent = 'Tersalin'; setTimeout(() => e.target.textContent = 'Salin DESIGN.md', 1400); });
+$('dl-btn').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('out').value], { type: 'text/markdown' })); a.download = 'DESIGN.md'; a.click(); URL.revokeObjectURL(a.href); });
+</script>

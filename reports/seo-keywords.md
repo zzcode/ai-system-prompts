@@ -376,6 +376,8 @@
 | /health/tdee-calculator | TDEE Calculator | TDEE Calculator - Total Daily Energy Expenditure — KodaTools |
 | /health/water-intake-calculator | Water Intake Calculator | Water Intake Calculator - Daily Hydration Goal — KodaTools |
 | /id/detektor-karakter-tersembunyi | Detektor Karakter Tersembunyi | Detektor Karakter Tersembunyi — Temukan Teks Tak Terlihat — KodaTools |
+| /id/generator-agents-md | Generator & Validator AGENTS.md | Generator AGENTS.md Bahasa Indonesia — Buat & Validasi Berkas — KodaTools |
+| /id/generator-design-md | Generator DESIGN.md | Generator DESIGN.md Bahasa Indonesia — Token Desain untuk AI Agent — KodaTools |
 | /id/generator-kartu-2026 | Generator Kartu Rangkuman 2026 | Kartu Rangkuman 2026: Buat Kartu Kilas Balik Tahun Ini — KodaTools |
 | /id/generator-llms-txt | Generator & Validator llms.txt | Generator llms.txt Bahasa Indonesia — Buat & Validasi Berkas — KodaTools |
 | /id | Berapa gaji yang benar-benar masuk ke rekening? | Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah — KodaTools |
@@ -437,6 +439,7 @@
 | /th/ai-voice-agent-cost-calculator | คำนวณต้นทุนเอเจนต์เสียง AI | คำนวณต้นทุนเอเจนต์เสียง AI — ค่าใช้จ่ายต่อนาทีเทียบพนักงาน — KodaTools |
 | /th/baht-amount-in-words | เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน) | เขียนจำนวนเงินเป็นตัวอักษร บาทถ้วน สตางค์ — แปลงตัวเลขเป็นคำอ่านไทย — KodaTools |
 | /th/buddhist-year-converter | แปลงปี พ.ศ. ↔ ค.ศ. | แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. — KodaTools |
+| /th/design-md-generator | ตัวสร้างไฟล์ DESIGN.md | ตัวสร้างไฟล์ DESIGN.md ภาษาไทย — Design Token สำหรับ AI Agent — KodaTools |
 | /th/hidden-character-detector | ตรวจอักขระล่องหน | ตรวจอักขระล่องหน — หาข้อความที่มองไม่เห็น — KodaTools |
 | /th | เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย | เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย — KodaTools |
 | /th/invoice-generator | สร้างใบแจ้งหนี้และใบกำกับภาษี | สร้างใบแจ้งหนี้ / ใบกำกับภาษีออนไลน์ ฟรี — มี VAT และหัก ณ ที่จ่าย — KodaTools |

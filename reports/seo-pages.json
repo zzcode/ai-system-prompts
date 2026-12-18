@@ -4446,6 +4446,30 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/generator-agents-md",
+    "primaryTopic": "Generator & Validator AGENTS.md",
+    "title": "Generator AGENTS.md Bahasa Indonesia — Buat & Validasi Berkas | KodaTools",
+    "description": "Buat AGENTS.md untuk Codex, Cursor, Copilot, dan Claude Code dari formulir sederhana, lalu validasi berkas yang sudah ada: panjang, perintah, token bocor, teks tersembunyi. Jalan di browser.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/id/generator-design-md",
+    "primaryTopic": "Generator DESIGN.md",
+    "title": "Generator DESIGN.md Bahasa Indonesia — Token Desain untuk AI Agent | KodaTools",
+    "description": "Buat DESIGN.md format terbuka Google: token warna, tipografi, jarak, dan radius dalam YAML plus penjelasan Markdown, agar AI coding agent berhenti mengarang warna dan ukuran. Jalan di browser.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id/generator-kartu-2026",
     "primaryTopic": "Generator Kartu Rangkuman 2026",
     "title": "Kartu Rangkuman 2026: Buat Kartu Kilas Balik Tahun Ini | KodaTools",
@@ -5156,6 +5180,18 @@
     "description": "แปลงปีพุทธศักราช (พ.ศ.) เป็นคริสต์ศักราช (ค.ศ.) และกลับกันทันที พร้อมคำนวณอายุจากปีเกิด ใช้กรอกเอกสารและเช็กปีเกิด ฟรี",
     "structuredData": [
       "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/design-md-generator",
+    "primaryTopic": "ตัวสร้างไฟล์ DESIGN.md",
+    "title": "ตัวสร้างไฟล์ DESIGN.md ภาษาไทย — Design Token สำหรับ AI Agent | KodaTools",
+    "description": "สร้าง DESIGN.md ฟอร์แมตเปิดของ Google: token สี ตัวอักษร ระยะห่าง มุมโค้ง ใน YAML พร้อมคำอธิบาย Markdown ให้ AI coding agent เลิกเดาสีและขนาดเอง ทำงานในเบราว์เซอร์",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "technicalSEO": "pass"
   },
