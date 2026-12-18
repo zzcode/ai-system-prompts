@@ -21,7 +21,7 @@ export const reviewedPages = {
   '/es/calculadora-liquidacion-colombia': '2026-12-14',
   '/es/calculadora-indemnizacion-despido-colombia': '2026-12-14',
   '/es/calculadora-prima-servicios-colombia': '2026-12-14',
-  '/tools/excel-to-json': '2026-11-24',
+  '/tools/excel-to-json': '2026-12-18',
   '/converters': '2026-11-17',
   '/construction/material-planner': '2026-12-02',
   '/th': '2026-12-14',

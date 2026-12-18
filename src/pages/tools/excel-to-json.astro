@@ -46,6 +46,7 @@ const related = [
     <pre>{'{\n  "Inventory": [{"Code": "0012", "Quantity": 3, "Enabled": true}],\n  "Empty": []\n}'}</pre>
     <p><strong>Preserving ZIP codes or IDs?</strong> Store them as text in Excel before converting. A value stored as the number <code>12</code> and only displayed as <code>0012</code> by cell formatting will export as <code>12</code>.</p>
     <h2>CSV to JSON example</h2>
+    <p>Open <strong>Or paste CSV text</strong>, enter your rows and select <strong>Convert pasted CSV</strong>. Editing the pasted text clears its previous JSON. Convert again before copying or downloading.</p>
     <p>A CSV containing <code>Code,Quantity</code> followed by <code>0012,3</code> becomes <code>{'[{"Code":"0012","Quantity":"3"}]'}</code>. CSV cells stay strings, so the leading zeros in an identifier are not silently removed.</p>
     <h2>Check the result before importing it elsewhere</h2>
     <p>Only cell values are converted. Styling, charts, merged-cell layouts and Excel display formats are not preserved. Dates are represented as ISO strings, empty cells as null, and duplicate headers are renamed visibly. Formula cells use their saved values; this tool does not calculate formulas.</p>
@@ -54,6 +55,9 @@ const related = [
 </CalculatorLayout>
 <script>import '../../scripts/excel-to-json.js';</script>
 <style>
+  .content-section pre {white-space:pre-wrap;overflow-wrap:anywhere;}
+  #xj-file, #xj-sheet {max-width:100%;min-width:0;}
+  #xj-header-note {overflow-wrap:anywhere;}
   .xlsx-tool textarea {width:100%;resize:vertical;min-height:110px;font-family:var(--font-mono);font-size:.87rem;line-height:1.6;padding:12px;border:1px solid var(--border);border-radius:8px;}
   .xlsx-actions {display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;}
   .xlsx-actions button {min-height:44px;}
