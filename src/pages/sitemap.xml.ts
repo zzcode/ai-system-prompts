@@ -264,6 +264,10 @@ const staticPages = [
   { url: '/ph/ai-voice-agent-cost-calculator', priority: '0.8', changefreq: 'monthly' },
   { url: '/id/kalkulator-biaya-agen-suara-ai', priority: '0.8', changefreq: 'monthly' },
   { url: '/th/ai-voice-agent-cost-calculator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/id/validator-konfigurasi-mcp', priority: '0.8', changefreq: 'monthly' },
+  { url: '/th/mcp-config-validator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/id/detektor-karakter-tersembunyi', priority: '0.8', changefreq: 'monthly' },
+  { url: '/th/hidden-character-detector', priority: '0.8', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },

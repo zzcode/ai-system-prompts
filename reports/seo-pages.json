@@ -4434,6 +4434,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/detektor-karakter-tersembunyi",
+    "primaryTopic": "Detektor Karakter Tersembunyi",
+    "title": "Detektor Karakter Tersembunyi — Temukan Teks Tak Terlihat | KodaTools",
+    "description": "Tempel teks, email, atau prompt dan temukan karakter tak terlihat: lebar nol, kontrol bidi, pesan tag Unicode yang dibaca AI, dan huruf mirip. Bersihkan lalu salin. Jalan di browser.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id/generator-kartu-2026",
     "primaryTopic": "Generator Kartu Rangkuman 2026",
     "title": "Kartu Rangkuman 2026: Buat Kartu Kilas Balik Tahun Ini | KodaTools",
@@ -4547,6 +4559,18 @@
     "primaryTopic": "Terbilang Rupiah Online — Angka ke Huruf",
     "title": "Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi | KodaTools",
     "description": "Ubah angka menjadi huruf Bahasa Indonesia: 1.250.500 = satu juta dua ratus lima puluh ribu lima ratus rupiah. Format kwitansi # … #, sen, huruf kapital, siap salin.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/id/validator-konfigurasi-mcp",
+    "primaryTopic": "Validator Konfigurasi MCP",
+    "title": "Validator Konfigurasi MCP Bahasa Indonesia — Cek mcp.json Anda | KodaTools",
+    "description": "Tempel mcp.json atau claude_desktop_config.json dan temukan kenapa server MCP tidak termuat: JSON rusak, kunci salah, args/env salah tipe, token bocor. Jalan di browser.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5136,6 +5160,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/th/hidden-character-detector",
+    "primaryTopic": "ตรวจอักขระล่องหน",
+    "title": "ตรวจอักขระล่องหน — หาข้อความที่มองไม่เห็น | KodaTools",
+    "description": "วางข้อความ อีเมล หรือพรอมป์ แล้วหาอักขระล่องหน: กว้างศูนย์ ตัวควบคุม bidi ข้อความแท็ก Unicode ที่ AI อ่านได้ และตัวอักษรคล้าย ล้างแล้วคัดลอก ทำงานในเบราว์เซอร์",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/th",
     "primaryTopic": "เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย",
     "title": "เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย | KodaTools",
@@ -5167,6 +5203,18 @@
     "description": "แปลงหน่วยที่ดินไทย: ไร่ งาน ตารางวา เป็นตารางเมตร ตารางกิโลเมตร และเอเคอร์ กรอกขนาดที่ดินแล้วเห็นผลทันที สำหรับเช็กโฉนดก่อนซื้อขาย",
     "structuredData": [
       "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/mcp-config-validator",
+    "primaryTopic": "ตรวจไฟล์ตั้งค่า MCP",
+    "title": "ตรวจไฟล์ตั้งค่า MCP ภาษาไทย — เช็ก mcp.json ของคุณ | KodaTools",
+    "description": "วาง mcp.json หรือ claude_desktop_config.json แล้วหาสาเหตุที่เซิร์ฟเวอร์ MCP ไม่โหลด: JSON เสีย คีย์ผิด args/env ผิดชนิด โทเคนรั่ว ทำงานในเบราว์เซอร์",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "technicalSEO": "pass"
   },

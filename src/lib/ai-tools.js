@@ -245,3 +245,97 @@ export function voiceAgentCost({
     humanPerMinute: minutes > 0 ? humanMonthly / minutes : 0,
   };
 }
+
+// ---- MCP config validator + hidden-text scanner (2026-12-18 intel) ----
+// Line: Plumbline (inspect an MCP server before connecting) and Trotta
+// Mail (hidden text hijacking an AI agent) on Product Hunt 2026-12-17.
+// English/Spanish SERPs already have several such tools; Indonesian and
+// Thai queries return only English pages, so pages land in id + th only.
+const SECRET_RE = /(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{20,})/;
+const PLACEHOLDER_RE = /(YOUR[_-]|<[^>]+>|\{\{[^}]+\}\}|xxxx|placeholder|example\.com)/i;
+
+export function validateMcpConfig(text) {
+  const src = String(text ?? '');
+  const issues = [];
+  const add = (code, level = 'error', detail = '') => issues.push({ code, level, detail });
+  const stats = { servers: 0, local: 0, remote: 0, rootKey: '' };
+  if (!src.trim()) { add('empty'); return { issues, stats, ok: false }; }
+  if (/^\s*\[mcp_servers\./m.test(src)) { add('toml-not-json', 'warning'); return { issues, stats, ok: true }; }
+  let data;
+  try { data = JSON.parse(src); } catch (e) {
+    add('invalid-json', 'error', String(e.message || '').slice(0, 120));
+    if (/,\s*[}\]]/.test(src)) add('trailing-comma');
+    if (/(^|\s)\/\/|\/\*/m.test(src.replace(/https?:\/\//g, ''))) add('comments');
+    if (/[“”‘’]/.test(src)) add('curly-quotes');
+    return { issues, stats, ok: false };
+  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) { add('not-object'); return { issues, stats, ok: false }; }
+  const rootKey = ['mcpServers', 'servers', 'context_servers', 'mcp_servers'].find((k) => data[k] && typeof data[k] === 'object' && !Array.isArray(data[k]));
+  if (!rootKey) { add('missing-root'); return { issues, stats, ok: false }; }
+  stats.rootKey = rootKey;
+  if (rootKey === 'servers') add('vscode-root', 'warning');
+  const servers = data[rootKey];
+  const names = Object.keys(servers);
+  stats.servers = names.length;
+  if (!names.length) add('no-servers');
+  for (const name of names) {
+    const s = servers[name];
+    if (!s || typeof s !== 'object' || Array.isArray(s)) { add('server-not-object', 'error', name); continue; }
+    const url = s.url || s.httpUrl || s.serverUrl || '';
+    const hasCmd = typeof s.command === 'string' && s.command.trim();
+    if (hasCmd && url) add('both-command-url', 'warning', name);
+    if (!hasCmd && !url) add('missing-command-url', 'error', name);
+    if (hasCmd) {
+      stats.local++;
+      if (/\s/.test(s.command.trim())) add('command-has-spaces', 'error', name);
+      if (s.args !== undefined && (!Array.isArray(s.args) || s.args.some((a) => typeof a !== 'string'))) add('args-not-string-list', 'error', name);
+      if (Array.isArray(s.args) && /(^|\/)npx$/.test(s.command.trim()) && !s.args.includes('-y') && !s.args.includes('--yes')) add('npx-no-yes', 'warning', name);
+      if (s.env !== undefined) {
+        if (!s.env || typeof s.env !== 'object' || Array.isArray(s.env)) add('env-not-object', 'error', name);
+        else if (Object.values(s.env).some((v) => typeof v !== 'string')) add('env-not-string', 'error', name);
+      }
+    }
+    if (url) {
+      stats.remote++;
+      if (!/^https?:\/\//i.test(String(url))) add('url-not-http', 'error', name);
+      else if (/^http:\/\//i.test(String(url)) && !/localhost|127\.0\.0\.1/.test(String(url))) add('url-plain-http', 'warning', name);
+      if (s.type === undefined && rootKey === 'mcpServers') add('remote-no-type', 'warning', name);
+      if (s.headers !== undefined && (typeof s.headers !== 'object' || Array.isArray(s.headers) || Object.values(s.headers).some((v) => typeof v !== 'string'))) add('headers-not-string-map', 'error', name);
+    }
+    if (s.type !== undefined && !['stdio', 'http', 'streamable-http', 'sse', 'ws'].includes(String(s.type))) add('unknown-type', 'warning', name + ': ' + s.type);
+    const blob = JSON.stringify(s);
+    if (SECRET_RE.test(blob)) add('secret-in-config', 'warning', name);
+    else if (PLACEHOLDER_RE.test(blob)) add('placeholder-left', 'warning', name);
+  }
+  return { issues, stats, ok: !issues.some((i) => i.level === 'error') };
+}
+
+const HIDDEN_GROUPS = [
+  ['tag', (cp) => cp >= 0xe0000 && cp <= 0xe007f],
+  ['bidi', (cp) => (cp >= 0x202a && cp <= 0x202e) || (cp >= 0x2066 && cp <= 0x2069) || cp === 0x200e || cp === 0x200f || cp === 0x061c],
+  ['zero-width', (cp) => [0x200b, 0x200c, 0x200d, 0x2060, 0xfeff, 0x00ad, 0x180e].includes(cp)],
+  ['variation', (cp) => (cp >= 0xfe00 && cp <= 0xfe0f) || (cp >= 0xe0100 && cp <= 0xe01ef)],
+  ['odd-space', (cp) => cp === 0x00a0 || cp === 0x202f || cp === 0x205f || cp === 0x3000 || (cp >= 0x2002 && cp <= 0x200a) || cp === 0x2028 || cp === 0x2029],
+  ['blank', (cp) => [0x3164, 0x1160, 0x115f, 0xffa0, 0x2800].includes(cp)],
+];
+const LOOKALIKES = { 'а':'a','е':'e','о':'o','р':'p','с':'c','у':'y','х':'x','А':'A','В':'B','Е':'E','К':'K','М':'M','Н':'H','О':'O','Р':'P','С':'C','Т':'T','Х':'X','ο':'o','α':'a','е':'e' };
+
+export function scanHiddenText(text) {
+  const src = String(text ?? '');
+  const counts = {};
+  let total = 0, decoded = '', lookalikes = 0, cleaned = '';
+  for (const ch of src) {
+    const cp = ch.codePointAt(0);
+    const group = HIDDEN_GROUPS.find(([, test]) => test(cp));
+    if (group) {
+      counts[group[0]] = (counts[group[0]] || 0) + 1;
+      total++;
+      if (group[0] === 'tag' && cp >= 0xe0020 && cp <= 0xe007e) decoded += String.fromCodePoint(cp - 0xe0000);
+      if (group[0] === 'odd-space') cleaned += ' ';
+      continue;
+    }
+    if (LOOKALIKES[ch]) { lookalikes++; cleaned += LOOKALIKES[ch]; continue; }
+    cleaned += ch;
+  }
+  return { counts, total, decoded, lookalikes, cleaned, chars: [...src].length };
+}

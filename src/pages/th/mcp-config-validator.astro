@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/th/mcp-config-validator';
+const faq = [
+  [
+    "ทำไมเซิร์ฟเวอร์ MCP ของฉันไม่ปรากฏ",
+    "สาเหตุที่พบบ่อยที่สุด: JSON ไม่ถูกต้อง (จุลภาคเกินหรือคอมเมนต์) คีย์หลักผิดสำหรับไคลเอนต์ของคุณ command กับอาร์กิวเมนต์เขียนรวมกัน หรือยังไม่ได้เริ่มไคลเอนต์ใหม่หลังแก้ไฟล์ วางไฟล์ด้านบนเพื่อดูว่าเป็นข้อใด"
+  ],
+  [
+    "ไฟล์ตั้งค่าของฉันถูกอัปโหลดไหม",
+    "ไม่ การตรวจทำงานด้วย JavaScript ในเบราว์เซอร์ของคุณ แต่ก็ควรลบโทเคนจริงออกก่อนวางที่ใดก็ตาม ตัวตรวจนี้ไม่ต้องการโทเคน"
+  ],
+  [
+    "mcpServers กับ servers ต่างกันอย่างไร",
+    "mcpServers ใช้ใน Claude Code, Claude Desktop, Cursor และไคลเอนต์ส่วนใหญ่ ส่วน servers เป็นรูปแบบเก่าของ VS Code ใน .vscode/mcp.json ไฟล์ที่ใช้คีย์ผิดจะถูกอ่านเป็นรายการว่าง"
+  ],
+  [
+    "เขียนโทเคนลงไฟล์นี้ได้ไหม",
+    "อย่าเขียน โดยเฉพาะถ้าไฟล์เข้า Git ใช้ตัวแปรสภาพแวดล้อมหรือส่วนหัวจากที่เก็บความลับของไคลเอนต์ และเปลี่ยนโทเคนที่เคยแชร์ไปแล้ว"
+  ]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "ตรวจไฟล์ตั้งค่า MCP", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "เครื่องมือภาษาไทย", item: 'https://www.kodatools.com/th' }, { '@type': 'ListItem', position: 2, name: "ตรวจไฟล์ตั้งค่า MCP", item: url }] },
+];
+---
+<BaseLayout lang="th" title="ตรวจไฟล์ตั้งค่า MCP ภาษาไทย — เช็ก mcp.json ของคุณ" description="วาง mcp.json หรือ claude_desktop_config.json แล้วหาสาเหตุที่เซิร์ฟเวอร์ MCP ไม่โหลด: JSON เสีย คีย์ผิด args/env ผิดชนิด โทเคนรั่ว ทำงานในเบราว์เซอร์" schema={schema} alternates={[{ hreflang: 'th', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>ตรวจไฟล์ตั้งค่า MCP</nav>
+    <p class="eyebrow">ฟรี · ไม่ต้องสมัคร · ตรวจในเครื่องของคุณ</p>
+    <h1>ตรวจไฟล์ตั้งค่า MCP</h1>
+    <p class="subtitle">เซิร์ฟเวอร์ MCP ไม่ปรากฏในไคลเอนต์ AI ของคุณใช่ไหม วางไฟล์ตั้งค่า mcp.json, .mcp.json หรือ claude_desktop_config.json แล้วเราจะชี้ข้อผิดพลาดที่ทำให้ไคลเอนต์ข้ามไปเงียบ ๆ: จุลภาคเกิน คีย์หลักผิด command ปนกับ args env ไม่ใช่ข้อความ ไปจนถึงโทเคนจริงที่เผลอ commit ไม่มีอะไรถูกอัปโหลด แต่ลบโทเคนออกก่อนวางเพื่อความปลอดภัย</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">ไฟล์ตั้งค่า MCP ของคุณ</label><textarea id="text" rows="14" spellcheck="false"></textarea><p class="hint">ตรวจในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลด</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">ผลการตรวจ</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-stats"></div></div>
+        <ul id="r-issues"></ul>
+        <div class="field" id="clean-wrap" hidden><label for="clean" id="clean-label"></label><textarea id="clean" rows="6" readonly style="width:100%"></textarea></div>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">คัดลอกรายงาน</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>ทำไมเซิร์ฟเวอร์ MCP ไม่โหลดโดยไม่มีข้อความเตือน</h2>
+      <p>ไคลเอนต์ AI ทุกตัวอ่านรายการเซิร์ฟเวอร์ MCP จากไฟล์ JSON แต่รายละเอียดต่างกัน: ส่วนใหญ่ใช้คีย์ mcpServers, VS Code รุ่นเก่าใช้ servers และ Codex ใช้ TOML เซิร์ฟเวอร์ในเครื่องรันจาก command บวก args (รายการข้อความ) เซิร์ฟเวอร์ระยะไกลใช้ url และควรมี type เป็น http จุลภาคเกินเพียงตัวเดียวหรือคอมเมนต์ทำให้ทั้งไฟล์อ่านไม่ได้ และไคลเอนต์ส่วนใหญ่ไม่บอกเหตุผล ตัวตรวจนี้อ่านไฟล์แบบเดียวกับไคลเอนต์และระบุเซิร์ฟเวอร์กับฟิลด์ที่มีปัญหา</p><p>ลำดับการแก้ที่ได้ผลบ่อยที่สุด: ทำให้ JSON ถูกต้องก่อน ตรวจคีย์หลักให้ตรงไคลเอนต์ แยก command ออกจาก args เพิ่ม -y สำหรับ npx แล้วเริ่มไคลเอนต์ใหม่ อย่าเขียนโทเคนลงไฟล์ที่จะ commit ใช้ตัวแปรสภาพแวดล้อมแทน</p>
+      <p class="source-note">กฎตรวจเทียบกับเอกสารการตั้งค่าไคลเอนต์ MCP ที่เผยแพร่ เมื่อ 18 ธันวาคม 2026 นี่คือตัวตรวจอิสระแบบสถิต การผ่านการตรวจไม่ได้พิสูจน์ว่าตัวเซิร์ฟเวอร์ปลอดภัยหรือจะตอบสนอง ข้อความภาษาไทยในหน้านี้รอการตรวจโดยเจ้าของภาษา</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>ที่เกี่ยวข้อง: <a href="/th/skill-md-validator">ตรวจ SKILL.md</a> · <a href="/th/hidden-character-detector">ตรวจอักขระล่องหน</a> · <a href="/th/ai-token-counter">นับโทเคน AI</a> · <a href="/th">เครื่องมือภาษาไทย</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+
+import { validateMcpConfig } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const MSGS = {"empty": "ไฟล์ว่างเปล่า", "toml-not-json": "ไฟล์นี้ดูเหมือน TOML (รูปแบบ config.toml ของ Codex) ไม่ใช่ JSON ตัวตรวจนี้อ่านเฉพาะ JSON กรุณาตรวจตาราง [mcp_servers.ชื่อ] ด้วยตนเอง", "invalid-json": "JSON ไม่ถูกต้อง: {detail}", "trailing-comma": "มีจุลภาคเกินก่อนวงเล็บปิด สาเหตุที่พบบ่อยที่สุดที่เซิร์ฟเวอร์ไม่โหลด", "comments": "มีคอมเมนต์ // หรือ /* */ JSON แท้ไม่อนุญาตคอมเมนต์ (มีเพียง VS Code ที่รับ)", "curly-quotes": "มีเครื่องหมายคำพูดโค้งจากหน้าต่างแชต เปลี่ยนเป็นเครื่องหมายคำพูดตรง", "not-object": "เนื้อไฟล์ต้องเป็นออบเจ็กต์ JSON", "missing-root": "ไม่มีคีย์ mcpServers (หรือ servers สำหรับ VS Code รุ่นเก่า) ไคลเอนต์จะไม่พบเซิร์ฟเวอร์เลย", "vscode-root": "คีย์ servers เป็นรูปแบบ VS Code รุ่นเก่า (.vscode/mcp.json) ไคลเอนต์อื่นใช้ mcpServers", "no-servers": "รายการเซิร์ฟเวอร์ว่างเปล่า", "server-not-object": "เซิร์ฟเวอร์ {detail} ต้องเป็นออบเจ็กต์", "both-command-url": "เซิร์ฟเวอร์ {detail} มีทั้ง command และ url เลือกอย่างใดอย่างหนึ่ง: ในเครื่อง (command) หรือระยะไกล (url)", "missing-command-url": "เซิร์ฟเวอร์ {detail} ไม่มีทั้ง command และ url จึงไม่มีวันทำงาน", "command-has-spaces": "command ของเซิร์ฟเวอร์ {detail} มีช่องว่าง แยกออก: command คือชื่อโปรแกรมเท่านั้น ที่เหลือใส่ใน args", "args-not-string-list": "args ของเซิร์ฟเวอร์ {detail} ต้องเป็นรายการข้อความ", "npx-no-yes": "เซิร์ฟเวอร์ {detail} ใช้ npx โดยไม่มี -y การดาวน์โหลดครั้งแรกจะรอการยืนยันและการเชื่อมต่อจะล้มเหลว เพิ่ม \"-y\" ที่ต้น args", "env-not-object": "env ของเซิร์ฟเวอร์ {detail} ต้องเป็นออบเจ็กต์", "env-not-string": "ค่า env ของเซิร์ฟเวอร์ {detail} ต้องเป็นข้อความ ตัวเลขอย่างพอร์ตให้ใส่เครื่องหมายคำพูด", "url-not-http": "url ของเซิร์ฟเวอร์ {detail} ต้องขึ้นต้นด้วย http:// หรือ https://", "url-plain-http": "url ของเซิร์ฟเวอร์ {detail} ใช้ http ธรรมดา โทเคนและข้อมูลถูกส่งโดยไม่เข้ารหัส ใช้ https", "remote-no-type": "เซิร์ฟเวอร์ระยะไกล {detail} ไม่มี type ไคลเอนต์บางตัวอ่านรายการที่ไม่มี type เป็นเซิร์ฟเวอร์ในเครื่องแล้วทิ้งไป เพิ่ม \"type\": \"http\"", "headers-not-string-map": "headers ของเซิร์ฟเวอร์ {detail} ต้องเป็นออบเจ็กต์ข้อความ", "unknown-type": "type ไม่รู้จักใน {detail} ที่ใช้ทั่วไป: stdio, http, sse", "secret-in-config": "เซิร์ฟเวอร์ {detail} ดูเหมือนมีคีย์หรือโทเคนจริง อย่า commit ไฟล์นี้ ย้ายไปตัวแปรสภาพแวดล้อมและเปลี่ยนคีย์ที่เคยแชร์ไปแล้ว", "placeholder-left": "เซิร์ฟเวอร์ {detail} ยังมีค่าตัวอย่างอยู่ เปลี่ยนเป็นค่าของคุณเอง"};
+const L = {"ok": "ถูกต้อง: ไม่มีข้อผิดพลาด", "warn": "ถูกต้อง แต่มีคำเตือน", "bad": "ยังไม่ถูกต้อง", "stats": "{n} เซิร์ฟเวอร์ · ในเครื่อง {local} · ระยะไกล {remote} · คีย์ {root}", "noissues": "ไม่พบปัญหา อย่าลืมเริ่มไคลเอนต์ใหม่ ไฟล์ที่ถูกต้องก็ไม่โหลดหากยังไม่โหลดไคลเอนต์ซ้ำ", "copied": "คัดลอกรายงานแล้ว", "copy": "คัดลอกรายงาน"};
+$('text').value = JSON.stringify({ mcpServers: { berkas: { command: 'npx', args: ['-y', '@modelcontextprotocol/server-filesystem', '/home/anda/proyek'] }, dokumentasi: { type: 'http', url: 'https://mcp.contoh.id/mcp' } } }, null, 2);
+let report = '';
+function render() {
+  const r = validateMcpConfig($('text').value);
+  const errors = r.issues.filter((i) => i.level === 'error').length;
+  $('r-verdict').textContent = errors ? L.bad : (r.issues.length ? L.warn : L.ok);
+  $('r-stats').textContent = L.stats.replace('{n}', r.stats.servers).replace('{local}', r.stats.local).replace('{remote}', r.stats.remote).replace('{root}', r.stats.rootKey || '-');
+  const items = r.issues.length ? r.issues.map((i) => (i.level === 'error' ? '✗ ' : '⚠ ') + (MSGS[i.code] || i.code).replace('{detail}', i.detail)) : [L.noissues];
+  $('r-issues').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-issues').appendChild(li); }
+  report = $('r-verdict').textContent + '\n' + $('r-stats').textContent + '\n' + items.join('\n');
+}
+$('text').addEventListener('input', render);
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(report); e.target.textContent = L.copied; setTimeout(() => e.target.textContent = L.copy, 1400); });
+
+</script>

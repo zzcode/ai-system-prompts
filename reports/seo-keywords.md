@@ -375,6 +375,7 @@
 | /health/sleep-calculator | Sleep Calculator | Sleep Calculator - Best Time to Sleep & Wake Up — KodaTools |
 | /health/tdee-calculator | TDEE Calculator | TDEE Calculator - Total Daily Energy Expenditure — KodaTools |
 | /health/water-intake-calculator | Water Intake Calculator | Water Intake Calculator - Daily Hydration Goal — KodaTools |
+| /id/detektor-karakter-tersembunyi | Detektor Karakter Tersembunyi | Detektor Karakter Tersembunyi — Temukan Teks Tak Terlihat — KodaTools |
 | /id/generator-kartu-2026 | Generator Kartu Rangkuman 2026 | Kartu Rangkuman 2026: Buat Kartu Kilas Balik Tahun Ini — KodaTools |
 | /id/generator-llms-txt | Generator & Validator llms.txt | Generator llms.txt Bahasa Indonesia — Buat & Validasi Berkas — KodaTools |
 | /id | Berapa gaji yang benar-benar masuk ke rekening? | Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah — KodaTools |
@@ -385,6 +386,7 @@
 | /id/pengingat-pembayaran | Generator Pengingat Pembayaran | Pengingat Pembayaran: Tagih Invoice Jatuh Tempo dengan Sopan — KodaTools |
 | /id/surat-lamaran-kerja | Generator Surat Lamaran Kerja, Resign & Izin | Generator Surat Lamaran Kerja, Resign & Izin Sakit — KodaTools |
 | /id/terbilang-rupiah | Terbilang Rupiah Online — Angka ke Huruf | Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi — KodaTools |
+| /id/validator-konfigurasi-mcp | Validator Konfigurasi MCP | Validator Konfigurasi MCP Bahasa Indonesia — Cek mcp.json Anda — KodaTools |
 | /id/validator-skill-md | Validator SKILL.md | Validator SKILL.md Bahasa Indonesia — Cek Skill Agent Anda — KodaTools |
 | / | Check the numbers behind big decisions | Free Online Tools by Country — KodaTools |
 | /ke/employer-cost-calculator | Kenya Employer Cost Calculator | Kenya Employer Cost Calculator — NSSF & Housing Levy on Top of Salary — KodaTools |
@@ -435,9 +437,11 @@
 | /th/ai-voice-agent-cost-calculator | คำนวณต้นทุนเอเจนต์เสียง AI | คำนวณต้นทุนเอเจนต์เสียง AI — ค่าใช้จ่ายต่อนาทีเทียบพนักงาน — KodaTools |
 | /th/baht-amount-in-words | เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน) | เขียนจำนวนเงินเป็นตัวอักษร บาทถ้วน สตางค์ — แปลงตัวเลขเป็นคำอ่านไทย — KodaTools |
 | /th/buddhist-year-converter | แปลงปี พ.ศ. ↔ ค.ศ. | แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. — KodaTools |
+| /th/hidden-character-detector | ตรวจอักขระล่องหน | ตรวจอักขระล่องหน — หาข้อความที่มองไม่เห็น — KodaTools |
 | /th | เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย | เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย — KodaTools |
 | /th/invoice-generator | สร้างใบแจ้งหนี้และใบกำกับภาษี | สร้างใบแจ้งหนี้ / ใบกำกับภาษีออนไลน์ ฟรี — มี VAT และหัก ณ ที่จ่าย — KodaTools |
 | /th/land-unit-converter | แปลงหน่วยที่ดินไทย | แปลงหน่วยที่ดิน ไร่ งาน ตารางวา เป็นตารางเมตร — KodaTools |
+| /th/mcp-config-validator | ตรวจไฟล์ตั้งค่า MCP | ตรวจไฟล์ตั้งค่า MCP ภาษาไทย — เช็ก mcp.json ของคุณ — KodaTools |
 | /th/payment-reminder-generator | สร้างข้อความทวงชำระเงิน | ข้อความทวงชำระเงิน: ทวงใบแจ้งหนี้เลยกำหนดอย่างสุภาพ — KodaTools |
 | /th/promptpay-qr | สร้าง QR พร้อมเพย์ | สร้าง QR พร้อมเพย์ ฟรี ระบุยอดเงินได้ — KodaTools |
 | /th/salary-withholding-calculator | คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน | คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน — ภาษีเงินได้บุคคลธรรมดาและประกันสังคม — KodaTools |

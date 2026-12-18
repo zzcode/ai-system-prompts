@@ -122,5 +122,9 @@ export const extraSearchEntries = [
   { href: '/ph/ai-voice-agent-cost-calculator', name: 'AI Voice Agent Cost Calculator', category: 'Philippines', desc: 'Peso cost per minute vs human agents.', keywords: 'ai voice agent cost calculator philippines bpo call center peso' },
   { href: '/id/kalkulator-biaya-agen-suara-ai', name: 'Kalkulator Biaya Agen Suara AI', category: 'Indonesia', desc: 'Biaya per menit vs agen manusia.', keywords: 'kalkulator biaya agen suara ai call center' },
   { href: '/th/ai-voice-agent-cost-calculator', name: 'คำนวณต้นทุนเอเจนต์เสียง AI', category: 'ประเทศไทย', desc: 'ค่าใช้จ่ายต่อนาทีเทียบพนักงาน', keywords: 'ต้นทุนเอเจนต์เสียง ai คอลเซ็นเตอร์ ต่อนาที' },
+  { href: '/id/validator-konfigurasi-mcp', name: 'Validator Konfigurasi MCP', category: 'Indonesia', desc: 'Cek mcp.json kenapa server tidak termuat.', keywords: 'validator konfigurasi mcp mcp.json server tidak muncul' },
+  { href: '/th/mcp-config-validator', name: 'ตรวจไฟล์ตั้งค่า MCP', category: 'ประเทศไทย', desc: 'เช็ก mcp.json ทำไมเซิร์ฟเวอร์ไม่โหลด', keywords: 'ตรวจ mcp.json ตั้งค่า mcp เซิร์ฟเวอร์ไม่โหลด' },
+  { href: '/id/detektor-karakter-tersembunyi', name: 'Detektor Karakter Tersembunyi', category: 'Indonesia', desc: 'Temukan teks tak terlihat dan bersihkan.', keywords: 'detektor karakter tersembunyi teks tak terlihat unicode' },
+  { href: '/th/hidden-character-detector', name: 'ตรวจอักขระล่องหน', category: 'ประเทศไทย', desc: 'หาข้อความล่องหนและล้างออก', keywords: 'ตรวจอักขระล่องหน ข้อความซ่อน unicode' },
   { href: '/guides', name: 'Guides', category: 'Guides', desc: 'Plain-English guides to escrow, unemployment, renovation quantities and money basics.', keywords: 'guides how much why' },
 ];

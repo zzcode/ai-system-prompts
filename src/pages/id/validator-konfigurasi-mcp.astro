@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/validator-konfigurasi-mcp';
+const faq = [
+  [
+    "Kenapa server MCP saya tidak muncul?",
+    "Penyebab tersering: JSON tidak valid (koma menggantung atau komentar), kunci akar salah untuk klien Anda, command dan argumennya ditulis jadi satu, atau klien belum dimulai ulang setelah berkas diubah. Tempel berkasnya di atas untuk melihat yang mana."
+  ],
+  [
+    "Apakah konfigurasi saya diunggah?",
+    "Tidak. Pemeriksaan berjalan dengan JavaScript di browser Anda. Meski begitu, hapus token asli sebelum menempel di mana pun — pemeriksa ini tidak membutuhkannya."
+  ],
+  [
+    "Apa beda mcpServers dan servers?",
+    "mcpServers dipakai Claude Code, Claude Desktop, Cursor, dan kebanyakan klien. servers adalah format lama VS Code di .vscode/mcp.json. Berkas dengan kunci yang salah dibaca sebagai daftar kosong."
+  ],
+  [
+    "Bolehkah token ditulis di berkas ini?",
+    "Jangan, apalagi bila berkasnya masuk Git. Gunakan variabel lingkungan atau header dari penyimpanan rahasia klien Anda, dan putar token yang sudah terlanjur dibagikan."
+  ]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Validator Konfigurasi MCP", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "Alat Indonesia", item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: "Validator Konfigurasi MCP", item: url }] },
+];
+---
+<BaseLayout lang="id" title="Validator Konfigurasi MCP Bahasa Indonesia — Cek mcp.json Anda" description="Tempel mcp.json atau claude_desktop_config.json dan temukan kenapa server MCP tidak termuat: JSON rusak, kunci salah, args/env salah tipe, token bocor. Jalan di browser." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Validator Konfigurasi MCP</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Validator Konfigurasi MCP</h1>
+    <p class="subtitle">Server MCP tidak muncul di klien AI Anda? Tempel berkas konfigurasinya — mcp.json, .mcp.json, atau claude_desktop_config.json — dan kami tunjukkan kesalahan yang membuat klien melewatkannya diam-diam: koma menggantung, kunci akar salah, command dan args tercampur, env bukan teks, sampai token asli yang ikut ter-commit. Tidak ada yang diunggah; hapus token sebelum menempel untuk berjaga-jaga.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">Konfigurasi MCP Anda</label><textarea id="text" rows="14" spellcheck="false"></textarea><p class="hint">Diperiksa lokal di browser Anda; tidak diunggah.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Hasil</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-stats"></div></div>
+        <ul id="r-issues"></ul>
+        <div class="field" id="clean-wrap" hidden><label for="clean" id="clean-label"></label><textarea id="clean" rows="6" readonly style="width:100%"></textarea></div>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin laporan</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Kenapa server MCP diam-diam tidak termuat</h2>
+      <p>Setiap klien AI membaca daftar server MCP dari berkas JSON, tetapi detailnya berbeda: kebanyakan memakai kunci mcpServers, VS Code lama memakai servers, dan Codex memakai TOML. Server lokal dijalankan dari command plus args (daftar teks), server jarak jauh dari url dan sebaiknya type http. Satu koma menggantung atau komentar membuat seluruh berkas gagal dibaca, dan kebanyakan klien tidak menampilkan alasannya. Pemeriksa ini membaca berkas seperti klien membacanya dan menyebut server serta bidang yang bermasalah.</p><p>Urutan perbaikan yang paling sering berhasil: buat JSON-nya valid dulu, pastikan kunci akarnya sesuai klien, pisahkan command dari args, tambahkan -y untuk npx, lalu mulai ulang kliennya. Token jangan pernah ditulis langsung di berkas yang di-commit; gunakan variabel lingkungan.</p>
+      <p class="source-note">Aturan diperiksa terhadap dokumentasi konfigurasi klien MCP yang diterbitkan, 18 Desember 2026. Ini pemeriksa independen dan statis: lolos pemeriksaan tidak membuktikan servernya sendiri aman atau akan menjawab. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Terkait: <a href="/id/validator-skill-md">validator SKILL.md</a> · <a href="/id/detektor-karakter-tersembunyi">detektor karakter tersembunyi</a> · <a href="/id/penghitung-token">penghitung token AI</a> · <a href="/id">alat Indonesia</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+
+import { validateMcpConfig } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const MSGS = {"empty": "Berkas kosong.", "toml-not-json": "Ini terlihat seperti TOML (format Codex config.toml), bukan JSON. Pemeriksa ini hanya membaca JSON; periksa tabel [mcp_servers.nama] secara manual.", "invalid-json": "JSON tidak valid: {detail}", "trailing-comma": "Ada koma menggantung sebelum kurung tutup — penyebab paling umum server tidak termuat.", "comments": "Ada komentar // atau /* */. JSON murni tidak mengizinkan komentar (hanya VS Code yang menerimanya).", "curly-quotes": "Ada tanda kutip melengkung dari jendela chat. Ganti dengan kutip lurus.", "not-object": "Isi berkas harus berupa objek JSON.", "missing-root": "Tidak ada kunci mcpServers (atau servers untuk VS Code lama). Klien tidak akan menemukan server apa pun.", "vscode-root": "Kunci servers adalah format VS Code lama (.vscode/mcp.json). Klien lain memakai mcpServers.", "no-servers": "Daftar server kosong.", "server-not-object": "Server {detail} harus berupa objek.", "both-command-url": "Server {detail} punya command dan url sekaligus; pilih satu: lokal (command) atau jarak jauh (url).", "missing-command-url": "Server {detail} tidak punya command maupun url, jadi tidak akan pernah jalan.", "command-has-spaces": "command server {detail} mengandung spasi. Pisahkan: command hanya programnya, sisanya masuk args.", "args-not-string-list": "args server {detail} harus berupa daftar teks.", "npx-no-yes": "Server {detail} memakai npx tanpa -y; unduhan pertama akan menunggu konfirmasi dan koneksi gagal. Tambahkan \"-y\" di awal args.", "env-not-object": "env server {detail} harus berupa objek.", "env-not-string": "Nilai env server {detail} harus teks; angka seperti port tulis dalam kutip.", "url-not-http": "url server {detail} harus diawali http:// atau https://.", "url-plain-http": "url server {detail} memakai http biasa; token dan data terkirim tanpa enkripsi. Gunakan https.", "remote-no-type": "Server jarak jauh {detail} tidak punya type. Sebagian klien membaca entri tanpa type sebagai server lokal lalu membuangnya; tambahkan \"type\": \"http\".", "headers-not-string-map": "headers server {detail} harus berupa objek berisi teks.", "unknown-type": "type tidak dikenal pada {detail}. Yang umum: stdio, http, sse.", "secret-in-config": "Server {detail} tampaknya berisi kunci/token asli. Jangan commit berkas ini; pindahkan ke variabel lingkungan dan putar kunci yang sudah terlanjur dibagikan.", "placeholder-left": "Server {detail} masih berisi placeholder contoh; ganti dengan nilai Anda sendiri."};
+const L = {"ok": "Valid: tanpa error", "warn": "Valid, dengan peringatan", "bad": "Belum valid", "stats": "{n} server · {local} lokal · {remote} jarak jauh · kunci {root}", "noissues": "Tidak ada masalah ditemukan. Tetap mulai ulang klien Anda; konfigurasi yang valid pun tidak termuat bila klien belum dimuat ulang.", "copied": "Laporan tersalin", "copy": "Salin laporan"};
+$('text').value = JSON.stringify({ mcpServers: { berkas: { command: 'npx', args: ['-y', '@modelcontextprotocol/server-filesystem', '/home/anda/proyek'] }, dokumentasi: { type: 'http', url: 'https://mcp.contoh.id/mcp' } } }, null, 2);
+let report = '';
+function render() {
+  const r = validateMcpConfig($('text').value);
+  const errors = r.issues.filter((i) => i.level === 'error').length;
+  $('r-verdict').textContent = errors ? L.bad : (r.issues.length ? L.warn : L.ok);
+  $('r-stats').textContent = L.stats.replace('{n}', r.stats.servers).replace('{local}', r.stats.local).replace('{remote}', r.stats.remote).replace('{root}', r.stats.rootKey || '-');
+  const items = r.issues.length ? r.issues.map((i) => (i.level === 'error' ? '✗ ' : '⚠ ') + (MSGS[i.code] || i.code).replace('{detail}', i.detail)) : [L.noissues];
+  $('r-issues').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-issues').appendChild(li); }
+  report = $('r-verdict').textContent + '\n' + $('r-stats').textContent + '\n' + items.join('\n');
+}
+$('text').addEventListener('input', render);
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(report); e.target.textContent = L.copied; setTimeout(() => e.target.textContent = L.copy, 1400); });
+
+</script>
