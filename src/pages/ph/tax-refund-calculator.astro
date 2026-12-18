@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ph/tax-refund-calculator';
+const faq = [
+  ["Why is my December pay different?", "Before the last payroll of December your employer must recompute your income tax on your whole year's taxable compensation (year-end annualization, Tax Code Section 79(H)) and compare it with the tax withheld from January to November. If too little was withheld, the shortfall comes out of your December pay. If too much was withheld, the excess is refunded to you."],
+  ["When must the tax refund be paid?", "Excess withholding must be refunded on or before 25 January of the following year — for 2026, on or before 25 January 2027. Many employers include it in the December payroll instead. If nothing arrives by then, ask payroll for your BIR Form 2316, which shows the annual tax due and the tax withheld."],
+  ["Is my 13th month pay taxed in the annualization?", "13th month pay and other benefits (Christmas bonus, productivity incentives) are tax-free up to a combined ₱90,000 a year. Only the part above ₱90,000 is added to your taxable compensation. This calculator defaults the 13th month to one month of basic salary; edit it if you received more."],
+  ["I changed jobs this year. What do I enter?", "Give your new employer the BIR Form 2316 from your previous employer. Enter the previous employer's taxable compensation and tax withheld in the two optional fields so the annualization covers your whole year. If you had two employers at the same time, you file BIR Form 1700 yourself by 15 April."],
+  ["Who usually gets a refund?", "Employees hired mid-year, those who took unpaid leave or a pay cut, and anyone whose bonus was taxed when paid even though the 13th month and bonuses stayed under the ₱90,000 ceiling. Minimum wage earners are exempt from income tax and are not modelled here."],
+  ["Is this an official BIR calculator?", "No. KodaTools is not affiliated with the BIR. The formula follows RR 2-98 as amended by RR 11-2018 and the TRAIN graduated table in force since 2023; your Form 2316 from your employer is the official record."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Tax Refund Calculator Philippines — Year-End Annualization', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Tax Refund Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title="Tax Refund Calculator Philippines 2026 — Year-End Annualization" description="Estimate your December tax refund or extra withholding: annual tax on your salary, 13th month and bonuses vs tax withheld January to November. Refunds are due by 25 January 2027." schema={schema} alternates={[{ hreflang: 'en-PH', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Tax Refund Calculator</nav>
+    <p class="eyebrow">Philippines · Free · No sign-up</p>
+    <h1>Tax Refund Calculator: Year-End Annualization 2026</h1>
+    <p class="subtitle">In December your employer recomputes your income tax for the whole year and settles the difference in the last payroll: a refund if too much was withheld (due on or before 25 January 2027), or extra withholding if too little was taken. Enter your salary and the tax withheld from January to November — from your payslips — to estimate which one you get. Everything runs in your browser.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="salary">Monthly basic salary (₱)</label><input id="salary" type="number" min="0" step="any" value="50000"></div>
+        <div class="field"><label for="months">Months with this employer in 2026</label><input id="months" type="number" min="1" max="12" step="1" value="12"></div>
+        <div class="field"><label for="bonuses">13th month + other bonuses (₱, blank = one month)</label><input id="bonuses" type="number" min="0" step="any" placeholder="50000"><p class="hint">Tax-free up to ₱90,000 combined; only the excess is taxed.</p></div>
+        <div class="field"><label for="withheld">Tax withheld, January to November (₱, optional)</label><input id="withheld" type="number" min="0" step="any" placeholder="From your payslips"><p class="hint">Leave blank and we estimate it from your salary. Your payslip total is more accurate.</p></div>
+        <div class="field"><label for="other">Other taxable pay this year (₱, optional)</label><input id="other" type="number" min="0" step="any" placeholder="Overtime, taxable allowances"></div>
+        <div class="field"><label for="prev-taxable">Previous employer taxable pay (₱, optional)</label><input id="prev-taxable" type="number" min="0" step="any" placeholder="From BIR Form 2316"></div>
+        <div class="field"><label for="prev-withheld">Previous employer tax withheld (₱, optional)</label><input id="prev-withheld" type="number" min="0" step="any" placeholder="From BIR Form 2316"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label" id="r-label">Your year-end adjustment</div><div class="result-value" id="r-main">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows" id="r-rows"></div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>How the year-end adjustment works</h2>
+      <p>Monthly withholding is an estimate: each payday your employer annualizes that month's pay and withholds a slice. Before the last payroll of December, Section 79(H) of the Tax Code requires the employer to determine the tax due on your taxable compensation for the entire year, using the method in RR 2-98 as amended by RR 11-2018. The annual tax is compared with the tax already withheld from January to November (plus any previous employer withholding on your Form 2316). A shortfall is withheld from the December pay; an excess is refunded on or before 25 January 2027.</p>
+      <p>Taxable compensation is your salary and other taxable pay, minus your SSS, PhilHealth and Pag-IBIG employee contributions, plus only the part of your 13th month pay and other benefits above the combined ₱90,000 exemption. The tax due comes from the TRAIN graduated table in force since 2023: 0% on the first ₱250,000, then 15%, 20%, 25%, 30% and 35%. Worked example: ₱50,000 a month all year, contributions ₱3,200 a month, 13th month ₱50,000 inside the exemption — taxable pay ₱561,600, tax due ₱54,820. If ₱60,820 was withheld, your refund is ₱6,000.</p>
+      <p class="source-note">Rules checked against Tax Code Section 79(H), RR 11-2018 and the TRAIN table, 18 December 2026. Estimate for planning only, not tax advice; minimum wage earners are exempt and not modelled. Your BIR Form 2316 (due from your employer on or before 31 January 2027) is the official record.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Related: <a href="/ph/13th-month-pay-calculator">13th month pay calculator</a> · <a href="/ph/salary-calculator">salary calculator</a> · <a href="/ph/income-tax-calculator">income tax calculator</a> · <a href="/ph/final-pay-calculator">final pay calculator</a> · <a href="/ph">Philippines tools</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { yearEndTaxAdjustment } from '../../lib/ph-payroll.js';
+const $ = (id) => document.getElementById(id);
+const peso = (n) => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function render() {
+  const val = (id) => { const v = $(id).value.trim(); return v === '' ? null : Number(v); };
+  const r = yearEndTaxAdjustment({
+    monthlySalary: Number($('salary').value) || 0,
+    monthsWorked: Number($('months').value) || 12,
+    thirteenthAndBonuses: val('bonuses'),
+    taxWithheldJanNov: val('withheld'),
+    otherTaxableAnnual: val('other') || 0,
+    prevEmployerTaxable: val('prev-taxable') || 0,
+    prevEmployerWithheld: val('prev-withheld') || 0,
+  });
+  if (r.refund > 0) {
+    $('r-label').textContent = 'Estimated tax refund (by 25 January 2027)';
+    $('r-main').textContent = peso(r.refund);
+    $('r-sub').textContent = 'More was withheld than your annual tax due.';
+  } else if (r.decemberWithholding > 0) {
+    $('r-label').textContent = 'Estimated extra tax withheld in December';
+    $('r-main').textContent = peso(r.decemberWithholding);
+    $('r-sub').textContent = 'Your annual tax due is higher than the tax withheld so far.';
+  } else {
+    $('r-label').textContent = 'Your year-end adjustment';
+    $('r-main').textContent = peso(0);
+    $('r-sub').textContent = 'Withholding matches your annual tax due.';
+  }
+  const rows = [
+    ['Taxable compensation for the year', peso(r.taxable)],
+    ['13th month + bonuses (taxable part above ₱90,000)', peso(r.bonusTaxable)],
+    ['Annual income tax due', peso(r.taxDue)],
+    ['Tax withheld January to November' + (r.withheldEstimated ? ' (estimated)' : ''), peso(r.withheldJanNov)],
+    ['Total tax withheld for the year', peso(r.withheldTotal)],
+  ];
+  $('r-rows').innerHTML = '';
+  for (const [k, v] of rows) {
+    const row = document.createElement('div'); row.className = 'result-row';
+    const td1 = document.createElement('span'); td1.className = 'rr-label'; td1.textContent = k;
+    const td2 = document.createElement('span'); td2.className = 'rr-value'; td2.textContent = v;
+    row.append(td1, td2); $('r-rows').appendChild(row);
+  }
+}
+for (const id of ['salary','months','bonuses','withheld','other','prev-taxable','prev-withheld']) $(id).addEventListener('input', render);
+render();
+</script>

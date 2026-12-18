@@ -4543,6 +4543,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/kalkulator-thr",
+    "primaryTopic": "Kalkulator THR 2027: Penuh, Prorata, Setelah Pajak",
+    "title": "Kalkulator THR 2027 — THR Lebaran, Prorata & Setelah Pajak | KodaTools",
+    "description": "Hitung THR penuh atau prorata menurut Permenaker 6/2016 dari tanggal mulai kerja dan upah sebulan, lengkap batas bayar H-7 (Lebaran 2027: 3 Maret) dan perkiraan potongan PPh 21.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id/penghitung-token",
     "primaryTopic": "Penghitung Token AI Bahasa Indonesia",
     "title": "Penghitung Token AI Bahasa Indonesia — Estimasi Token & Biaya API | KodaTools",
@@ -5090,6 +5102,18 @@
     "primaryTopic": "SSS Contribution Table 2026",
     "title": "SSS Contribution Table 2026 & Calculator (15% Rate) | KodaTools",
     "description": "SSS contribution table for 2026: 15% of monthly salary credit, employee 5% and employer 10% plus EC. Calculator plus all 61 MSC brackets from ₱5,000 to ₱35,000.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/ph/tax-refund-calculator",
+    "primaryTopic": "Tax Refund Calculator: Year-End Annualization 2026",
+    "title": "Tax Refund Calculator Philippines 2026 — Year-End Annualization | KodaTools",
+    "description": "Estimate your December tax refund or extra withholding: annual tax on your salary, 13th month and bonuses vs tax withheld January to November. Refunds are due by 25 January 2027.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

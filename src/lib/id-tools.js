@@ -372,3 +372,45 @@ export function suratWhatsApp(fields = {}) {
   }
   return `${sapaan} Saya ${isi(nama, '[nama]')} bermaksud melamar posisi ${isi(posisi, '[posisi]')} di ${isi(perusahaan, '[perusahaan]')}. Surat lamaran dan berkas pendukung saya kirimkan menyusul melalui email/berkas terlampir. Terima kasih atas perhatian Bapak/Ibu.`;
 }
+
+/**
+ * THR keagamaan (Permenaker 6/2016): pekerja masa kerja >= 1 bulan
+ * berhak; >= 12 bulan = 1x upah sebulan (pokok + tunjangan tetap),
+ * 1-12 bulan = masa kerja/12 x upah sebulan. Wajib dibayar penuh
+ * paling lambat 7 hari sebelum hari raya, tidak boleh dicicil.
+ * Masa kerja dihitung bulan penuh sampai tanggal hari raya (sisa hari
+ * tidak diatur peraturan). PPh 21 bulan THR diperkirakan dengan TER:
+ * pajak atas (bruto + THR) dikurangi pajak atas bruto biasa.
+ */
+export const HARI_RAYA_THR = [
+  { id: 'natal-2026', nama: 'Natal 2026', tanggal: '2026-12-25' },
+  { id: 'imlek-2027', nama: 'Imlek 2027', tanggal: '2027-02-06' },
+  { id: 'nyepi-2027', nama: 'Nyepi 2027', tanggal: '2027-03-08' },
+  { id: 'idulfitri-2027', nama: 'Idulfitri 2027 (perkiraan SKB)', tanggal: '2027-03-10' },
+  { id: 'waisak-2027', nama: 'Waisak 2027', tanggal: '2027-05-20' },
+  { id: 'natal-2027', nama: 'Natal 2027', tanggal: '2027-12-25' },
+];
+export function masaKerjaBulanPenuh(tanggalMulai, tanggalHariRaya) {
+  const mulai = new Date(tanggalMulai + 'T00:00:00Z');
+  const raya = new Date(tanggalHariRaya + 'T00:00:00Z');
+  if (Number.isNaN(mulai.getTime()) || Number.isNaN(raya.getTime())) return 0;
+  let bulan = (raya.getUTCFullYear() - mulai.getUTCFullYear()) * 12 + (raya.getUTCMonth() - mulai.getUTCMonth());
+  if (raya.getUTCDate() < mulai.getUTCDate()) bulan -= 1;
+  return Math.max(0, bulan);
+}
+export function hitungThr({ gajiPokok = 0, tunjanganTetap = 0, masaKerjaBulan = 0, tanggalHariRaya = '', status = 'TK/0', brutoSebulan = null } = {}) {
+  const upahSebulan = Math.max(0, num(gajiPokok, 'Gaji pokok')) + Math.max(0, num(tunjanganTetap, 'Tunjangan tetap'));
+  const masa = Math.max(0, Math.floor(num(masaKerjaBulan, 'Masa kerja')));
+  const berhak = masa >= 1;
+  const thr = !berhak ? 0 : masa >= 12 ? upahSebulan : Math.round(masa / 12 * upahSebulan);
+  let batasBayar = '';
+  const raya = new Date(tanggalHariRaya + 'T00:00:00Z');
+  if (!Number.isNaN(raya.getTime())) batasBayar = new Date(raya.getTime() - 7 * 86400000).toISOString().slice(0, 10);
+  const bruto = brutoSebulan == null || brutoSebulan === '' ? upahSebulan : Math.max(0, num(brutoSebulan, 'Bruto sebulan'));
+  const tarifBiasa = tarifTerStatus(status, bruto);
+  const tarifThr = tarifTerStatus(status, bruto + thr);
+  const pajakBiasa = Math.round(bruto * tarifBiasa / 100);
+  const pajakBulanThr = Math.round((bruto + thr) * tarifThr / 100);
+  const tambahanPajak = Math.max(0, pajakBulanThr - pajakBiasa);
+  return { upahSebulan, masaKerjaBulan: masa, berhak, thr, batasBayar, bruto, tarifBiasa, tarifThr, pajakBiasa, pajakBulanThr, tambahanPajak, thrBersih: thr - tambahanPajak };
+}

@@ -384,6 +384,7 @@
 | /id/kalkulator-biaya-agen-suara-ai | Kalkulator Biaya Agen Suara AI | Kalkulator Biaya Agen Suara AI — Biaya per Menit vs Agen Manusia — KodaTools |
 | /id/kalkulator-gaji-bersih | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS — KodaTools |
 | /id/kalkulator-pph21-ter | Kalkulator PPh 21 TER & Tabel TER A, B, C | Kalkulator PPh 21 TER 2026 — Tabel TER Kategori A, B, C — KodaTools |
+| /id/kalkulator-thr | Kalkulator THR 2027: Penuh, Prorata, Setelah Pajak | Kalkulator THR 2027 — THR Lebaran, Prorata & Setelah Pajak — KodaTools |
 | /id/penghitung-token | Penghitung Token AI Bahasa Indonesia | Penghitung Token AI Bahasa Indonesia — Estimasi Token & Biaya API — KodaTools |
 | /id/pengingat-pembayaran | Generator Pengingat Pembayaran | Pengingat Pembayaran: Tagih Invoice Jatuh Tempo dengan Sopan — KodaTools |
 | /id/surat-lamaran-kerja | Generator Surat Lamaran Kerja, Resign & Izin | Generator Surat Lamaran Kerja, Resign & Izin Sakit — KodaTools |
@@ -431,6 +432,7 @@
 | /ph/quotation-template | Quotation Template | Quotation Template Philippines: Free Price Quote PDF — KodaTools |
 | /ph/salary-calculator | Philippines Salary Calculator | Philippines Salary Calculator 2026 — Take-Home Pay After SSS, PhilHealth, Pag-IBIG & Tax — KodaTools |
 | /ph/sss-contribution-table | SSS Contribution Table 2026 | SSS Contribution Table 2026 & Calculator (15% Rate) — KodaTools |
+| /ph/tax-refund-calculator | Tax Refund Calculator: Year-End Annualization 2026 | Tax Refund Calculator Philippines 2026 — Year-End Annualization — KodaTools |
 | /ph/zip-code | Philippines ZIP Code Finder | Philippines ZIP Codes — Postal Codes for Metro Manila, Cebu, Davao & Major Cities — KodaTools |
 | /privacy-policy | Privacy Policy | Privacy Policy — KodaTools |
 | /search | Search by the task you have | Search All Free Tools — KodaTools |

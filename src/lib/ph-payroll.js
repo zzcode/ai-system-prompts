@@ -126,3 +126,29 @@ export function holidayPay({ dailyWage = null, monthlySalary = null, factor = 31
   const incremental = Math.max(0, total - daily);
   return { dailyWage: daily, hourly, baseMultiplier, basePay, overtimePay, nightPay, total, incremental, due: payBasis === 'monthly' ? incremental : total, eligibleUnworked };
 }
+
+// Year-end annualization (Tax Code Sec. 79(H); RR 2-98 as amended by
+// RR 11-2018): before the last December payroll the employer recomputes
+// tax on the whole year's taxable compensation and compares it with tax
+// already withheld Jan-Nov. Excess is refunded on or before 25 January
+// of the next year; a shortfall is withheld from the December pay.
+// 13th month + other benefits are exempt up to a combined PHP 90,000.
+// Estimate only: minimum-wage earners are exempt and are not modelled;
+// overtime/allowances go in otherTaxableAnnual.
+export function yearEndTaxAdjustment({ monthlySalary = 0, monthsWorked = 12, otherTaxableAnnual = 0, thirteenthAndBonuses = null, taxWithheldJanNov = null, prevEmployerTaxable = 0, prevEmployerWithheld = 0 } = {}) {
+  const salary = clamp(monthlySalary);
+  const months = Math.min(12, Math.max(0, clamp(monthsWorked)));
+  const b = salaryBreakdown(salary);
+  const contributionsMonthly = b.sssEmployee + b.philHealth + b.pagIbig;
+  const bonuses = thirteenthAndBonuses == null || thirteenthAndBonuses === '' ? salary * months / 12 : clamp(thirteenthAndBonuses);
+  const bonusTaxable = Math.max(0, bonuses - 90000);
+  const taxable = Math.max(0, salary * months + clamp(otherTaxableAnnual) + bonusTaxable - contributionsMonthly * months + clamp(prevEmployerTaxable));
+  const taxDue = annualIncomeTax(taxable);
+  // Default withheld estimate: the annualized monthly withholding the
+  // salary calculator shows, for every month before December worked.
+  const withheldEstimated = taxWithheldJanNov == null || taxWithheldJanNov === '';
+  const withheldJanNov = withheldEstimated ? b.monthlyTax * Math.max(0, months - 1) : clamp(taxWithheldJanNov);
+  const withheldTotal = withheldJanNov + clamp(prevEmployerWithheld);
+  const difference = taxDue - withheldTotal;
+  return { salary, months, contributionsMonthly, bonuses, bonusTaxable, taxable, taxDue, withheldJanNov, withheldEstimated, withheldTotal, decemberWithholding: Math.max(0, difference), refund: Math.max(0, -difference) };
+}

@@ -30,6 +30,7 @@ Free browser tools at https://www.kodatools.com. No sign-up; calculations run on
 - Holiday pay calculator (regular 200%, special 130%): /ph/holiday-pay-calculator
 - Contributions split, final pay, freelancer contributions+tax, payment reminders: /ph/contributions-calculator, /ph/final-pay-calculator, /ph/freelancer-contributions-tax-calculator, /ph/payment-reminder-generator
 - Salary calculator, 13th month pay, income tax, ZIP codes: /ph/salary-calculator, /ph/13th-month-pay-calculator, /ph/income-tax-calculator, /ph/zip-code
+- Tax refund calculator (December year-end annualization, refund by 25 Jan): /ph/tax-refund-calculator
 
 ## Thailand (th)
 - Hub: /th (PromptPay QR, VAT/withholding, Buddhist year, land units, baht amount in words, salary withholding)
@@ -81,6 +82,7 @@ Sitemap: https://www.kodatools.com/sitemap.xml
 
 ## Indonesia (id)
 - /id/kalkulator-gaji-bersih — PPh 21 TER + BPJS net salary
+- /id/kalkulator-thr — THR 2027 full/pro-rated, H-7 deadline, after PPh 21
 - /id/kalkulator-pph21-ter, /id/surat-lamaran-kerja, /id/terbilang-rupiah
 
 ## Colombia (es)

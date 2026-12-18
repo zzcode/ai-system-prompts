@@ -271,6 +271,8 @@ const staticPages = [
   { url: '/id/generator-agents-md', priority: '0.8', changefreq: 'monthly' },
   { url: '/id/generator-design-md', priority: '0.8', changefreq: 'monthly' },
   { url: '/th/design-md-generator', priority: '0.8', changefreq: 'monthly' },
+  { url: '/ph/tax-refund-calculator', priority: '0.9', changefreq: 'monthly' },
+  { url: '/id/kalkulator-thr', priority: '0.9', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },
