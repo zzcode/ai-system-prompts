@@ -18,6 +18,19 @@ for(const file of walk('dist').filter(p=>p.endsWith('.html'))){
  // /convert/* numeric pages: GSC showed zero impressions (2026-12-14), noindexed but kept live.
  if(route!=='/404'&&route!=='/search'&&!route.startsWith('/convert/'))assert.ok(!html.includes('noindex, follow'),`Unexpected noindex: ${route}`); // /search: utility page, noindex by design (phase 5)
  if(route.startsWith('/convert/'))assert.ok(html.includes('noindex, follow'),`Conversion page must be noindex: ${route}`);
+ // Google SEO starter guide rules (2026-12-18 audit): concise unique titles/
+ // descriptions, descriptive anchor text, no meta keywords stuffing.
+ assert.ok(!/name="keywords"/.test(html),`Meta keywords must not be used: ${route}`);
+ if(route!=='/404'&&!route.startsWith('/convert/')){
+  assert.ok(title.length<=95,`Title too long (${title.length}): ${route}`);
+  assert.ok(description.length>=50&&description.length<=215,`Description length ${description.length}: ${route}`);
+ }
+ for(const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)){
+  if(!/href="[^"]+"/.test(m[1]))continue; // JS-filled banner link gets href+text together
+  const anchor=decode(m[2]).trim();
+  assert.ok(anchor||/aria-label="[^"]+"/.test(m[1]),`Empty anchor text: ${route} ${m[1].slice(0,80)}`);
+  assert.ok(!/^(click here|here|read more|more|learn more|this|link|klik di sini|di sini|คลิกที่นี่|haz clic aquí|aquí|اضغط هنا|هنا)$/i.test(anchor),`Generic anchor text "${anchor}": ${route}`);
+ }
  rows.push({route,primaryTopic:h1s[0],title,description,structuredData:schema.map(s=>s['@type']),technicalSEO:'pass'});
 }
 const tools=JSON.parse(fs.readFileSync('src/data/tools.json','utf8'));
@@ -46,6 +59,25 @@ for(const name of ['sitemap.xml','sitemap-core.xml']) {
 for(const route of newTools) {
  const html=fs.readFileSync(`dist${route}/index.html`,'utf8');
  assert.ok(html.includes('<html lang="en-US"'),`Missing U.S. locale: ${route}`);
+}
+// Sitemap must list exactly the indexable pages, each with a truthful lastmod
+// (src/data/search-focus.js reviewedPages; update it on material changes).
+{
+ const xml=fs.readFileSync('dist/sitemap.xml','utf8');
+ const entries=[...xml.matchAll(/<url>\s*<loc>https:\/\/www\.kodatools\.com([^<]*)<\/loc>([\s\S]*?)<\/url>/g)];
+ const inSitemap=new Set(entries.map(m=>m[1]||'/'));
+ for(const m of entries)assert.ok(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(m[2]),`Sitemap lastmod missing: ${m[1]||'/'}`);
+ for(const r of rows){
+  const indexable=r.route!=='/404'&&r.route!=='/search'&&!r.route.startsWith('/convert/');
+  assert.equal(inSitemap.has(r.route),indexable,`Sitemap/indexable mismatch: ${r.route}`);
+ }
+}
+// Policy/money pages must link the official source they cite (starter guide:
+// link relevant resources that substantiate the content). Extend this list
+// whenever a new tax/benefit/fee page ships.
+for(const route of ['/ar/hasibat-al-zakat','/finance/gig-driver-tax-calculator','/finance/gig-tax-set-aside-calculator','/guides/how-much-unemployment-will-i-get','/guides/why-did-my-escrow-payment-go-up','/id/kalkulator-thr','/ng/paye-salary-calculator','/ph/holiday-pay-calculator','/ph/holidays-2026','/ph/tax-refund-calculator','/ph/salary-calculator','/ke/net-pay-calculator','/th/vat-withholding-calculator']){
+ const html=fs.readFileSync(`dist${route}/index.html`,'utf8');
+ assert.ok(/href="https:\/\/(?!www\.kodatools\.com)[^"]+"/.test(html),`Policy page lacks official-source link: ${route}`);
 }
 if(!process.argv.includes('--check-only')) {
  fs.mkdirSync('reports',{recursive:true});fs.writeFileSync('reports/seo-pages.json',JSON.stringify(rows,null,2)+'\n');

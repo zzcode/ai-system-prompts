@@ -2791,8 +2791,8 @@
   {
     "route": "/es/calculadora-liquidacion-colombia",
     "primaryTopic": "Calculadora de liquidación laboral — Colombia",
-    "title": "Calculadora de liquidación laboral Colombia 2026: cesantías, prima y vacaciones | KodaTools",
-    "description": "Calcula tu liquidación laboral en Colombia 2026: cesantías e intereses del 12%, prima de servicios, vacaciones y salario pendiente, con salario mínimo de $1.750.905 y auxilio de transporte. Renuncia o despido.",
+    "title": "Calculadora de liquidación laboral Colombia 2026: cesantías y prima | KodaTools",
+    "description": "Calcula tu liquidación laboral en Colombia 2026: cesantías e intereses del 12%, prima, vacaciones y salario pendiente, con salario mínimo de $1.750.905. Renuncia o despido.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2827,7 +2827,7 @@
   {
     "route": "/es/carta-de-cobro-espana",
     "primaryTopic": "Carta de reclamación de deuda — España",
-    "title": "Carta de reclamación de deuda en España: reclamar factura impagada (Ley 3/2004) | KodaTools",
+    "title": "Carta de reclamación de deuda en España (Ley 3/2004) | KodaTools",
     "description": "Modelo para reclamar una factura impagada entre empresas o autónomos en España: plazo de 30/60 días, mora automática, interés legal y 40 € de costes de cobro (Ley 3/2004).",
     "structuredData": [
       "WebApplication",
@@ -2839,7 +2839,7 @@
   {
     "route": "/es/carta-de-cobro-peru",
     "primaryTopic": "Carta de cobranza — Perú",
-    "title": "Carta de cobranza en Perú: modelo para factura vencida (amable, formal y notarial) | KodaTools",
+    "title": "Carta de cobranza en Perú: modelo amable, formal y notarial | KodaTools",
     "description": "Modelo de carta de cobro para Perú en tres tonos: recordatorio amable, carta formal y texto previo a carta notarial. Calcula días de mora y monto en letras en soles.",
     "structuredData": [
       "WebApplication",
@@ -3068,7 +3068,7 @@
   {
     "route": "/es/solicitud-permiso-laboral-peru",
     "primaryTopic": "Solicitud de permiso laboral — Perú",
-    "title": "Solicitud de permiso laboral en Perú: modelo con licencia por fallecimiento y vacaciones | KodaTools",
+    "title": "Solicitud de permiso laboral en Perú: modelo y licencia por fallecimiento | KodaTools",
     "description": "Modelo de solicitud de permiso laboral para Perú: 5 días por fallecimiento de familiar (Ley 31602), vacaciones de 30 días y permiso personal negociado. Completa tus datos y descarga la carta.",
     "structuredData": [
       "WebApplication",
@@ -3427,7 +3427,7 @@
     "route": "/finance/payment-reminder-generator",
     "primaryTopic": "Payment Reminder Email Generator",
     "title": "Payment Reminder Email Generator (US) — Chase Overdue Invoices Politely | KodaTools",
-    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in the United States.",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with late-payment interest. Free and copy-ready for US freelancers and small businesses.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4630,7 +4630,7 @@
     "route": "/",
     "primaryTopic": "Check the numbers behind big decisions",
     "title": "Free Online Tools by Country | KodaTools",
-    "description": "Free tools by country: U.S. escrow and unemployment, Philippine invoices, Thai PromptPay, Spanish letters, Arabic tafqit, UK maternity pay, Nigeria PAYE and JAMB, Kenya net pay, Indonesia salary. No sign-up, runs on your device.",
+    "description": "Free tools by country: U.S. escrow and unemployment, Philippine invoices, Thai PromptPay, Spanish letters, Arabic tafqit, UK pay, Nigeria PAYE, Kenya net pay, Indonesia salary.",
     "structuredData": [
       "WebSite"
     ],
@@ -4689,7 +4689,7 @@
     "route": "/ke/net-pay-calculator",
     "primaryTopic": "Kenya Net Pay & PAYE Calculator 2026",
     "title": "Kenya Net Pay & PAYE Calculator 2026 — NSSF, SHIF, Housing Levy | KodaTools",
-    "description": "Kenya net salary calculator for 2026: NSSF (Year 4 limits from Feb 2026), SHIF 2.75%, Housing Levy 1.5% deducted before PAYE, five PAYE bands and KSh 2,400 personal relief. Includes gross-from-net reverse mode.",
+    "description": "Kenya net salary calculator 2026: NSSF Year 4 limits, SHIF 2.75%, Housing Levy 1.5% before PAYE, five PAYE bands, KSh 2,400 relief. Gross-from-net reverse mode included.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4939,7 +4939,7 @@
   {
     "route": "/ph/contributions-calculator",
     "primaryTopic": "SSS, PhilHealth & Pag-IBIG Contributions Calculator",
-    "title": "SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026 — Employee vs Employer | KodaTools",
+    "title": "SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026 | KodaTools",
     "description": "See exactly how much SSS, PhilHealth and Pag-IBIG you and your employer each pay every month in the Philippines, with MSC bracket, caps and total employer cost.",
     "structuredData": [
       "WebApplication",
@@ -5088,7 +5088,7 @@
   {
     "route": "/ph/salary-calculator",
     "primaryTopic": "Philippines Salary Calculator",
-    "title": "Philippines Salary Calculator 2026 — Take-Home Pay After SSS, PhilHealth, Pag-IBIG & Tax | KodaTools",
+    "title": "Philippines Salary Calculator 2026 — Take-Home Pay After SSS & Tax | KodaTools",
     "description": "Enter your monthly salary and see your exact take-home pay in the Philippines: SSS, PhilHealth and Pag-IBIG deductions plus TRAIN income tax, broken down line by line.",
     "structuredData": [
       "WebApplication",
@@ -5124,7 +5124,7 @@
   {
     "route": "/ph/zip-code",
     "primaryTopic": "Philippines ZIP Code Finder",
-    "title": "Philippines ZIP Codes — Postal Codes for Metro Manila, Cebu, Davao & Major Cities | KodaTools",
+    "title": "Philippines ZIP Codes — Postal Codes for Major Cities | KodaTools",
     "description": "Find 4-digit Philippine ZIP (postal) codes fast: Manila 1000, Quezon City 1100, Makati 1200, Cebu City 6000, Davao City 8000 and 40+ major cities, with address format examples.",
     "structuredData": [
       "WebApplication",
@@ -5435,7 +5435,7 @@
     "route": "/uk/payment-reminder-generator",
     "primaryTopic": "Payment Reminder Email Generator",
     "title": "Payment Reminder Email Generator (UK) — Chase Overdue Invoices Politely | KodaTools",
-    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in the United Kingdom.",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with late-payment interest. Free and copy-ready for UK freelancers and small businesses.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5470,7 +5470,7 @@
   {
     "route": "/uk/take-home-pay-calculator",
     "primaryTopic": "UK Take-Home Pay Calculator 2026/27",
-    "title": "UK Take-Home Pay Calculator 2026/27 — Salary After Tax, NI, Pension & Student Loan | KodaTools",
+    "title": "UK Take-Home Pay Calculator 2026/27 — After Tax, NI & Pension | KodaTools",
     "description": "Work out UK take-home pay for 2026/27: income tax, National Insurance, auto-enrolment pension and student loan plans 1, 2, 4, 5 and postgraduate. England, Wales & NI rates.",
     "structuredData": [
       "WebApplication",

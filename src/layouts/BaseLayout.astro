@@ -116,10 +116,11 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:site_name" content="KodaTools" />
+  <meta property="og:locale" content={lang === 'en' ? 'en_US' : lang.replace('-', '_')} />
   <meta property="og:image" content="https://www.kodatools.com/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="KodaTools — free calculators and document tools" />
+  <meta property="og:image:alt" content={market === 'th' ? 'KodaTools — เครื่องมือคำนวณและเอกสารฟรี' : market === 'es' ? 'KodaTools — calculadoras y herramientas de documentos gratis' : market === 'ar' ? 'KodaTools — حاسبات وأدوات مستندات مجانية' : market === 'id' ? 'KodaTools — kalkulator dan alat dokumen gratis' : 'KodaTools — free calculators and document tools'} />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -330,7 +331,7 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
   <div id="lang-banner" class="lang-banner" hidden>
     <div class="container lang-banner-inner">
       <p id="lang-banner-text"></p>
-      <a id="lang-banner-link" href="/ph"></a>
+      <a id="lang-banner-link"></a>
       <button type="button" id="lang-banner-dismiss" aria-label={t.dismiss}>×</button>
     </div>
   </div>

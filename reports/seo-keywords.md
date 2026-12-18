@@ -236,11 +236,11 @@
 | /es/calculadora-aguinaldo | Calculadora de aguinaldo — México | Calculadora de aguinaldo México — 15 días y parte proporcional — KodaTools |
 | /es/calculadora-finiquito | Calculadora de finiquito — México | Calculadora de finiquito México — renuncia y despido (LFT) — KodaTools |
 | /es/calculadora-indemnizacion-despido-colombia | Indemnización por despido sin justa causa — Colombia | Indemnización por despido sin justa causa Colombia 2026 (art. 64 CST) — KodaTools |
-| /es/calculadora-liquidacion-colombia | Calculadora de liquidación laboral — Colombia | Calculadora de liquidación laboral Colombia 2026: cesantías, prima y vacaciones — KodaTools |
+| /es/calculadora-liquidacion-colombia | Calculadora de liquidación laboral — Colombia | Calculadora de liquidación laboral Colombia 2026: cesantías y prima — KodaTools |
 | /es/calculadora-prima-servicios-colombia | Calculadora de prima de servicios — Colombia | Calculadora de prima de servicios Colombia 2026: junio y diciembre — KodaTools |
 | /es/carta-de-cobro-colombia | Carta de cobro — Colombia | Carta de cobro en Colombia: modelo para factura vencida (Ley 2024 de 2020) — KodaTools |
-| /es/carta-de-cobro-espana | Carta de reclamación de deuda — España | Carta de reclamación de deuda en España: reclamar factura impagada (Ley 3/2004) — KodaTools |
-| /es/carta-de-cobro-peru | Carta de cobranza — Perú | Carta de cobranza en Perú: modelo para factura vencida (amable, formal y notarial) — KodaTools |
+| /es/carta-de-cobro-espana | Carta de reclamación de deuda — España | Carta de reclamación de deuda en España (Ley 3/2004) — KodaTools |
+| /es/carta-de-cobro-peru | Carta de cobranza — Perú | Carta de cobranza en Perú: modelo amable, formal y notarial — KodaTools |
 | /es/carta-de-recomendacion-colombia | Carta de recomendación y certificación laboral — Colombia | Carta de recomendación laboral y certificación laboral Colombia: modelos — KodaTools |
 | /es/carta-de-recomendacion-peru | Carta de recomendación y certificado de trabajo — Perú | Carta de recomendación laboral y certificado de trabajo Perú: modelos — KodaTools |
 | /es/carta-de-renuncia-argentina | Carta de renuncia — Argentina | Carta de renuncia Argentina — texto para telegrama laboral gratuito — KodaTools |
@@ -259,7 +259,7 @@
 | /es/recordatorio-de-pago | Generador de recordatorio de pago | Recordatorio de pago: cobra una factura vencida sin sonar agresivo — KodaTools |
 | /es/solicitud-permiso-laboral-colombia | Solicitud de permiso laboral — Colombia | Carta de permiso laboral en Colombia: modelo de licencia remunerada — KodaTools |
 | /es/solicitud-permiso-laboral-espana | Solicitud de permiso retribuido — España | Solicitud de permiso retribuido en España: modelo con días por motivo — KodaTools |
-| /es/solicitud-permiso-laboral-peru | Solicitud de permiso laboral — Perú | Solicitud de permiso laboral en Perú: modelo con licencia por fallecimiento y vacaciones — KodaTools |
+| /es/solicitud-permiso-laboral-peru | Solicitud de permiso laboral — Perú | Solicitud de permiso laboral en Perú: modelo y licencia por fallecimiento — KodaTools |
 | /es/validador-skill-md | Validador de SKILL.md | Validador de SKILL.md en español — revisa tu skill de agente — KodaTools |
 | /es/validar-clabe | Validar CLABE | Validar CLABE interbancaria: dígito verificador y código de institución — KodaTools |
 | /es/validar-curp | Validar CURP | Validar CURP: comprueba los 18 caracteres y el dígito verificador — KodaTools |
@@ -417,7 +417,7 @@
 | /ph/2026-wrapped-card-generator | 2026 Wrapped Card Generator | 2026 Wrapped Card Generator — Make Your Year-in-Review Card — KodaTools |
 | /ph/ai-voice-agent-cost-calculator | AI Voice Agent Cost Calculator (Philippines) | AI Voice Agent Cost Calculator Philippines — Peso Cost per Minute vs Agents — KodaTools |
 | /ph/amount-in-words-pesos | Amount in Words — Philippine Pesos | Amount in Words Philippines: Pesos & Centavos Converter — KodaTools |
-| /ph/contributions-calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026 — Employee vs Employer — KodaTools |
+| /ph/contributions-calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026 — KodaTools |
 | /ph/final-pay-calculator | Philippines Final Pay Calculator | Final Pay Calculator Philippines — Last Pay, 13th Month & SIL Conversion — KodaTools |
 | /ph/freelancer-contributions-tax-calculator | Freelancer Contributions & Tax Calculator | Freelancer SSS, PhilHealth, Pag-IBIG & Tax Calculator Philippines 2026 — KodaTools |
 | /ph/holiday-pay-calculator | Holiday Pay Calculator Philippines | Holiday Pay Calculator Philippines: Regular & Special Day Rates — KodaTools |
@@ -430,10 +430,10 @@
 | /ph/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator — Chase Overdue Invoices Politely — KodaTools |
 | /ph/payslip-generator | Payslip Generator Philippines | Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG — KodaTools |
 | /ph/quotation-template | Quotation Template | Quotation Template Philippines: Free Price Quote PDF — KodaTools |
-| /ph/salary-calculator | Philippines Salary Calculator | Philippines Salary Calculator 2026 — Take-Home Pay After SSS, PhilHealth, Pag-IBIG & Tax — KodaTools |
+| /ph/salary-calculator | Philippines Salary Calculator | Philippines Salary Calculator 2026 — Take-Home Pay After SSS & Tax — KodaTools |
 | /ph/sss-contribution-table | SSS Contribution Table 2026 | SSS Contribution Table 2026 & Calculator (15% Rate) — KodaTools |
 | /ph/tax-refund-calculator | Tax Refund Calculator: Year-End Annualization 2026 | Tax Refund Calculator Philippines 2026 — Year-End Annualization — KodaTools |
-| /ph/zip-code | Philippines ZIP Code Finder | Philippines ZIP Codes — Postal Codes for Metro Manila, Cebu, Davao & Major Cities — KodaTools |
+| /ph/zip-code | Philippines ZIP Code Finder | Philippines ZIP Codes — Postal Codes for Major Cities — KodaTools |
 | /privacy-policy | Privacy Policy | Privacy Policy — KodaTools |
 | /search | Search by the task you have | Search All Free Tools — KodaTools |
 | /terms | Terms of Service | Terms of Service — KodaTools |
@@ -463,4 +463,4 @@
 | /uk/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator (UK) — Chase Overdue Invoices Politely — KodaTools |
 | /uk/statutory-maternity-pay-calculator | Statutory Maternity Pay Calculator | Statutory Maternity Pay Calculator 2026/27 — SMP at 90% Then £194.32 — KodaTools |
 | /uk/student-loan-repayment-calculator | How Much Student Loan Will I Repay? | UK Student Loan Repayment Calculator 2026/27 — Plan 1, 2, 4, 5 & Postgraduate — KodaTools |
-| /uk/take-home-pay-calculator | UK Take-Home Pay Calculator 2026/27 | UK Take-Home Pay Calculator 2026/27 — Salary After Tax, NI, Pension & Student Loan — KodaTools |
+| /uk/take-home-pay-calculator | UK Take-Home Pay Calculator 2026/27 | UK Take-Home Pay Calculator 2026/27 — After Tax, NI & Pension — KodaTools |
