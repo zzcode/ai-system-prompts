@@ -43,4 +43,4 @@ All calculations and file parsing happen on the device. The material planner use
 
 `material_plan_action` analytics events contain fixed action names and material types only. Never send project names, product names, measurements, prices, file names or spreadsheet contents. External services are disabled for local QA. Keep private Search Console, GA4 and AdSense records outside this public repository.
 
-See `GROWTH-PLAN.md` for the evidence-based review process and current rollout.
+See the [operations handoff (中文)](HANDOFF.md) for the December 2026 baseline, verification steps and follow-up priorities. The [growth plan](GROWTH-PLAN.md) covers earlier rollout decisions.
