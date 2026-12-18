@@ -4,7 +4,7 @@ import AdSlot from '../../components/AdSlot.astro';
 const url = 'https://www.kodatools.com/uk/payment-reminder-generator';
 const faq = [
   ["How do I politely chase an overdue invoice?", "Send a short reminder with the invoice number, amount and due date, ask if anything is blocking payment, and restate how to pay. Escalate tone gradually: friendly nudge, firm reminder, final notice with a deadline."],
-  ["Can I charge late-payment interest?", "Only if your contract, quotation or invoice terms agreed it in advance. Enter the agreed monthly rate above; without an agreed rate, keep it at 0 and rely on the reminder itself."],
+  ["Can I charge late-payment interest?", "For business-to-business invoices you usually have a statutory right under the Late Payment of Commercial Debts (Interest) Act 1998: 8% over the Bank of England base rate plus fixed compensation of £40, £70 or £100 depending on the debt, unless your contract already provides a substantial remedy. The rate field above is monthly, so 12% a year is about 1% a month."],
   ["When should I send the first reminder?", "A few days before the due date as a heads-up, then on the due date, then weekly. Most late payments are process delays, not refusals — make paying easy with clear payment details."]
 ];
 const schema = [
@@ -45,7 +45,9 @@ const schema = [
     <div class="content-section">
       <h2>A reminder sequence that keeps clients</h2>
       <p>Send a heads-up a few days before the due date, a friendly nudge on the day, then a firm reminder weekly. Keep every message factual — invoice number, amount, due date, payment details — and ask whether anything is blocking payment. Only mention late interest if your quotation or contract agreed it beforehand.</p>
-      <p class="source-note">Templates reviewed December 16, 2026. General business communication help, not legal advice; for large or long-overdue amounts, consider formal collection advice.</p>
+      <h3>UK late-payment interest: your statutory right</h3>
+      <p>For business-to-business invoices, the Late Payment of Commercial Debts (Interest) Act 1998 gives you a statutory right to interest at 8% over the Bank of England base rate, plus fixed compensation of £40 (debt under £1,000), £70 (£1,000–£10,000) or £100 (over £10,000) — unless your contract already provides a substantial remedy. Worked example: a £2,500 invoice paid 30 days late at an illustrative 12% a year (8% over a 4% base rate) accrues about £24.66 of interest, plus £70 fixed compensation. Naming the Act in a final notice often settles the bill without court. Official guidance: <a href="https://www.gov.uk/late-commercial-payments-interest-debt-recovery" rel="noopener">GOV.UK — late commercial payments, charging interest and debt recovery</a>.</p>
+      <p class="source-note">Templates reviewed December 18, 2026. General business communication help, not legal advice; for large or long-overdue amounts, consider formal collection advice.</p>
       <p>Related: <a href="/uk/ai-receptionist-cost-calculator">AI receptionist cost calculator</a> · <a href="/uk/take-home-pay-calculator">take-home pay calculator</a></p>
     </div>
     <div class="content-section"><h2>Frequently asked questions</h2>
