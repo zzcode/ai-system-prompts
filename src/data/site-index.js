@@ -131,5 +131,9 @@ export const extraSearchEntries = [
   { href: '/id/generator-agents-md', name: 'Generator AGENTS.md', category: 'Indonesia', desc: 'Buat dan validasi AGENTS.md untuk coding agent.', keywords: 'generator agents.md validator coding agent codex cursor' },
   { href: '/id/generator-design-md', name: 'Generator DESIGN.md', category: 'Indonesia', desc: 'Token desain YAML untuk AI coding agent.', keywords: 'generator design.md design token ai agent stitch' },
   { href: '/th/design-md-generator', name: 'ตัวสร้างไฟล์ DESIGN.md', category: 'ประเทศไทย', desc: 'design token YAML สำหรับ AI coding agent', keywords: 'สร้าง design.md design token ai agent stitch' },
+  { href: '/ph/long-weekends-2027', name: 'Philippines Long Weekends 2027', category: 'Philippines', desc: 'Leave planner: 9 leave days to 28 days off around 2027 holidays.', keywords: 'long weekends 2027 philippines holidays leave planner vacation' },
+  { href: '/es/puentes-2027', name: 'Puentes 2027 España', category: 'Español', desc: 'Calendario laboral 2027 y planificador de puentes y vacaciones.', keywords: 'puentes 2027 calendario laboral festivos vacaciones espana' },
+  { href: '/id/libur-panjang-2027', name: 'Libur Panjang 2027', category: 'Indonesia', desc: 'Perencana cuti: 7 hari cuti jadi 26 hari libur di 2027.', keywords: 'libur panjang 2027 cuti bersama hari libur nasional perencana cuti' },
+  { href: '/uk/annual-leave-planner-2027', name: 'UK Annual Leave Planner 2027', category: 'UK', desc: '7 leave days to 19 days off around 2027 bank holidays.', keywords: 'annual leave planner 2027 bank holidays long weekends maximise leave uk' },
   { href: '/guides', name: 'Guides', category: 'Guides', desc: 'Plain-English guides to escrow, unemployment, renovation quantities and money basics.', keywords: 'guides how much why' },
 ];

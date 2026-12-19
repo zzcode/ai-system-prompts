@@ -3018,6 +3018,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/es/puentes-2027",
+    "primaryTopic": "Puentes 2027 en España: planificador de vacaciones",
+    "title": "Puentes 2027 en España — Calendario laboral y planificador de vacaciones | KodaTools",
+    "description": "Todos los puentes de 2027 con los festivos nacionales: pide 1 día en diciembre y descansa 5, o convierte 7 días de vacaciones en 24 de descanso. Ajusta tu presupuesto y tu comunidad autónoma.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/es/recibo",
     "primaryTopic": "Generador de recibos de pago",
     "title": "Generador de recibos de pago gratis, con cantidad en letra | KodaTools",
@@ -4555,6 +4567,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/libur-panjang-2027",
+    "primaryTopic": "Libur Panjang 2027: Perencana Cuti",
+    "title": "Libur Panjang 2027 — Perencana Cuti dan Cuti Bersama | KodaTools",
+    "description": "Semua libur panjang 2027 di Indonesia: 7 hari cuti bisa jadi 26 hari libur. Atur jatah cuti Anda, lihat jembatan terbaik di sekitar Idul Fitri, Idul Adha, Waisak dan Hari Kemerdekaan.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id/penghitung-token",
     "primaryTopic": "Penghitung Token AI Bahasa Indonesia",
     "title": "Penghitung Token AI Bahasa Indonesia — Estimasi Token & Biaya API | KodaTools",
@@ -5032,6 +5056,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ph/long-weekends-2027",
+    "primaryTopic": "Philippines Long Weekends 2027: Leave Planner",
+    "title": "Philippines Long Weekends 2027 — Leave Planner (9 Days → 28 Days Off) | KodaTools",
+    "description": "Plan your 2027 Philippine long weekends: every bridge around regular holidays and special non-working days, and the best breaks for your leave budget. 9 leave days can buy 28 days off.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ph/minimum-wage",
     "primaryTopic": "Minimum Wage Philippines 2026 by Region",
     "title": "Minimum Wage Philippines 2026 by Region: NCR ₱755, All 17 Wage Boards | KodaTools",
@@ -5387,6 +5423,18 @@
     "primaryTopic": "Amount in Words (Pounds & Pence)",
     "title": "Amount in Words — Pounds and Pence Converter for Cheques | KodaTools",
     "description": "Convert any amount to words in British English for cheques and documents: £342.50 becomes “Three hundred and forty-two pounds and fifty pence only”. Free, instant, copy-ready.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk/annual-leave-planner-2027",
+    "primaryTopic": "UK Annual Leave Planner 2027: Long Weekends",
+    "title": "UK Annual Leave Planner 2027 — Turn 7 Days into 19 Days Off | KodaTools",
+    "description": "Maximise 2027 annual leave around England and Wales bank holidays: Easter and Christmas bridges, every long weekend, and the best breaks for your leave budget.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

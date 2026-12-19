@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import LeavePlanner from '../../components/LeavePlanner.astro';
+const url = 'https://www.kodatools.com/ph/long-weekends-2027';
+const labels = {
+  budget: 'Leave days you can spend in 2027', budgetHint: 'Vacation leave you are willing to file for long weekends. The planner picks the breaks with the most days off per leave day.',
+  planTitle: 'Your best 2027 leave plan', main: '{leave} leave days → {off} days off', sub: 'Across {n} long breaks, listed below.', subNone: 'Add leave days to see a plan.',
+  row: '{days} days off · file {leave}: {dates}', free: 'No leave needed',
+  allBreaks: 'All 2027 long weekends and bridges', colBreak: 'Break', colDays: 'Days off', colLeave: 'Leave to file',
+  holidaysTitle: 'Holidays used in this plan', holidaysHint: 'Untick any holiday your employer does not observe — for example a special non-working day your company treats as a workday — and the plan recomputes.',
+  tentative: 'expected, to be proclaimed',
+};
+const faq = [
+  ["How many long weekends are there in the Philippines in 2027?", "With the regular holidays and the main special non-working days, 2027 has free three- or four-day breaks around New Year, Holy Week, Araw ng Kagitingan, National Heroes' Day, All Saints' Day and Christmas — no leave needed. Filing a few leave days turns several of them into nine- or ten-day breaks, as the planner above shows."],
+  ["What is the best use of 9 leave days in 2027?", "The planner's default plan spends 9 leave days for 28 days off across four breaks: bridging Eid'l Fitr into Holy Week in March, the Christmas-to-New-Year stretch in December, and two shorter bridges. Change the budget or untick holidays your employer does not observe and it re-plans instantly."],
+  ["Are the 2027 holiday dates official?", "Fixed-date regular holidays (New Year, Araw ng Kagitingan, Labor Day, Independence Day, Bonifacio Day, Christmas, Rizal Day) and Holy Week follow the calendar and Republic Act No. 9492. Eid'l Fitr, Eid'l Adha and Chinese New Year are proclaimed separately each year, so those dates here are marked expected and must be confirmed against the official proclamation when it is issued."],
+  ["Do special non-working days count as days off?", "Only if your employer observes them. Special non-working days follow no work, no pay unless company policy or a collective agreement says otherwise. That is why every holiday above has a checkbox: untick the ones that are workdays for you before trusting a bridge."],
+  ["When should I file leave for these breaks?", "As early as your company allows — the Holy Week and Christmas bridges are the ones coworkers also target, and many employers cap how many people can be away at once. Filing in January for the whole year is the safest way to lock the March and December stretches."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Philippines Long Weekends 2027 — Leave Planner', url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Long Weekends 2027', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title="Philippines Long Weekends 2027 — Leave Planner (9 Days → 28 Days Off)" description="Plan your 2027 Philippine long weekends: every bridge around regular holidays and special non-working days, and the best breaks for your leave budget. 9 leave days can buy 28 days off." schema={schema} alternates={[{ hreflang: 'en-PH', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Long Weekends 2027</nav>
+    <p class="eyebrow">Philippines · 2027 holidays · Free</p>
+    <h1>Philippines Long Weekends 2027: Leave Planner</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> filing 9 vacation leave days on the right dates buys 28 days off in 2027, including a nine-day Holy Week break in March and ten days over Christmas and New Year. Set your leave budget below — the planner ranks every bridge by days off per leave day.</p>
+  </section>
+  <section class="container">
+    <LeavePlanner market="ph" locale="en-PH" labels={labels} />
+    <div class="content-section">
+      <h2>How the 2027 bridges work</h2>
+      <p>A bridge is a short run of workdays between a holiday and a weekend. Filing leave on exactly those days merges them into one long break. In 2027 the strongest Philippine bridges are in March, where the expected Eid'l Fitr (Saturday, March 20) sits one workweek before Maundy Thursday and Good Friday (March 25–26): three leave days, March 22–24, turn that into nine straight days off. December is the other big one — Christmas Eve and Christmas Day fall on Friday and Saturday, Rizal Day on Thursday December 30 and the last day of the year on Friday December 31, so three leave days (December 27–29) stretch December 24 to January 2 into ten days.</p>
+      <p>Not every break needs leave. New Year (Friday), Araw ng Kagitingan (Friday April 9), National Heroes' Day (Monday August 30) and All Saints' Day (Monday November 1) already make three-day weekends, and Holy Week gives four days free. The planner lists those alongside the bridges so you can see what you get for zero leave before spending any.</p>
+      <p class="source-note">Fixed-date holidays follow Republic Act No. 9492 and the 2027 calendar; Eid'l Fitr, Eid'l Adha and Chinese New Year are expected dates, proclaimed separately each year — confirm them in the <a href="https://www.officialgazette.gov.ph" rel="noopener">Official Gazette</a> when the 2027 proclamation is issued. Special non-working days are no work, no pay unless your employer says otherwise. Checked December 19, 2026.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Related: <a href="/ph/holidays-2026">Philippines holidays 2026</a> · <a href="/ph/holiday-pay-calculator">holiday pay calculator</a> · <a href="/ph/final-pay-calculator">final pay calculator</a> · <a href="/ph">Philippines tools</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+import { HOLIDAYS_2027 } from '../lib/leave-planner.js';
+const { market, locale, labels } = Astro.props;
+const holidays = HOLIDAYS_2027[market];
+const fmt = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+---
+<div class="calc-shell">
+  <div class="field">
+    <label for="leave-budget">{labels.budget}</label>
+    <input id="leave-budget" type="number" min="0" max="30" step="1" value="9" inputmode="numeric">
+    <p class="hint">{labels.budgetHint}</p>
+  </div>
+  <div class="result-panel" aria-live="polite">
+    <div class="result-main"><div class="result-label">{labels.planTitle}</div><div class="result-value" id="lp-main">—</div><div class="result-sub" id="lp-sub"></div></div>
+    <div class="result-rows" id="lp-plan"></div>
+  </div>
+  <h2>{labels.allBreaks}</h2>
+  <div class="data-table-wrap"><table class="data-table">
+    <thead><tr><th>{labels.colBreak}</th><th>{labels.colDays}</th><th>{labels.colLeave}</th></tr></thead>
+    <tbody id="lp-bridges"></tbody>
+  </table></div>
+  <h2>{labels.holidaysTitle}</h2>
+  <p class="hint">{labels.holidaysHint}</p>
+  <div id="lp-holidays">
+    {holidays.map(([iso, name, type, tentative]) => (
+      <label class="lp-holiday"><input type="checkbox" value={iso} checked> {fmt(iso)} — {name} <span class="pill">{type}</span>{tentative && <span class="pill">{labels.tentative}</span>}</label>
+    ))}
+  </div>
+</div>
+<script type="application/json" id="lp-config" set:html={JSON.stringify({ locale, labels })}></script>
+<style>
+  .lp-holiday { display: block; padding: 6px 0; }
+  .lp-holiday input { margin-right: 8px; }
+</style>
+<script>
+import { findBridges, planWithinBudget } from '../lib/leave-planner.js';
+const { locale, labels } = JSON.parse(document.getElementById('lp-config').textContent);
+const fmt = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+const range = (b) => fmt(b.start) + ' – ' + fmt(b.end);
+function render() {
+  const isos = [...document.querySelectorAll('#lp-holidays input:checked')].map((el) => el.value);
+  const budget = Math.max(0, Math.min(30, Number(document.getElementById('leave-budget').value) || 0));
+  const bridges = findBridges(isos);
+  const plan = planWithinBudget(bridges, budget);
+  document.getElementById('lp-main').textContent = labels.main.replace('{leave}', plan.leaveUsed).replace('{off}', plan.totalDaysOff);
+  document.getElementById('lp-sub').textContent = plan.chosen.length ? labels.sub.replace('{n}', plan.chosen.length) : labels.subNone;
+  const planEl = document.getElementById('lp-plan');
+  planEl.innerHTML = '';
+  for (const b of plan.chosen) {
+    const row = document.createElement('div'); row.className = 'result-row';
+    const a = document.createElement('span'); a.className = 'rr-label'; a.textContent = range(b);
+    const c = document.createElement('span'); c.className = 'rr-value';
+    c.textContent = labels.row.replace('{days}', b.totalDays).replace('{leave}', b.leaveDays).replace('{dates}', b.leaveDates.map(fmt).join(', '));
+    row.append(a, c); planEl.appendChild(row);
+  }
+  const tbody = document.getElementById('lp-bridges');
+  tbody.innerHTML = '';
+  for (const b of bridges) {
+    const tr = document.createElement('tr');
+    const cells = [range(b), String(b.totalDays), b.leaveDays === 0 ? labels.free : labels.row.replace('{days}', b.totalDays).replace('{leave}', b.leaveDays).replace('{dates}', b.leaveDates.map(fmt).join(', '))];
+    for (const text of cells) { const td = document.createElement('td'); td.textContent = text; tr.appendChild(td); }
+    tbody.appendChild(tr);
+  }
+}
+document.getElementById('leave-budget').addEventListener('input', render);
+document.getElementById('lp-holidays').addEventListener('change', render);
+render();
+</script>

@@ -273,6 +273,10 @@ const staticPages = [
   { url: '/th/design-md-generator', priority: '0.8', changefreq: 'monthly' },
   { url: '/ph/tax-refund-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/id/kalkulator-thr', priority: '0.9', changefreq: 'monthly' },
+  { url: '/ph/long-weekends-2027', priority: '0.9', changefreq: 'monthly' },
+  { url: '/es/puentes-2027', priority: '0.9', changefreq: 'monthly' },
+  { url: '/id/libur-panjang-2027', priority: '0.9', changefreq: 'monthly' },
+  { url: '/uk/annual-leave-planner-2027', priority: '0.9', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },

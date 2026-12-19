@@ -255,6 +255,7 @@
 | /es/generador-llms-txt | Generador y validador de llms.txt | Generador de llms.txt en español — crea y valida tu archivo — KodaTools |
 | /es/generador-tarjeta-2026 | Generador de tarjeta Mi 2026 | Tarjeta Mi 2026: generador de resumen del año para compartir — KodaTools |
 | /es | Herramientas gratuitas en español, listas en un minuto | Herramientas gratuitas en español: facturas, cartas y conversores — KodaTools |
+| /es/puentes-2027 | Puentes 2027 en España: planificador de vacaciones | Puentes 2027 en España — Calendario laboral y planificador de vacaciones — KodaTools |
 | /es/recibo | Generador de recibos de pago | Generador de recibos de pago gratis, con cantidad en letra — KodaTools |
 | /es/recordatorio-de-pago | Generador de recordatorio de pago | Recordatorio de pago: cobra una factura vencida sin sonar agresivo — KodaTools |
 | /es/solicitud-permiso-laboral-colombia | Solicitud de permiso laboral — Colombia | Carta de permiso laboral en Colombia: modelo de licencia remunerada — KodaTools |
@@ -385,6 +386,7 @@
 | /id/kalkulator-gaji-bersih | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS — KodaTools |
 | /id/kalkulator-pph21-ter | Kalkulator PPh 21 TER & Tabel TER A, B, C | Kalkulator PPh 21 TER 2026 — Tabel TER Kategori A, B, C — KodaTools |
 | /id/kalkulator-thr | Kalkulator THR 2027: Penuh, Prorata, Setelah Pajak | Kalkulator THR 2027 — THR Lebaran, Prorata & Setelah Pajak — KodaTools |
+| /id/libur-panjang-2027 | Libur Panjang 2027: Perencana Cuti | Libur Panjang 2027 — Perencana Cuti dan Cuti Bersama — KodaTools |
 | /id/penghitung-token | Penghitung Token AI Bahasa Indonesia | Penghitung Token AI Bahasa Indonesia — Estimasi Token & Biaya API — KodaTools |
 | /id/pengingat-pembayaran | Generator Pengingat Pembayaran | Pengingat Pembayaran: Tagih Invoice Jatuh Tempo dengan Sopan — KodaTools |
 | /id/surat-lamaran-kerja | Generator Surat Lamaran Kerja, Resign & Izin | Generator Surat Lamaran Kerja, Resign & Izin Sakit — KodaTools |
@@ -425,6 +427,7 @@
 | /ph/income-tax-calculator | Philippines Income Tax Calculator | Philippines Income Tax Calculator 2026 — TRAIN Law Rates — KodaTools |
 | /ph | Business documents, done right | Free Philippines Business Tools: Invoice, Receipt, Payslip — KodaTools |
 | /ph/invoice-generator | Invoice Generator Philippines | Invoice Generator Philippines: TIN & 12% VAT, Free PDF — KodaTools |
+| /ph/long-weekends-2027 | Philippines Long Weekends 2027: Leave Planner | Philippines Long Weekends 2027 — Leave Planner (9 Days → 28 Days Off) — KodaTools |
 | /ph/minimum-wage | Minimum Wage Philippines 2026 by Region | Minimum Wage Philippines 2026 by Region: NCR ₱755, All 17 Wage Boards — KodaTools |
 | /ph/official-receipt-template | Official Receipt Template | Official Receipt Template Philippines: Free OR Layout — KodaTools |
 | /ph/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator — Chase Overdue Invoices Politely — KodaTools |
@@ -457,6 +460,7 @@
 | /tools/skill-md-validator | SKILL.md Validator | SKILL.md Validator — Check Agent Skills Against the Spec — KodaTools |
 | /uk/ai-receptionist-cost-calculator | AI Receptionist Cost Calculator (UK) | AI Receptionist Cost Calculator UK — AI vs Hiring a Receptionist — KodaTools |
 | /uk/amount-in-words | Amount in Words (Pounds & Pence) | Amount in Words — Pounds and Pence Converter for Cheques — KodaTools |
+| /uk/annual-leave-planner-2027 | UK Annual Leave Planner 2027: Long Weekends | UK Annual Leave Planner 2027 — Turn 7 Days into 19 Days Off — KodaTools |
 | /uk/child-benefit-tax-charge-calculator | How Much Child Benefit Will I Pay Back? | High Income Child Benefit Charge Calculator 2026/27 — £60,000 to £80,000 — KodaTools |
 | /uk | UK numbers, checked properly | Free UK Tools: Amount in Words & Maternity Pay — KodaTools |
 | /uk/maternity-allowance-calculator | Maternity Allowance Calculator 2026/27 | Maternity Allowance Calculator 2026/27 — SMP vs MA vs Occupational Pay — KodaTools |

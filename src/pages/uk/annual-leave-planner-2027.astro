@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import LeavePlanner from '../../components/LeavePlanner.astro';
+const url = 'https://www.kodatools.com/uk/annual-leave-planner-2027';
+const labels = {
+  budget: 'Annual leave days you can spend in 2027', budgetHint: 'The planner picks the breaks with the most days off per leave day.',
+  planTitle: 'Your best 2027 leave plan', main: '{leave} leave days → {off} days off', sub: 'Across {n} long breaks, listed below.', subNone: 'Add leave days to see a plan.',
+  row: '{days} days off · book {leave}: {dates}', free: 'No leave needed',
+  allBreaks: 'All 2027 long weekends and bridges', colBreak: 'Break', colDays: 'Days off', colLeave: 'Leave to book',
+  holidaysTitle: 'Bank holidays used in this plan', holidaysHint: 'Untick any bank holiday that does not apply to you — Scotland and Northern Ireland differ — and the plan recomputes.',
+  tentative: 'to be confirmed',
+};
+const faq = [
+  ["What is the best use of annual leave in 2027?", "Easter. Good Friday (26 March) and Easter Monday (29 March) already give four days free; booking the four days before or after turns it into ten. Christmas is the other strong one: substitute days on Monday 27 and Tuesday 28 December make a free four-day break, and three leave days stretch it to nine."],
+  ["How many days off do 9 leave days buy in 2027?", "The default plan uses 7 leave days for 19 days off across the Easter and Christmas breaks, leaving two spare to extend either one. Change the budget or untick bank holidays and it re-plans instantly."],
+  ["Why are Christmas bank holidays on 27 and 28 December?", "Christmas Day 2027 falls on a Saturday and Boxing Day on a Sunday, so in England and Wales the bank holidays move to the next working days: Monday 27 and Tuesday 28 December. That is what makes the free four-day break, and why booking 29–31 December carries you through to 2 January."],
+  ["Does this cover Scotland and Northern Ireland?", "The preset is England and Wales. Scotland has St Andrew's Day and a different summer bank holiday, and Northern Ireland adds St Patrick's Day and the Battle of the Boyne. Untick what does not apply to you; the bridges recompute, though the extra Scottish and Northern Irish days are not preset."],
+  ["When should I book leave for these breaks?", "As early as your employer allows. The Easter and Christmas bridges are the ones colleagues target too, and many teams cap how many people can be off at once — booking in January for the whole year is the safest way to lock both."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'UK Annual Leave Planner 2027 — Long Weekends', url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'Annual Leave Planner 2027', item: url }] },
+];
+---
+<BaseLayout lang="en-GB" title="UK Annual Leave Planner 2027 — Turn 7 Days into 19 Days Off" description="Maximise 2027 annual leave around England and Wales bank holidays: Easter and Christmas bridges, every long weekend, and the best breaks for your leave budget." schema={schema} alternates={[{ hreflang: 'en-GB', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>Annual Leave Planner 2027</nav>
+    <p class="eyebrow">United Kingdom · Bank holidays 2027 · Free</p>
+    <h1>UK Annual Leave Planner 2027: Long Weekends</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> 7 days of annual leave buys 19 days off in 2027 — ten days at Easter and nine over Christmas and New Year. Set your leave budget below and the planner ranks every bridge by days off per leave day.</p>
+  </section>
+  <section class="container">
+    <LeavePlanner market="uk" locale="en-GB" labels={labels} />
+    <div class="content-section">
+      <h2>How the 2027 bridges work</h2>
+      <p>A bridge is the short run of working days between a bank holiday and a weekend: booking leave on exactly those days merges everything into one long break. Easter 2027 is the standout — Good Friday is 26 March and Easter Monday 29 March, so four leave days either side give ten consecutive days off. The two May bank holidays (Mondays 3 and 31 May) and the summer bank holiday (Monday 30 August) each anchor a nine-day break for four leave days, or a free three-day weekend if you spend none.</p>
+      <p>Christmas works differently in 2027: Christmas Day falls on Saturday and Boxing Day on Sunday, so the bank holidays substitute to Monday 27 and Tuesday 28 December. That gives four days off free, and booking Wednesday 29 to Friday 31 December stretches the break to Sunday 2 January — nine days for three leave days.</p>
+      <p class="source-note">Bank holidays for England and Wales, including substitute days, per <a href="https://www.gov.uk/bank-holidays" rel="noopener">GOV.UK</a>. Scotland and Northern Ireland have additional and different days. Checked 19 December 2026.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Related: <a href="/uk/take-home-pay-calculator">take-home pay calculator</a> · <a href="/uk/statutory-maternity-pay-calculator">statutory maternity pay</a> · <a href="/uk">UK tools</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>

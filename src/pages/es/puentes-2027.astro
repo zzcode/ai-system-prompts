@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import LeavePlanner from '../../components/LeavePlanner.astro';
+const url = 'https://www.kodatools.com/es/puentes-2027';
+const labels = {
+  budget: 'Días de vacaciones que quieres gastar en 2027', budgetHint: 'El planificador elige los puentes con más días de descanso por día de vacaciones.',
+  planTitle: 'Tu mejor plan de puentes 2027', main: '{leave} días de vacaciones → {off} días de descanso', sub: 'En {n} puentes, detallados abajo.', subNone: 'Añade días de vacaciones para ver un plan.',
+  row: '{days} días de descanso · pide {leave}: {dates}', free: 'Sin gastar vacaciones',
+  allBreaks: 'Todos los puentes y fines de semana largos de 2027', colBreak: 'Descanso', colDays: 'Días', colLeave: 'Vacaciones a pedir',
+  holidaysTitle: 'Festivos usados en este plan', holidaysHint: 'Desmarca los festivos que no se celebren en tu comunidad autónoma o en tu empresa y el plan se recalcula.',
+  tentative: 'por confirmar',
+};
+const faq = [
+  ["¿Cuál es el mejor puente de 2027 en España?", "El de diciembre: la Constitución cae en lunes 6 y la Inmaculada en miércoles 8, así que pidiendo solo el martes 7 descansas cinco días seguidos, del sábado 4 al miércoles 8. Si añades el jueves 9 y el viernes 10, son nueve días con tres de vacaciones."],
+  ["¿Cuántos días de descanso consigo con 9 días de vacaciones?", "Con los festivos nacionales, el plan por defecto convierte 7 días de vacaciones en 24 días de descanso repartidos en cuatro puentes (enero, Semana Santa, octubre y diciembre); te sobran dos días para alargar el que prefieras. Ajusta el presupuesto o desmarca festivos y se recalcula al momento."],
+  ["¿Los festivos son los mismos en toda España?", "No. Esta página usa los festivos nacionales, pero cada comunidad autónoma sustituye algunos y añade los suyos — por ejemplo, el Jueves Santo no es festivo en Cataluña ni en la Comunidad Valenciana, y varias comunidades mueven festivos que caen en domingo. Desmarca los que no te apliquen y añade mentalmente los de tu comunidad al revisar los puentes."],
+  ["¿Qué pasa con los festivos que caen en fin de semana en 2027?", "El 1 de mayo y el 25 de diciembre caen en sábado y el 15 de agosto en domingo. En España no hay traslado automático al lunes: algunas comunidades autónomas los sustituyen por otro día y otras no, así que esos tres festivos pueden no darte ningún día libre extra según dónde trabajes."],
+  ["¿Cuándo conviene pedir las vacaciones de los puentes?", "Cuanto antes: Semana Santa y el puente de diciembre son los que todo el mundo pide, y muchas empresas limitan cuántas personas pueden faltar a la vez. Pedir en enero los días de todo el año es la forma más segura de asegurar marzo y diciembre."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Puentes 2027 en España — Planificador de vacaciones', url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Puentes 2027', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Puentes 2027 en España — Calendario laboral y planificador de vacaciones" description="Todos los puentes de 2027 con los festivos nacionales: pide 1 día en diciembre y descansa 5, o convierte 7 días de vacaciones en 24 de descanso. Ajusta tu presupuesto y tu comunidad autónoma." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Puentes 2027</nav>
+    <p class="eyebrow">Español · España · Calendario laboral 2027</p>
+    <h1>Puentes 2027 en España: planificador de vacaciones</h1>
+    <p class="subtitle"><strong>Respuesta directa:</strong> el mejor puente de 2027 es el de diciembre — pidiendo solo el martes 7 descansas del 4 al 8, cinco días. En total, 7 días de vacaciones bien puestos dan 24 días de descanso. Indica tu presupuesto y el planificador ordena cada puente por descanso conseguido.</p>
+  </section>
+  <section class="container">
+    <LeavePlanner market="es" locale="es-ES" labels={labels} />
+    <div class="content-section">
+      <h2>Cómo salen los puentes de 2027</h2>
+      <p>Un puente es el hueco de días laborables entre un festivo y el fin de semana: pidiendo vacaciones justo en esos días, todo se convierte en un solo descanso largo. En enero, Año Nuevo cae en viernes y Reyes en miércoles 6, así que dos días (4 y 5) dan seis de descanso, y cuatro días llegan a diez. En Semana Santa, Jueves y Viernes Santo son el 25 y 26 de marzo: pidiendo del 22 al 24 descansas nueve días seguidos. En octubre, la Fiesta Nacional es el martes 12; con el lunes 11 haces un puente de cuatro días.</p>
+      <p>El año tiene también fines de semana largos gratis: Año Nuevo en viernes, Semana Santa con cuatro días y Todos los Santos en lunes 1 de noviembre. En cambio, el 1 de mayo, el 15 de agosto y el 25 de diciembre caen en fin de semana y no generan puente salvo que tu comunidad autónoma los sustituya.</p>
+      <p class="source-note">Festivos nacionales de 2027 según el calendario laboral publicado en el <a href="https://www.boe.es" rel="noopener">BOE</a>; cada comunidad autónoma puede sustituir algunos y añadir los propios, así que desmarca los que no te apliquen. Revisado el 19 de diciembre de 2026.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Relacionado: <a href="/es/solicitud-permiso-laboral-espana">solicitud de permiso retribuido</a> · <a href="/es/carta-de-renuncia-espana">carta de renuncia España</a> · <a href="/es">herramientas en español</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>

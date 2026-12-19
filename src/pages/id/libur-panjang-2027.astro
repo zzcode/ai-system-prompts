@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import LeavePlanner from '../../components/LeavePlanner.astro';
+const url = 'https://www.kodatools.com/id/libur-panjang-2027';
+const labels = {
+  budget: 'Jatah cuti yang ingin dipakai di 2027', budgetHint: 'Perencana memilih libur panjang dengan hari libur terbanyak per hari cuti.',
+  planTitle: 'Rencana cuti terbaik Anda di 2027', main: '{leave} hari cuti → {off} hari libur', sub: 'Dalam {n} libur panjang, dirinci di bawah.', subNone: 'Tambahkan hari cuti untuk melihat rencana.',
+  row: '{days} hari libur · ambil cuti {leave}: {dates}', free: 'Tanpa cuti',
+  allBreaks: 'Semua libur panjang dan jembatan cuti 2027', colBreak: 'Libur', colDays: 'Hari libur', colLeave: 'Cuti yang diambil',
+  holidaysTitle: 'Hari libur yang dipakai dalam rencana ini', holidaysHint: 'Hapus centang hari libur yang tidak berlaku di perusahaan Anda, rencana akan dihitung ulang.',
+  tentative: 'perkiraan, menunggu SKB',
+};
+const faq = [
+  ["Libur panjang terbaik di 2027 kapan?", "Di bulan Mei: Idul Adha diperkirakan Senin 17 Mei dan Waisak Kamis 20 Mei, jadi cuti dua hari (18–19 Mei) memberi enam hari libur, dan tiga hari cuti memberi sembilan hari. Agustus juga bagus: Maulid diperkirakan Senin 16 Agustus menempel Hari Kemerdekaan Selasa 17 Agustus, empat hari libur tanpa cuti sama sekali."],
+  ["Berapa hari libur dari 9 hari cuti di 2027?", "Rencana bawaan perencana memakai 7 hari cuti untuk 26 hari libur dalam lima libur panjang, jadi masih ada sisa dua hari untuk memperpanjang yang paling Anda suka. Ubah jatah cuti atau hapus centang hari libur dan rencana berubah seketika."],
+  ["Apakah tanggal hari libur 2027 sudah resmi?", "Tanggal tetap seperti Tahun Baru, Hari Buruh, Hari Lahir Pancasila, Hari Kemerdekaan dan Natal pasti. Hari raya keagamaan seperti Idul Fitri, Idul Adha, Nyepi dan Waisak ditetapkan lewat SKB 3 Menteri dan bisa bergeser satu hari, jadi di halaman ini ditandai perkiraan — cocokkan dengan SKB resmi saat diterbitkan, termasuk cuti bersama yang menyertainya."],
+  ["Apa bedanya cuti bersama dan cuti tahunan?", "Cuti bersama ditetapkan pemerintah lewat SKB dan umumnya memotong jatah cuti tahunan karyawan swasta, sedangkan cuti tahunan adalah hak Anda sendiri (minimal 12 hari setelah bekerja 12 bulan). Perencana ini menghitung cuti tahunan yang perlu Anda ambil di sela hari libur; jika SKB menambahkan cuti bersama di tanggal yang sama, cuti yang perlu Anda ambil berkurang."],
+  ["Kapan sebaiknya mengajukan cuti untuk libur panjang?", "Sedini mungkin: jembatan Lebaran dan akhir tahun adalah yang paling diperebutkan rekan kerja, dan banyak perusahaan membatasi jumlah karyawan yang libur bersamaan. Mengajukan di bulan Januari untuk setahun penuh adalah cara teraman mengunci Maret dan Desember."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Libur Panjang 2027 — Perencana Cuti', url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: 'Libur Panjang 2027', item: url }] },
+];
+---
+<BaseLayout lang="id" title="Libur Panjang 2027 — Perencana Cuti dan Cuti Bersama" description="Semua libur panjang 2027 di Indonesia: 7 hari cuti bisa jadi 26 hari libur. Atur jatah cuti Anda, lihat jembatan terbaik di sekitar Idul Fitri, Idul Adha, Waisak dan Hari Kemerdekaan." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Libur Panjang 2027</nav>
+    <p class="eyebrow">Bahasa Indonesia · Hari libur 2027 · Gratis</p>
+    <h1>Libur Panjang 2027: Perencana Cuti</h1>
+    <p class="subtitle"><strong>Jawaban langsung:</strong> 7 hari cuti yang ditaruh di tanggal yang tepat memberi 26 hari libur di 2027, termasuk sembilan hari di bulan Mei di sekitar Idul Adha dan Waisak. Atur jatah cuti Anda di bawah — perencana mengurutkan setiap jembatan cuti dari yang paling menguntungkan.</p>
+  </section>
+  <section class="container">
+    <LeavePlanner market="id" locale="id-ID" labels={labels} />
+    <div class="content-section">
+      <h2>Bagaimana jembatan cuti 2027 terbentuk</h2>
+      <p>Jembatan cuti adalah hari kerja pendek di antara hari libur dan akhir pekan: mengambil cuti tepat di hari-hari itu menyambung semuanya jadi satu libur panjang. Di bulan Januari, Tahun Baru jatuh Jumat dan Isra Mi'raj diperkirakan Selasa 5 Januari, jadi cuti Senin 4 Januari memberi lima hari libur. Di bulan Maret, Idul Fitri diperkirakan Sabtu–Minggu 20–21 Maret dan Wafat Yesus Kristus Jumat 26 Maret: cuti empat hari (22–25 Maret) menyambungnya jadi sembilan hari, dan cuti bersama resmi biasanya mengurangi kebutuhan itu.</p>
+      <p>Ada juga libur panjang gratis tanpa cuti: Tahun Baru di hari Jumat, Nyepi yang diperkirakan Senin 8 Maret, dan Maulid yang diperkirakan Senin 16 Agustus menempel Hari Kemerdekaan Selasa 17 Agustus sehingga empat hari libur berurutan. Sebaliknya Natal 2027 jatuh Sabtu, jadi tidak menambah hari libur di hari kerja.</p>
+      <p class="source-note">Tanggal tetap mengikuti kalender 2027; hari raya keagamaan adalah perkiraan yang menunggu SKB 3 Menteri tentang hari libur nasional dan cuti bersama — cocokkan dengan pengumuman resmi di <a href="https://www.kemnaker.go.id" rel="noopener">Kemnaker</a> saat diterbitkan. Teks Bahasa Indonesia menunggu peninjauan penutur asli. Diperiksa 19 Desember 2026.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering diajukan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Terkait: <a href="/id/kalkulator-thr">kalkulator THR 2027</a> · <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> · <a href="/id/surat-lamaran-kerja">surat lamaran kerja</a> · <a href="/id">alat Indonesia</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
