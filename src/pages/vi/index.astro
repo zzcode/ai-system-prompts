@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const tools = [
+  ['/vi/tinh-thue-ho-kinh-doanh', 'Tính Thuế Hộ Kinh Doanh 2026–2027', 'Bỏ thuế khoán từ 2026: doanh thu dưới 1 tỷ được miễn thuế, trên 1 tỷ so sánh hai cách tính thuế TNCN và hạn nộp tờ khai 31/01/2027.'],
+  ['/vi/tinh-thue-luong-thang-13-thuong-tet', 'Tính Thuế Lương Tháng 13 & Thưởng Tết', 'Lương tháng 13 bị khấu trừ bao nhiêu trong tháng nhận, và quyết toán cuối năm được hoàn lại bao nhiêu? Tính theo biểu thuế 5 bậc mới.'],
+  ['/vi/tinh-luong-gross-net', 'Tính Lương Gross sang Net 2027', 'Lương thực nhận sau bảo hiểm 10,5% và thuế TNCN biểu 5 bậc, giảm trừ bản thân 15,5 triệu. Đổi ngược Net sang Gross để thương lượng lương.'],
+  ['/vi/tinh-phi-san-shopee-tiktok-shop', 'Tính Phí Sàn Shopee & TikTok Shop', 'Lợi nhuận mỗi đơn sau phí cố định theo ngành hàng, phí xử lý giao dịch 6%, phí 3.000đ/đơn và thuế khấu trừ 1,5% của hộ kinh doanh.'],
+  ['/vi/lich-nghi-le-2027', 'Lịch Nghỉ Lễ 2027 & Gợi Ý Xin Nghỉ Phép', '13 ngày nghỉ lễ hưởng lương, Tết nghỉ 7 ngày liền. Nhập số ngày phép bạn có, công cụ xếp các kỳ nghỉ dài nhất trong năm 2027.'],
+];
+const faq = [
+  ["Hộ kinh doanh doanh thu dưới 1 tỷ đồng có phải nộp thuế không?", "Không. Từ năm 2026, hộ kinh doanh có doanh thu năm từ 1 tỷ đồng trở xuống không phải nộp thuế GTGT và thuế TNCN (Nghị định 141/2026/NĐ-CP). Tuy nhiên bạn vẫn phải thông báo doanh thu thực tế với cơ quan thuế một lần mỗi năm, hạn chót 31/01 năm sau — doanh thu năm 2026 thông báo trước 31/01/2027."],
+  ["Lương Gross 20 triệu thì thực nhận bao nhiêu?", "Với lương Gross 20.000.000đ/tháng, không người phụ thuộc, năm 2027: bảo hiểm bắt buộc 10,5% là 2.100.000đ, thu nhập tính thuế 2.400.000đ sau giảm trừ bản thân 15.500.000đ, thuế TNCN 120.000đ (bậc 5%). Lương Net thực nhận là 17.780.000đ."],
+  ["Lương tháng 13 có bị tính thuế và bảo hiểm không?", "Có tính thuế, không tính bảo hiểm. Lương tháng 13 và thưởng Tết cộng toàn bộ vào thu nhập tháng nhận để khấu trừ thuế TNCN theo biểu lũy tiến, không có khoản miễn riêng. Nhưng khoản thưởng theo Điều 104 Bộ luật Lao động không thuộc tiền lương đóng bảo hiểm xã hội, nên không bị trừ 10,5% bảo hiểm."],
+  ["Dữ liệu tôi nhập có bị gửi lên máy chủ không?", "Không. Mọi công cụ trên trang này chạy ngay trong trình duyệt của bạn; số tiền lương, doanh thu hay giá bán không được gửi đi đâu."],
+  ["Đây có phải trang chính thức của cơ quan thuế không?", "Không. KodaTools không liên kết với Tổng cục Thuế, Bảo hiểm xã hội Việt Nam, Shopee hay TikTok Shop. Công thức được đối chiếu với văn bản chính thức và ghi ngày kiểm tra ở từng trang; số liệu chính thức theo tờ khai, phiếu lương và thông báo của cơ quan quản lý."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Công Cụ Việt Nam: Thuế Hộ Kinh Doanh, Lương Gross Net, Phí Sàn', url: 'https://www.kodatools.com/vi', inLanguage: 'vi' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Công cụ Việt Nam', item: 'https://www.kodatools.com/vi' }] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
+];
+---
+<BaseLayout lang="vi" title="Tính Thuế Hộ Kinh Doanh, Lương Gross Net & Phí Sàn Shopee" description="Công cụ tiếng Việt miễn phí theo quy định 2026–2027: tính thuế hộ kinh doanh sau khi bỏ thuế khoán, lương Gross sang Net, thuế lương tháng 13, phí sàn Shopee/TikTok Shop và lịch nghỉ lễ 2027." schema={schema} alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'en-KE', href: 'https://www.kodatools.com/ke' }, { hreflang: 'id', href: 'https://www.kodatools.com/id' }, { hreflang: 'vi', href: 'https://www.kodatools.com/vi' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
+  <section class="hero-band">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Trang chủ</a><span class="sep">/</span><span>Công cụ Việt Nam</span></nav>
+      <p class="eyebrow">Việt Nam · Miễn phí · Không cần đăng ký</p>
+      <h1>Quy định đổi năm 2026, bạn phải nộp bao nhiêu?</h1>
+      <p class="intro">Thuế khoán đã bỏ, biểu thuế thu nhập rút còn 5 bậc, giảm trừ bản thân lên 15,5 triệu, phí sàn Shopee và TikTok Shop đều tăng. Năm công cụ dưới đây tính lại theo quy định mới nhất — ngay trên điện thoại, không gửi dữ liệu lên máy chủ.</p>
+      <div class="trust-row"><span>Chạy trên mọi điện thoại</span><span>Công thức ghi rõ, có ngày đối chiếu</span><span>Dữ liệu không tải lên</span></div>
+    </div>
+  </section>
+  <section class="container section-pad" aria-labelledby="vi-tools">
+    <p class="eyebrow">Công cụ Việt Nam</p>
+    <h2 class="section-title" id="vi-tools">Chọn nhu cầu của bạn</h2>
+    <div class="feature-grid">
+      {tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Mở công cụ →</a></article>)}
+    </div>
+    <AdSlot />
+  </section>
+  <section class="container" style="padding-bottom:56px">
+    <div class="content-section">
+      <h2>Ba thay đổi lớn nhất bạn cần biết</h2>
+      <p><strong>Hộ kinh doanh tự khai, tự nộp.</strong> Từ 01/01/2026 không còn thuế khoán (Nghị quyết 198/2025/QH15). Doanh thu năm từ 1 tỷ đồng trở xuống được miễn cả thuế GTGT và thuế TNCN nhưng vẫn phải thông báo doanh thu trước 31/01 năm sau; trên 1 tỷ, bạn chọn giữa tính thuế theo tỷ lệ doanh thu hoặc theo lợi nhuận. Dùng <a href="/vi/tinh-thue-ho-kinh-doanh">công cụ tính thuế hộ kinh doanh</a> để so hai cách trước hạn nộp.</p>
+      <p><strong>Biểu thuế lương còn 5 bậc.</strong> Từ năm tính thuế 2026, thuế TNCN từ tiền lương áp dụng 5 bậc 5%–35% với giảm trừ bản thân 15.500.000đ/tháng và 6.200.000đ cho mỗi người phụ thuộc (Luật 109/2025/QH15). Lương Gross 20 triệu, không người phụ thuộc, thực nhận 17.780.000đ — kiểm tra mức của bạn bằng <a href="/vi/tinh-luong-gross-net">công cụ Gross sang Net</a>, và xem <a href="/vi/tinh-thue-luong-thang-13-thuong-tet">thuế lương tháng 13</a> trước mùa thưởng Tết.</p>
+      <p><strong>Phí sàn ăn vào lợi nhuận từng đơn.</strong> Shopee thu phí xử lý giao dịch 6% và phí cố định theo ngành hàng tới 17% (thời trang 13,5%–16,5%); TikTok Shop hoa hồng tới 16% với shop thường. Cộng phí 3.000đ mỗi đơn và thuế khấu trừ 1,5% nếu bạn là hộ kinh doanh, một đơn 200.000đ ngành thời trang trên Shopee mất 51.000đ phí. Tính giá bán hòa vốn bằng <a href="/vi/tinh-phi-san-shopee-tiktok-shop">công cụ phí sàn</a>.</p>
+      <p class="source-note">Đối chiếu ngày 19/12/2026 theo Nghị quyết 198/2025/QH15, Nghị định 68/2026/NĐ-CP, Nghị định 141/2026/NĐ-CP, Luật 109/2025/QH15 và biểu phí chính thức của Shopee/TikTok Shop (xem <a href="https://www.gdt.gov.vn" rel="noopener">Tổng cục Thuế</a>). Kết quả là ước tính; số chính thức theo tờ khai và thông báo của cơ quan thuế. Văn bản tiếng Việt trên trang này đang chờ người bản ngữ rà soát.</p>
+      <h2>Câu hỏi thường gặp</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<style>
+  .hero-band .breadcrumb, .hero-band .breadcrumb a { color: rgba(255, 255, 255, 0.85); }
+  .hero-band .breadcrumb a:hover { color: #fff; text-decoration: underline; }
+</style>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import LeavePlanner from '../../components/LeavePlanner.astro';
+const url = 'https://www.kodatools.com/vi/lich-nghi-le-2027';
+const labels = {
+  budget: 'Số ngày phép bạn muốn dùng trong năm 2027', budgetHint: 'Công cụ chọn các kỳ nghỉ cho nhiều ngày nghỉ nhất trên mỗi ngày phép.',
+  planTitle: 'Kế hoạch nghỉ tốt nhất của bạn năm 2027', main: '{leave} ngày phép → {off} ngày nghỉ', sub: 'Trong {n} kỳ nghỉ dài, chi tiết bên dưới.', subNone: 'Thêm ngày phép để xem kế hoạch.',
+  row: '{days} ngày nghỉ · xin nghỉ {leave} ngày: {dates}', free: 'Không cần xin phép',
+  allBreaks: 'Tất cả kỳ nghỉ dài và cầu nối phép năm 2027', colBreak: 'Kỳ nghỉ', colDays: 'Số ngày nghỉ', colLeave: 'Ngày phép cần xin',
+  holidaysTitle: 'Ngày nghỉ lễ dùng trong kế hoạch này', holidaysHint: 'Bỏ chọn ngày lễ công ty bạn không nghỉ, kế hoạch sẽ tính lại ngay.',
+  tentative: 'dự kiến, chờ thông báo chính thức',
+};
+const faq = [
+  ["Tết Nguyên đán 2027 nghỉ mấy ngày?", "Nghỉ 7 ngày liền từ thứ Năm 04/02 đến thứ Tư 10/02/2027 theo Thông báo 11483/TB-BNV (áp dụng cho cán bộ, công chức, viên chức; doanh nghiệp chọn phương án trong tổng 5 ngày nghỉ Tết theo luật và thông báo trước 30 ngày). Mùng 1 Tết Đinh Mùi là thứ Bảy 06/02/2027. Xin thêm phép 11–12/02 bạn có 11 ngày nghỉ liền."],
+  ["Năm 2027 có bao nhiêu ngày nghỉ lễ hưởng lương?", "13 ngày, tăng 2 ngày so với trước: thêm 27/07 Ngày Tổ quốc tri ân – Thương binh, liệt sĩ (từ 2027) và 24/11 Ngày Văn hóa Việt Nam (từ 2026 theo Nghị quyết 28/2026/QH16). Cộng cuối tuần và nghỉ bù, các kỳ nghỉ liền mạch trong năm tổng cộng 23 ngày."],
+  ["Quốc khánh 2027 nghỉ mấy ngày?", "4 ngày liền từ thứ Năm 02/09 đến Chủ nhật 05/09/2027, gồm ngày Quốc khánh 02/09 và một ngày kề trước hoặc sau. Phương án chính thức lấy ngày 03/09; doanh nghiệp có thể chọn 01/09 thay thế. Xin thêm phép 01/09 và tuần sau đó có thể nối thành 11 ngày nghỉ."],
+  ["Ngày nghỉ lễ trùng cuối tuần có được nghỉ bù không?", "Có. Theo Điều 111, 112 Bộ luật Lao động, ngày nghỉ lễ trùng ngày nghỉ hằng tuần thì người lao động được nghỉ bù vào ngày làm việc kế tiếp. Năm 2027, 01/05 rơi vào thứ Bảy nên nghỉ bù thứ Hai 03/05, tạo kỳ nghỉ 30/04–03/05 dài 4 ngày không cần xin phép."],
+  ["Nên xin phép vào những ngày nào để nghỉ dài nhất?", "Hiệu quả nhất là quanh Tết (xin 11–12/02 được 11 ngày), Quốc khánh (xin 01/09 được 5 ngày, xin thêm cả tuần sau được 11 ngày) và ngày 27/07 mới (xin 26/07 và 28–30/07 được 9 ngày). Với 9 ngày phép, kế hoạch mặc định của công cụ cho 29 ngày nghỉ. Xin sớm từ đầu năm vì cầu nối Tết và cuối năm luôn bị đồng nghiệp đăng ký trước."],
+];
+const alternates = [
+  { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph/long-weekends-2027' },
+  { hreflang: 'es', href: 'https://www.kodatools.com/es/puentes-2027' },
+  { hreflang: 'id', href: 'https://www.kodatools.com/id/libur-panjang-2027' },
+  { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk/annual-leave-planner-2027' },
+  { hreflang: 'vi', href: url },
+  { hreflang: 'x-default', href: url },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Lịch Nghỉ Lễ 2027 & Gợi Ý Xin Nghỉ Phép', url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Công cụ Việt Nam', item: 'https://www.kodatools.com/vi' }, { '@type': 'ListItem', position: 2, name: 'Lịch Nghỉ Lễ 2027', item: url }] },
+];
+---
+<BaseLayout lang="vi" title="Lịch Nghỉ Lễ 2027 Việt Nam — Tết 7 Ngày, Gợi Ý Xin Phép" description="13 ngày nghỉ lễ hưởng lương năm 2027, Tết nghỉ 04–10/02, Quốc khánh 02–05/09, thêm ngày 27/07 và 24/11. Nhập số ngày phép, công cụ xếp kỳ nghỉ dài nhất: 8 ngày phép thành 29 ngày nghỉ." schema={schema} alternates={alternates}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/vi">Công cụ Việt Nam</a><span class="sep">/</span>Lịch Nghỉ Lễ 2027</nav>
+    <p class="eyebrow">Tiếng Việt · Nghỉ lễ 2027 · Miễn phí</p>
+    <h1>Lịch Nghỉ Lễ 2027 &amp; Gợi Ý Xin Nghỉ Phép</h1>
+    <p class="subtitle"><strong>Trả lời nhanh:</strong> năm 2027 có <strong>13 ngày nghỉ lễ hưởng lương</strong>, Tết nghỉ liền 7 ngày (04–10/02), Quốc khánh 4 ngày (02–05/09). Đặt phép đúng cầu nối, <strong>8 ngày phép thành 29 ngày nghỉ</strong> trong năm. Nhập số ngày phép của bạn ở dưới để xem kế hoạch.</p>
+  </section>
+  <section class="container">
+    <LeavePlanner market="vi" locale="vi-VN" labels={labels} />
+    <div class="content-section">
+      <h2>Các kỳ nghỉ liền mạch năm 2027</h2>
+      <p>Tết Dương lịch 01/01 thứ Sáu cho 3 ngày nghỉ không cần phép. Tết Nguyên đán là kỳ dài nhất: 04–10/02 gồm 5 ngày nghỉ Tết theo luật và cuối tuần, xin thêm 11–12/02 thành 11 ngày. Giỗ Tổ Hùng Vương 16/04 thứ Sáu cho 3 ngày; 30/04 thứ Sáu nối 01/05 và nghỉ bù 03/05 thành 4 ngày.</p>
+      <p>Hai ngày lễ mới tạo cầu nối chưa ai quen: 27/07 thứ Ba (Ngày Tổ quốc tri ân – Thương binh, liệt sĩ, áp dụng từ 2027) xin phép 26/07 và 28–30/07 được 9 ngày; 24/11 thứ Tư (Ngày Văn hóa Việt Nam) xin 22–23 và 25–26/11 cũng được 9 ngày. Quốc khánh 02–05/09 xin thêm 01/09 là 5 ngày, xin cả tuần kế tiếp là 11 ngày.</p>
+      <table class="ref-table"><thead><tr><th>Ngày lễ</th><th>Ngày</th><th>Nghỉ liền mạch</th></tr></thead><tbody>
+      <tr><td>Tết Dương lịch</td><td>01/01/2027</td><td>01–03/01 · 3 ngày</td></tr>
+      <tr><td>Tết Nguyên đán Đinh Mùi</td><td>06/02/2027 (mùng 1)</td><td>04–10/02 · 7 ngày</td></tr>
+      <tr><td>Giỗ Tổ Hùng Vương</td><td>16/04/2027</td><td>16–18/04 · 3 ngày</td></tr>
+      <tr><td>Ngày Giải phóng miền Nam &amp; Quốc tế Lao động</td><td>30/04–01/05/2027</td><td>30/04–03/05 · 4 ngày (nghỉ bù 03/05)</td></tr>
+      <tr><td>Ngày Tổ quốc tri ân – Thương binh, liệt sĩ</td><td>27/07/2027</td><td>1 ngày (mới từ 2027)</td></tr>
+      <tr><td>Quốc khánh</td><td>02/09/2027</td><td>02–05/09 · 4 ngày</td></tr>
+      <tr><td>Ngày Văn hóa Việt Nam</td><td>24/11/2027</td><td>1 ngày</td></tr>
+      </tbody></table>
+      <p class="source-note">Đối chiếu ngày 19/12/2026 theo Thông báo 11483/TB-BNV của Bộ Nội vụ (nghỉ Tết và Quốc khánh 2027, phạm vi cán bộ, công chức, viên chức; doanh nghiệp chọn phương án trong tổng số ngày luật định), Điều 111–112 Bộ luật Lao động 45/2019/QH14 và Nghị quyết 28/2026/QH16 (24/11). Ngày 27/07 áp dụng từ 2027 theo luật sửa đổi có hiệu lực 01/03/2027, đánh dấu dự kiến trong công cụ. Xem thông báo chính thức tại <a href="https://xaydungchinhsach.chinhphu.vn" rel="noopener">Cổng thông tin chính sách Chính phủ</a>. Văn bản tiếng Việt đang chờ người bản ngữ rà soát.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Câu hỏi thường gặp</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Công cụ liên quan: <a href="/vi/tinh-thue-luong-thang-13-thuong-tet">thuế lương tháng 13 &amp; thưởng Tết</a> · <a href="/vi/tinh-luong-gross-net">tính lương Gross sang Net</a> · <a href="/vi">công cụ Việt Nam</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>

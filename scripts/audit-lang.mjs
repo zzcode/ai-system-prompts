@@ -11,6 +11,7 @@ const rules = [
   { prefix: '/es/', lang: 'es', menu: 'Buscar herramientas', ad: 'Publicidad', forbid: ['Search tools', 'Advertisement', 'Skip to content'] },
   { prefix: '/ar/', lang: 'ar', menu: 'ابحث عن الأدوات', ad: 'إعلان', forbid: ['Search tools', 'Advertisement', 'Skip to content'] },
   { prefix: '/id/', lang: 'id', menu: 'Cari alat', ad: 'Iklan', forbid: ['Search tools', 'Advertisement', 'Skip to content'] },
+  { prefix: '/vi/', lang: 'vi', menu: 'Tìm công cụ', ad: 'Quảng cáo', forbid: ['Search tools', 'Advertisement', 'Skip to content'] },
   { prefix: '/ke/', lang: 'en-KE', menu: 'Search tools', ad: 'Advertisement', forbid: [] },
   { prefix: '/ng/', lang: 'en-NG', menu: 'Search tools', ad: 'Advertisement', forbid: [] },
   { prefix: '/ph/', lang: 'en-PH', menu: 'Search tools', ad: 'Advertisement', forbid: [] },
@@ -36,10 +37,11 @@ for (const f of files) {
   // dropdown is the sole exception and lives outside <footer>.
   const pageFooter = (html.match(/<footer[\s\S]*?<\/footer>/) || [''])[0];
   const footerForeign = {
-    th: [/[\u0600-\u06FF]/, 'Español', 'Bahasa Indonesia'],
-    es: [/[\u0E00-\u0E7F\u0600-\u06FF]/, 'Bahasa Indonesia'],
-    ar: [/[\u0E00-\u0E7F]/, 'Español', 'Bahasa Indonesia'],
-    id: [/[\u0E00-\u0E7F\u0600-\u06FF]/, 'Español'],
+    th: [/[\u0600-\u06FF]/, 'Español', 'Bahasa Indonesia', 'Tiếng Việt'],
+    es: [/[\u0E00-\u0E7F\u0600-\u06FF]/, 'Bahasa Indonesia', 'Tiếng Việt'],
+    ar: [/[\u0E00-\u0E7F]/, 'Español', 'Bahasa Indonesia', 'Tiếng Việt'],
+    id: [/[\u0E00-\u0E7F\u0600-\u06FF]/, 'Español', 'Tiếng Việt'],
+    vi: [/[\u0E00-\u0E7F\u0600-\u06FF]/, 'Español', 'Bahasa Indonesia'],
   }[rule.lang] || [/[\u0E00-\u0E7F\u0600-\u06FF]/, 'Español', 'Bahasa Indonesia'];
   for (const bad of footerForeign) {
     const hit = bad instanceof RegExp ? bad.test(pageFooter) : pageFooter.includes(bad);
@@ -58,18 +60,18 @@ for (const f of files) {
   const nav = (html.match(/<nav class="main-nav"[\s\S]*?<\/nav>/) || [''])[0];
   if (!nav.includes(`data-locale-code="${market}" class="active nav-hub`)) problems.push(`${path}: nav hub highlight missing for ${market}`);
   // Dynamic nav: no other market's hub entry in the primary row.
-  for (const other of ['us','ph','th','es','ar','uk','ng','ke','id']) {
+  for (const other of ['us','ph','th','es','ar','uk','ng','ke','id','vi']) {
     if (other !== market && nav.includes(`data-locale-code="${other}"`)) problems.push(`${path}: foreign market "${other}" in primary nav`);
   }
 }
 // Market cards speak only the page language, eyebrow/flag label included:
 // no own-language market names anywhere on the card. Homepage (English)
-// must carry all nine market cards.
+// must carry all ten market cards.
 const home = readFileSync(join(dist, 'index.html'), 'utf8');
 const cards = [...home.matchAll(/<a class="market-card"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]);
-if (cards.length !== 9) problems.push(`/: expected 9 market cards, found ${cards.length}`);
+if (cards.length !== 10) problems.push(`/: expected 10 market cards, found ${cards.length}`);
 const foreignScript = /[\u0E00-\u0E7F\u0600-\u06FF]/; // Thai / Arabic
-const foreignPhrases = ['Facturas, cartas', 'Abrir herramientas', 'gratis y sin registro', 'sin registro', 'Español', 'Bahasa Indonesia'];
+const foreignPhrases = ['Facturas, cartas', 'Abrir herramientas', 'gratis y sin registro', 'sin registro', 'Español', 'Bahasa Indonesia', 'Tiếng Việt'];
 for (const card of cards) {
   const body = card;
   if (foreignScript.test(body)) problems.push(`/: market card body mixes foreign script: ${body.replace(/<[^>]+>/g, ' ').trim().slice(0, 80)}`);
@@ -78,7 +80,7 @@ for (const card of cards) {
 // Footer headings and link labels follow the page language too.
 const footer = (home.match(/<footer[\s\S]*?<\/footer>/) || [''])[0];
 if (foreignScript.test(footer)) problems.push('/: footer link labels mix foreign script');
-for (const p of ['Número a letra', 'Generador de facturas', 'Kalkulator Gaji Bersih', 'Terbilang Rupiah', 'Español', 'Bahasa Indonesia']) if (footer.includes(p)) problems.push(`/: footer link label mixes foreign phrase "${p}"`);
+for (const p of ['Número a letra', 'Generador de facturas', 'Kalkulator Gaji Bersih', 'Terbilang Rupiah', 'Español', 'Bahasa Indonesia', 'Tiếng Việt', 'Tính thuế hộ kinh doanh']) if (footer.includes(p)) problems.push(`/: footer link label mixes foreign phrase "${p}"`);
 console.log(`audit:lang checked ${checked} market pages + ${cards.length} homepage market cards`);
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log('audit:lang OK — page language matches switcher language on every market page');

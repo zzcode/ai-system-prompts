@@ -1,5 +1,5 @@
 // Release self-check gate (上线自查门禁). Run after `npm run build`.
-// Samples the homepage, all nine market hubs and one representative tool
+// Samples the homepage, all ten market hubs and one representative tool
 // page per market, and fails the release on the exact classes of bug that
 // previously reached users: mixed-language chrome/cards, nav overflow
 // truncation, missing responsive guards, unlabelled/misplaced ads,
@@ -17,7 +17,7 @@ const samples = [
   ['/', 'us', 'en'],
   ['/ph/', 'ph', 'en-PH'], ['/th/', 'th', 'th'], ['/es/', 'es', 'es'],
   ['/ar/', 'ar', 'ar'], ['/uk/', 'uk', 'en-GB'], ['/ng/', 'ng', 'en-NG'],
-  ['/ke/', 'ke', 'en-KE'], ['/id/', 'id', 'id'],
+  ['/ke/', 'ke', 'en-KE'], ['/id/', 'id', 'id'], ['/vi/', 'vi', 'vi'],
   // representative tool page per market
   ['/finance/escrow-analysis-checker/', 'us', 'en-US'],
   ['/ph/invoice-generator/', 'ph', 'en-PH'],
@@ -28,8 +28,9 @@ const samples = [
   ['/ng/paye-salary-calculator/', 'ng', 'en-NG'],
   ['/ke/net-pay-calculator/', 'ke', 'en-KE'],
   ['/id/kalkulator-gaji-bersih/', 'id', 'id'],
+  ['/vi/tinh-thue-ho-kinh-doanh/', 'vi', 'vi'],
 ];
-const adLabels = { us: 'Advertisement', ph: 'Advertisement', uk: 'Advertisement', ng: 'Advertisement', ke: 'Advertisement', th: 'โฆษณา', es: 'Publicidad', ar: 'إعلان', id: 'Iklan' };
+const adLabels = { us: 'Advertisement', ph: 'Advertisement', uk: 'Advertisement', ng: 'Advertisement', ke: 'Advertisement', th: 'โฆษณา', es: 'Publicidad', ar: 'إعلان', id: 'Iklan', vi: 'Quảng cáo' };
 const problems = [];
 const rows = [];
 
@@ -117,7 +118,7 @@ const contrast = (a, b) => {
 const mix = (c1, p, c2) => '#' + [1, 3, 5].map((i) =>
   Math.round(parseInt(c1.slice(i, i + 2), 16) * p + parseInt(c2.slice(i, i + 2), 16) * (1 - p))
     .toString(16).padStart(2, '0')).join('');
-const markets = ['us', 'ph', 'th', 'es', 'ar', 'uk', 'ng', 'ke', 'id'];
+const markets = ['us', 'ph', 'th', 'es', 'ar', 'uk', 'ng', 'ke', 'id', 'vi'];
 const darkStart = srcCss.indexOf('--primary: #3ec6a7'); // v4 dark palette block (earlier dark blocks exist)
 const tokenFor = (cssText, market) => {
   const m = cssText.match(new RegExp(`body\\[data-market="${market}"\\] \\{ --market: (#[0-9a-f]{6}); --market-soft: (#[0-9a-f]{6}); \\}`));
@@ -206,4 +207,4 @@ console.log(contrastRows.join('\n'));
 console.log('| 抽查页 | 市场 | 结果 |\n|---|---|---|');
 console.log(rows.join('\n'));
 if (problems.length) { console.error('\naudit:release FAILED\n' + problems.join('\n')); process.exit(1); }
-console.log(`\naudit:release OK — ${samples.length} sampled pages + contrast/token checks (9 markets x light/dark) + duplicate-id scan (${builtPages} built pages) pass the release gate`);
+console.log(`\naudit:release OK — ${samples.length} sampled pages + contrast/token checks (10 markets x light/dark) + duplicate-id scan (${builtPages} built pages) pass the release gate`);

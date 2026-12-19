@@ -90,11 +90,11 @@ for(const route of newTools) {
 // Policy/money (YMYL) pages must link the official source they cite AND show
 // when the figures were checked against it (hard gate, 2026-12-18 research).
 // Extend this list whenever a new tax/benefit/fee page ships.
-for(const route of ['/ar/hasibat-al-zakat','/finance/gig-driver-tax-calculator','/finance/gig-tax-set-aside-calculator','/guides/how-much-unemployment-will-i-get','/guides/why-did-my-escrow-payment-go-up','/id/kalkulator-thr','/ng/paye-salary-calculator','/ph/holiday-pay-calculator','/ph/holidays-2026','/ph/tax-refund-calculator','/ph/salary-calculator','/ke/net-pay-calculator','/th/vat-withholding-calculator','/uk/payment-reminder-generator','/es/comprobar-modelos-openai-retirados','/id/cek-model-openai-dihentikan','/th/openai-model-retirement-check']){
+for(const route of ['/ar/hasibat-al-zakat','/finance/gig-driver-tax-calculator','/finance/gig-tax-set-aside-calculator','/guides/how-much-unemployment-will-i-get','/guides/why-did-my-escrow-payment-go-up','/id/kalkulator-thr','/ng/paye-salary-calculator','/ph/holiday-pay-calculator','/ph/holidays-2026','/ph/tax-refund-calculator','/ph/salary-calculator','/ke/net-pay-calculator','/th/vat-withholding-calculator','/uk/payment-reminder-generator','/es/comprobar-modelos-openai-retirados','/id/cek-model-openai-dihentikan','/th/openai-model-retirement-check','/vi/tinh-thue-ho-kinh-doanh','/vi/tinh-thue-luong-thang-13-thuong-tet','/vi/tinh-luong-gross-net','/vi/tinh-phi-san-shopee-tiktok-shop','/vi/lich-nghi-le-2027']){
  const html=fs.readFileSync(`dist${route}/index.html`,'utf8');
  assert.ok(/href="https:\/\/(?!www\.kodatools\.com)[^"]+"/.test(html),`Policy page lacks official-source link: ${route}`);
  const note=decode(html.match(/class="(?:source|privacy)-note"[^>]*>([\s\S]*?)<\/p>/)?.[1]||'');
- assert.ok(/(checked|reviewed|diperiksa|ditinjau|revisad|ตรวจสอบ|ตรวจทาน|مراجعة|رُوجعت)/i.test(note)&&/20\d\d/.test(note),`Policy page lacks checked date in source note: ${route}`);
+ assert.ok(/(checked|reviewed|diperiksa|ditinjau|revisad|ตรวจสอบ|ตรวจทาน|مراجعة|رُوجعت|đối chiếu|kiểm tra)/i.test(note)&&/20\d\d/.test(note),`Policy page lacks checked date in source note: ${route}`);
 }
 if(!process.argv.includes('--check-only')) {
  fs.mkdirSync('reports',{recursive:true});fs.writeFileSync('reports/seo-pages.json',JSON.stringify(rows,null,2)+'\n');

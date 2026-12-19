@@ -67,6 +67,27 @@ export const HOLIDAYS_2027 = {
     ['2027-12-27', 'Christmas Day (substitute day)', 'bank holiday'],
     ['2027-12-28', 'Boxing Day (substitute day)', 'bank holiday'],
   ],
+  vi: [
+    ['2027-01-01', 'Tết Dương lịch', 'nghỉ lễ'],
+    // Tet 2027: 5 statutory days, official break 04-10/02 incl. weekend
+    // (Thông báo 11483/TB-BNV, civil-service schedule; employers choose
+    // the split of days before/after within the statutory total).
+    ['2027-02-04', 'Tết Nguyên đán', 'nghỉ lễ'],
+    ['2027-02-05', 'Tết Nguyên đán', 'nghỉ lễ'],
+    ['2027-02-08', 'Tết Nguyên đán', 'nghỉ lễ'],
+    ['2027-02-09', 'Tết Nguyên đán', 'nghỉ lễ'],
+    ['2027-02-10', 'Tết Nguyên đán', 'nghỉ lễ'],
+    ['2027-04-16', 'Giỗ Tổ Hùng Vương', 'nghỉ lễ'],
+    ['2027-04-30', 'Ngày Giải phóng miền Nam', 'nghỉ lễ'],
+    ['2027-05-01', 'Ngày Quốc tế Lao động', 'nghỉ lễ'],
+    ['2027-05-03', 'Nghỉ bù 01/05', 'nghỉ bù'],
+    // New from 2027 (labour-law amendment effective 2027-03-01).
+    ['2027-07-27', 'Ngày Tổ quốc tri ân – Thương binh, liệt sĩ', 'nghỉ lễ', true],
+    ['2027-09-02', 'Quốc khánh', 'nghỉ lễ'],
+    // Adjacent day: official break takes 03/09; employers may take 01/09.
+    ['2027-09-03', 'Nghỉ Quốc khánh (ngày kề)', 'nghỉ lễ', true],
+    ['2027-11-24', 'Ngày Văn hóa Việt Nam', 'nghỉ lễ'],
+  ],
 };
 
 const DAY = 86400000;

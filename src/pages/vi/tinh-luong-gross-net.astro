@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { grossToNet, formatVND } from '../../lib/vi-tools.js';
+const url = 'https://www.kodatools.com/vi/tinh-luong-gross-net';
+const tableGross = [10_000_000, 15_000_000, 20_000_000, 30_000_000, 50_000_000, 80_000_000];
+const faq = [
+  ["Lương Gross 20 triệu thực nhận bao nhiêu năm 2027?", "Không người phụ thuộc, vùng I: bảo hiểm bắt buộc 10,5% là 2.100.000đ, thu nhập tính thuế 2.400.000đ sau giảm trừ bản thân 15.500.000đ, thuế TNCN 120.000đ. Lương Net là 17.780.000đ. Có 1 người phụ thuộc thì thuế bằng 0 và Net là 17.900.000đ."],
+  ["Biểu thuế TNCN 5 bậc mới áp dụng từ khi nào?", "Từ năm tính thuế 2026, theo Luật 109/2025/QH15: thu nhập tính thuế tháng đến 10 triệu chịu 5%, 10–30 triệu 10%, 30–60 triệu 20%, 60–100 triệu 30%, trên 100 triệu 35%. Giảm trừ bản thân 15.500.000đ/tháng, mỗi người phụ thuộc 6.200.000đ/tháng (Nghị quyết 110/2025/UBTVQH15). Lương trả trong năm 2025 vẫn theo biểu 7 bậc cũ với giảm trừ 11 triệu/4,4 triệu."],
+  ["Bảo hiểm bắt buộc trừ bao nhiêu phần trăm lương?", "Người lao động đóng 10,5% tiền lương đóng bảo hiểm: BHXH 8%, BHYT 1,5%, BHTN 1%. Mức lương đóng BHXH/BHYT tối đa bằng 20 lần mức tham chiếu (hiện 50.600.000đ/tháng từ 01/07/2026); BHTN tối đa bằng 20 lần lương tối thiểu vùng (vùng I năm 2027 là 114.000.000đ). Doanh nghiệp đóng thêm 21,5% và kinh phí công đoàn 2%, không trừ vào lương của bạn."],
+  ["Lương đóng bảo hiểm có bằng lương Gross không?", "Không nhất thiết. Tiền lương đóng bảo hiểm gồm lương theo công việc, phụ cấp lương và các khoản bổ sung xác định, trả thường xuyên — nhiều công ty đóng bảo hiểm trên lương cơ bản thấp hơn Gross, phần còn lại là phụ cấp, thưởng. Khi đó bảo hiểm bị trừ ít hơn nhưng thu nhập tính thuế cao hơn. Nhập riêng mức lương đóng bảo hiểm trong công cụ để thấy chênh lệch."],
+  ["Thương lượng lương Net thì Gross phải là bao nhiêu?", "Chọn chế độ Net sang Gross và nhập mức thực nhận mong muốn. Ví dụ muốn Net 20.000.000đ, không người phụ thuộc, Gross cần khoảng 22.611.000đ. Nhớ hỏi rõ công ty đóng bảo hiểm trên toàn bộ Gross hay chỉ lương cơ bản, vì hai cách cho Net khác nhau dù Gross bằng nhau."],
+  ["Lương tối thiểu vùng 2027 là bao nhiêu?", "Theo Nghị định 399/2026/NĐ-CP từ 01/01/2027: vùng I 5.700.000đ, vùng II 5.080.000đ, vùng III 4.450.000đ, vùng IV 4.040.000đ mỗi tháng. Đây là mức sàn cho lao động làm việc theo hợp đồng; lương đóng bảo hiểm không thấp hơn mức này với lao động toàn thời gian."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Tính Lương Gross sang Net 2027', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Công cụ Việt Nam', item: 'https://www.kodatools.com/vi' }, { '@type': 'ListItem', position: 2, name: 'Tính Lương Gross sang Net', item: url }] },
+];
+---
+<BaseLayout lang="vi" title="Tính Lương Gross sang Net 2027 — Thuế 5 Bậc, Bảo Hiểm 10,5%" description="Lương Gross 20.000.000đ thực nhận 17.780.000đ năm 2027 sau bảo hiểm 10,5% và thuế TNCN biểu 5 bậc, giảm trừ bản thân 15,5 triệu. Đổi ngược Net sang Gross, tính cả chi phí doanh nghiệp." schema={schema} alternates={[{ hreflang: 'vi', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/vi">Công cụ Việt Nam</a><span class="sep">/</span>Tính Lương Gross sang Net</nav>
+    <p class="eyebrow">Việt Nam · Lương 2027 · Miễn phí</p>
+    <h1>Tính Lương Gross sang Net 2027</h1>
+    <p class="subtitle"><strong>Trả lời nhanh:</strong> Gross <strong>20.000.000đ</strong>, không người phụ thuộc, thực nhận <strong>17.780.000đ</strong> — bảo hiểm 2.100.000đ (10,5%), thuế TNCN chỉ 120.000đ nhờ giảm trừ bản thân 15.500.000đ của biểu thuế 5 bậc mới. Nhập lương của bạn, hoặc đổi ngược từ Net mong muốn khi thương lượng.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="mode">Chế độ tính</label><select id="mode">
+          <option value="gross" selected>Gross sang Net — biết lương Gross, tính thực nhận</option>
+          <option value="net">Net sang Gross — biết Net mong muốn, tính Gross cần đề xuất</option>
+        </select></div>
+        <div class="field"><label for="amount" id="amount-label">Lương Gross / tháng (đồng)</label><input type="number" id="amount" min="0" step="500000" value="20000000" inputmode="numeric"></div>
+        <div class="field"><label for="dependents">Số người phụ thuộc</label><input type="number" id="dependents" min="0" max="10" step="1" value="0" inputmode="numeric"><p class="hint">Mỗi người phụ thuộc giảm trừ thêm 6.200.000đ/tháng, phải đăng ký với cơ quan thuế.</p></div>
+        <div class="field"><label for="region">Vùng lương tối thiểu</label><select id="region">
+          <option value="1" selected>Vùng I — 5.700.000đ (Hà Nội, TP.HCM và vùng phụ cận)</option>
+          <option value="2">Vùng II — 5.080.000đ</option>
+          <option value="3">Vùng III — 4.450.000đ</option>
+          <option value="4">Vùng IV — 4.040.000đ</option>
+        </select><p class="hint">Vùng quyết định trần đóng bảo hiểm thất nghiệp (20 lần lương tối thiểu vùng).</p></div>
+        <div class="field"><label for="insurance-base">Lương đóng bảo hiểm / tháng (đồng, để trống = bằng Gross)</label><input type="number" id="insurance-base" min="0" step="500000" value="" inputmode="numeric"><p class="hint">Nhiều công ty đóng bảo hiểm trên lương cơ bản thấp hơn Gross. Chỉ dùng ở chế độ Gross sang Net.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label" id="r-main-label">Lương Net thực nhận</div><div class="result-value" id="r-main">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">BHXH 8%</span><span class="rr-value" id="r-bhxh">—</span></div>
+          <div class="result-row"><span class="rr-label">BHYT 1,5%</span><span class="rr-value" id="r-bhyt">—</span></div>
+          <div class="result-row"><span class="rr-label">BHTN 1%</span><span class="rr-value" id="r-bhtn">—</span></div>
+          <div class="result-row"><span class="rr-label">Thu nhập tính thuế</span><span class="rr-value" id="r-taxable">—</span></div>
+          <div class="result-row"><span class="rr-label">Thuế TNCN</span><span class="rr-value" id="r-tax">—</span></div>
+          <div class="result-row"><span class="rr-label">Chi phí doanh nghiệp (Gross + 21,5% + công đoàn 2%)</span><span class="rr-value" id="r-employer">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Cách tính</h2>
+      <p>Lương Net = Gross − bảo hiểm người lao động đóng (BHXH 8% + BHYT 1,5% + BHTN 1% = 10,5% tiền lương đóng bảo hiểm) − thuế TNCN. Thu nhập tính thuế = Gross − bảo hiểm − giảm trừ gia cảnh (bản thân 15.500.000đ + 6.200.000đ mỗi người phụ thuộc), rồi áp biểu lũy tiến 5 bậc: đến 10 triệu 5%, 10–30 triệu 10%, 30–60 triệu 20%, 60–100 triệu 30%, trên 100 triệu 35%.</p>
+      <p>Hai trần đóng bảo hiểm cần nhớ: BHXH/BHYT tính trên tối đa 50.600.000đ/tháng (20 lần mức tham chiếu 2.530.000đ từ 01/07/2026; mức tham chiếu 2027 chưa công bố nên trần này tạm giữ nguyên), BHTN tối đa 20 lần lương tối thiểu vùng. Lương Gross trên các trần này không bị trừ thêm bảo hiểm, nhưng phần vượt vẫn chịu thuế TNCN.</p>
+      <h2>Lương Net theo mức Gross (không người phụ thuộc, vùng I)</h2>
+      <table class="ref-table"><thead><tr><th>Lương Gross</th><th>Bảo hiểm 10,5%</th><th>Thuế TNCN</th><th>Lương Net</th></tr></thead><tbody>
+      {tableGross.map((g) => { const r = grossToNet({ gross: g }); return <tr><td>{formatVND(g)}</td><td>{formatVND(r.insurance.total)}</td><td>{formatVND(r.tax)}</td><td>{formatVND(r.net)}</td></tr>; })}
+      </tbody></table>
+      <p>Chưa tính: khoản miễn thuế như tiền ăn giữa ca trong định mức, phụ cấp độc hại, tiền làm thêm giờ phần chênh lệch; giảm trừ chi phí y tế, giáo dục mới từ 2026 (chi tiết theo Nghị định 253/2026/NĐ-CP); cá nhân không cư trú khấu trừ 20%. Thưởng và lương tháng 13 tính riêng ở <a href="/vi/tinh-thue-luong-thang-13-thuong-tet">công cụ thuế lương tháng 13</a> vì chúng không thuộc lương đóng bảo hiểm.</p>
+      <p class="source-note">Đối chiếu ngày 19/12/2026 theo Luật 109/2025/QH15 và Nghị quyết 110/2025/UBTVQH15 (biểu thuế, giảm trừ), Luật BHXH 41/2024/QH15, Nghị định 161/2026/NĐ-CP (mức tham chiếu), Nghị định 399/2026/NĐ-CP (lương tối thiểu vùng 2027). Xem thêm tại <a href="https://baohiemxahoi.gov.vn" rel="noopener">Bảo hiểm xã hội Việt Nam</a>. Kết quả là ước tính cho cá nhân cư trú, hợp đồng từ 1 tháng; số chính thức theo phiếu lương của doanh nghiệp. Văn bản tiếng Việt đang chờ người bản ngữ rà soát.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Câu hỏi thường gặp</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Công cụ liên quan: <a href="/vi/tinh-thue-luong-thang-13-thuong-tet">thuế lương tháng 13 &amp; thưởng Tết</a> · <a href="/vi/tinh-thue-ho-kinh-doanh">thuế hộ kinh doanh</a> · <a href="/vi/lich-nghi-le-2027">lịch nghỉ lễ 2027</a> · <a href="/vi">công cụ Việt Nam</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { grossToNet, netToGross, employerCost, formatVND } from '../../lib/vi-tools.js';
+const $ = (id) => document.getElementById(id);
+function render() {
+  const mode = $('mode').value;
+  const amount = Number($('amount').value) || 0;
+  const dependents = Number($('dependents').value) || 0;
+  const region = Number($('region').value);
+  const insBase = $('insurance-base').value === '' ? undefined : Number($('insurance-base').value) || 0;
+  $('amount-label').textContent = mode === 'gross' ? 'Lương Gross / tháng (đồng)' : 'Lương Net mong muốn / tháng (đồng)';
+  const r = mode === 'gross'
+    ? grossToNet({ gross: amount, dependents, region, insuranceBase: insBase })
+    : netToGross({ net: amount, dependents, region });
+  $('r-main-label').textContent = mode === 'gross' ? 'Lương Net thực nhận' : 'Lương Gross cần đề xuất';
+  $('r-main').textContent = formatVND(mode === 'gross' ? r.net : r.gross);
+  $('r-sub').textContent = `Gross ${formatVND(r.gross)} · Net ${formatVND(r.net)} · bậc thuế biên ${(r.marginalRate * 100)}%`;
+  $('r-bhxh').textContent = '−' + formatVND(r.insurance.bhxh);
+  $('r-bhyt').textContent = '−' + formatVND(r.insurance.bhyt);
+  $('r-bhtn').textContent = '−' + formatVND(r.insurance.bhtn);
+  $('r-taxable').textContent = formatVND(r.taxable);
+  $('r-tax').textContent = '−' + formatVND(r.tax);
+  $('r-employer').textContent = formatVND(r.gross + employerCost(insBase ?? r.gross, region).total);
+}
+['mode', 'amount', 'dependents', 'region', 'insurance-base'].forEach((id) => $(id).addEventListener('input', render));
+render();
+</script>

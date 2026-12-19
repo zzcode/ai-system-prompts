@@ -4,7 +4,7 @@ import { menuI18nForMarket } from '../lib/menu-i18n.js';
 const enabled = externalServicesEnabled({ ...import.meta.env, VERCEL_ENV: process.env.VERCEL_ENV });
 // Ad label follows the page language (whole page matches the switcher).
 const p = Astro.url.pathname;
-const market = p.startsWith('/th') ? 'th' : p.startsWith('/es') ? 'es' : p.startsWith('/ar') ? 'ar' : p.startsWith('/id') ? 'id' : 'en';
+const market = p.startsWith('/th') ? 'th' : p.startsWith('/es') ? 'es' : p.startsWith('/ar') ? 'ar' : p.startsWith('/id') ? 'id' : p.startsWith('/vi') ? 'vi' : 'en';
 const adLabel = menuI18nForMarket(market).adLabel;
 ---
 {enabled && <aside class="display-placement" aria-label={adLabel}>

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { bonusTax, formatVND } from '../../lib/vi-tools.js';
+const url = 'https://www.kodatools.com/vi/tinh-thue-luong-thang-13-thuong-tet';
+const example = bonusTax({ monthlyGross: 20_000_000, bonus: 20_000_000, payYear: 2026 });
+const faq = [
+  ["Lương tháng 13 có phải đóng thuế thu nhập cá nhân không?", "Có. Lương tháng 13 và thưởng Tết là thu nhập từ tiền lương, tiền công, cộng toàn bộ vào thu nhập của tháng chi trả để khấu trừ thuế TNCN theo biểu lũy tiến từng phần. Không có khoản miễn thuế riêng cho lương tháng 13 và cũng không có mức khấu trừ cố định 10% như nhiều người lầm tưởng."],
+  ["Vì sao tháng nhận thưởng bị trừ thuế nhiều, có được hoàn không?", "Vì thưởng cộng dồn vào lương tháng đó, thu nhập tính thuế nhảy lên bậc cao hơn nên số khấu trừ trong tháng lớn. Nhưng thuế cả năm được quyết toán lại theo tổng thu nhập 12 tháng: phần khấu trừ thừa được hoàn hoặc bù trừ. Ví dụ lương 20 triệu, thưởng 20 triệu trả tháng 12/2026: tháng đó khấu trừ thêm 1.620.000đ cho phần thưởng, nhưng thuế cả năm tính trên thưởng chỉ 1.000.000đ, nên quyết toán được hoàn 620.000đ."],
+  ["Lương tháng 13 có bị trừ bảo hiểm xã hội không?", "Thông thường không. Khoản thưởng theo Điều 104 Bộ luật Lao động không thuộc tiền lương đóng bảo hiểm xã hội (Luật BHXH 41/2024/QH15 Điều 31; Nghị định 158/2025/NĐ-CP Điều 7), nên không bị trừ 10,5% bảo hiểm. Lưu ý: nếu hợp đồng ghi khoản này là khoản bổ sung cố định trả hằng tháng thay vì thưởng cuối năm, cơ quan bảo hiểm có thể tính vào lương đóng bảo hiểm — hãy xem cách ghi trong hợp đồng của bạn."],
+  ["Thưởng trả tháng 12 hay tháng 1 năm sau khác nhau thế nào?", "Thuế tính theo thời điểm chi trả, không theo năm làm việc. Thưởng trả tháng 12/2025 thuộc năm tính thuế 2025, áp biểu 7 bậc cũ và giảm trừ 11 triệu. Thưởng trả tháng 12/2026 thuộc năm 2026, áp biểu 5 bậc mới, giảm trừ 15,5 triệu. Thưởng trả tháng 01/2027 tính vào năm 2027 và quyết toán cùng thu nhập 2027. Cùng một khoản thưởng, trả sớm hay muộn một tháng có thể chênh thuế khấu trừ đáng kể."],
+  ["Công ty có bắt buộc trả lương tháng 13 không?", "Pháp luật lao động không quy định lương tháng 13. Đây là khoản thưởng do người sử dụng lao động quyết định theo Điều 104 Bộ luật Lao động; nhưng nếu hợp đồng lao động, thỏa ước lao động tập thể hoặc quy chế thưởng đã ghi rõ, công ty phải trả đúng cam kết. Mức phổ biến là một tháng lương, tính theo lương tháng 12 hoặc lương bình quân năm và tỷ lệ thời gian làm việc trong năm."],
+  ["Quyết toán thuế cuối năm ai làm, khi nào được hoàn?", "Nếu bạn chỉ có thu nhập tiền lương tại một công ty và ủy quyền quyết toán, công ty quyết toán thay và hoàn phần thừa vào lương. Nếu có thu nhập từ hai nơi trở lên hoặc muốn tự quyết toán, bạn nộp tờ khai quyết toán với cơ quan thuế, hạn chót 30/04 năm sau đối với cá nhân tự quyết toán. Phần hoàn trong công cụ này giả định lương 12 tháng bằng nhau và chỉ một nguồn thu nhập."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Tính Thuế Lương Tháng 13 & Thưởng Tết', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Công cụ Việt Nam', item: 'https://www.kodatools.com/vi' }, { '@type': 'ListItem', position: 2, name: 'Thuế Lương Tháng 13 & Thưởng Tết', item: url }] },
+];
+---
+<BaseLayout lang="vi" title="Tính Thuế Lương Tháng 13 & Thưởng Tết 2026–2027" description="Lương 20 triệu, thưởng tháng 13 là 20 triệu trả 12/2026: khấu trừ thêm 1.620.000đ trong tháng, quyết toán hoàn 620.000đ. Tính thuế thưởng Tết theo biểu 5 bậc, không trừ bảo hiểm." schema={schema} alternates={[{ hreflang: 'vi', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/vi">Công cụ Việt Nam</a><span class="sep">/</span>Thuế Lương Tháng 13 &amp; Thưởng Tết</nav>
+    <p class="eyebrow">Việt Nam · Mùa thưởng Tết · Miễn phí</p>
+    <h1>Tính Thuế Lương Tháng 13 &amp; Thưởng Tết</h1>
+    <p class="subtitle"><strong>Trả lời nhanh:</strong> lương Gross 20.000.000đ, thưởng tháng 13 là 20.000.000đ trả tháng 12/2026 sẽ bị khấu trừ thêm <strong>{formatVND(example.withheldOnBonus)}</strong> trong tháng nhận (thực nhận thưởng {formatVND(example.bonusNetWithheld)}), nhưng quyết toán cả năm chỉ chịu {formatVND(example.annualTaxOnBonus)} trên khoản thưởng — <strong>được hoàn {formatVND(example.settlementRefund)}</strong>. Thưởng không bị trừ bảo hiểm 10,5%.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="gross">Lương Gross hằng tháng (đồng)</label><input type="number" id="gross" min="0" step="500000" value="20000000" inputmode="numeric"></div>
+        <div class="field"><label for="bonus">Lương tháng 13 / thưởng Tết (đồng)</label><input type="number" id="bonus" min="0" step="500000" value="20000000" inputmode="numeric"><p class="hint">Tổng khoản thưởng chi trả trong một tháng.</p></div>
+        <div class="field"><label for="dependents">Số người phụ thuộc</label><input type="number" id="dependents" min="0" max="10" step="1" value="0" inputmode="numeric"></div>
+        <div class="field"><label for="pay-year">Thời điểm chi trả</label><select id="pay-year">
+          <option value="2026" selected>Tháng 12/2026 — biểu thuế 5 bậc mới</option>
+          <option value="2027">Tháng 01–02/2027 (thưởng Tết Đinh Mùi) — tính vào năm 2027</option>
+          <option value="2025">Tháng 12/2025 — biểu thuế 7 bậc cũ (để đối chiếu)</option>
+        </select><p class="hint">Thuế tính theo tháng chi trả, không theo năm làm việc.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Thưởng thực nhận trong tháng chi trả</div><div class="result-value" id="r-bonus-net">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Thuế khấu trừ thêm trong tháng nhận thưởng</span><span class="rr-value" id="r-withheld">—</span></div>
+          <div class="result-row"><span class="rr-label">Thuế cả năm tính trên khoản thưởng (sau quyết toán)</span><span class="rr-value" id="r-annual">—</span></div>
+          <div class="result-row"><span class="rr-label">Quyết toán được hoàn (ước tính)</span><span class="rr-value" id="r-refund">—</span></div>
+          <div class="result-row"><span class="rr-label">Lương Net tháng thường</span><span class="rr-value" id="r-normal-net">—</span></div>
+          <div class="result-row"><span class="rr-label">Tổng thực nhận tháng có thưởng</span><span class="rr-value" id="r-month-net">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Vì sao tháng thưởng bị trừ nhiều mà cả năm không mất thêm?</h2>
+      <p>Thuế TNCN khấu trừ hằng tháng theo thu nhập của tháng đó. Tháng có thưởng, thu nhập tính thuế tăng vọt và chạm bậc 10% hoặc 20%, nên số khấu trừ lớn. Nhưng quyết toán năm cộng toàn bộ thu nhập 12 tháng rồi chia lại theo biểu lũy tiến năm — phần khấu trừ vượt quá thuế cả năm được hoàn. Công cụ này cho cả hai con số: khấu trừ trong tháng (tiền bạn thực nhận ngay) và thuế sau quyết toán (chi phí thuế thật của khoản thưởng).</p>
+      <p>Ba điều thường bị hiểu sai: lương tháng 13 <strong>không được miễn thuế</strong> và không khấu trừ cố định 10%; thưởng <strong>không bị trừ bảo hiểm</strong> 10,5% như lương tháng; và công ty <strong>không bắt buộc</strong> trả lương tháng 13 trừ khi hợp đồng hoặc quy chế thưởng đã cam kết. Thời điểm trả cũng quan trọng: trả tháng 12/2026 dùng biểu 5 bậc, giảm trừ 15,5 triệu; trả tháng 12/2025 dùng biểu 7 bậc cũ, giảm trừ 11 triệu nên khấu trừ cao hơn hẳn.</p>
+      <p>Ước tính quyết toán giả định lương Gross 12 tháng bằng nhau, một nguồn thu nhập tiền lương và bảo hiểm đóng trên toàn bộ Gross. Nếu lương thay đổi giữa năm, có thu nhập nơi khác, hoặc lương đóng bảo hiểm thấp hơn Gross, số hoàn thực tế sẽ khác — xem thêm <a href="/vi/tinh-luong-gross-net">công cụ Gross sang Net</a> để tính từng tháng.</p>
+      <p class="source-note">Đối chiếu ngày 19/12/2026 theo Luật 109/2025/QH15 (biểu thuế 5 bậc từ năm tính thuế 2026), Nghị quyết 110/2025/UBTVQH15 (giảm trừ gia cảnh), Điều 104 Bộ luật Lao động 45/2019/QH14 (thưởng), Luật BHXH 41/2024/QH15 Điều 31 và Nghị định 158/2025/NĐ-CP Điều 7 (thưởng không thuộc lương đóng bảo hiểm). Tra cứu tại <a href="https://www.gdt.gov.vn" rel="noopener">Tổng cục Thuế</a>. Kết quả là ước tính; số chính thức theo phiếu lương và quyết toán của doanh nghiệp/cơ quan thuế. Văn bản tiếng Việt đang chờ người bản ngữ rà soát.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Câu hỏi thường gặp</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Công cụ liên quan: <a href="/vi/tinh-luong-gross-net">tính lương Gross sang Net 2027</a> · <a href="/vi/lich-nghi-le-2027">lịch nghỉ lễ &amp; nghỉ Tết 2027</a> · <a href="/vi">công cụ Việt Nam</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { bonusTax, formatVND } from '../../lib/vi-tools.js';
+const $ = (id) => document.getElementById(id);
+function render() {
+  const r = bonusTax({
+    monthlyGross: Number($('gross').value) || 0,
+    bonus: Number($('bonus').value) || 0,
+    dependents: Number($('dependents').value) || 0,
+    payYear: Number($('pay-year').value),
+  });
+  $('r-bonus-net').textContent = formatVND(r.bonusNetWithheld);
+  $('r-sub').textContent = `Biểu thuế năm ${r.table} · khấu trừ hiệu dụng ${(r.effectiveWithholdingRate * 100).toFixed(1).replace('.', ',')}% trên khoản thưởng`;
+  $('r-withheld').textContent = '−' + formatVND(r.withheldOnBonus);
+  $('r-annual').textContent = '−' + formatVND(r.annualTaxOnBonus);
+  $('r-refund').textContent = (r.settlementRefund >= 0 ? '+' : '−') + formatVND(Math.abs(r.settlementRefund));
+  $('r-normal-net').textContent = formatVND(r.normal.net);
+  $('r-month-net').textContent = formatVND(r.withBonus.net);
+}
+['gross', 'bonus', 'dependents', 'pay-year'].forEach((id) => $(id).addEventListener('input', render));
+render();
+</script>

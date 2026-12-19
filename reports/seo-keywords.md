@@ -471,3 +471,9 @@
 | /uk/statutory-maternity-pay-calculator | Statutory Maternity Pay Calculator | Statutory Maternity Pay Calculator 2026/27 — SMP at 90% Then £194.32 — KodaTools |
 | /uk/student-loan-repayment-calculator | How Much Student Loan Will I Repay? | UK Student Loan Repayment Calculator 2026/27 — Plan 1, 2, 4, 5 & Postgraduate — KodaTools |
 | /uk/take-home-pay-calculator | UK Take-Home Pay Calculator 2026/27 | UK Take-Home Pay Calculator 2026/27 — After Tax, NI & Pension — KodaTools |
+| /vi | Quy định đổi năm 2026, bạn phải nộp bao nhiêu? | Tính Thuế Hộ Kinh Doanh, Lương Gross Net & Phí Sàn Shopee — KodaTools |
+| /vi/lich-nghi-le-2027 | Lịch Nghỉ Lễ 2027 & Gợi Ý Xin Nghỉ Phép | Lịch Nghỉ Lễ 2027 Việt Nam — Tết 7 Ngày, Gợi Ý Xin Phép — KodaTools |
+| /vi/tinh-luong-gross-net | Tính Lương Gross sang Net 2027 | Tính Lương Gross sang Net 2027 — Thuế 5 Bậc, Bảo Hiểm 10,5% — KodaTools |
+| /vi/tinh-phi-san-shopee-tiktok-shop | Tính Phí Sàn Shopee & TikTok Shop | Tính Phí Sàn Shopee & TikTok Shop — Lợi Nhuận Mỗi Đơn — KodaTools |
+| /vi/tinh-thue-ho-kinh-doanh | Tính Thuế Hộ Kinh Doanh 2026–2027 | Tính Thuế Hộ Kinh Doanh 2026–2027 — Bỏ Thuế Khoán — KodaTools |
+| /vi/tinh-thue-luong-thang-13-thuong-tet | Tính Thuế Lương Tháng 13 & Thưởng Tết | Tính Thuế Lương Tháng 13 & Thưởng Tết 2026–2027 — KodaTools |

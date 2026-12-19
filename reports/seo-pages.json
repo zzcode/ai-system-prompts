@@ -4678,7 +4678,7 @@
     "route": "/",
     "primaryTopic": "Check the numbers behind big decisions",
     "title": "Free Online Tools by Country | KodaTools",
-    "description": "Free tools by country: U.S. escrow and unemployment, Philippine invoices, Thai PromptPay, Spanish letters, Arabic tafqit, UK pay, Nigeria PAYE, Kenya net pay, Indonesia salary.",
+    "description": "Free tools by country: U.S. escrow, Philippine invoices, Thai PromptPay, Spanish letters, Arabic tafqit, UK pay, Nigeria PAYE, Kenya net pay, Indonesia and Vietnam salary & tax.",
     "structuredData": [
       "WebSite"
     ],
@@ -5556,6 +5556,79 @@
     "primaryTopic": "UK Take-Home Pay Calculator 2026/27",
     "title": "UK Take-Home Pay Calculator 2026/27 — After Tax, NI & Pension | KodaTools",
     "description": "Work out UK take-home pay for 2026/27: income tax, National Insurance, auto-enrolment pension and student loan plans 1, 2, 4, 5 and postgraduate. England, Wales & NI rates.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/vi",
+    "primaryTopic": "Quy định đổi năm 2026, bạn phải nộp bao nhiêu?",
+    "title": "Tính Thuế Hộ Kinh Doanh, Lương Gross Net & Phí Sàn Shopee | KodaTools",
+    "description": "Công cụ tiếng Việt miễn phí theo quy định 2026–2027: tính thuế hộ kinh doanh sau khi bỏ thuế khoán, lương Gross sang Net, thuế lương tháng 13, phí sàn Shopee/TikTok Shop và lịch nghỉ lễ 2027.",
+    "structuredData": [
+      "CollectionPage",
+      "FAQPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/vi/lich-nghi-le-2027",
+    "primaryTopic": "Lịch Nghỉ Lễ 2027 & Gợi Ý Xin Nghỉ Phép",
+    "title": "Lịch Nghỉ Lễ 2027 Việt Nam — Tết 7 Ngày, Gợi Ý Xin Phép | KodaTools",
+    "description": "13 ngày nghỉ lễ hưởng lương năm 2027, Tết nghỉ 04–10/02, Quốc khánh 02–05/09, thêm ngày 27/07 và 24/11. Nhập số ngày phép, công cụ xếp kỳ nghỉ dài nhất: 8 ngày phép thành 29 ngày nghỉ.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/vi/tinh-luong-gross-net",
+    "primaryTopic": "Tính Lương Gross sang Net 2027",
+    "title": "Tính Lương Gross sang Net 2027 — Thuế 5 Bậc, Bảo Hiểm 10,5% | KodaTools",
+    "description": "Lương Gross 20.000.000đ thực nhận 17.780.000đ năm 2027 sau bảo hiểm 10,5% và thuế TNCN biểu 5 bậc, giảm trừ bản thân 15,5 triệu. Đổi ngược Net sang Gross, tính cả chi phí doanh nghiệp.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/vi/tinh-phi-san-shopee-tiktok-shop",
+    "primaryTopic": "Tính Phí Sàn Shopee & TikTok Shop",
+    "title": "Tính Phí Sàn Shopee & TikTok Shop — Lợi Nhuận Mỗi Đơn | KodaTools",
+    "description": "Đơn thời trang 200.000đ trên Shopee mất 51.000đ phí (cố định 16,5%, giao dịch 6%, 3.000đ/đơn, thuế 1,5%). Tính lợi nhuận và giá hòa vốn theo ngành hàng cho cả Shopee và TikTok Shop.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/vi/tinh-thue-ho-kinh-doanh",
+    "primaryTopic": "Tính Thuế Hộ Kinh Doanh 2026–2027",
+    "title": "Tính Thuế Hộ Kinh Doanh 2026–2027 — Bỏ Thuế Khoán | KodaTools",
+    "description": "Hộ bán lẻ doanh thu 2 tỷ năm 2026 nộp tổng 19.500.000đ thuế (GTGT 16 triệu + TNCN 3,5 triệu sau giảm 30%). So sánh hai cách tính TNCN, ngưỡng miễn 1 tỷ và hạn nộp 31/01/2027.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/vi/tinh-thue-luong-thang-13-thuong-tet",
+    "primaryTopic": "Tính Thuế Lương Tháng 13 & Thưởng Tết",
+    "title": "Tính Thuế Lương Tháng 13 & Thưởng Tết 2026–2027 | KodaTools",
+    "description": "Lương 20 triệu, thưởng tháng 13 là 20 triệu trả 12/2026: khấu trừ thêm 1.620.000đ trong tháng, quyết toán hoàn 620.000đ. Tính thuế thưởng Tết theo biểu 5 bậc, không trừ bảo hiểm.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

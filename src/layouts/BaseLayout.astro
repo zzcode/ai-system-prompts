@@ -14,7 +14,7 @@ interface Props {
   noindex?: boolean;
   showAds?: boolean;
   focusedHome?: boolean;
-  lang?: 'en' | 'en-US' | 'en-PH' | 'en-GB' | 'en-NG' | 'en-KE' | 'th' | 'es' | 'ar' | 'id';
+  lang?: 'en' | 'en-US' | 'en-PH' | 'en-GB' | 'en-NG' | 'en-KE' | 'th' | 'es' | 'ar' | 'id' | 'vi';
   alternates?: { hreflang: string; href: string }[];
 }
 
@@ -40,7 +40,7 @@ const fullTitle = title.includes('KodaTools') ? title : `${title} | KodaTools`;
 // primary axis (where the visitor lives), topics the secondary axis.
 // Every hub is one click from any page; guides/search included.
 const currentPath = Astro.url.pathname;
-const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/th') ? 'th' : currentPath.startsWith('/es') ? 'es' : currentPath.startsWith('/ar') ? 'ar' : currentPath.startsWith('/uk') ? 'uk' : currentPath.startsWith('/ng') ? 'ng' : currentPath.startsWith('/ke') ? 'ke' : currentPath.startsWith('/id') ? 'id' : 'us';
+const market = currentPath.startsWith('/ph') ? 'ph' : currentPath.startsWith('/th') ? 'th' : currentPath.startsWith('/es') ? 'es' : currentPath.startsWith('/ar') ? 'ar' : currentPath.startsWith('/uk') ? 'uk' : currentPath.startsWith('/ng') ? 'ng' : currentPath.startsWith('/ke') ? 'ke' : currentPath.startsWith('/id') ? 'id' : currentPath.startsWith('/vi') ? 'vi' : 'us';
 // Phase 11: the menu follows the page language (th/es/ar native chrome;
 // English markets keep English with own-language market names).
 const t = menuI18nForMarket(market);
@@ -69,6 +69,7 @@ const locales = [
   { code: 'ng', hreflangs: ['en-NG'], label: 'English', region: 'Nigeria', short: 'EN · NG', hub: '/ng', langAttr: 'en-NG' },
   { code: 'ke', hreflangs: ['en-KE'], label: 'English', region: 'Kenya', short: 'EN · KE', hub: '/ke', langAttr: 'en-KE' },
   { code: 'id', hreflangs: ['id'], label: 'Bahasa Indonesia', region: 'Indonesia', short: 'ID', hub: '/id', langAttr: 'id' },
+  { code: 'vi', hreflangs: ['vi'], label: 'Tiếng Việt', region: 'Việt Nam', short: 'VI', hub: '/vi', langAttr: 'vi' },
 ];
 // Same tool, different market: keep the user on the tool they are using.
 const equivalentClusters: Record<string, Record<string, string>> = {
@@ -120,7 +121,7 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
   <meta property="og:image" content="https://www.kodatools.com/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content={market === 'th' ? 'KodaTools — เครื่องมือคำนวณและเอกสารฟรี' : market === 'es' ? 'KodaTools — calculadoras y herramientas de documentos gratis' : market === 'ar' ? 'KodaTools — حاسبات وأدوات مستندات مجانية' : market === 'id' ? 'KodaTools — kalkulator dan alat dokumen gratis' : 'KodaTools — free calculators and document tools'} />
+  <meta property="og:image:alt" content={market === 'th' ? 'KodaTools — เครื่องมือคำนวณและเอกสารฟรี' : market === 'es' ? 'KodaTools — calculadoras y herramientas de documentos gratis' : market === 'ar' ? 'KodaTools — حاسبات وأدوات مستندات مجانية' : market === 'id' ? 'KodaTools — kalkulator dan alat dokumen gratis' : market === 'vi' ? 'KodaTools — máy tính và công cụ tài liệu miễn phí' : 'KodaTools — free calculators and document tools'} />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -310,6 +311,8 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
           <a href="/ke/kuccps-cluster-calculator">{t.footerLinks.kuccps}</a>
           <a href="/id/kalkulator-gaji-bersih">{t.footerLinks.gajiBersih}</a>
           <a href="/id/terbilang-rupiah">{t.footerLinks.terbilang}</a>
+          <a href="/vi/tinh-thue-ho-kinh-doanh">{t.footerLinks.viHoKinhDoanh}</a>
+          <a href="/vi/tinh-luong-gross-net">{t.footerLinks.viGrossNet}</a>
         </div>
         <div class="footer-col">
           <h4>{t.footerHeadings.company}</h4>
@@ -382,6 +385,8 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
       }
       else if (!path.startsWith('/ar') && langs.some(function (l) { return l.startsWith('ar'); })) {
         offer = { key: 'ar', href: '/ar', text: 'أدوات بالعربية: تفقيط المبلغ وحاسبة الزكاة — مجانًا وبدون تسجيل.', action: 'افتح الأدوات العربية ←' };
+      } else if (!path.startsWith('/vi') && langs.some(function (l) { return l.startsWith('vi'); })) {
+        offer = { key: 'vi', href: '/vi', text: 'Công cụ tiếng Việt: tính thuế hộ kinh doanh, lương Gross sang Net, phí sàn Shopee — miễn phí, không cần đăng ký.', action: 'Mở công cụ Việt Nam →' };
       } else if (!path.startsWith('/es') && langs.some(function (l) { return l.startsWith('es'); })) {
         offer = { key: 'es', href: '/es', text: 'Herramientas en español: números a letra, facturas, recibos y cartas — gratis, sin registro.', action: 'Abrir herramientas en español →' };
       }
