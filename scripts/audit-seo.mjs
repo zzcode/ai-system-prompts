@@ -90,7 +90,7 @@ for(const route of newTools) {
 // Policy/money (YMYL) pages must link the official source they cite AND show
 // when the figures were checked against it (hard gate, 2026-12-18 research).
 // Extend this list whenever a new tax/benefit/fee page ships.
-for(const route of ['/ar/hasibat-al-zakat','/finance/gig-driver-tax-calculator','/finance/gig-tax-set-aside-calculator','/guides/how-much-unemployment-will-i-get','/guides/why-did-my-escrow-payment-go-up','/id/kalkulator-thr','/ng/paye-salary-calculator','/ph/holiday-pay-calculator','/ph/holidays-2026','/ph/tax-refund-calculator','/ph/salary-calculator','/ke/net-pay-calculator','/th/vat-withholding-calculator','/uk/payment-reminder-generator']){
+for(const route of ['/ar/hasibat-al-zakat','/finance/gig-driver-tax-calculator','/finance/gig-tax-set-aside-calculator','/guides/how-much-unemployment-will-i-get','/guides/why-did-my-escrow-payment-go-up','/id/kalkulator-thr','/ng/paye-salary-calculator','/ph/holiday-pay-calculator','/ph/holidays-2026','/ph/tax-refund-calculator','/ph/salary-calculator','/ke/net-pay-calculator','/th/vat-withholding-calculator','/uk/payment-reminder-generator','/es/comprobar-modelos-openai-retirados','/id/cek-model-openai-dihentikan','/th/openai-model-retirement-check']){
  const html=fs.readFileSync(`dist${route}/index.html`,'utf8');
  assert.ok(/href="https:\/\/(?!www\.kodatools\.com)[^"]+"/.test(html),`Policy page lacks official-source link: ${route}`);
  const note=decode(html.match(/class="(?:source|privacy)-note"[^>]*>([\s\S]*?)<\/p>/)?.[1]||'');

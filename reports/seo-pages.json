@@ -2945,6 +2945,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/es/comprobar-modelos-openai-retirados",
+    "primaryTopic": "¿Tu código usa un modelo de OpenAI que se apaga?",
+    "title": "Modelos OpenAI retirados: comprueba tu código antes del 14 ene 2027 | KodaTools",
+    "description": "Pega tu código o configuración y detecta gpt-4o, gpt-4o-mini, gpt-4.1 y gpt-4.1-mini, que se apagan el 14 de enero de 2027. Reemplazo, precios y fecha de Azure. Local, sin subir nada.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/es/contador-de-tokens",
     "primaryTopic": "Contador de tokens IA en español",
     "title": "Contador de tokens IA en español — estima tokens y costo de API | KodaTools",
@@ -4446,6 +4458,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/cek-model-openai-dihentikan",
+    "primaryTopic": "Kode Anda masih memakai model OpenAI yang akan dimatikan?",
+    "title": "Model OpenAI Dihentikan 14 Jan 2027 — Cek Kode Anda Sekarang | KodaTools",
+    "description": "Tempel kode atau konfigurasi dan temukan gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini yang dimatikan 14 Januari 2027. Pengganti, harga, dan tanggal Azure. Lokal, tanpa unggah.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id/detektor-karakter-tersembunyi",
     "primaryTopic": "Detektor Karakter Tersembunyi",
     "title": "Detektor Karakter Tersembunyi — Temukan Teks Tak Terlihat | KodaTools",
@@ -5307,6 +5331,18 @@
     "primaryTopic": "ตรวจไฟล์ตั้งค่า MCP",
     "title": "ตรวจไฟล์ตั้งค่า MCP ภาษาไทย — เช็ก mcp.json ของคุณ | KodaTools",
     "description": "วาง mcp.json หรือ claude_desktop_config.json แล้วหาสาเหตุที่เซิร์ฟเวอร์ MCP ไม่โหลด: JSON เสีย คีย์ผิด args/env ผิดชนิด โทเคนรั่ว ทำงานในเบราว์เซอร์",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/openai-model-retirement-check",
+    "primaryTopic": "โค้ดของคุณยังใช้โมเดล OpenAI ที่กำลังจะหยุดอยู่ไหม?",
+    "title": "โมเดล OpenAI หยุดให้บริการ 14 ม.ค. 2027 — ตรวจโค้ดของคุณ | KodaTools",
+    "description": "วางโค้ดหรือไฟล์ตั้งค่าแล้วค้นหา gpt-4o, gpt-4o-mini, gpt-4.1 และ gpt-4.1-mini ที่จะหยุด 14 มกราคม 2027 พร้อมโมเดลทดแทน ราคา และวันที่ของ Azure ตรวจในเครื่อง ไม่อัปโหลด",
     "structuredData": [
       "WebApplication",
       "FAQPage",

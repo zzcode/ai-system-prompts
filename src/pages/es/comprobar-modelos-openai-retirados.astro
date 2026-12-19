@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/comprobar-modelos-openai-retirados';
+const alternates = [
+  { hreflang: 'es', href: url },
+  { hreflang: 'id', href: 'https://www.kodatools.com/id/cek-model-openai-dihentikan' },
+  { hreflang: 'th', href: 'https://www.kodatools.com/th/openai-model-retirement-check' },
+  { hreflang: 'x-default', href: url },
+];
+const faq = [
+  ["¿Qué modelos dejan de funcionar y cuándo?", "En la API de OpenAI, gpt-4o, gpt-4o-mini, gpt-4.1 y gpt-4.1-mini —incluidas sus versiones con fecha (gpt-4o-2024-08-06, gpt-4o-2024-11-20, gpt-4o-mini-2024-07-18, gpt-4.1-2025-04-14 y gpt-4.1-mini-2025-04-14)— se apagan el 14 de enero de 2027. El reemplazo recomendado por OpenAI es gpt-6-luna. Esto es la API: no significa que ChatGPT desaparezca."],
+  ["¿Y si uso Azure OpenAI en vez de la API de OpenAI?", "Las fechas no coinciden: en Azure, la mayoría de estos mismos modelos se mantienen hasta el 14 de abril de 2027, tres meses más. Si tu bot corre sobre Azure, tu fecha límite es esa; si llamas a api.openai.com, es el 14 de enero de 2027. Confirma tu despliegue concreto en el ciclo de vida de modelos de Azure antes de planificar."],
+  ["Tengo un modelo ajustado (fine-tuned), ¿también se apaga?", "Sí. Las versiones ajustadas siguen el calendario de su modelo base: un ft:gpt-4o-mini-… se apaga el mismo 14 de enero de 2027. Además, el ajuste fino de autoservicio ya cerró el 15 de diciembre de 2026, así que no puedes crear uno nuevo sobre estos modelos: toca migrar el comportamiento a prompts o a otro modelo."],
+  ["¿Mi código se sube a algún servidor?", "No. Pega tu .env, tu nodo de n8n o Make, o el fragmento donde defines el modelo: la búsqueda corre con JavaScript en tu navegador y nada sale de tu equipo. Aun así, borra las claves API antes de pegar cualquier configuración en cualquier sitio."],
+  ["¿Cuánto ahorro al pasar a gpt-6-luna?", "Con los precios revisados el 19 de diciembre de 2026, gpt-4o cuesta 2,50 USD de entrada y 10 USD de salida por millón de tokens; gpt-6-luna, 0,10 y 0,50 USD: alrededor de un 96 % menos en entrada y un 95 % menos en salida. Los precios cambian, así que confirma la tarifa vigente en la página de precios de OpenAI antes de presupuestar."],
+  ["¿Basta con cambiar el nombre del modelo?", "No siempre. gpt-6-luna es un modelo de razonamiento: revisa parámetros como max_tokens (pasa a max_completion_tokens), temperature y las herramientas que uses, y prueba tus prompts reales en español antes de cambiar producción: las respuestas pueden variar en tono y formato aunque el código no dé error."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Comprobar modelos OpenAI retirados', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Comprobar modelos OpenAI retirados', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Modelos OpenAI retirados: comprueba tu código antes del 14 ene 2027" description="Pega tu código o configuración y detecta gpt-4o, gpt-4o-mini, gpt-4.1 y gpt-4.1-mini, que se apagan el 14 de enero de 2027. Reemplazo, precios y fecha de Azure. Local, sin subir nada." schema={schema} alternates={alternates}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Comprobar modelos OpenAI retirados</nav>
+    <p class="eyebrow">Español · Gratis · Sin registro</p>
+    <h1>¿Tu código usa un modelo de OpenAI que se apaga?</h1>
+    <p class="subtitle">gpt-4o, gpt-4o-mini, gpt-4.1 y gpt-4.1-mini dejan de responder en la API de OpenAI el <strong>14 de enero de 2027</strong>. Si tienes un bot de WhatsApp para clientes, una automatización en n8n o Make, o un SaaS pequeño en España o Latinoamérica, pega aquí tu configuración y comprueba en segundos si estás afectado. Todo se analiza en tu navegador: tu código no se sube a ningún servidor.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">Tu código o configuración</label><textarea id="text" rows="11" spellcheck="false"># Ejemplo: bot de WhatsApp de una agencia
+OPENAI_MODEL=gpt-4o
+MODELO_RESPALDO=gpt-4.1-mini-2025-04-14
+max_tokens=800</textarea><p class="hint">Pega tu .env, JSON o fragmento de código. Quita las claves API antes de pegar. Nada sale de tu navegador.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Resultado</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-countdown"></div></div>
+        <ul id="r-hits"></ul>
+        <p id="r-note"></p>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar informe</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Qué se apaga, qué lo reemplaza y cuánto cuesta</h2>
+      <table class="ref-table"><thead><tr><th>Modelo que se apaga (14 ene 2027)</th><th>Reemplazo recomendado</th><th>Precio por 1M de tokens (entrada / salida)</th></tr></thead><tbody>
+      <tr><td>gpt-4o y versiones 2024-08-06 / 2024-11-20</td><td>gpt-6-luna</td><td>2,50 / 10 USD → 0,10 / 0,50 USD (−96 % / −95 %)</td></tr>
+      <tr><td>gpt-4o-mini y versión 2024-07-18</td><td>gpt-6-luna</td><td>Confirma la tarifa vigente de ambos en OpenAI</td></tr>
+      <tr><td>gpt-4.1 y versión 2025-04-14</td><td>gpt-6-luna</td><td>Confirma la tarifa vigente de ambos en OpenAI</td></tr>
+      <tr><td>gpt-4.1-mini y versión 2025-04-14</td><td>gpt-6-luna</td><td>Confirma la tarifa vigente de ambos en OpenAI</td></tr>
+      <tr><td>Versiones ajustadas (ft:…) de los anteriores</td><td>Sin ajuste fino en el reemplazo</td><td>Migra el comportamiento a prompts</td></tr>
+      </tbody></table>
+      <p>Ojo con los nombres parecidos: gpt-4o-mini-tts, gpt-4o-audio o gpt-4.1-nano tienen sus propias fechas y esta herramienta no los marca como apagados el 14 de enero. Y si tu despliegue está en Azure OpenAI, la mayoría de estos modelos aguantan hasta el 14 de abril de 2027: revisa cuál de las dos fechas te aplica antes de correr.</p>
+      <h2>Lista de migración para un proyecto pequeño</h2>
+      <p>1) Busca el ID en todo el proyecto, no solo en el .env: nodos de n8n/Make, plantillas de prompts, pruebas y el panel de tu proveedor. 2) Cambia a gpt-6-luna en un entorno de pruebas y ajusta parámetros de razonamiento (max_tokens → max_completion_tokens). 3) Repite tus conversaciones reales en español —saludos, precios, reclamos— y compara tono y formato. 4) Actualiza tu estimación de costos con el <a href="/es/contador-de-tokens">contador de tokens en español</a>: el español gasta más tokens que el inglés y el ahorro real depende de eso. 5) Deja el cambio en producción antes de enero, no la misma semana del apagón.</p>
+      <p class="source-note">Fechas y reemplazo revisados el 19 de diciembre de 2026 en la página oficial de modelos retirados de OpenAI: <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">developers.openai.com/api/docs/deprecations</a>. Herramienta independiente, sin afiliación con OpenAI; la fecha de Azure puede variar por despliegue.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Herramientas relacionadas: <a href="/es/contador-de-tokens">contador de tokens IA en español</a> · <a href="/es/validador-skill-md">validador de SKILL.md</a> · <a href="/es">herramientas en español</a>.</p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { scanRetiredModels } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+let report = '';
+function render() {
+  const r = scanRetiredModels($('text').value);
+  $('r-verdict').textContent = r.hits.length ? r.hits.length + (r.hits.length === 1 ? ' modelo afectado' : ' modelos afectados') : 'Sin modelos retirados';
+  $('r-countdown').textContent = r.daysLeft > 0 ? 'Quedan ' + r.daysLeft + ' días para el apagón del 14 de enero de 2027 · Reemplazo: gpt-6-luna' : 'El apagón del 14 de enero de 2027 ya pasó: migra a gpt-6-luna cuanto antes.';
+  const items = r.hits.map((h) => '✗ Línea ' + h.line + ': ' + h.found + (h.fineTuned ? ' (ajustado, se apaga con su base ' + h.base + ')' : '') + ' → gpt-6-luna');
+  if (!items.length) items.push('No se encontró gpt-4o, gpt-4o-mini, gpt-4.1 ni gpt-4.1-mini (ni versiones con fecha o ajustadas) en el texto pegado. Revisa también tus nodos de n8n/Make y variables de entorno de producción.');
+  $('r-hits').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-hits').appendChild(li); }
+  $('r-note').textContent = r.usesMaxTokens ? '⚠ Tu texto usa max_tokens: con el modelo de razonamiento de reemplazo pasa a max_completion_tokens.' : '';
+  report = $('r-verdict').textContent + '\n' + $('r-countdown').textContent + '\n' + items.join('\n') + ($('r-note').textContent ? '\n' + $('r-note').textContent : '');
+}
+$('text').addEventListener('input', render);
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(report); e.target.textContent = 'Informe copiado'; setTimeout(() => e.target.textContent = 'Copiar informe', 1400); });
+</script>

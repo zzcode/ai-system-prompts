@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/th/openai-model-retirement-check';
+const alternates = [
+  { hreflang: 'es', href: 'https://www.kodatools.com/es/comprobar-modelos-openai-retirados' },
+  { hreflang: 'id', href: 'https://www.kodatools.com/id/cek-model-openai-dihentikan' },
+  { hreflang: 'th', href: url },
+  { hreflang: 'x-default', href: url },
+];
+const faq = [
+  ["โมเดลใดหยุดให้บริการ และเมื่อใด?", "บน API ของ OpenAI โมเดล gpt-4o, gpt-4o-mini, gpt-4.1 และ gpt-4.1-mini รวมถึงรุ่นที่มีวันที่กำกับ (gpt-4o-2024-08-06, gpt-4o-2024-11-20, gpt-4o-mini-2024-07-18, gpt-4.1-2025-04-14 และ gpt-4.1-mini-2025-04-14) จะหยุดให้บริการวันที่ 14 มกราคม 2027 โมเดลทดแทนที่ OpenAI แนะนำคือ gpt-6-luna เรื่องนี้เป็นเรื่องของ API ไม่ได้หมายความว่า ChatGPT จะหายไป"],
+  ["ถ้าใช้ Azure OpenAI ไม่ได้ใช้ API ของ OpenAI โดยตรงล่ะ?", "วันที่ไม่ตรงกัน บน Azure โมเดลเดียวกันส่วนใหญ่ยังใช้ได้ถึง 14 เมษายน 2027 ช้ากว่าสามเดือน ถ้าบอทของคุณอยู่บน Azure เส้นตายคือวันนั้น แต่ถ้าเรียก api.openai.com เส้นตายคือ 14 มกราคม 2027 ตรวจ deployment ของคุณในหน้าวงจรชีวิตโมเดลของ Azure ก่อนวางแผน"],
+  ["โมเดลที่ fine-tune ไว้จะหยุดด้วยไหม?", "หยุดด้วย รุ่น fine-tune ใช้ตารางเดียวกับโมเดลฐาน ft:gpt-4o-mini-… จะหยุดวันที่ 14 มกราคม 2027 เช่นกัน และบริการ fine-tuning แบบทำเองปิดไปแล้วตั้งแต่วันที่ 15 ธันวาคม 2026 จึงสร้างใหม่บนโมเดลเหล่านี้ไม่ได้ ต้องย้ายพฤติกรรมไปไว้ในพรอมต์หรือโมเดลอื่น"],
+  ["โค้ดของฉันถูกอัปโหลดไปเซิร์ฟเวอร์ไหม?", "ไม่ วางไฟล์ .env จากเซิร์ฟเวอร์ ตั้งค่าบอท LINE OA หรือโค้ดส่วนที่กำหนดโมเดลได้เลย การตรวจทำด้วย JavaScript ในเบราว์เซอร์ของคุณ ไม่มีอะไรถูกส่งออกไป แต่ควรลบ API key ออกก่อนวางการตั้งค่าไว้ที่ใดก็ตาม"],
+  ["ย้ายไป gpt-6-luna ประหยัดแค่ไหน?", "จากราคาที่ตรวจเมื่อ 19 ธันวาคม 2026 gpt-4o ราคา 2.50 ดอลลาร์สหรัฐขาเข้า และ 10 ดอลลาร์ขาออก ต่อหนึ่งล้านโทเคน ส่วน gpt-6-luna อยู่ที่ 0.10 และ 0.50 ดอลลาร์ คือถูกลงราว 96% ขาเข้า และ 95% ขาออก ราคาเปลี่ยนได้ ควรยืนยันราคาปัจจุบันในหน้าค่าบริการของ OpenAI ก่อนตั้งงบ"],
+  ["แค่เปลี่ยนชื่อโมเดลพอไหม?", "ไม่เสมอไป gpt-6-luna เป็นโมเดลแบบ reasoning ต้องตรวจพารามิเตอร์อย่าง max_tokens (เปลี่ยนเป็น max_completion_tokens) และ temperature แล้วทดสอบพรอมต์ภาษาไทยจริงของคุณ เช่น ทักทายลูกค้า แจ้งราคา ตอบข้อร้องเรียน ก่อนสลับระบบจริง เพราะน้ำเสียงคำตอบอาจเปลี่ยนแม้โค้ดจะไม่ error"]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'ตรวจโมเดล OpenAI ที่จะหยุดให้บริการ', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เครื่องมือภาษาไทย', item: 'https://www.kodatools.com/th' }, { '@type': 'ListItem', position: 2, name: 'ตรวจโมเดล OpenAI ที่จะหยุดให้บริการ', item: url }] },
+];
+---
+<BaseLayout lang="th" title="โมเดล OpenAI หยุดให้บริการ 14 ม.ค. 2027 — ตรวจโค้ดของคุณ" description="วางโค้ดหรือไฟล์ตั้งค่าแล้วค้นหา gpt-4o, gpt-4o-mini, gpt-4.1 และ gpt-4.1-mini ที่จะหยุด 14 มกราคม 2027 พร้อมโมเดลทดแทน ราคา และวันที่ของ Azure ตรวจในเครื่อง ไม่อัปโหลด" schema={schema} alternates={alternates}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>ตรวจโมเดล OpenAI ที่จะหยุดให้บริการ</nav>
+    <p class="eyebrow">ภาษาไทย · ฟรี · ไม่ต้องสมัคร</p>
+    <h1>โค้ดของคุณยังใช้โมเดล OpenAI ที่กำลังจะหยุดอยู่ไหม?</h1>
+    <p class="subtitle">gpt-4o, gpt-4o-mini, gpt-4.1 และ gpt-4.1-mini จะหยุดตอบบน API ของ OpenAI วันที่ <strong>14 มกราคม 2027</strong> ถ้าคุณดูแลบอท LINE OA ให้ร้านค้า ระบบตอบแชทลูกค้า หรือบริการเล็ก ๆ จากประเทศไทย วางไฟล์ตั้งค่าที่นี่แล้วรู้ในไม่กี่วินาทีว่าได้รับผลกระทบหรือไม่ ทุกอย่างตรวจในเบราว์เซอร์ของคุณ โค้ดไม่ถูกอัปโหลดไปเซิร์ฟเวอร์ใด ๆ</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">โค้ดหรือไฟล์ตั้งค่าของคุณ</label><textarea id="text" rows="11" spellcheck="false"># ตัวอย่าง: บอท LINE OA ของร้านค้า
+OPENAI_MODEL=gpt-4.1
+MODEL_FALLBACK=gpt-4o-2024-11-20
+max_tokens=700</textarea><p class="hint">วางไฟล์ .env, JSON หรือโค้ดบางส่วน ลบ API key ออกก่อนวาง ไม่มีอะไรออกจากเบราว์เซอร์ของคุณ</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">ผลการตรวจ</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-countdown"></div></div>
+        <ul id="r-hits"></ul>
+        <p id="r-note"></p>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">คัดลอกรายงาน</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>โมเดลที่หยุด โมเดลทดแทน และค่าใช้จ่าย</h2>
+      <table class="ref-table"><thead><tr><th>โมเดลที่หยุด (14 ม.ค. 2027)</th><th>โมเดลทดแทนที่แนะนำ</th><th>ราคาต่อ 1 ล้านโทเคน (ขาเข้า / ขาออก)</th></tr></thead><tbody>
+      <tr><td>gpt-4o และรุ่น 2024-08-06 / 2024-11-20</td><td>gpt-6-luna</td><td>2.50 / 10 ดอลลาร์ → 0.10 / 0.50 ดอลลาร์ (−96% / −95%)</td></tr>
+      <tr><td>gpt-4o-mini และรุ่น 2024-07-18</td><td>gpt-6-luna</td><td>ยืนยันราคาปัจจุบันของทั้งคู่ที่ OpenAI</td></tr>
+      <tr><td>gpt-4.1 และรุ่น 2025-04-14</td><td>gpt-6-luna</td><td>ยืนยันราคาปัจจุบันของทั้งคู่ที่ OpenAI</td></tr>
+      <tr><td>gpt-4.1-mini และรุ่น 2025-04-14</td><td>gpt-6-luna</td><td>ยืนยันราคาปัจจุบันของทั้งคู่ที่ OpenAI</td></tr>
+      <tr><td>รุ่น fine-tune (ft:…) ของโมเดลข้างต้น</td><td>โมเดลทดแทนไม่มี fine-tuning</td><td>ย้ายพฤติกรรมไปไว้ในพรอมต์</td></tr>
+      </tbody></table>
+      <p>ระวังชื่อที่คล้ายกัน gpt-4o-mini-tts, gpt-4o-audio และ gpt-4.1-nano มีวันหยุดของตัวเอง เครื่องมือนี้จะไม่ทำเครื่องหมายว่าหยุดวันที่ 14 มกราคม และถ้า deployment ของคุณอยู่บน Azure OpenAI โมเดลเหล่านี้ส่วนใหญ่ใช้ได้ถึง 14 เมษายน 2027 ตรวจให้ชัดว่าวันใดใช้กับคุณก่อนรีบย้าย</p>
+      <h2>รายการย้ายระบบสำหรับโปรเจกต์เล็ก</h2>
+      <p>1) ค้นหา ID โมเดลทั่วทั้งโปรเจกต์ ไม่ใช่แค่ไฟล์ .env รวมถึง workflow ใน n8n เทมเพลตพรอมต์ ชุดทดสอบ และแผงควบคุมโฮสติ้ง 2) เปลี่ยนเป็น gpt-6-luna ในสภาพแวดล้อมทดสอบ และปรับพารามิเตอร์ reasoning (max_tokens → max_completion_tokens) 3) ลองบทสนทนาลูกค้าจริงภาษาไทย เช่น ถามสต็อก ค่าส่ง ร้องเรียน แล้วเทียบน้ำเสียงคำตอบ 4) คำนวณค่าใช้จ่ายใหม่ด้วย<a href="/th/ai-token-counter">ตัวนับโทเคน AI ภาษาไทย</a> เพราะข้อความไทยใช้โทเคนมากกว่าอังกฤษ ความประหยัดจริงขึ้นอยู่กับจุดนี้ 5) ขึ้นระบบจริงก่อนเดือนมกราคม อย่ารอสัปดาห์ที่โมเดลหยุด</p>
+      <p class="source-note">วันที่และโมเดลทดแทนตรวจทานเมื่อ 19 ธันวาคม 2026 จากหน้าโมเดลที่หยุดให้บริการอย่างเป็นทางการของ OpenAI: <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">developers.openai.com/api/docs/deprecations</a> เครื่องมือนี้เป็นอิสระ ไม่เกี่ยวข้องกับ OpenAI วันที่ของ Azure อาจต่างกันตาม deployment เนื้อหาภาษาไทยอยู่ระหว่างการตรวจทานโดยเจ้าของภาษา</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>ที่เกี่ยวข้อง: <a href="/th/ai-token-counter">นับโทเคน AI ภาษาไทย</a> · <a href="/th/skill-md-validator">ตรวจ SKILL.md</a> · <a href="/th">เครื่องมือภาษาไทย</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { scanRetiredModels } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+let report = '';
+function render() {
+  const r = scanRetiredModels($('text').value);
+  $('r-verdict').textContent = r.hits.length ? 'พบ ' + r.hits.length + ' โมเดลที่ได้รับผลกระทบ' : 'ไม่พบโมเดลที่จะหยุด';
+  $('r-countdown').textContent = r.daysLeft > 0 ? 'เหลือ ' + r.daysLeft + ' วันก่อนหยุดให้บริการ 14 มกราคม 2027 · โมเดลทดแทน: gpt-6-luna' : 'เลยวันหยุดให้บริการ 14 มกราคม 2027 แล้ว ย้ายไป gpt-6-luna โดยเร็ว';
+  const items = r.hits.map((h) => '✗ บรรทัด ' + h.line + ': ' + h.found + (h.fineTuned ? ' (fine-tune หยุดพร้อมโมเดลฐาน ' + h.base + ')' : '') + ' → gpt-6-luna');
+  if (!items.length) items.push('ไม่พบ gpt-4o, gpt-4o-mini, gpt-4.1 หรือ gpt-4.1-mini (รวมรุ่นที่มีวันที่และ fine-tune) ในข้อความที่วาง ตรวจ workflow ใน n8n และตัวแปรสภาพแวดล้อมของระบบจริงด้วย');
+  $('r-hits').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-hits').appendChild(li); }
+  $('r-note').textContent = r.usesMaxTokens ? '⚠ ข้อความของคุณใช้ max_tokens โมเดล reasoning ทดแทนต้องเปลี่ยนเป็น max_completion_tokens' : '';
+  report = $('r-verdict').textContent + '\n' + $('r-countdown').textContent + '\n' + items.join('\n') + ($('r-note').textContent ? '\n' + $('r-note').textContent : '');
+}
+$('text').addEventListener('input', render);
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(report); e.target.textContent = 'คัดลอกรายงานแล้ว'; setTimeout(() => e.target.textContent = 'คัดลอกรายงาน', 1400); });
+</script>

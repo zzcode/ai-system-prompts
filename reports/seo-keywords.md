@@ -249,6 +249,7 @@
 | /es/carta-de-renuncia-espana | Carta de renuncia en España (dimisión / baja voluntaria) | Carta de renuncia en España (dimisión / baja voluntaria): modelo con preaviso — KodaTools |
 | /es/carta-de-renuncia-mexico | Carta de renuncia — México | Carta de renuncia México: formato breve para imprimir — KodaTools |
 | /es/carta-de-renuncia-peru | Carta de renuncia — Perú | Carta de renuncia Perú: modelo con preaviso de 30 días — KodaTools |
+| /es/comprobar-modelos-openai-retirados | ¿Tu código usa un modelo de OpenAI que se apaga? | Modelos OpenAI retirados: comprueba tu código antes del 14 ene 2027 — KodaTools |
 | /es/contador-de-tokens | Contador de tokens IA en español | Contador de tokens IA en español — estima tokens y costo de API — KodaTools |
 | /es/convertir-numero-a-letra | Convertir número a letra | Convertir número a letra: cantidad en letra para cheques y facturas — KodaTools |
 | /es/factura | Generador de facturas | Generador de facturas gratis en PDF, con IVA o IGV — KodaTools |
@@ -376,6 +377,7 @@
 | /health/sleep-calculator | Sleep Calculator | Sleep Calculator - Best Time to Sleep & Wake Up — KodaTools |
 | /health/tdee-calculator | TDEE Calculator | TDEE Calculator - Total Daily Energy Expenditure — KodaTools |
 | /health/water-intake-calculator | Water Intake Calculator | Water Intake Calculator - Daily Hydration Goal — KodaTools |
+| /id/cek-model-openai-dihentikan | Kode Anda masih memakai model OpenAI yang akan dimatikan? | Model OpenAI Dihentikan 14 Jan 2027 — Cek Kode Anda Sekarang — KodaTools |
 | /id/detektor-karakter-tersembunyi | Detektor Karakter Tersembunyi | Detektor Karakter Tersembunyi — Temukan Teks Tak Terlihat — KodaTools |
 | /id/generator-agents-md | Generator & Validator AGENTS.md | Generator AGENTS.md Bahasa Indonesia — Buat & Validasi Berkas — KodaTools |
 | /id/generator-design-md | Generator DESIGN.md | Generator DESIGN.md Bahasa Indonesia — Token Desain untuk AI Agent — KodaTools |
@@ -450,6 +452,7 @@
 | /th/invoice-generator | สร้างใบแจ้งหนี้และใบกำกับภาษี | สร้างใบแจ้งหนี้ / ใบกำกับภาษีออนไลน์ ฟรี — มี VAT และหัก ณ ที่จ่าย — KodaTools |
 | /th/land-unit-converter | แปลงหน่วยที่ดินไทย | แปลงหน่วยที่ดิน ไร่ งาน ตารางวา เป็นตารางเมตร — KodaTools |
 | /th/mcp-config-validator | ตรวจไฟล์ตั้งค่า MCP | ตรวจไฟล์ตั้งค่า MCP ภาษาไทย — เช็ก mcp.json ของคุณ — KodaTools |
+| /th/openai-model-retirement-check | โค้ดของคุณยังใช้โมเดล OpenAI ที่กำลังจะหยุดอยู่ไหม? | โมเดล OpenAI หยุดให้บริการ 14 ม.ค. 2027 — ตรวจโค้ดของคุณ — KodaTools |
 | /th/payment-reminder-generator | สร้างข้อความทวงชำระเงิน | ข้อความทวงชำระเงิน: ทวงใบแจ้งหนี้เลยกำหนดอย่างสุภาพ — KodaTools |
 | /th/promptpay-qr | สร้าง QR พร้อมเพย์ | สร้าง QR พร้อมเพย์ ฟรี ระบุยอดเงินได้ — KodaTools |
 | /th/salary-withholding-calculator | คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน | คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน — ภาษีเงินได้บุคคลธรรมดาและประกันสังคม — KodaTools |

@@ -135,5 +135,8 @@ export const extraSearchEntries = [
   { href: '/es/puentes-2027', name: 'Puentes 2027 España', category: 'Español', desc: 'Calendario laboral 2027 y planificador de puentes y vacaciones.', keywords: 'puentes 2027 calendario laboral festivos vacaciones espana' },
   { href: '/id/libur-panjang-2027', name: 'Libur Panjang 2027', category: 'Indonesia', desc: 'Perencana cuti: 7 hari cuti jadi 26 hari libur di 2027.', keywords: 'libur panjang 2027 cuti bersama hari libur nasional perencana cuti' },
   { href: '/uk/annual-leave-planner-2027', name: 'UK Annual Leave Planner 2027', category: 'UK', desc: '7 leave days to 19 days off around 2027 bank holidays.', keywords: 'annual leave planner 2027 bank holidays long weekends maximise leave uk' },
+  { href: '/es/comprobar-modelos-openai-retirados', name: 'Modelos OpenAI retirados', category: 'Español', desc: 'Comprueba si tu código usa gpt-4o o gpt-4.1 antes del apagón de 2027.', keywords: 'gpt-4o retirado modelos openai dejan de funcionar migracion gpt-6-luna' },
+  { href: '/id/cek-model-openai-dihentikan', name: 'Cek Model OpenAI Dihentikan', category: 'Indonesia', desc: 'Cek kode Anda dari gpt-4o dan gpt-4.1 sebelum dimatikan 2027.', keywords: 'gpt-4o dihentikan model openai pensiun migrasi gpt-6-luna' },
+  { href: '/th/openai-model-retirement-check', name: 'ตรวจโมเดล OpenAI ที่จะหยุด', category: 'ประเทศไทย', desc: 'ตรวจโค้ดหา gpt-4o และ gpt-4.1 ก่อนหยุดให้บริการปี 2027', keywords: 'gpt-4o หยุดให้บริการ โมเดล openai ย้าย gpt-6-luna' },
   { href: '/guides', name: 'Guides', category: 'Guides', desc: 'Plain-English guides to escrow, unemployment, renovation quantities and money basics.', keywords: 'guides how much why' },
 ];

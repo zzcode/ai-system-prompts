@@ -451,3 +451,47 @@ export function buildDesignMd(f = {}) {
     '',
   ].join('\n');
 }
+
+// OpenAI model retirement scanner (checked 2026-12-19 against
+// developers.openai.com/api/docs/deprecations): gpt-4o, gpt-4o-mini,
+// gpt-4.1 and gpt-4.1-mini plus dated snapshots shut down 2027-01-14 on
+// the OpenAI API; recommended replacement gpt-6-luna; fine-tuned versions
+// follow their base model. Sibling variants with other dates
+// (gpt-4o-mini-tts, gpt-4o-audio, realtime, transcribe, gpt-4.1-nano)
+// must NOT match, hence the strict trailing boundary.
+export const RETIRED_MODELS = [
+  { base: 'gpt-4o', ids: ['gpt-4o', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20'], input: 2.5, output: 10 },
+  { base: 'gpt-4o-mini', ids: ['gpt-4o-mini', 'gpt-4o-mini-2024-07-18'], input: null, output: null },
+  { base: 'gpt-4.1', ids: ['gpt-4.1', 'gpt-4.1-2025-04-14'], input: null, output: null },
+  { base: 'gpt-4.1-mini', ids: ['gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14'], input: null, output: null },
+];
+export const RETIREMENT = { shutdown: '2027-01-14', replacement: 'gpt-6-luna', replacementInput: 0.1, replacementOutput: 0.5, azureShutdown: '2027-04-14' };
+
+export function scanRetiredModels(text, now = new Date()) {
+  const src = String(text || '');
+  const hits = [];
+  for (const group of RETIRED_MODELS) {
+    for (const id of [...group.ids].sort((a, b) => b.length - a.length)) {
+      const esc = id.replaceAll('.', '\\.');
+      // Plain ID, or fine-tuned ft:<id>:org::suffix / ft-<id> forms.
+      const re = new RegExp(`(?<![A-Za-z0-9_-])(ft[:\\-]${esc}(?::[A-Za-z0-9_\\-]+(?:::[A-Za-z0-9_\\-]+)?)?|${esc})(?![A-Za-z0-9_\\-])`, 'g');
+      for (const m of src.matchAll(re)) {
+        const line = src.slice(0, m.index).split('\n').length;
+        hits.push({ found: m[1], id, base: group.base, fineTuned: m[1].startsWith('ft'), line, index: m.index });
+      }
+    }
+  }
+  // A dated snapshot also contains its base ID prefix; the trailing
+  // boundary already prevents double counting, but sort by position.
+  hits.sort((a, b) => a.index - b.index);
+  const shutdown = new Date(RETIREMENT.shutdown + 'T00:00:00Z');
+  const daysLeft = Math.ceil((shutdown - now) / 86400000);
+  return {
+    hits,
+    bases: [...new Set(hits.map((h) => h.base))],
+    daysLeft,
+    shutdown: RETIREMENT.shutdown,
+    replacement: RETIREMENT.replacement,
+    usesMaxTokens: /(?<![A-Za-z0-9_])max_tokens(?![A-Za-z0-9_])/.test(src),
+  };
+}

@@ -277,6 +277,10 @@ const staticPages = [
   { url: '/es/puentes-2027', priority: '0.9', changefreq: 'monthly' },
   { url: '/id/libur-panjang-2027', priority: '0.9', changefreq: 'monthly' },
   { url: '/uk/annual-leave-planner-2027', priority: '0.9', changefreq: 'monthly' },
+  // Phase 25 intel batch (2026-12-19): OpenAI model retirement check es/id/th
+  { url: '/es/comprobar-modelos-openai-retirados', priority: '0.9', changefreq: 'monthly' },
+  { url: '/id/cek-model-openai-dihentikan', priority: '0.9', changefreq: 'monthly' },
+  { url: '/th/openai-model-retirement-check', priority: '0.9', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/cek-model-openai-dihentikan';
+const alternates = [
+  { hreflang: 'es', href: 'https://www.kodatools.com/es/comprobar-modelos-openai-retirados' },
+  { hreflang: 'id', href: url },
+  { hreflang: 'th', href: 'https://www.kodatools.com/th/openai-model-retirement-check' },
+  { hreflang: 'x-default', href: url },
+];
+const faq = [
+  ["Model apa saja yang berhenti, dan kapan?", "Di API OpenAI, gpt-4o, gpt-4o-mini, gpt-4.1, dan gpt-4.1-mini —termasuk snapshot bertanggalnya (gpt-4o-2024-08-06, gpt-4o-2024-11-20, gpt-4o-mini-2024-07-18, gpt-4.1-2025-04-14, gpt-4.1-mini-2025-04-14)— dimatikan pada 14 Januari 2027. Pengganti yang direkomendasikan OpenAI adalah gpt-6-luna. Ini soal API, bukan berarti ChatGPT hilang."],
+  ["Saya memakai Azure OpenAI, bukan API OpenAI langsung. Bagaimana?", "Tanggalnya berbeda: di Azure, sebagian besar model yang sama masih berjalan sampai 14 April 2027, tiga bulan lebih lama. Kalau chatbot Anda di Azure, tenggat Anda tanggal itu; kalau memanggil api.openai.com, tenggatnya 14 Januari 2027. Periksa deployment Anda di halaman siklus hidup model Azure sebelum menyusun jadwal."],
+  ["Model fine-tuned saya ikut mati?", "Ya. Versi fine-tuned mengikuti jadwal model dasarnya: ft:gpt-4o-mini-… mati pada 14 Januari 2027 juga. Fine-tuning mandiri pun sudah ditutup sejak 15 Desember 2026, jadi Anda tidak bisa membuat yang baru di model-model ini — pindahkan perilakunya ke prompt atau model lain."],
+  ["Apakah kode saya diunggah ke server?", "Tidak. Tempel .env dari VPS, konfigurasi bot WhatsApp, atau potongan kode tempat model didefinisikan: pemeriksaan berjalan dengan JavaScript di browser Anda dan tidak ada yang dikirim keluar. Tetap hapus API key sebelum menempel konfigurasi di mana pun."],
+  ["Berapa hematnya pindah ke gpt-6-luna?", "Dengan harga yang diperiksa 19 Desember 2026, gpt-4o berharga 2,50 USD input dan 10 USD output per juta token; gpt-6-luna 0,10 dan 0,50 USD — sekitar 96% lebih murah di input dan 95% di output. Untuk freelancer dan UMKM yang membayar dalam dolar, selisih ini terasa; tetap konfirmasi tarif berlaku di halaman harga OpenAI sebelum membuat anggaran."],
+  ["Cukup ganti nama model saja?", "Belum tentu. gpt-6-luna adalah model reasoning: periksa parameter seperti max_tokens (menjadi max_completion_tokens) dan temperature, lalu uji prompt Bahasa Indonesia Anda yang sebenarnya — sapaan pelanggan, daftar harga, komplain — sebelum mengganti produksi, karena gaya jawaban bisa berubah walau kode tidak error."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Cek Model OpenAI yang Dihentikan', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: 'Cek Model OpenAI yang Dihentikan', item: url }] },
+];
+---
+<BaseLayout lang="id" title="Model OpenAI Dihentikan 14 Jan 2027 — Cek Kode Anda Sekarang" description="Tempel kode atau konfigurasi dan temukan gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini yang dimatikan 14 Januari 2027. Pengganti, harga, dan tanggal Azure. Lokal, tanpa unggah." schema={schema} alternates={alternates}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Cek Model OpenAI yang Dihentikan</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Kode Anda masih memakai model OpenAI yang akan dimatikan?</h1>
+    <p class="subtitle">gpt-4o, gpt-4o-mini, gpt-4.1, dan gpt-4.1-mini berhenti menjawab di API OpenAI pada <strong>14 Januari 2027</strong>. Kalau Anda menjalankan chatbot WhatsApp untuk UMKM, bot CS toko online, atau SaaS kecil dari Indonesia, tempel konfigurasi Anda di sini dan ketahui dalam hitungan detik apakah Anda terdampak. Semua diperiksa di browser Anda: kode tidak diunggah ke server mana pun.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">Kode atau konfigurasi Anda</label><textarea id="text" rows="11" spellcheck="false"># Contoh: bot WhatsApp toko online di VPS
+OPENAI_MODEL=gpt-4o-mini
+MODEL_CADANGAN=ft:gpt-4o-mini-2024-07-18:toko::abc123
+max_tokens=600</textarea><p class="hint">Tempel .env, JSON, atau potongan kode. Hapus API key dulu sebelum menempel. Tidak ada yang keluar dari browser Anda.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Hasil</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-countdown"></div></div>
+        <ul id="r-hits"></ul>
+        <p id="r-note"></p>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin laporan</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Yang dimatikan, penggantinya, dan biayanya</h2>
+      <table class="ref-table"><thead><tr><th>Model yang dimatikan (14 Jan 2027)</th><th>Pengganti yang direkomendasikan</th><th>Harga per 1 juta token (input / output)</th></tr></thead><tbody>
+      <tr><td>gpt-4o dan snapshot 2024-08-06 / 2024-11-20</td><td>gpt-6-luna</td><td>2,50 / 10 USD → 0,10 / 0,50 USD (−96% / −95%)</td></tr>
+      <tr><td>gpt-4o-mini dan snapshot 2024-07-18</td><td>gpt-6-luna</td><td>Konfirmasi tarif berlaku keduanya di OpenAI</td></tr>
+      <tr><td>gpt-4.1 dan snapshot 2025-04-14</td><td>gpt-6-luna</td><td>Konfirmasi tarif berlaku keduanya di OpenAI</td></tr>
+      <tr><td>gpt-4.1-mini dan snapshot 2025-04-14</td><td>gpt-6-luna</td><td>Konfirmasi tarif berlaku keduanya di OpenAI</td></tr>
+      <tr><td>Versi fine-tuned (ft:…) dari model di atas</td><td>Tanpa fine-tuning di pengganti</td><td>Pindahkan perilaku ke prompt</td></tr>
+      </tbody></table>
+      <p>Hati-hati nama mirip: gpt-4o-mini-tts, gpt-4o-audio, dan gpt-4.1-nano punya tanggalnya sendiri dan tidak ditandai alat ini sebagai mati 14 Januari. Dan bila deployment Anda di Azure OpenAI, sebagian besar model ini bertahan sampai 14 April 2027 — pastikan tanggal mana yang berlaku untuk Anda sebelum buru-buru.</p>
+      <h2>Daftar migrasi untuk proyek kecil</h2>
+      <p>1) Cari ID model di seluruh proyek, bukan hanya .env: workflow n8n, template prompt, test, dan panel hosting. 2) Ganti ke gpt-6-luna di staging dan sesuaikan parameter reasoning (max_tokens → max_completion_tokens). 3) Putar ulang percakapan pelanggan asli berbahasa Indonesia — tanya stok, ongkir, komplain — dan bandingkan gaya jawabannya. 4) Hitung ulang biaya dengan <a href="/id/penghitung-token">penghitung token AI</a>: teks Bahasa Indonesia memakai token lebih banyak daripada Inggris, jadi hemat riilnya tergantung di situ. 5) Naikkan ke produksi sebelum Januari, jangan di minggu pemadaman.</p>
+      <p class="source-note">Tanggal dan pengganti diperiksa 19 Desember 2026 di halaman resmi model yang dihentikan OpenAI: <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">developers.openai.com/api/docs/deprecations</a>. Alat independen, tidak berafiliasi dengan OpenAI; tanggal Azure dapat berbeda per deployment. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Terkait: <a href="/id/penghitung-token">penghitung token AI</a> · <a href="/id/validator-skill-md">validator SKILL.md</a> · <a href="/id">alat Indonesia</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { scanRetiredModels } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+let report = '';
+function render() {
+  const r = scanRetiredModels($('text').value);
+  $('r-verdict').textContent = r.hits.length ? r.hits.length + ' model terdampak' : 'Tidak ada model yang dihentikan';
+  $('r-countdown').textContent = r.daysLeft > 0 ? 'Sisa ' + r.daysLeft + ' hari menuju pemadaman 14 Januari 2027 · Pengganti: gpt-6-luna' : 'Pemadaman 14 Januari 2027 sudah lewat: segera migrasi ke gpt-6-luna.';
+  const items = r.hits.map((h) => '✗ Baris ' + h.line + ': ' + h.found + (h.fineTuned ? ' (fine-tuned, mati bersama model dasar ' + h.base + ')' : '') + ' → gpt-6-luna');
+  if (!items.length) items.push('Tidak ditemukan gpt-4o, gpt-4o-mini, gpt-4.1, atau gpt-4.1-mini (termasuk snapshot dan fine-tuned) di teks yang ditempel. Periksa juga workflow n8n dan variabel lingkungan produksi Anda.');
+  $('r-hits').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-hits').appendChild(li); }
+  $('r-note').textContent = r.usesMaxTokens ? '⚠ Teks Anda memakai max_tokens: pada model reasoning pengganti, ubah menjadi max_completion_tokens.' : '';
+  report = $('r-verdict').textContent + '\n' + $('r-countdown').textContent + '\n' + items.join('\n') + ($('r-note').textContent ? '\n' + $('r-note').textContent : '');
+}
+$('text').addEventListener('input', render);
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(report); e.target.textContent = 'Laporan tersalin'; setTimeout(() => e.target.textContent = 'Salin laporan', 1400); });
+</script>
