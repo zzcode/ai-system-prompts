@@ -128,3 +128,13 @@ export function vatSaudi(amount, mode = 'exclusive') {
   const vat = v * 0.15;
   return { net: v, vat, gross: v + vat };
 }
+
+// Saudi RETT 5% (ZATCA), checked 2026-12-19. State bears tax on first
+// SAR 1,000,000 for a Saudi citizen's first home.
+export function rettSaudi({ value = 0, firstHomeCitizen = false, exempt = false } = {}) {
+  const v = Math.max(0, Number(value) || 0);
+  if (exempt) return { value: v, tax: 0, stateBears: 0, taxable: 0 };
+  const covered = firstHomeCitizen ? Math.min(v, 1000000) : 0;
+  const taxable = v - covered;
+  return { value: v, taxable, tax: taxable * 0.05, stateBears: covered * 0.05, totalWithTax: v + taxable * 0.05 };
+}

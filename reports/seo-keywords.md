@@ -10,6 +10,7 @@
 | /ar | أدوات مالية مجانية بالعربية | أدوات مجانية بالعربية: تفقيط المبلغ وحاسبة الزكاة — KodaTools |
 | /ar/invoice-amount-in-words | مبلغ الفاتورة بالحروف وضريبة القيمة المضافة | مبلغ الفاتورة بالحروف مع ضريبة القيمة المضافة 15٪ — تفقيط الإجمالي — KodaTools |
 | /ar/payment-reminder-generator | مولّد رسائل تذكير بالدفع | رسالة تذكير بالدفع: طالب بفاتورة متأخرة بأدب — KodaTools |
+| /ar/real-estate-transaction-tax-calculator | حاسبة ضريبة التصرفات العقارية | حاسبة ضريبة التصرفات العقارية 5٪ — المسكن الأول والمليون — KodaTools |
 | /ar/tafqit | تفقيط المبلغ بالحروف | تفقيط المبلغ: كتابة المبلغ بالحروف بالريال والهللة — KodaTools |
 | /construction/concrete-calculator | Concrete Bag Calculator | Concrete Bag Calculator for Slabs & Fence Post Holes — KodaTools |
 | /construction/deck-board-calculator | How Many Deck Boards Do I Need? | How Many Deck Boards Do I Need for a 12×16 Deck? Deck Board Calculator — KodaTools |
@@ -236,6 +237,7 @@
 | /es/calculadora-aguinaldo | Calculadora de aguinaldo — México | Calculadora de aguinaldo México — 15 días y parte proporcional — KodaTools |
 | /es/calculadora-finiquito | Calculadora de finiquito — México | Calculadora de finiquito México — renuncia y despido (LFT) — KodaTools |
 | /es/calculadora-indemnizacion-despido-colombia | Indemnización por despido sin justa causa — Colombia | Indemnización por despido sin justa causa Colombia 2026 (art. 64 CST) — KodaTools |
+| /es/calculadora-itp-vivienda | ¿Cuánto ITP pagas por una vivienda usada? | Calculadora ITP 2026 — Impuesto de Transmisiones por Comunidad — KodaTools |
 | /es/calculadora-liquidacion-colombia | Calculadora de liquidación laboral — Colombia | Calculadora de liquidación laboral Colombia 2026: cesantías y prima — KodaTools |
 | /es/calculadora-prima-servicios-colombia | Calculadora de prima de servicios — Colombia | Calculadora de prima de servicios Colombia 2026: junio y diciembre — KodaTools |
 | /es/carta-de-cobro-colombia | Carta de cobro — Colombia | Carta de cobro en Colombia: modelo para factura vencida (Ley 2024 de 2020) — KodaTools |
@@ -468,6 +470,7 @@
 | /uk | UK numbers, checked properly | Free UK Tools: Amount in Words & Maternity Pay — KodaTools |
 | /uk/maternity-allowance-calculator | Maternity Allowance Calculator 2026/27 | Maternity Allowance Calculator 2026/27 — SMP vs MA vs Occupational Pay — KodaTools |
 | /uk/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator (UK) — Chase Overdue Invoices Politely — KodaTools |
+| /uk/stamp-duty-calculator | How Much Stamp Duty Will I Pay? | UK Stamp Duty Calculator 2026 — SDLT, First-Time Buyer & Second Home — KodaTools |
 | /uk/statutory-maternity-pay-calculator | Statutory Maternity Pay Calculator | Statutory Maternity Pay Calculator 2026/27 — SMP at 90% Then £194.32 — KodaTools |
 | /uk/student-loan-repayment-calculator | How Much Student Loan Will I Repay? | UK Student Loan Repayment Calculator 2026/27 — Plan 1, 2, 4, 5 & Postgraduate — KodaTools |
 | /uk/take-home-pay-calculator | UK Take-Home Pay Calculator 2026/27 | UK Take-Home Pay Calculator 2026/27 — After Tax, NI & Pension — KodaTools |

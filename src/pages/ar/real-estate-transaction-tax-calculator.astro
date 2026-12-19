@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ar/real-estate-transaction-tax-calculator';
+const faq = [
+["كم ضريبة التصرفات العقارية على عقار بمليون ريال؟", "50,000 ريال بنسبة 5٪ إذا كان التصرف خاضعًا. أما المواطن الذي يشتري مسكنه الأول فتتحمل الدولة الضريبة عن أول مليون ريال، فيكون المستحق صفرًا عند هذا السعر."],
+["من يتحمل الضريبة، البائع أم المشتري؟", "الأصل أن المتصرف (البائع) هو الملزم بالسداد للهيئة، ما لم يتفق الطرفان في العقد على تحميلها المشتري. الحاسبة تحسب مقدار الضريبة ولا تقرر من يتحملها فعليًا."],
+["كيف يعمل تحمل الدولة للمسكن الأول؟", "تتحمل الدولة ضريبة التصرفات العقارية للمواطن عند شراء مسكنه الأول بما لا يزيد عن مليون ريال من السعر، أي حتى 50,000 ريال ضريبة. ما زاد عن المليون يُحاسب بنسبة 5٪: مسكن أول بقيمة 1,200,000 ريال ضريبته 10,000 ريال فقط."],
+["هل تشمل قيمة التصرف كلفة التمويل؟", "لا. قيمة التصرف هي القيمة المتفق عليها بين الطرفين متى كانت في حدود القيمة السوقية العادلة، وكلفة الأجل في التمويل من الجهات المرخصة لا تدخل في الوعاء. وللهيئة التحقق من القيمة خلال ثلاث سنوات."],
+["متى تُسدد الضريبة؟", "تستحق عند التصرف وتُسدد قبل أو أثناء الإفراغ عبر بوابة التصرفات العقارية لدى هيئة الزكاة والضريبة والجمارك، سواء تم التوثيق أم لم يتم. التأخير يعرضك لغرامة شهرية."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'حاسبة ضريبة التصرفات العقارية', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'SAR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'الأدوات العربية', item: 'https://www.kodatools.com/ar' }, { '@type': 'ListItem', position: 2, name: 'حاسبة ضريبة التصرفات العقارية', item: url }] },
+];
+---
+<BaseLayout lang="ar" title="حاسبة ضريبة التصرفات العقارية 5٪ — المسكن الأول والمليون" description="احسب ضريبة التصرفات العقارية في السعودية بنسبة 5٪ مع تحمل الدولة عن أول مليون ريال للمسكن الأول للمواطن، وأمثلة بالأرقام وحالات الإعفاء." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ar">الأدوات العربية</a><span class="sep">/</span>حاسبة ضريبة التصرفات العقارية</nav>
+    <p class="eyebrow">العربية · السعودية · العقارات</p>
+    <h1>حاسبة ضريبة التصرفات العقارية</h1>
+    <p class="subtitle"><strong>إجابة مباشرة:</strong> الضريبة 5٪ من قيمة التصرف. عقار بمليون ريال ضريبته 50,000 ريال، لكن المواطن في مسكنه الأول لا يدفع شيئًا عند هذا السعر لأن الدولة تتحمل الضريبة عن أول مليون.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="value">قيمة التصرف المتفق عليها (ريال)</label><input type="number" id="value" min="0" step="10000" value="1200000" inputmode="decimal"><p class="hint">القيمة المتفق عليها في حدود القيمة السوقية العادلة، دون كلفة التمويل.</p></div>
+        <div class="field"><label for="case">حالة التصرف</label><select id="case">
+          <option value="first">مواطن يشتري مسكنه الأول</option>
+          <option value="taxable">تصرف خاضع للضريبة</option>
+          <option value="exempt">معفى أو مستثنى (تحققت رسميًا)</option>
+        </select></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">الضريبة المستحقة</div><div class="result-value" id="r-tax">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">المبلغ الخاضع للضريبة</span><span class="rr-value" id="r-taxable">—</span></div>
+          <div class="result-row"><span class="rr-label">تتحمله الدولة عنك</span><span class="rr-value" id="r-state">—</span></div>
+          <div class="result-row"><span class="rr-label">القيمة مع الضريبة</span><span class="rr-value" id="r-total">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>كيف تُحسب الضريبة؟</h2>
+      <p>تُفرض ضريبة التصرفات العقارية بنسبة 5٪ على إجمالي قيمة التصرف، أيًّا كانت حالة العقار أو شكله أو استخدامه، وسواء شمل التصرف العقار كاملًا أم جزءًا منه، وسواء تم التوثيق أم لم يتم. حل نظام ضريبة التصرفات العقارية الصادر بالمرسوم الملكي (م/84) محل اللائحة التنفيذية السابقة ودخل حيز النفاذ في 10 أبريل 2025، وبقيت النسبة 5٪ وتحمل الدولة عن المسكن الأول حتى مليون ريال.</p>
+      <table class="ref-table"><thead><tr><th>قيمة العقار</th><th>تصرف خاضع</th><th>مسكن أول للمواطن</th></tr></thead><tbody>
+      <tr><td>500,000</td><td>25,000</td><td>0</td></tr>
+      <tr><td>1,000,000</td><td>50,000</td><td>0</td></tr>
+      <tr><td>1,200,000</td><td>60,000</td><td>10,000</td></tr>
+      <tr><td>2,000,000</td><td>100,000</td><td>50,000</td></tr>
+      </tbody></table>
+      <p>مثال: مواطن يشتري مسكنه الأول بقيمة 1,200,000 ريال. تتحمل الدولة الضريبة عن أول مليون (50,000 ريال)، ويبقى 200,000 ريال خاضعة بنسبة 5٪ فتكون الضريبة 10,000 ريال بدلًا من 60,000. عمولة السعي العقاري (بحد أقصى نظامي 2.5٪) وضريبة القيمة المضافة عليها حساب منفصل لا يدخل في هذه الضريبة.</p>
+      <p class="source-note">النسبة وتحمل الدولة مراجعة بتاريخ 19 ديسمبر 2026 من <a href="https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/RETTRegulation.aspx" rel="noopener">هيئة الزكاة والضريبة والجمارك — نظام ضريبة التصرفات العقارية</a>. حالات الإعفاء متعددة؛ تحقق من حالتك عبر بوابة التصرفات العقارية قبل الاعتماد على النتيجة. الصياغة العربية قيد المراجعة اللغوية النهائية.</p>
+      <p>أدوات ذات صلة: <a href="/ar/gosi-salary-calculator">حاسبة التأمينات والراتب</a> · <a href="/ar/hasibat-al-zakat">حاسبة الزكاة</a> · <a href="/ar/tafqit">تفقيط المبلغ بالحروف</a></p>
+    </div>
+    <div class="content-section">
+      <h2>الأسئلة الشائعة</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { rettSaudi } from '../../lib/ar-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const sar=(n)=>n.toLocaleString('ar-SA',{maximumFractionDigits:0})+' ريال';
+  function render(){
+    const c=$('case').value;
+    const r=rettSaudi({value:parseFloat($('value').value)||0,firstHomeCitizen:c==='first',exempt:c==='exempt'});
+    $('r-tax').textContent=sar(r.tax);
+    $('r-sub').textContent=c==='exempt'?'تصرف معفى أو مستثنى':(c==='first'?'بعد تحمل الدولة عن أول مليون ريال':'5٪ من قيمة التصرف');
+    $('r-taxable').textContent=sar(r.taxable);
+    $('r-state').textContent=sar(r.stateBears);
+    $('r-total').textContent=sar(r.totalWithTax ?? r.value);
+  }
+  ['value','case'].forEach(id=>$(id).addEventListener('input',render)); render();
+</script>

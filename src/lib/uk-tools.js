@@ -145,3 +145,29 @@ export function hicbc({ income = 0, partnerIncome = 0, pensionGross = 0, giftAid
   const benefit = benefitReceived != null && benefitReceived !== '' ? Math.max(0, Number(benefitReceived) || 0) : childBenefitAnnual(children);
   return { higherIncome: higher, ani, percent, benefit: r2(benefit), charge: r2(benefit * percent / 100), pensionToReach60000: Math.max(0, ani - 60000) };
 }
+
+// SDLT residential (England & NI), rates from 2025-04-01, checked 2026-12-19
+// against GOV.UK. Bands sliced; FTB relief 0% to £300k, 5% £300-500k, lost
+// entirely above £500k. Additional property +5pp, non-UK resident +2pp.
+export const SDLT_BANDS = [[125000,0],[250000,0.02],[925000,0.05],[1500000,0.10],[Infinity,0.12]];
+export function sdlt({ price = 0, buyer = 'main', nonResident = false } = {}) {
+  const p = Math.max(0, Number(price) || 0);
+  const surcharge = (buyer === 'additional' ? 0.05 : 0) + (nonResident ? 0.02 : 0);
+  let tax = 0; const rows = [];
+  if (buyer === 'first' && p <= 500000) {
+    const taxable = Math.max(0, p - 300000);
+    tax = taxable * (0.05 + surcharge);
+    if (surcharge) tax += Math.min(p, 300000) * surcharge;
+    rows.push({ slice: Math.min(p,300000), rate: surcharge, tax: Math.min(p,300000)*surcharge });
+    if (taxable) rows.push({ slice: taxable, rate: 0.05 + surcharge, tax: taxable * (0.05 + surcharge) });
+  } else {
+    let prev = 0;
+    for (const [cap, rate] of SDLT_BANDS) {
+      const slice = Math.max(0, Math.min(p, cap) - prev);
+      if (slice > 0) { const t = slice * (rate + surcharge); tax += t; rows.push({ from: prev, to: cap === Infinity ? null : cap, slice, rate: rate + surcharge, tax: t }); }
+      prev = cap; if (p <= cap) break;
+    }
+  }
+  tax = Math.floor(tax);
+  return { price: p, tax, effectiveRate: p ? tax / p : 0, rows, reliefLost: buyer === 'first' && p > 500000 };
+}

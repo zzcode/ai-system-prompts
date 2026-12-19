@@ -79,6 +79,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ar/real-estate-transaction-tax-calculator",
+    "primaryTopic": "حاسبة ضريبة التصرفات العقارية",
+    "title": "حاسبة ضريبة التصرفات العقارية 5٪ — المسكن الأول والمليون | KodaTools",
+    "description": "احسب ضريبة التصرفات العقارية في السعودية بنسبة 5٪ مع تحمل الدولة عن أول مليون ريال للمسكن الأول للمواطن، وأمثلة بالأرقام وحالات الإعفاء.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ar/tafqit",
     "primaryTopic": "تفقيط المبلغ بالحروف",
     "title": "تفقيط المبلغ: كتابة المبلغ بالحروف بالريال والهللة | KodaTools",
@@ -2781,6 +2793,18 @@
     "primaryTopic": "Indemnización por despido sin justa causa — Colombia",
     "title": "Indemnización por despido sin justa causa Colombia 2026 (art. 64 CST) | KodaTools",
     "description": "Calcula la indemnización por despido sin justa causa en Colombia según el artículo 64 del CST: término indefinido (30+20 o 20+15 días), término fijo y obra o labor, con ejemplos 2026.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/es/calculadora-itp-vivienda",
+    "primaryTopic": "¿Cuánto ITP pagas por una vivienda usada?",
+    "title": "Calculadora ITP 2026 — Impuesto de Transmisiones por Comunidad | KodaTools",
+    "description": "Cuánto ITP pagas al comprar vivienda usada en 2026: tipo general de cada comunidad autónoma (6 % Madrid a 13 % Cataluña), base el mayor entre precio y valor de referencia.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5520,6 +5544,18 @@
     "primaryTopic": "Payment Reminder Email Generator",
     "title": "Payment Reminder Email Generator (UK) — Chase Overdue Invoices Politely | KodaTools",
     "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with late-payment interest. Free and copy-ready for UK freelancers and small businesses.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk/stamp-duty-calculator",
+    "primaryTopic": "How Much Stamp Duty Will I Pay?",
+    "title": "UK Stamp Duty Calculator 2026 — SDLT, First-Time Buyer & Second Home | KodaTools",
+    "description": "Stamp Duty Land Tax for England and Northern Ireland at rates from 1 April 2025: home mover, first-time buyer relief to £500,000, +5% additional property, +2% non-resident.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

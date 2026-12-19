@@ -64,6 +64,7 @@ export const MARKET_NAV = {
       { href: '/es/carta-de-renuncia-peru', label: 'Cartas de renuncia' },
     ],
     topics: [
+      { href: '/es/calculadora-itp-vivienda', label: 'ITP vivienda' },
       { href: '/es/calculadora-aguinaldo', label: 'Aguinaldo' },
       { href: '/es/calculadora-liquidacion-colombia', label: 'Liquidación Colombia' },
       { href: '/es/recibo', label: 'Recibo' },
@@ -82,6 +83,7 @@ export const MARKET_NAV = {
     topics: [
       { href: '/ar/tafqit', label: 'تفقيط الشيكات' },
       { href: '/ar/hasibat-al-zakat', label: 'زكاة المال' },
+      { href: '/ar/real-estate-transaction-tax-calculator', label: 'ضريبة التصرفات العقارية' },
       { href: '/ar/gosi-salary-calculator', label: 'خصم التأمينات' },
     ],
   },
@@ -94,6 +96,7 @@ export const MARKET_NAV = {
       { href: '/uk/student-loan-repayment-calculator', label: 'Student Loan' },
     ],
     topics: [
+      { href: '/uk/stamp-duty-calculator', label: 'Stamp Duty' },
       { href: '/uk/child-benefit-tax-charge-calculator', label: 'Child Benefit Tax' },
       { href: '/uk/maternity-allowance-calculator', label: 'Maternity Allowance' },
     ],

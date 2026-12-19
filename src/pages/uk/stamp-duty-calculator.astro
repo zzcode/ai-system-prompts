@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/uk/stamp-duty-calculator';
+const faq = [
+["How much stamp duty on a £295,000 house?", "£4,750 as a home mover: 0% on the first £125,000, 2% on the next £125,000 (£2,500) and 5% on the remaining £45,000 (£2,250). A first-time buyer pays £0 at this price; an additional-property buyer pays £19,500."],
+["Why does £1 extra cost a first-time buyer £5,000 more?", "First-time buyer relief is all-or-nothing. At £500,000 the bill is £10,000 (5% of the slice above £300,000). At £500,001 relief disappears entirely and standard rates apply to the whole price: £15,000. Negotiating under £500,000 can be worth thousands."],
+["Does this cover Scotland and Wales?", "No. Scotland charges Land and Buildings Transaction Tax (LBTT, 0% to £145,000, £175,000 for first-time buyers) and Wales charges Land Transaction Tax (LTT, 0% to £225,000, no first-time relief). This calculator is England and Northern Ireland SDLT only."],
+["What counts as an additional property?", "If after the purchase you own more than one residential property — a second home or buy-to-let — the higher rates add 5 percentage points to every band, including the normally zero band. Replacing your main home usually avoids it if you sell the old one, subject to HMRC's timing rules."],
+["When is SDLT due?", "The SDLT return and payment are due within 14 days of the effective date, usually completion. Your conveyancer normally files it, but the liability is yours, so check the figure against this estimate before completion."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'UK Stamp Duty Calculator (SDLT)', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'Stamp Duty Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-GB" title="UK Stamp Duty Calculator 2026 — SDLT, First-Time Buyer & Second Home" description="Stamp Duty Land Tax for England and Northern Ireland at rates from 1 April 2025: home mover, first-time buyer relief to £500,000, +5% additional property, +2% non-resident." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>Stamp Duty Calculator</nav>
+    <p class="eyebrow">United Kingdom · Property tax</p>
+    <h1>How Much Stamp Duty Will I Pay?</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> On a £295,000 home in England or Northern Ireland a home mover pays £4,750, a first-time buyer pays £0, and an additional-property buyer pays £19,500. Each rate applies only to the slice of the price inside its band.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="price">Property price (£)</label><input type="number" id="price" min="0" step="1000" value="295000" inputmode="decimal"></div>
+        <div class="field"><label for="buyer">Buyer type</label><select id="buyer">
+          <option value="main">Home mover — replacing my main home</option>
+          <option value="first">First-time buyer</option>
+          <option value="additional">Additional property — second home or buy-to-let</option>
+        </select><p class="hint">First-time relief needs every buyer to have never owned a home anywhere, and a price of £500,000 or less.</p></div>
+        <div class="field"><label for="resident">UK resident for SDLT?</label><select id="resident">
+          <option value="yes">Yes — UK resident</option>
+          <option value="no">No — add the 2% non-resident surcharge</option>
+        </select></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Stamp duty to pay</div><div class="result-value" id="r-tax">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Effective rate</span><span class="rr-value" id="r-rate">—</span></div>
+          <div class="result-row"><span class="rr-label">As a home mover</span><span class="rr-value" id="r-main">—</span></div>
+          <div class="result-row"><span class="rr-label">As a first-time buyer</span><span class="rr-value" id="r-first">—</span></div>
+          <div class="result-row"><span class="rr-label">As an additional property</span><span class="rr-value" id="r-add">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>SDLT bands from 1 April 2025</h2>
+      <p>The temporary higher thresholds ended on 31 March 2025: the nil-rate band fell back from £250,000 to £125,000 and first-time buyer relief from £425,000/£625,000 to £300,000/£500,000. Rates are sliced, so moving £1 into a higher band never re-taxes the whole price — except first-time relief, which vanishes completely above £500,000.</p>
+      <table class="ref-table"><thead><tr><th>Slice of the price</th><th>Home mover</th><th>First-time buyer (≤ £500,000)</th><th>Additional property</th></tr></thead><tbody>
+      <tr><td>Up to £125,000</td><td>0%</td><td>0%</td><td>5%</td></tr>
+      <tr><td>£125,001 to £250,000</td><td>2%</td><td>0%</td><td>7%</td></tr>
+      <tr><td>£250,001 to £300,000</td><td>5%</td><td>0%</td><td>10%</td></tr>
+      <tr><td>£300,001 to £500,000</td><td>5%</td><td>5%</td><td>10%</td></tr>
+      <tr><td>£500,001 to £925,000</td><td>5%</td><td>No relief</td><td>10%</td></tr>
+      <tr><td>£925,001 to £1,500,000</td><td>10%</td><td>No relief</td><td>15%</td></tr>
+      <tr><td>Over £1,500,000</td><td>12%</td><td>No relief</td><td>17%</td></tr>
+      </tbody></table>
+      <p>Worked examples: £250,000 costs a home mover £2,500 and a first-time buyer £0. £450,000 costs £12,500 versus £7,500 with relief. £600,000 costs £20,000 either way, because relief is lost, and £50,000 as an additional property. Non-UK residents add 2 percentage points to every band.</p>
+      <p class="source-note">Rates checked December 19, 2026 against <a href="https://www.gov.uk/stamp-duty-land-tax" rel="noopener">GOV.UK — Stamp Duty Land Tax</a> and the <a href="https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances" rel="noopener">Budget 2026 rates annex</a>. England and Northern Ireland only; estimate only, your conveyancer confirms the return.</p>
+      <p>Related: <a href="/uk/take-home-pay-calculator">take-home pay calculator</a> · <a href="/uk/child-benefit-tax-charge-calculator">Child Benefit tax charge</a> · <a href="/uk/student-loan-repayment-calculator">student loan repayments</a> · <a href="/uk">all UK tools</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { sdlt } from '../../lib/uk-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const gbp=(n)=>'£'+n.toLocaleString('en-GB',{maximumFractionDigits:0});
+  function render(){
+    const price=parseFloat($('price').value)||0;
+    const nonResident=$('resident').value==='no';
+    const r=sdlt({price,buyer:$('buyer').value,nonResident});
+    $('r-tax').textContent=gbp(r.tax);
+    $('r-sub').textContent=r.reliefLost?'First-time relief lost above £500,000 — standard rates on the whole price':'On a '+gbp(price)+' purchase';
+    $('r-rate').textContent=(r.effectiveRate*100).toFixed(2)+'%';
+    $('r-main').textContent=gbp(sdlt({price,buyer:'main',nonResident}).tax);
+    $('r-first').textContent=gbp(sdlt({price,buyer:'first',nonResident}).tax);
+    $('r-add').textContent=gbp(sdlt({price,buyer:'additional',nonResident}).tax);
+  }
+  ['price','buyer','resident'].forEach(id=>$(id).addEventListener('input',render)); render();
+</script>

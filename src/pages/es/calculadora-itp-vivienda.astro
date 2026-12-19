@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/calculadora-itp-vivienda';
+const faq = [
+["¿Cuánto ITP pago por un piso usado de 200.000 €?", "Depende de la comunidad: 12.000 € en Madrid (6 %), 14.000 € en Andalucía (7 %), 16.000 € en Galicia (8 %) y 20.000 € en Cataluña (10 %). En el País Vasco serían 8.000 € (4 % en vivienda)."],
+["¿Sobre qué importe se calcula, precio o valor de referencia?", "Sobre el mayor de los dos. Desde la Ley 11/2021 la base es el valor de referencia del Catastro si supera el precio escriturado. Consulta el valor de referencia gratis en la Sede Electrónica del Catastro antes de firmar."],
+["¿Y si compro obra nueva?", "No pagas ITP: pagas IVA del 10 % (4 % en vivienda protegida de régimen especial) más el AJD de tu comunidad, entre el 0,5 % y el 1,5 %. Esta calculadora es solo para vivienda de segunda mano."],
+["¿Hay tipos reducidos para jóvenes?", "Sí, casi todas las comunidades: por ejemplo 3,5 % en Andalucía para menores de 35 años hasta 150.000 €, 5 % en Cataluña hasta 35 años con límite de renta, o bonificación del 10 % de la cuota en Madrid para vivienda habitual hasta 250.000 €. La calculadora aplica el tipo general; confirma tu supuesto en la agencia tributaria de tu comunidad."],
+["¿Cuándo y cómo se paga?", "En los 30 días hábiles siguientes a la escritura, con el modelo 600 de tu comunidad autónoma. Sin acreditar el pago no se inscribe la vivienda en el Registro de la Propiedad."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora de ITP de vivienda usada', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Calculadora de ITP', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Calculadora ITP 2026 — Impuesto de Transmisiones por Comunidad" description="Cuánto ITP pagas al comprar vivienda usada en 2026: tipo general de cada comunidad autónoma (6 % Madrid a 13 % Cataluña), base el mayor entre precio y valor de referencia." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Calculadora de ITP</nav>
+    <p class="eyebrow">España · Impuestos de vivienda</p>
+    <h1>¿Cuánto ITP pagas por una vivienda usada?</h1>
+    <p class="subtitle"><strong>Respuesta directa:</strong> Por un piso usado de 200.000 € pagas 12.000 € en Madrid, 14.000 € en Andalucía y 20.000 € en Cataluña. El tipo lo fija cada comunidad y la base es el mayor entre el precio y el valor de referencia del Catastro.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="region">Comunidad donde está la vivienda</label><select id="region">
+          <option value="madrid">Comunidad de Madrid — 6 %</option>
+          <option value="andalucia">Andalucía — 7 %</option>
+          <option value="cataluna">Cataluña — 10 % a 13 % por tramos</option>
+          <option value="valencia">Comunitat Valenciana — 9 % (11 % si supera 1.000.000 €)</option>
+          <option value="galicia">Galicia — 8 %</option>
+          <option value="canarias">Canarias — 6,5 %</option>
+          <option value="murcia">Región de Murcia — 7,75 %</option>
+          <option value="rioja">La Rioja — 7 %</option>
+          <option value="cantabria">Cantabria — 9 %</option>
+          <option value="castillaMancha">Castilla-La Mancha — 9 %</option>
+          <option value="aragon">Aragón — 8 % a 10 % por tramos</option>
+          <option value="asturias">Asturias — 8 % / 9 % / 10 % según valor</option>
+          <option value="baleares">Illes Balears — 8 % a 13 % por tramos</option>
+          <option value="castillaLeon">Castilla y León — 8 % y 10 % por tramos</option>
+          <option value="extremadura">Extremadura — 8 % a 11 % por tramos</option>
+          <option value="navarra">Navarra (foral) — 6 %</option>
+          <option value="paisVasco">País Vasco (foral, vivienda) — 4 %</option>
+        </select></div>
+        <div class="field"><label for="price">Precio de compra (€)</label><input type="number" id="price" min="0" step="1000" value="200000" inputmode="decimal"></div>
+        <div class="field"><label for="reference">Valor de referencia del Catastro (€, si lo conoces)</label><input type="number" id="reference" min="0" step="1000" placeholder="Opcional" inputmode="decimal"><p class="hint">Si supera el precio, tributas sobre el valor de referencia (Ley 11/2021).</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">ITP a pagar</div><div class="result-value" id="r-tax">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Base imponible</span><span class="rr-value" id="r-base">—</span></div>
+          <div class="result-row"><span class="rr-label">Tipo efectivo</span><span class="rr-value" id="r-rate">—</span></div>
+          <div class="result-row"><span class="rr-label">Precio + ITP</span><span class="rr-value" id="r-total">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Tipos generales del ITP en 2026</h2>
+      <p>El ITP lo paga el comprador de vivienda de segunda mano y cada comunidad fija su tipo. En las escalas por tramos (Cataluña, Aragón, Illes Balears, Extremadura, Castilla y León) cada tipo se aplica solo a la parte del valor en ese tramo, como en el IRPF. En Asturias y la Comunitat Valenciana el tipo que corresponde al valor total se aplica a todo el importe. La Comunitat Valenciana bajó al 9 % el 1 de junio de 2026.</p>
+      <table class="ref-table"><thead><tr><th>Comunidad</th><th>Tipo general</th><th>ITP de 200.000 €</th><th>ITP de 400.000 €</th></tr></thead><tbody>
+      <tr><td>País Vasco (vivienda)</td><td>4 %</td><td>8.000 €</td><td>16.000 €</td></tr>
+      <tr><td>Madrid / Navarra</td><td>6 %</td><td>12.000 €</td><td>24.000 €</td></tr>
+      <tr><td>Canarias</td><td>6,5 %</td><td>13.000 €</td><td>26.000 €</td></tr>
+      <tr><td>Andalucía / La Rioja</td><td>7 %</td><td>14.000 €</td><td>28.000 €</td></tr>
+      <tr><td>Murcia</td><td>7,75 %</td><td>15.500 €</td><td>31.000 €</td></tr>
+      <tr><td>Galicia / Aragón / Asturias / Baleares</td><td>8 % inicial</td><td>16.000 €</td><td>32.000–36.000 €</td></tr>
+      <tr><td>Cantabria / Castilla-La Mancha / C. Valenciana</td><td>9 %</td><td>18.000 €</td><td>36.000 €</td></tr>
+      <tr><td>Cataluña</td><td>10 % a 13 %</td><td>20.000 €</td><td>40.000 €</td></tr>
+      </tbody></table>
+      <p>Ejemplo con valor de referencia: compras por 150.000 € en Andalucía pero el Catastro valora el inmueble en 180.000 €. La base es 180.000 € y el ITP al 7 % sale 12.600 €, no 10.500 €. Por eso conviene consultar el valor de referencia antes de negociar el precio.</p>
+      <p class="source-note">Tipos revisados el 19 de diciembre de 2026 según el Ministerio de Hacienda, «Tributación Autonómica. Medidas 2026», y el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359" rel="noopener">texto refundido de la Ley del ITP y AJD (BOE)</a>. Tipo general sin reducidos ni bonificaciones; cálculo orientativo.</p>
+      <p>Relacionado: <a href="/es/calculadora-finiquito">calculadora de finiquito</a> · <a href="/es/recordatorio-de-pago">recordatorio de pago</a> · <a href="/es/factura">generador de facturas</a> · <a href="/es">todas las herramientas</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { itpEspana } from '../../lib/es-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const eur=(n)=>n.toLocaleString('es-ES',{maximumFractionDigits:0})+' €';
+  function render(){
+    const price=parseFloat($('price').value)||0;
+    const r=itpEspana({price,referenceValue:parseFloat($('reference').value)||0,region:$('region').value});
+    $('r-tax').textContent=eur(r.tax);
+    $('r-sub').textContent=r.regionName+' · tipo general vivienda usada';
+    $('r-base').textContent=eur(r.base);
+    $('r-rate').textContent=(r.effectiveRate*100).toFixed(2).replace('.',',')+' %';
+    $('r-total').textContent=eur(price+r.tax);
+  }
+  ['region','price','reference'].forEach(id=>$(id).addEventListener('input',render)); render();
+</script>

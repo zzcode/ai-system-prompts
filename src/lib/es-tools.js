@@ -125,3 +125,36 @@ export function cobroTotals({ amount = 0, annualRatePercent = 0, daysOverdue = 0
   const interest = principal * Math.max(0, Number(annualRatePercent) || 0) / 100 * days / 365;
   return { principal, days, interest, total: principal + interest };
 }
+
+// ITP vivienda usada España, tipos generales 2026 por comunidad (Ministerio
+// de Hacienda, Tributación Autonómica 2026), revisado 2026-12-19.
+// mode: flat = tipo único sobre todo; scale = por tramos; whole = tipo según
+// valor total aplicado a todo. Base = mayor(precio, valor de referencia).
+export const ITP_RATES = {
+  andalucia:{name:'Andalucía',mode:'flat',rate:0.07},
+  aragon:{name:'Aragón',mode:'scale',bands:[[400000,0.08],[450000,0.085],[500000,0.09],[750000,0.095],[Infinity,0.10]]},
+  asturias:{name:'Asturias',mode:'whole',bands:[[300000,0.08],[500000,0.09],[Infinity,0.10]]},
+  baleares:{name:'Illes Balears',mode:'scale',bands:[[400000,0.08],[600000,0.09],[1000000,0.10],[2000000,0.12],[Infinity,0.13]]},
+  canarias:{name:'Canarias',mode:'flat',rate:0.065},
+  cantabria:{name:'Cantabria',mode:'flat',rate:0.09},
+  castillaMancha:{name:'Castilla-La Mancha',mode:'flat',rate:0.09},
+  castillaLeon:{name:'Castilla y León',mode:'scale',bands:[[250000,0.08],[Infinity,0.10]]},
+  cataluna:{name:'Cataluña',mode:'scale',bands:[[600000,0.10],[900000,0.11],[1500000,0.12],[Infinity,0.13]]},
+  valencia:{name:'Comunitat Valenciana',mode:'whole',bands:[[1000000,0.09],[Infinity,0.11]]},
+  extremadura:{name:'Extremadura',mode:'scale',bands:[[360000,0.08],[600000,0.10],[Infinity,0.11]]},
+  galicia:{name:'Galicia',mode:'flat',rate:0.08},
+  madrid:{name:'Comunidad de Madrid',mode:'flat',rate:0.06},
+  murcia:{name:'Región de Murcia',mode:'flat',rate:0.0775},
+  rioja:{name:'La Rioja',mode:'flat',rate:0.07},
+  navarra:{name:'Navarra (foral)',mode:'flat',rate:0.06},
+  paisVasco:{name:'País Vasco (foral, vivienda)',mode:'flat',rate:0.04},
+};
+export function itpEspana({ price = 0, referenceValue = 0, region = 'madrid' } = {}) {
+  const base = Math.max(Math.max(0, Number(price) || 0), Math.max(0, Number(referenceValue) || 0));
+  const r = ITP_RATES[region] || ITP_RATES.madrid;
+  let tax = 0;
+  if (r.mode === 'flat') tax = base * r.rate;
+  else if (r.mode === 'whole') { const b = r.bands.find(([cap]) => base <= cap); tax = base * b[1]; }
+  else { let prev = 0; for (const [cap, rate] of r.bands) { const slice = Math.max(0, Math.min(base, cap) - prev); tax += slice * rate; prev = cap; if (base <= cap) break; } }
+  return { base, tax, effectiveRate: base ? tax / base : 0, regionName: r.name };
+}
