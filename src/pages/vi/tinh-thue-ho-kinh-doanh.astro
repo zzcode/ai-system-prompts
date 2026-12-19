@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { hoKinhDoanh, formatVND } from '../../lib/vi-tools.js';
+const url = 'https://www.kodatools.com/vi/tinh-thue-ho-kinh-doanh';
+const example = hoKinhDoanh({ revenue: 2_000_000_000, sector: 'retail', costs: 1_600_000_000, year: 2026 });
+const faq = [
+  ["Doanh thu dưới 1 tỷ đồng có phải nộp thuế không?", "Không phải nộp thuế GTGT và thuế TNCN nếu doanh thu năm từ 1 tỷ đồng trở xuống (Nghị định 141/2026/NĐ-CP nâng ngưỡng miễn từ 500 triệu lên 1 tỷ, áp dụng từ 01/01/2026). Nhưng bạn vẫn phải thông báo doanh thu thực tế với cơ quan thuế một lần mỗi năm, hạn chót 31/01 năm sau. Doanh thu năm 2026 thông báo trước 31/01/2027; nếu bạn đã nộp thuế theo ngưỡng 500 triệu cũ, phần đã nộp được bù trừ hoặc hoàn."],
+  ["Thuế khoán còn áp dụng không?", "Không. Từ 01/01/2026, hộ kinh doanh và cá nhân kinh doanh không còn nộp thuế theo phương pháp khoán mà tự kê khai, tự nộp theo doanh thu thực tế (Nghị quyết 198/2025/QH15). Lệ phí môn bài cũng được bãi bỏ cùng thời điểm."],
+  ["Hai cách tính thuế TNCN khác nhau thế nào?", "Cách A tính theo tỷ lệ trên doanh thu: thuế TNCN = (doanh thu − 1 tỷ) × tỷ lệ ngành (bán lẻ 0,5%, sản xuất/vận tải 1,5%, dịch vụ 2%). Cách B tính theo lợi nhuận: (doanh thu − chi phí được trừ) × 15% nếu doanh thu đến 3 tỷ. Năm 2026 doanh thu trên 1–3 tỷ được chọn cách có lợi hơn; từ 2027 quyền chọn mở rộng đến 10 tỷ (Luật 33/2026/QH16). Cách B cần sổ sách, chứng từ chi phí đầy đủ."],
+  ["Giảm 30% thuế TNCN năm 2026–2027 áp dụng cho ai?", "Hộ kinh doanh, cá nhân kinh doanh cư trú có doanh thu năm từ 10 tỷ đồng trở xuống được giảm 30% số thuế TNCN phải nộp trong hai năm 2026 và 2027, không phân biệt cách tính A hay B (Nghị định 398/2026/NĐ-CP). Nếu cuối năm doanh thu vượt 10 tỷ, phần đã giảm phải nộp bổ sung. Khoản giảm này chỉ áp dụng cho thu nhập kinh doanh, không áp dụng cho tiền lương."],
+  ["Thuế GTGT của hộ kinh doanh tính trên toàn bộ doanh thu?", "Đúng. Thuế GTGT theo phương pháp trực tiếp = doanh thu toàn bộ × tỷ lệ ngành (bán lẻ 1%, sản xuất/vận tải 3%, dịch vụ 5%), không trừ ngưỡng 1 tỷ như thuế TNCN cách A. Riêng năm 2026, hàng hóa/dịch vụ thuộc diện giảm thuế GTGT và có hóa đơn được giảm 20% tỷ lệ (ví dụ bán lẻ còn 0,8%) theo Nghị định 174/2025/NĐ-CP, áp dụng đến 31/12/2026."],
+  ["Bán hàng trên Shopee, TikTok Shop bị khấu trừ 1,5% là thuế gì?", "Đó là thuế sàn thương mại điện tử khấu trừ, nộp thay theo từng đơn (Nghị định 117/2025/NĐ-CP): với hàng hóa gồm GTGT 1% + TNCN 0,5% trên doanh thu mỗi đơn, không trừ phí sàn. Đây là khoản nộp trước; nếu doanh thu năm của bạn từ 1 tỷ trở xuống, phần đã khấu trừ được bù trừ hoặc hoàn khi bạn thông báo doanh thu."],
+  ["Hạn nộp tờ khai quý và thông báo doanh thu là khi nào?", "Hộ doanh thu trên 1 tỷ kê khai theo quý, hạn chót là ngày cuối tháng đầu quý sau — quý 4/2026 nộp trước 31/01/2027. Hộ doanh thu từ 1 tỷ trở xuống thông báo doanh thu một lần, cũng trước 31/01 năm sau. Năm 2027, 31/01 rơi vào Chủ nhật nên hạn được lùi sang 01/02/2027 theo quy định về ngày nghỉ."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Tính Thuế Hộ Kinh Doanh 2026–2027', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Công cụ Việt Nam', item: 'https://www.kodatools.com/vi' }, { '@type': 'ListItem', position: 2, name: 'Tính Thuế Hộ Kinh Doanh', item: url }] },
+];
+---
+<BaseLayout lang="vi" title="Tính Thuế Hộ Kinh Doanh 2026–2027 — Bỏ Thuế Khoán" description="Hộ bán lẻ doanh thu 2 tỷ năm 2026 nộp tổng 19.500.000đ thuế (GTGT 16 triệu + TNCN 3,5 triệu sau giảm 30%). So sánh hai cách tính TNCN, ngưỡng miễn 1 tỷ và hạn nộp 31/01/2027." schema={schema} alternates={[{ hreflang: 'vi', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/vi">Công cụ Việt Nam</a><span class="sep">/</span>Tính Thuế Hộ Kinh Doanh</nav>
+    <p class="eyebrow">Việt Nam · Thuế 2026–2027 · Miễn phí</p>
+    <h1>Tính Thuế Hộ Kinh Doanh 2026–2027</h1>
+    <p class="subtitle"><strong>Trả lời nhanh:</strong> doanh thu năm từ <strong>1 tỷ đồng trở xuống được miễn cả thuế GTGT và TNCN</strong>, chỉ cần thông báo doanh thu trước 31/01/2027. Trên 1 tỷ, ví dụ hộ bán lẻ doanh thu 2 tỷ, chi phí 1,6 tỷ năm 2026 nộp tổng <strong>{formatVND(example.total)}</strong> theo cách tính theo doanh thu — rẻ hơn nhiều so với cách tính theo lợi nhuận ({formatVND(example.gtgt + example.tncnB)}). Nhập số của bạn để so cả hai cách.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="revenue">Doanh thu năm (đồng)</label><input type="number" id="revenue" min="0" step="10000000" value="2000000000" inputmode="numeric"><p class="hint">Tổng doanh thu cả năm, gồm cả bán trên sàn thương mại điện tử.</p></div>
+        <div class="field"><label for="sector">Ngành nghề chính</label><select id="sector">
+          <option value="retail" selected>Phân phối, cung cấp hàng hóa (bán lẻ, bán hàng online) — GTGT 1%, TNCN 0,5%</option>
+          <option value="production">Sản xuất, vận tải, dịch vụ gắn với hàng hóa, xây dựng có bao thầu — GTGT 3%, TNCN 1,5%</option>
+          <option value="services">Dịch vụ, xây dựng không bao thầu nguyên vật liệu — GTGT 5%, TNCN 2%</option>
+          <option value="other">Hoạt động kinh doanh khác — GTGT 2%, TNCN 1%</option>
+          <option value="rentalDigital">Cho thuê tài sản, sản phẩm/dịch vụ nội dung số — GTGT 5%, TNCN 5%</option>
+        </select></div>
+        <div class="field"><label for="costs">Chi phí được trừ trong năm (đồng)</label><input type="number" id="costs" min="0" step="10000000" value="1600000000" inputmode="numeric"><p class="hint">Chỉ dùng cho cách B (theo lợi nhuận). Cần sổ sách, hóa đơn chứng từ.</p></div>
+        <div class="field"><label for="year">Năm tính thuế</label><select id="year">
+          <option value="2026" selected>2026 — chọn cách tính đến 3 tỷ, GTGT giảm 20% tỷ lệ</option>
+          <option value="2027">2027 — chọn cách tính đến 10 tỷ</option>
+        </select></div>
+        <div class="field"><label><input type="checkbox" id="gtgt-reduction" checked> Áp dụng giảm 20% tỷ lệ thuế GTGT năm 2026 (hàng hóa/dịch vụ thuộc diện giảm, có hóa đơn)</label></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Tổng thuế phải nộp (cách có lợi nhất)</div><div class="result-value" id="r-total">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Thuế GTGT (trên toàn bộ doanh thu)</span><span class="rr-value" id="r-gtgt">—</span></div>
+          <div class="result-row"><span class="rr-label">Thuế TNCN cách A — theo doanh thu</span><span class="rr-value" id="r-tncn-a">—</span></div>
+          <div class="result-row"><span class="rr-label">Thuế TNCN cách B — theo lợi nhuận</span><span class="rr-value" id="r-tncn-b">—</span></div>
+          <div class="result-row"><span class="rr-label">Cách nên chọn</span><span class="rr-value" id="r-method">—</span></div>
+        </div>
+        <p class="hint" id="r-note"></p>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Cách tính từ năm 2026</h2>
+      <p><strong>Nhóm 1 — doanh thu đến 1 tỷ:</strong> không nộp thuế GTGT, không nộp thuế TNCN. Bạn chỉ thông báo doanh thu thực tế một lần mỗi năm, hạn chót 31/01 năm sau (doanh thu 2026 → trước 31/01/2027, lùi sang 01/02 vì 31/01 là Chủ nhật). Nếu sàn thương mại điện tử đã khấu trừ 1,5% trên từng đơn, phần đó được bù trừ hoặc hoàn.</p>
+      <p><strong>Nhóm 2 trở lên — doanh thu trên 1 tỷ:</strong> thuế GTGT = doanh thu × tỷ lệ ngành, tính trên toàn bộ doanh thu. Thuế TNCN chọn một trong hai cách nếu doanh thu trong ngưỡng được chọn (đến 3 tỷ năm 2026, đến 10 tỷ từ 2027): cách A = (doanh thu − 1 tỷ) × tỷ lệ TNCN của ngành; cách B = (doanh thu − chi phí được trừ) × 15% (doanh thu 3–50 tỷ là 17%, trên 50 tỷ là 20% và bắt buộc cách B). Cả hai cách đều được <strong>giảm 30% thuế TNCN trong năm 2026–2027</strong> nếu doanh thu không quá 10 tỷ.</p>
+      <p>Với hộ bán lẻ, cách A gần như luôn rẻ hơn: chi phí phải chiếm trên 98% doanh thu thì cách B mới thắng. Ngược lại, hộ dịch vụ có chi phí cao (thuê mặt bằng, nhân công) nên tính kỹ cách B — nhưng phải có hóa đơn, chứng từ và sổ sách theo quy định, và việc chuyển đổi cách tính có điều kiện ổn định theo hướng dẫn của cơ quan thuế.</p>
+      <table class="ref-table"><thead><tr><th>Ngành nghề</th><th>Thuế GTGT</th><th>Thuế TNCN cách A</th><th>Khấu trừ trên sàn</th></tr></thead><tbody>
+      <tr><td>Phân phối, cung cấp hàng hóa</td><td>1%</td><td>0,5%</td><td>1,5%</td></tr>
+      <tr><td>Sản xuất, vận tải, dịch vụ gắn với hàng hóa</td><td>3%</td><td>1,5%</td><td>4,5%</td></tr>
+      <tr><td>Dịch vụ, xây dựng không bao thầu</td><td>5%</td><td>2%</td><td>7%</td></tr>
+      <tr><td>Hoạt động khác</td><td>2%</td><td>1%</td><td>—</td></tr>
+      <tr><td>Cho thuê tài sản, nội dung số</td><td>5%</td><td>5%</td><td>—</td></tr>
+      </tbody></table>
+      <p>Doanh thu trên 1 tỷ còn phải dùng hóa đơn điện tử khởi tạo từ máy tính tiền kết nối cơ quan thuế. Hộ có nhiều ngành nghề hoặc nhiều địa điểm được phân bổ ngưỡng trừ 1 tỷ cho ngành/địa điểm tự chọn, tổng không quá 1 tỷ mỗi năm — công cụ này tính cho một ngành chính, hãy cộng dồn doanh thu mọi địa điểm trước khi nhập.</p>
+      <p class="source-note">Đối chiếu ngày 19/12/2026 theo Nghị quyết 198/2025/QH15 (bỏ thuế khoán), Nghị định 68/2026/NĐ-CP và Nghị định 141/2026/NĐ-CP (ngưỡng miễn 1 tỷ), Nghị định 398/2026/NĐ-CP (giảm 30% TNCN), Luật 33/2026/QH16 (ngưỡng chọn cách tính từ 2027), Nghị định 117/2025/NĐ-CP (khấu trừ trên sàn). Tra cứu văn bản tại <a href="https://www.gdt.gov.vn" rel="noopener">Tổng cục Thuế</a>. Kết quả là ước tính cho một ngành nghề; số chính thức theo tờ khai và hướng dẫn của cơ quan thuế quản lý trực tiếp. Văn bản tiếng Việt đang chờ người bản ngữ rà soát.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Câu hỏi thường gặp</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Công cụ liên quan: <a href="/vi/tinh-phi-san-shopee-tiktok-shop">tính phí sàn Shopee &amp; TikTok Shop</a> · <a href="/vi/tinh-luong-gross-net">tính lương Gross sang Net</a> · <a href="/vi">công cụ Việt Nam</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { hoKinhDoanh, formatVND } from '../../lib/vi-tools.js';
+const $ = (id) => document.getElementById(id);
+function render() {
+  const year = Number($('year').value);
+  const r = hoKinhDoanh({
+    revenue: Number($('revenue').value) || 0,
+    sector: $('sector').value,
+    costs: Number($('costs').value) || 0,
+    year,
+    gtgtReduction: $('gtgt-reduction').checked,
+  });
+  $('r-total').textContent = formatVND(r.total);
+  if (r.exempt) {
+    $('r-sub').textContent = 'Nhóm 1 — được miễn thuế GTGT và TNCN';
+    $('r-gtgt').textContent = formatVND(0);
+    $('r-tncn-a').textContent = formatVND(0);
+    $('r-tncn-b').textContent = 'Không cần tính';
+    $('r-method').textContent = 'Miễn thuế';
+    $('r-note').textContent = `Bạn vẫn phải thông báo doanh thu thực tế trước ${r.deadline}. Thuế sàn đã khấu trừ 1,5% (nếu có) được bù trừ hoặc hoàn.`;
+    return;
+  }
+  $('r-sub').textContent = `Nhóm ${r.group} · năm ${year}` + (r.reductionApplied ? ' · đã giảm 30% thuế TNCN' : '');
+  $('r-gtgt').textContent = formatVND(r.gtgt);
+  $('r-tncn-a').textContent = formatVND(r.tncnA);
+  $('r-tncn-b').textContent = formatVND(r.tncnB);
+  $('r-method').textContent = r.canChoose
+    ? (r.bestMethod === 'A' ? 'Cách A — theo doanh thu' : 'Cách B — theo lợi nhuận')
+    : 'Cách B — bắt buộc (vượt ngưỡng được chọn)';
+  $('r-note').textContent = r.canChoose
+    ? `Doanh thu trong ngưỡng được chọn cách tính (đến ${formatVND(r.choiceCeiling)} năm ${year}). Cách B chỉ dùng được khi có đủ sổ sách, chứng từ chi phí.`
+    : `Doanh thu vượt ngưỡng được chọn của năm ${year} (${formatVND(r.choiceCeiling)}), thuế TNCN tính theo lợi nhuận ${(r.profitRate * 100)}%.`;
+}
+['revenue', 'sector', 'costs', 'year', 'gtgt-reduction'].forEach((id) => $(id).addEventListener('input', render));
+render();
+</script>

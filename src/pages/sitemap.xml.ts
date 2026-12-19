@@ -281,6 +281,13 @@ const staticPages = [
   { url: '/es/comprobar-modelos-openai-retirados', priority: '0.9', changefreq: 'monthly' },
   { url: '/id/cek-model-openai-dihentikan', priority: '0.9', changefreq: 'monthly' },
   { url: '/th/openai-model-retirement-check', priority: '0.9', changefreq: 'monthly' },
+  // Phase 26 (2026-12-19): Vietnam market pilot, 5 tools + hub
+  { url: '/vi', priority: '0.9', changefreq: 'weekly' },
+  { url: '/vi/tinh-thue-ho-kinh-doanh', priority: '0.9', changefreq: 'monthly' },
+  { url: '/vi/tinh-thue-luong-thang-13-thuong-tet', priority: '0.9', changefreq: 'monthly' },
+  { url: '/vi/tinh-luong-gross-net', priority: '0.9', changefreq: 'monthly' },
+  { url: '/vi/tinh-phi-san-shopee-tiktok-shop', priority: '0.9', changefreq: 'monthly' },
+  { url: '/vi/lich-nghi-le-2027', priority: '0.9', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },

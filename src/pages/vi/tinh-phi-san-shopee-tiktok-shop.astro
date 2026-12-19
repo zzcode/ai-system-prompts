@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { sellerProfit, formatVND } from '../../lib/vi-tools.js';
+const url = 'https://www.kodatools.com/vi/tinh-phi-san-shopee-tiktok-shop';
+const example = sellerProfit({ platform: 'shopee', price: 200_000, cost: 100_000, categoryRate: 16.5 });
+const faq = [
+  ["Bán một đơn 200.000đ trên Shopee bị trừ bao nhiêu phí?", "Ngành thời trang, shop thường, hộ kinh doanh: phí cố định 16,5% là 33.000đ, phí xử lý giao dịch 6% là 12.000đ, phí hạ tầng 3.000đ/đơn và thuế khấu trừ 1,5% là 3.000đ. Tổng phí 51.000đ, bạn nhận về 149.000đ trước khi trừ giá vốn, quảng cáo và hỗ trợ vận chuyển."],
+  ["Phí cố định Shopee theo ngành hàng là bao nhiêu?", "Từ 23/05/2026, phí cố định shop thường dao động 1,5%–17% tùy ngành cấp 3, đã gồm thuế GTGT: thời trang 13,5%–16,5%, mỹ phẩm 17%, thực phẩm khô 10%, mẹ và bé 10,5%, điện thoại/laptop 2%, xe máy 1,5%. Công cụ này lấy mức trần của khoảng làm mặc định và cho bạn sửa lại đúng ngành của shop trong Seller Centre."],
+  ["Phí xử lý giao dịch 6% tính trên cơ sở nào?", "Cả Shopee (từ 01/05/2026) và TikTok Shop (từ 09/05/2026) đều thu 6% đã gồm thuế. Cơ sở tính gồm giá sản phẩm và một phần phí vận chuyển người mua trả, trừ hoàn tiền — công cụ này tính đơn giản trên giá bán nên số thực tế có thể chênh nhẹ theo từng đơn. Ngoài ra mỗi đơn còn phí cố định 3.000đ (Shopee gọi là phí hạ tầng, TikTok Shop là phí xử lý đơn hàng)."],
+  ["Thuế khấu trừ 1,5% trên sàn là gì, doanh nghiệp có bị trừ không?", "Sàn thương mại điện tử có chức năng đặt hàng và thanh toán phải khấu trừ, nộp thay thuế cho hộ kinh doanh, cá nhân kinh doanh theo từng đơn (Nghị định 117/2025/NĐ-CP): hàng hóa 1,5% gồm GTGT 1% và TNCN 0,5%. Doanh nghiệp có mã số thuế và tự kê khai thì không bị khấu trừ khoản này — tắt tùy chọn trong công cụ. Hộ doanh thu năm từ 1 tỷ trở xuống được bù trừ hoặc hoàn phần đã khấu trừ."],
+  ["Voucher Xtra và PiShip có nên tham gia không?", "Voucher Xtra của Shopee thu 5,5% giá sản phẩm, tối đa 50.000đ/sản phẩm; TikTok Shop khoảng 5%, tối đa 50.000đ. PiShip của Shopee là 2.700đ/đơn bảo vệ phí vận chuyển hàng hoàn. Chỉ tham gia khi tỷ lệ chuyển đổi tăng đủ bù phí: hãy bật/tắt trong công cụ và so lợi nhuận mỗi đơn ở cùng mức giá. Freeship Xtra cho shop thường đã ngừng từ 01/04/2025 nên không còn khoản phí này."],
+  ["Đặt giá bán thế nào để không lỗ phí sàn?", "Lấy giá vốn cộng phí cố định mỗi đơn, chia cho (1 − tổng tỷ lệ phí biến đổi). Ví dụ thời trang Shopee: tỷ lệ biến đổi 16,5% + 6% + 1,5% = 24%, giá vốn 100.000đ thì giá hòa vốn khoảng 135.500đ chưa gồm quảng cáo. Công cụ hiển thị giá hòa vốn theo đúng ngành và tùy chọn của bạn."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Tính Phí Sàn Shopee & TikTok Shop', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Công cụ Việt Nam', item: 'https://www.kodatools.com/vi' }, { '@type': 'ListItem', position: 2, name: 'Tính Phí Sàn Shopee & TikTok Shop', item: url }] },
+];
+---
+<BaseLayout lang="vi" title="Tính Phí Sàn Shopee & TikTok Shop — Lợi Nhuận Mỗi Đơn" description="Đơn thời trang 200.000đ trên Shopee mất 51.000đ phí (cố định 16,5%, giao dịch 6%, 3.000đ/đơn, thuế 1,5%). Tính lợi nhuận và giá hòa vốn theo ngành hàng cho cả Shopee và TikTok Shop." schema={schema} alternates={[{ hreflang: 'vi', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/vi">Công cụ Việt Nam</a><span class="sep">/</span>Tính Phí Sàn Shopee &amp; TikTok Shop</nav>
+    <p class="eyebrow">Việt Nam · Bán hàng online · Miễn phí</p>
+    <h1>Tính Phí Sàn Shopee &amp; TikTok Shop</h1>
+    <p class="subtitle"><strong>Trả lời nhanh:</strong> đơn thời trang <strong>200.000đ</strong> trên Shopee, hộ kinh doanh, bị trừ <strong>{formatVND(example.fees)}</strong> phí và thuế, nhận về {formatVND(example.received)}; giá vốn 100.000đ thì lợi nhuận {formatVND(example.profit)} chưa gồm quảng cáo. Chọn sàn, ngành hàng và giá bán của bạn để tính lại.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="platform">Sàn thương mại điện tử</label><select id="platform">
+          <option value="shopee" selected>Shopee — shop thường</option>
+          <option value="tiktok">TikTok Shop — shop thường</option>
+          <option value="tiktok-mall">TikTok Shop Mall</option>
+        </select></div>
+        <div class="field"><label for="category">Ngành hàng</label><select id="category"></select><p class="hint">Mức phí mặc định lấy trần khoảng phí của ngành; sửa lại đúng ngành cấp 3 của shop ở ô bên dưới.</p></div>
+        <div class="field"><label for="rate">Phí cố định / hoa hồng nền tảng (%)</label><input type="number" id="rate" min="0" max="40" step="0.1" value="16.5" inputmode="decimal"></div>
+        <div class="field"><label for="price">Giá bán mỗi đơn (đồng)</label><input type="number" id="price" min="0" step="1000" value="200000" inputmode="numeric"></div>
+        <div class="field"><label for="cost">Giá vốn + đóng gói mỗi đơn (đồng)</label><input type="number" id="cost" min="0" step="1000" value="100000" inputmode="numeric"></div>
+        <div class="field"><label for="ads">Quảng cáo + hỗ trợ vận chuyển mỗi đơn (đồng)</label><input type="number" id="ads" min="0" step="1000" value="0" inputmode="numeric"></div>
+        <div class="field"><label><input type="checkbox" id="voucher"> Tham gia Voucher Xtra</label></div>
+        <div class="field"><label><input type="checkbox" id="piship"> PiShip Shopee (2.700đ/đơn, bảo vệ phí hoàn hàng)</label></div>
+        <div class="field"><label><input type="checkbox" id="withholding" checked> Tôi là hộ kinh doanh/cá nhân — sàn khấu trừ thuế 1,5%</label></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Lợi nhuận mỗi đơn</div><div class="result-value" id="r-profit">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Phí cố định / hoa hồng</span><span class="rr-value" id="r-category">—</span></div>
+          <div class="result-row"><span class="rr-label">Phí xử lý giao dịch 6%</span><span class="rr-value" id="r-transaction">—</span></div>
+          <div class="result-row"><span class="rr-label">Phí cố định mỗi đơn (3.000đ)</span><span class="rr-value" id="r-per-order">—</span></div>
+          <div class="result-row"><span class="rr-label">Voucher Xtra / PiShip</span><span class="rr-value" id="r-extras">—</span></div>
+          <div class="result-row"><span class="rr-label">Thuế khấu trừ 1,5%</span><span class="rr-value" id="r-tax">—</span></div>
+          <div class="result-row"><span class="rr-label">Số tiền nhận về từ sàn</span><span class="rr-value" id="r-received">—</span></div>
+          <div class="result-row"><span class="rr-label">Giá bán hòa vốn</span><span class="rr-value" id="r-breakeven">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Phí sàn gồm những gì từ năm 2026</h2>
+      <p><strong>Shopee (shop thường):</strong> phí cố định theo ngành cấp 3 từ 1,5% đến 17% (biểu phí 23/05/2026, đã gồm GTGT), phí xử lý giao dịch 6% từ 01/05/2026, phí hạ tầng 3.000đ mỗi đơn. Tùy chọn: Voucher Xtra 5,5% tối đa 50.000đ/sản phẩm, PiShip 2.700đ/đơn. Freeship Xtra cho shop thường đã ngừng từ 01/04/2025.</p>
+      <p><strong>TikTok Shop:</strong> hoa hồng nền tảng shop thường 1,5%–16% (ngành chưa liệt kê mặc định 14%), Mall 1,5%–19,8% (mặc định 16%, mỹ phẩm chăm sóc cá nhân cao nhất), phí giao dịch 6% từ 09/05/2026, phí xử lý đơn hàng 3.000đ mỗi đơn, đơn từ 10kg còn phí vận hành logistics. Voucher Xtra khoảng 5%, tối đa 50.000đ/sản phẩm.</p>
+      <p><strong>Thuế khấu trừ:</strong> nếu bạn là hộ kinh doanh hoặc cá nhân bán hàng hóa, sàn khấu trừ 1,5% doanh thu mỗi đơn (GTGT 1% + TNCN 0,5%, Nghị định 117/2025/NĐ-CP) và nộp thay cơ quan thuế. Đây là nộp trước: doanh thu năm từ 1 tỷ trở xuống được bù trừ hoặc hoàn, trên 1 tỷ đối chiếu với thuế phải nộp theo <a href="/vi/tinh-thue-ho-kinh-doanh">công cụ thuế hộ kinh doanh</a>. Doanh nghiệp tự kê khai không bị khấu trừ khoản này.</p>
+      <p>Công cụ tính phí giao dịch trên giá bán; cơ sở tính chính thức của sàn còn gồm một phần phí vận chuyển người mua trả và trừ hoàn tiền, nên từng đơn thực tế có thể chênh nhẹ. Phí Shopee Mall chưa gồm trong công cụ — shop Mall hãy nhập tay mức phí cố định của ngành mình.</p>
+      <p class="source-note">Đối chiếu ngày 19/12/2026 theo biểu phí chính thức <a href="https://banhang.shopee.vn/edu/article/27540" rel="noopener">Shopee Seller Education</a>, <a href="https://seller-vn.tiktok.com/university/essay?knowledge_id=8858869405370113&amp;lang=vi-VN" rel="noopener">TikTok Shop Seller University</a> và Nghị định 117/2025/NĐ-CP. Phí sàn thay đổi nhiều lần trong năm 2026; kiểm tra lại trong Seller Centre trước khi định giá. Văn bản tiếng Việt đang chờ người bản ngữ rà soát.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Câu hỏi thường gặp</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Công cụ liên quan: <a href="/vi/tinh-thue-ho-kinh-doanh">tính thuế hộ kinh doanh</a> · <a href="/vi/tinh-luong-gross-net">tính lương Gross sang Net</a> · <a href="/vi">công cụ Việt Nam</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { PARAMS, sellerProfit, formatVND } from '../../lib/vi-tools.js';
+const $ = (id) => document.getElementById(id);
+const CATEGORIES = {
+  shopee: [
+    ['fashion', 'Thời trang'], ['beauty', 'Sắc đẹp'], ['health', 'Sức khỏe'],
+    ['food', 'Thực phẩm & đồ uống'], ['motherBaby', 'Mẹ và bé'],
+    ['homeCleaning', 'Nhà cửa — tẩy rửa'], ['homeLiving', 'Nhà cửa & đời sống khác'],
+    ['phones', 'Điện thoại & phụ kiện (máy)'], ['computers', 'Máy tính & laptop'],
+    ['accessories', 'Phụ kiện máy tính'], ['appliances', 'Điện gia dụng nhà bếp'],
+    ['books', 'Sách & tạp chí'], ['pets', 'Thú cưng'], ['motorbike', 'Mô tô, xe máy'],
+  ],
+  tiktok: [
+    ['fashion', 'Thời trang'], ['beauty', 'Làm đẹp & chăm sóc cá nhân'],
+    ['health', 'Sức khỏe'], ['electronics', 'Điện tử & điện gia dụng'],
+    ['grocery', 'Thực phẩm & tạp hóa'], ['homeLiving', 'Nhà cửa & đời sống'],
+  ],
+};
+function platformKey() { return $('platform').value === 'shopee' ? 'shopee' : 'tiktok'; }
+function fillCategories() {
+  const key = platformKey();
+  const sel = $('category');
+  sel.innerHTML = '';
+  for (const [value, label] of CATEGORIES[key]) {
+    const opt = document.createElement('option');
+    opt.value = value; opt.textContent = label;
+    sel.appendChild(opt);
+  }
+  syncRate();
+}
+function syncRate() {
+  const key = platformKey();
+  const cat = $('category').value;
+  const rate = key === 'shopee'
+    ? PARAMS.seller.shopee.categories[cat]
+    : PARAMS.seller.tiktok.categories[cat][$('platform').value === 'tiktok-mall' ? 'mall' : 'ordinary'];
+  $('rate').value = (rate * 100).toFixed(1);
+}
+function render() {
+  const r = sellerProfit({
+    platform: platformKey(),
+    price: Number($('price').value) || 0,
+    cost: Number($('cost').value) || 0,
+    categoryRate: Number($('rate').value) || 0,
+    voucherXtra: $('voucher').checked,
+    piship: $('piship').checked,
+    withholding: $('withholding').checked,
+    adsPerOrder: Number($('ads').value) || 0,
+  });
+  $('r-profit').textContent = formatVND(r.profit);
+  $('r-sub').textContent = `Biên lợi nhuận ${(r.margin * 100).toFixed(1).replace('.', ',')}% trên giá bán · tổng phí ${formatVND(r.fees)}`;
+  $('r-category').textContent = '−' + formatVND(r.categoryFee);
+  $('r-transaction').textContent = '−' + formatVND(r.transactionFee);
+  $('r-per-order').textContent = '−' + formatVND(r.perOrderFee);
+  $('r-extras').textContent = '−' + formatVND(r.voucherFee + r.pishipFee);
+  $('r-tax').textContent = '−' + formatVND(r.taxWithheld);
+  $('r-received').textContent = formatVND(r.received);
+  $('r-breakeven').textContent = r.breakEvenPrice ? formatVND(r.breakEvenPrice) : '—';
+}
+$('platform').addEventListener('input', () => { fillCategories(); render(); });
+$('category').addEventListener('input', () => { syncRate(); render(); });
+['rate', 'price', 'cost', 'ads', 'voucher', 'piship', 'withholding'].forEach((id) => $(id).addEventListener('input', render));
+fillCategories();
+render();
+</script>

@@ -48,5 +48,5 @@ test('manual preference outranks browser language, no more auto jumps', () => {
 });
 
 test('every locale has a hub', () => {
-  assert.deepEqual(Object.keys(LOCALE_HUBS).sort(), ['ar', 'es', 'id', 'ke', 'ng', 'ph', 'th', 'uk', 'us']);
+  assert.deepEqual(Object.keys(LOCALE_HUBS).sort(), ['ar', 'es', 'id', 'ke', 'ng', 'ph', 'th', 'uk', 'us', 'vi']);
 });

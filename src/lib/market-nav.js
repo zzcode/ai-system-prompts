@@ -123,6 +123,20 @@ export const MARKET_NAV = {
       { href: '/ke/kuccps-cluster-calculator', label: 'University Admission' },
     ],
   },
+  vi: {
+    hub: '/vi',
+    primary: [
+      { href: '/vi/tinh-thue-ho-kinh-doanh', label: 'Thuế hộ kinh doanh' },
+      { href: '/vi/tinh-luong-gross-net', label: 'Lương Gross → Net' },
+      { href: '/vi/tinh-thue-luong-thang-13-thuong-tet', label: 'Thuế lương tháng 13' },
+      { href: '/vi/tinh-phi-san-shopee-tiktok-shop', label: 'Phí sàn Shopee' },
+    ],
+    topics: [
+      { href: '/vi/lich-nghi-le-2027', label: 'Lịch nghỉ lễ 2027' },
+      { href: '/vi/tinh-thue-ho-kinh-doanh', label: 'Hộ kinh doanh 2026–2027' },
+      { href: '/vi/tinh-luong-gross-net', label: 'Thuế TNCN & bảo hiểm' },
+    ],
+  },
   id: {
     hub: '/id',
     primary: [
