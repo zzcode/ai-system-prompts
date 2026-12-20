@@ -161,3 +161,21 @@ test('design.md thai output is thai, not indonesian', () => {
   assert.match(md, /การกระทำหลัก/);
   assert.doesNotMatch(md, /aksi utama|satu sistem visual/);
 });
+
+import { redactSecrets, restoreSecrets } from '../src/lib/ai-tools.js';
+test('secret redactor masks keys, passwords, id locals; placeholders stable + restorable', () => {
+  const t = 'OPENAI_API_KEY=sk-proj-abcdefghijklmnopqrstuvwxyz0123456789\nlagi sk-proj-abcdefghijklmnopqrstuvwxyz0123456789\nDB=postgres://app:s3cretpass@db.internal:5432/prod\nbudi@contoh.id 0812-3456-7890 NIK 3201234567890123 kartu 4242 4242 4242 4242 password=changeme';
+  const r = redactSecrets(t, 'id');
+  assert.equal(r.counts['api-key'], 2);
+  assert.ok(r.redacted.includes('[API_KEY_1]'));
+  assert.ok(!r.redacted.includes('s3cretpass') && !r.redacted.includes('3201234567890123'));
+  assert.ok(r.redacted.includes('password=changeme'));
+  assert.equal(restoreSecrets(r.redacted, r.map), t);
+  assert.equal(redactSecrets('teks biasa tanpa rahasia', 'id').total, 0);
+});
+test('secret redactor thai id checksum + phone, rejects bad checksum', () => {
+  const r = redactSecrets('บัตร 1234567890121 โทร 081-234-5678 เลข 1234567890123', 'th');
+  assert.equal(r.counts['thai-id'], 1);
+  assert.equal(r.counts.phone, 1);
+  assert.ok(r.redacted.includes('1234567890123'));
+});

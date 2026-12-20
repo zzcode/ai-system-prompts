@@ -4651,6 +4651,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/sembunyikan-rahasia-sebelum-ke-ai",
+    "primaryTopic": "Sembunyikan Rahasia Sebelum Tempel ke AI",
+    "title": "Sembunyikan API Key & Kata Sandi Sebelum Tempel ke ChatGPT | KodaTools",
+    "description": "Tempel log, kode, atau berkas .env: kunci API, kata sandi, email, nomor ponsel, dan NIK diganti penanda seperti [API_KEY_1] sebelum Anda tempel ke ChatGPT atau Claude. Jalan lokal di browser, tanpa unggah.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id/surat-lamaran-kerja",
     "primaryTopic": "Generator Surat Lamaran Kerja, Resign & Izin",
     "title": "Generator Surat Lamaran Kerja, Resign & Izin Sakit | KodaTools",
@@ -5308,6 +5320,18 @@
     "primaryTopic": "ตรวจอักขระล่องหน",
     "title": "ตรวจอักขระล่องหน — หาข้อความที่มองไม่เห็น | KodaTools",
     "description": "วางข้อความ อีเมล หรือพรอมป์ แล้วหาอักขระล่องหน: กว้างศูนย์ ตัวควบคุม bidi ข้อความแท็ก Unicode ที่ AI อ่านได้ และตัวอักษรคล้าย ล้างแล้วคัดลอก ทำงานในเบราว์เซอร์",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/hide-secrets-before-ai",
+    "primaryTopic": "ซ่อนความลับก่อนวางให้ AI",
+    "title": "ซ่อน API Key และรหัสผ่านก่อนวางใน ChatGPT | KodaTools",
+    "description": "วางล็อก โค้ด หรือไฟล์ .env: API key รหัสผ่าน อีเมล เบอร์มือถือ และเลขบัตรประชาชนจะถูกแทนด้วยตัวแทนอย่าง [API_KEY_1] ก่อนคุณวางใน ChatGPT หรือ Claude ทำงานในเบราว์เซอร์ ไม่อัปโหลด",
     "structuredData": [
       "WebApplication",
       "FAQPage",

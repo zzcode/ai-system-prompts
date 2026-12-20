@@ -267,6 +267,8 @@ export const reviewedPages = {
   '/vi/tinh-luong-gross-net': '2026-12-19',
   '/vi/tinh-phi-san-shopee-tiktok-shop': '2026-12-19',
   '/vi/lich-nghi-le-2027': '2026-12-19',
+  '/id/sembunyikan-rahasia-sebelum-ke-ai': '2026-12-20',
+  '/th/hide-secrets-before-ai': '2026-12-20',
   '/about': '2026-12-14',
   '/contact': '2026-12-14',
   '/privacy-policy': '2026-12-18',

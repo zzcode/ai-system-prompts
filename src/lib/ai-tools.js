@@ -495,3 +495,89 @@ export function scanRetiredModels(text, now = new Date()) {
     usesMaxTokens: /(?<![A-Za-z0-9_])max_tokens(?![A-Za-z0-9_])/.test(src),
   };
 }
+
+// Secret redactor for pasting into AI chats (added 2026-12-20; demand
+// signal: Wring 2.0 "redact secrets before you paste into AI" was #4 on
+// Product Hunt 2026-12-19; id/th SERPs for the local query return only
+// English pages). Pattern-based, runs locally; never a guarantee.
+function luhnOk(digits) {
+  let sum = 0, alt = false;
+  for (let i = digits.length - 1; i >= 0; i--) {
+    let d = digits.charCodeAt(i) - 48;
+    if (alt) { d *= 2; if (d > 9) d -= 9; }
+    sum += d; alt = !alt;
+  }
+  return digits.length >= 13 && sum % 10 === 0;
+}
+function thaiIdOk(d) {
+  if (!/^\d{13}$/.test(d)) return false;
+  let sum = 0;
+  for (let i = 0; i < 12; i++) sum += (d.charCodeAt(i) - 48) * (13 - i);
+  return (11 - (sum % 11)) % 10 === d.charCodeAt(12) - 48;
+}
+export function redactSecrets(text, locale = 'id') {
+  const src = String(text || '');
+  const found = [];
+  const add = (type, start, end, prio) => { if (end > start) found.push({ type, start, end, prio, value: src.slice(start, end) }); };
+  const scan = (re, type, prio, group = 0, ok = null) => {
+    for (const m of src.matchAll(re)) {
+      const v = m[group];
+      if (!v || (ok && !ok(v))) continue;
+      const start = group === 0 ? m.index : m.index + m[0].lastIndexOf(v);
+      add(type, start, start + v.length, prio);
+    }
+  };
+  scan(/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g, 'private-key', 100);
+  scan(/\bsk-ant-[A-Za-z0-9_-]{16,}/g, 'api-key', 90);
+  scan(/\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}/g, 'api-key', 90);
+  scan(/\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b/g, 'api-key', 90);
+  scan(/\bgithub_pat_[A-Za-z0-9_]{20,}/g, 'api-key', 90);
+  scan(/\bAKIA[0-9A-Z]{16}\b/g, 'api-key', 90);
+  scan(/\bAIza[0-9A-Za-z_-]{35}\b/g, 'api-key', 90);
+  scan(/\bxox[baprs]-[A-Za-z0-9-]{10,}/g, 'api-key', 90);
+  scan(/\b(?:sk|rk)_live_[A-Za-z0-9]{16,}/g, 'api-key', 90);
+  scan(/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}/g, 'token', 85);
+  scan(/\bBearer\s+([A-Za-z0-9._~+/-]{12,}={0,2})/gi, 'token', 80, 1);
+  scan(/\b[a-z][a-z0-9+.-]*:\/\/[^\s/:@]+:([^\s@]{3,})@/gi, 'password', 80, 1);
+  scan(/(?:api[_-]?key|client[_-]?secret|secret|token|password|passwd|pwd)\s*[:=]\s*["']?([^\s"',;]{4,})/gi, 'password', 70, 1,
+    (v) => !/^(?:your|xxx+|\*+|changeme|example|placeholder|\$\{|<)/i.test(v));
+  scan(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, 'email', 60);
+  if (locale === 'id') {
+    scan(/(?<!\d)\d{16}(?!\d)/g, 'nik', 65);
+    scan(/(?:\+62|0)8(?:[\s-]?\d){7,12}/g, 'phone', 55);
+  }
+  if (locale === 'th') {
+    scan(/(?<!\d)\d{13}(?!\d)/g, 'thai-id', 65, 0, thaiIdOk);
+    scan(/(?:\+66|0)[689](?:[\s-]?\d){7,8}/g, 'phone', 55);
+  }
+  scan(/(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)/g, 'card', 50, 0, (v) => luhnOk(v.replace(/[ -]/g, '')));
+  found.sort((a, b) => a.start - b.start || b.prio - a.prio || (b.end - b.start) - (a.end - a.start));
+  const kept = [];
+  let cursor = -1;
+  for (const f of found) { if (f.start >= cursor) { kept.push(f); cursor = f.end; } }
+  const LABEL = { 'private-key': 'PRIVATE_KEY', 'api-key': 'API_KEY', token: 'TOKEN', password: 'PASSWORD', email: 'EMAIL', card: 'CARD', phone: 'PHONE', nik: 'NIK', 'thai-id': 'THAI_ID' };
+  const counters = {}, map = {}, seen = new Map(), counts = {};
+  let out = '', last = 0;
+  for (const f of kept) {
+    const key = f.type + '|' + f.value;
+    if (!seen.has(key)) {
+      counters[f.type] = (counters[f.type] || 0) + 1;
+      const ph = `[${LABEL[f.type]}_${counters[f.type]}]`;
+      seen.set(key, ph); map[ph] = f.value;
+    }
+    f.placeholder = seen.get(key);
+    counts[f.type] = (counts[f.type] || 0) + 1;
+    out += src.slice(last, f.start) + f.placeholder;
+    last = f.end;
+  }
+  out += src.slice(last);
+  return {
+    redacted: out, total: kept.length, counts, map,
+    findings: kept.map((f) => ({ type: f.type, placeholder: f.placeholder, length: f.value.length })),
+  };
+}
+export function restoreSecrets(text, map) {
+  let out = String(text || '');
+  for (const [ph, v] of Object.entries(map || {})) out = out.split(ph).join(v);
+  return out;
+}

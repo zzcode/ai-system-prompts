@@ -393,6 +393,7 @@
 | /id/libur-panjang-2027 | Libur Panjang 2027: Perencana Cuti | Libur Panjang 2027 — Perencana Cuti dan Cuti Bersama — KodaTools |
 | /id/penghitung-token | Penghitung Token AI Bahasa Indonesia | Penghitung Token AI Bahasa Indonesia — Estimasi Token & Biaya API — KodaTools |
 | /id/pengingat-pembayaran | Generator Pengingat Pembayaran | Pengingat Pembayaran: Tagih Invoice Jatuh Tempo dengan Sopan — KodaTools |
+| /id/sembunyikan-rahasia-sebelum-ke-ai | Sembunyikan Rahasia Sebelum Tempel ke AI | Sembunyikan API Key & Kata Sandi Sebelum Tempel ke ChatGPT — KodaTools |
 | /id/surat-lamaran-kerja | Generator Surat Lamaran Kerja, Resign & Izin | Generator Surat Lamaran Kerja, Resign & Izin Sakit — KodaTools |
 | /id/terbilang-rupiah | Terbilang Rupiah Online — Angka ke Huruf | Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi — KodaTools |
 | /id/validator-konfigurasi-mcp | Validator Konfigurasi MCP | Validator Konfigurasi MCP Bahasa Indonesia — Cek mcp.json Anda — KodaTools |
@@ -450,6 +451,7 @@
 | /th/buddhist-year-converter | แปลงปี พ.ศ. ↔ ค.ศ. | แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. — KodaTools |
 | /th/design-md-generator | ตัวสร้างไฟล์ DESIGN.md | ตัวสร้างไฟล์ DESIGN.md ภาษาไทย — Design Token สำหรับ AI Agent — KodaTools |
 | /th/hidden-character-detector | ตรวจอักขระล่องหน | ตรวจอักขระล่องหน — หาข้อความที่มองไม่เห็น — KodaTools |
+| /th/hide-secrets-before-ai | ซ่อนความลับก่อนวางให้ AI | ซ่อน API Key และรหัสผ่านก่อนวางใน ChatGPT — KodaTools |
 | /th | เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย | เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย — KodaTools |
 | /th/invoice-generator | สร้างใบแจ้งหนี้และใบกำกับภาษี | สร้างใบแจ้งหนี้ / ใบกำกับภาษีออนไลน์ ฟรี — มี VAT และหัก ณ ที่จ่าย — KodaTools |
 | /th/land-unit-converter | แปลงหน่วยที่ดินไทย | แปลงหน่วยที่ดิน ไร่ งาน ตารางวา เป็นตารางเมตร — KodaTools |

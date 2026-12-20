@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/sembunyikan-rahasia-sebelum-ke-ai';
+const faq = [
+  [
+    "Apakah teks saya diunggah ke server?",
+    "Tidak. Pemindaian, penyembunyian, dan pemulihan berjalan dengan JavaScript di browser Anda. Tidak ada yang dikirim, disimpan, atau dicatat; tutup halaman, semuanya hilang."
+  ],
+  [
+    "Apa saja yang disembunyikan?",
+    "Kunci API format umum (OpenAI, Anthropic, GitHub, AWS, Google, Slack, Stripe), token Bearer dan JWT, blok kunci privat, kata sandi di URL koneksi database dan baris seperti password= atau token=, alamat email, nomor kartu yang lolos cek Luhn, nomor ponsel Indonesia, dan rangkaian 16 digit yang menyerupai NIK. Nilai yang sama selalu menjadi penanda yang sama, jadi AI tetap bisa mengikuti alur log Anda."
+  ],
+  [
+    "Apakah hasil bersihnya dijamin aman ditempel ke ChatGPT?",
+    "Tidak ada alat pola yang menangkap 100%. Nama orang, nama perusahaan, dan token format internal tanpa awalan dikenal bisa lolos. Baca sekali hasil bersihnya sebelum menempel, dan jangan pernah menempel kunci privat asli ke layanan apa pun."
+  ],
+  [
+    "Saya sudah terlanjur menempel kunci asli ke AI. Bagaimana?",
+    "Anggap kunci itu bocor. Cabut dan buat ulang di konsol penyedia (OpenAI, GitHub, AWS, Stripe, dan sebagainya), lalu hapus percakapannya. Menghapus percakapan saja tidak cukup karena kunci mungkin sudah tercatat."
+  ],
+  [
+    "Bagaimana cara mengembalikan nilai asli dari jawaban AI?",
+    "Tempel jawaban AI yang masih mengandung penanda seperti [API_KEY_1] ke kotak pemulihan di halaman ini, selama halaman belum ditutup. Penanda diganti kembali dengan nilai aslinya secara lokal."
+  ]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Sembunyikan Rahasia Sebelum ke AI", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "Alat Indonesia", item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: "Sembunyikan Rahasia Sebelum ke AI", item: url }] },
+];
+---
+<BaseLayout lang="id" title="Sembunyikan API Key & Kata Sandi Sebelum Tempel ke ChatGPT" description="Tempel log, kode, atau berkas .env: kunci API, kata sandi, email, nomor ponsel, dan NIK diganti penanda seperti [API_KEY_1] sebelum Anda tempel ke ChatGPT atau Claude. Jalan lokal di browser, tanpa unggah." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'th', href: 'https://www.kodatools.com/th/hide-secrets-before-ai' }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Sembunyikan Rahasia Sebelum ke AI</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Sembunyikan Rahasia Sebelum Tempel ke AI</h1>
+    <p class="subtitle">Menempel log error, konfigurasi, atau berkas .env ke ChatGPT dan Claude adalah cara tercepat minta bantuan — dan cara termudah membocorkan kunci API yang masih aktif. Tempel teksnya di sini dulu: kunci, kata sandi, email, nomor ponsel, dan NIK diganti penanda bernomor seperti [API_KEY_1], strukturnya tetap terbaca AI, dan jawaban AI bisa dipulihkan kembali di halaman ini. Tidak ada yang diunggah.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">Teks yang akan ditempel ke AI</label><textarea id="text" rows="14" spellcheck="false"></textarea><p class="hint">Contoh di atas memakai kunci palsu. Teks Anda diperiksa lokal; tidak diunggah dan tidak disimpan.</p></div>
+        <div class="field"><label for="reply">Jawaban AI (untuk memulihkan nilai asli)</label><textarea id="reply" rows="5" spellcheck="false"></textarea><p class="hint">Opsional. Tempel jawaban yang masih mengandung penanda, hasil pulihannya muncul di panel hasil.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Hasil</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-stats"></div></div>
+        <ul id="r-issues"></ul>
+        <div class="field"><label for="clean">Teks bersih — tempel ini ke AI</label><textarea id="clean" rows="8" readonly style="width:100%"></textarea></div>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin teks bersih</button>
+        <div class="field" id="restored-wrap" hidden><label for="restored">Jawaban AI setelah dipulihkan</label><textarea id="restored" rows="5" readonly style="width:100%"></textarea></div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Kenapa penanda bernomor, bukan sekadar dihapus</h2>
+      <p>Kalau kunci yang sama muncul di sepuluh baris log, kesepuluhnya menjadi [API_KEY_1] yang sama, jadi AI tetap tahu itu kredensial yang sama tanpa melihat nilainya. Email pelanggan menjadi [EMAIL_1], nomor ponsel Indonesia [PHONE_1], rangkaian 16 digit menyerupai NIK [NIK_1], dan kata sandi di URL koneksi seperti postgres://pengguna:[PASSWORD_1]@host tetap menunjukkan bentuk masalahnya. Setelah AI menjawab, tempel jawabannya ke kotak pemulihan dan nilai asli kembali — pemetaannya hanya hidup di tab ini.</p>
+      <p>Deteksi berbasis pola format yang dikenal ditambah cek Luhn untuk kartu, jadi ini saringan pertama yang kuat, bukan jaminan. Rahasia tanpa bentuk khas — nama proyek internal, kata sandi berupa kata biasa tanpa label — tidak akan tertangkap. Baca hasil bersihnya sekali sebelum menempel, dan kalau kunci asli sudah pernah terkirim ke mana pun, cabut dan buat ulang di penyedianya; menyembunyikan setelah bocor tidak menolong.</p>
+      <p class="source-note">Format kunci mengikuti awalan publik penyedia (sk-, sk-ant-, ghp_, AKIA, AIza, xoxb-, sk_live_), diperiksa 20 Desember 2026. Alat independen; tidak berafiliasi dengan OpenAI, Anthropic, atau penyedia lain yang disebut. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Terkait: <a href="/id/detektor-karakter-tersembunyi">detektor karakter tersembunyi</a> · <a href="/id/validator-konfigurasi-mcp">validator konfigurasi MCP</a> · <a href="/id/penghitung-token">penghitung token AI</a> · <a href="/id">alat Indonesia</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+
+import { redactSecrets, restoreSecrets } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const L = {"found": "Disembunyikan {n} rahasia", "clean": "Tidak ditemukan rahasia berformat dikenal", "stats": "Baca sekali hasil bersihnya sebelum menempel — pola tidak menangkap semuanya.", "none": "Tidak ada kunci, kata sandi, email, ponsel, atau NIK berformat dikenal. Itu bukan bukti teksnya bersih.", "copied": "Teks bersih tersalin", "copy": "Salin teks bersih", "types": {"private-key": "Blok kunci privat", "api-key": "Kunci API", "token": "Token", "password": "Kata sandi / nilai rahasia", "email": "Email", "card": "Nomor kartu", "phone": "Nomor ponsel", "nik": "Rangkaian 16 digit (menyerupai NIK)", "thai-id": "Nomor identitas"}};
+$('text').value = 'Error: koneksi gagal\nOPENAI_API_KEY=sk-proj-contohpalsu1234567890abcdef\nDATABASE_URL=postgres://app:katasandipalsu@db.internal:5432/prod\nHubungi budi@contoh.id atau 0812-3456-7890';
+let currentMap = {};
+function render() {
+  const r = redactSecrets($('text').value, 'id');
+  currentMap = r.map;
+  $('r-verdict').textContent = r.total ? L.found.replace('{n}', r.total) : L.clean;
+  $('r-stats').textContent = L.stats;
+  const items = Object.entries(r.counts).map(([k, v]) => (L.types[k] || k) + ': ' + v);
+  if (!items.length) items.push(L.none);
+  $('r-issues').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-issues').appendChild(li); }
+  $('clean').value = r.redacted;
+  renderRestore();
+}
+function renderRestore() {
+  const v = $('reply').value;
+  $('restored-wrap').hidden = !v;
+  if (v) $('restored').value = restoreSecrets(v, currentMap);
+}
+$('text').addEventListener('input', render);
+$('reply').addEventListener('input', renderRestore);
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText($('clean').value); e.target.textContent = L.copied; setTimeout(() => e.target.textContent = L.copy, 1400); });
+
+</script>
