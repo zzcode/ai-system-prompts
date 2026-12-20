@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/uk/inheritance-tax-calculator';
+const faq = [
+["How much inheritance tax on a £600,000 estate?", "£40,000 if it includes a home worth at least £175,000 left to children or grandchildren: the £325,000 nil-rate band plus the £175,000 residence nil-rate band shelter £500,000, and the remaining £100,000 is taxed at 40%. Without a qualifying home the bill is £110,000."],
+["Can a married couple really pass on £1 million tax-free?", "Yes, on the second death, if the first spouse or civil partner left everything to the survivor and used none of their allowances: two nil-rate bands (£650,000) plus two residence nil-rate bands (£350,000) shelter £1,000,000, provided a home worth at least £350,000 goes to direct descendants and the estate is under the £2 million taper threshold. Unused percentages transfer, so partial use still counts."],
+["What is a direct descendant?", "Children, grandchildren and other lineal descendants, including adopted, foster and stepchildren. Nieces, nephews, siblings and friends do not qualify, so a home left to them earns no residence nil-rate band."],
+["Why does the residence band disappear on larger estates?", "For estates worth more than £2 million the residence nil-rate band is tapered away by £1 for every £2 above £2 million. A single person's £175,000 band is gone at £2.35 million; a couple's combined £350,000 is gone at £2.7 million. Inside the taper zone the effective marginal rate is 60%, because each extra £2 is taxed and also removes £1 of band."],
+["Do gifts in the last 7 years matter?", "Yes. Gifts made in the 7 years before death use up the nil-rate band first, leaving less of it for the estate. If those gifts exceed the nil-rate band, tax may be due on the excess, reduced by taper relief the longer ago the gift was made — taper relief cuts the tax, not the gift's value. This calculator deducts the gifts from the nil-rate band but does not calculate tax on the gifts themselves."],
+["When is inheritance tax due?", "By the end of the sixth month after the month of death; interest runs after that. Tax on property can usually be paid in instalments over 10 years. Inheritance tax applies across the whole UK, including Scotland and Wales."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'UK Inheritance Tax Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'Inheritance Tax Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-GB" title="UK Inheritance Tax Calculator — Nil-Rate Band, RNRB & 40% Rate" description="Estimate UK inheritance tax: £325,000 nil-rate band, £175,000 residence nil-rate band, spouse transfer, the £2 million taper and the 40% rate, broken down step by step." schema={schema} alternates={[{ hreflang: 'en-GB', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>Inheritance Tax Calculator</nav>
+    <p class="eyebrow">United Kingdom · Inheritance tax</p>
+    <h1>How Much Inheritance Tax Will Be Due?</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> A £600,000 estate that includes a home left to children pays £40,000 — the £325,000 nil-rate band and £175,000 residence nil-rate band shelter £500,000, and the rest is taxed at 40%. A couple using both sets of allowances can shelter up to £1 million.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="estate">Net estate value (£)</label><input type="number" id="estate" min="0" step="5000" value="600000" inputmode="decimal"><p class="hint">Everything owned at death, including the home, minus debts and funeral costs. Leave out anything passing to a spouse, civil partner or charity — those are exempt.</p></div>
+        <div class="field"><label for="home">Home left to direct descendants (£)</label><input type="number" id="home" min="0" step="5000" value="400000" inputmode="decimal"><p class="hint">Value of the home (or share) going to children, grandchildren, adopted, foster or stepchildren. Enter 0 if there is no home or it goes to someone else.</p></div>
+        <div class="field"><label for="spouse-nrb">Late spouse's unused nil-rate band (%)</label><input type="number" id="spouse-nrb" min="0" max="100" step="1" value="0" inputmode="decimal"><p class="hint">100 if they left everything to their spouse and used none of their £325,000 band.</p></div>
+        <div class="field"><label for="spouse-rnrb">Late spouse's unused residence band (%)</label><input type="number" id="spouse-rnrb" min="0" max="100" step="1" value="0" inputmode="decimal"></div>
+        <div class="field"><label for="gifts">Gifts in the last 7 years (£)</label><input type="number" id="gifts" min="0" step="1000" value="0" inputmode="decimal"><p class="hint">Chargeable gifts above the annual exemptions. They use the nil-rate band before the estate does.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Inheritance tax estimate</div><div class="result-value" id="r-tax">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Nil-rate band available</span><span class="rr-value" id="r-nrb">—</span></div>
+          <div class="result-row"><span class="rr-label">Residence nil-rate band</span><span class="rr-value" id="r-rnrb">—</span></div>
+          <div class="result-row"><span class="rr-label">Total allowances</span><span class="rr-value" id="r-allow">—</span></div>
+          <div class="result-row"><span class="rr-label">Taxable estate at 40%</span><span class="rr-value" id="r-taxable">—</span></div>
+          <div class="result-row"><span class="rr-label">Effective rate on the estate</span><span class="rr-value" id="r-rate">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>How your figure is built up</h2>
+      <ol id="steps"></ol>
+      <p id="r-warn" class="hint"></p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>The two bands, frozen to 2030/31</h2>
+      <p>Everyone gets a £325,000 nil-rate band. Leaving a home to direct descendants adds a residence nil-rate band of up to £175,000, capped at the value of the home they inherit. Both bands — and the £2 million taper threshold — are frozen until the end of the 2030/31 tax year, so rising house prices pull more estates into tax each year. Anything above the bands is taxed at 40%.</p>
+      <table class="ref-table"><thead><tr><th>Allowance</th><th>Single person</th><th>Couple, both unused</th><th>Key condition</th></tr></thead><tbody>
+      <tr><td>Nil-rate band</td><td>£325,000</td><td>£650,000</td><td>None — but gifts in the last 7 years use it first</td></tr>
+      <tr><td>Residence nil-rate band</td><td>£175,000</td><td>£350,000</td><td>Home to direct descendants; capped at the home's value; tapered away above £2m</td></tr>
+      <tr><td>Combined shelter</td><td>£500,000</td><td>£1,000,000</td><td>Estate under £2 million for the full residence band</td></tr>
+      </tbody></table>
+      <h2>Worked examples</h2>
+      <p><strong>Single, £600,000 including a £400,000 home to her children:</strong> allowances £325,000 + £175,000 = £500,000; taxable £100,000; tax £40,000. If the same estate had no qualifying home, only the £325,000 band applies and the tax is £110,000.</p>
+      <p><strong>Couple, £1,000,000 on the second death</strong> with a £600,000 home to their children and both first-death allowances unused: £650,000 + £350,000 shelters the whole estate, tax £0.</p>
+      <p><strong>Home worth less than the band:</strong> a £550,000 estate with a £120,000 home to a daughter gets a residence band of £120,000, not £175,000 — allowances £445,000, taxable £105,000, tax £42,000.</p>
+      <p><strong>Taper zone:</strong> a single £2,350,000 estate loses the whole residence band (£350,000 over the £2 million threshold removes £175,000 of band), so tax is 40% of £2,025,000 = £810,000. At £2,100,000 the band is £125,000 — still worth claiming.</p>
+      <h2>What this calculator does not include</h2>
+      <p>The reduced 36% rate where at least 10% of the net estate goes to charity (charity gifts themselves are exempt — leave them out of the estate value above), tax on gifts above the nil-rate band and taper relief on them, trusts, business or agricultural relief, foreign assets and domicile rules, and downsizing addition where a home was sold after 8 July 2015. From 6 April 2027 most unused pension funds count as part of the estate, so add them to the estate value for deaths on or after that date. This is an estimate, not tax advice; executors should confirm the return with HMRC guidance or a solicitor.</p>
+      <p class="source-note">Thresholds checked December 20, 2026 against <a href="https://www.gov.uk/inheritance-tax" rel="noopener">GOV.UK — Inheritance Tax</a> and <a href="https://www.gov.uk/guidance/check-if-you-can-get-an-additional-inheritance-tax-threshold" rel="noopener">GOV.UK — residence nil-rate band guidance</a>: nil-rate band £325,000, residence nil-rate band £175,000, taper from £2,000,000, all frozen to 2030/31.</p>
+      <p>Related: <a href="/uk/stamp-duty-calculator">stamp duty calculator (SDLT)</a> · <a href="/uk/take-home-pay-calculator">take-home pay calculator</a> · <a href="/uk/child-benefit-tax-charge-calculator">Child Benefit tax charge</a> · <a href="/uk">all UK tools</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { inheritanceTax } from '../../lib/uk-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const gbp=(n)=>'£'+Math.round(n).toLocaleString('en-GB');
+  function render(){
+    const r=inheritanceTax({
+      estate:parseFloat($('estate').value)||0,
+      homeToDescendants:parseFloat($('home').value)||0,
+      spouseUnusedNrbPercent:parseFloat($('spouse-nrb').value)||0,
+      spouseUnusedRnrbPercent:parseFloat($('spouse-rnrb').value)||0,
+      giftsLast7Years:parseFloat($('gifts').value)||0,
+    });
+    $('r-tax').textContent=gbp(r.tax);
+    $('r-sub').textContent=r.tax===0?'Fully covered by allowances — no tax due on these figures':'40% of the '+gbp(r.taxable)+' above your allowances';
+    $('r-nrb').textContent=gbp(r.nrbAfterGifts);
+    $('r-rnrb').textContent=gbp(r.rnrb);
+    $('r-allow').textContent=gbp(r.allowances);
+    $('r-taxable').textContent=gbp(r.taxable);
+    $('r-rate').textContent=(r.effectiveRate*100).toFixed(1)+'%';
+    const steps=[
+      'Net estate: '+gbp(r.estate)+'.',
+      'Nil-rate band: '+gbp(r.nrbTotal)+(r.gifts?' minus '+gbp(r.gifts)+' of gifts in the last 7 years = '+gbp(r.nrbAfterGifts)+' left for the estate.':'.'),
+      r.home===0
+        ? 'Residence nil-rate band: £0 — no home passing to direct descendants.'
+        : 'Residence nil-rate band: up to '+gbp(r.rnrbMax)+(r.taperReduction?', tapered by '+gbp(r.taperReduction)+' because the estate is over £2,000,000, leaving '+gbp(r.rnrbAfterTaper):'')+(r.rnrbCappedByHome?', capped at the '+gbp(r.home)+' home value':'')+' = '+gbp(r.rnrb)+'.',
+      'Total allowances: '+gbp(r.nrbAfterGifts)+' + '+gbp(r.rnrb)+' = '+gbp(r.allowances)+'.',
+      'Taxable estate: '+gbp(r.estate)+' − '+gbp(r.allowances)+' = '+gbp(r.taxable)+' (never below £0).',
+      'Tax at 40%: '+gbp(r.taxable)+' × 40% = '+gbp(r.tax)+'.',
+    ];
+    $('steps').innerHTML=steps.map(s=>'<li>'+s+'</li>').join('');
+    $('r-warn').textContent=r.giftsExceedNrb
+      ? 'Note: gifts in the last 7 years exceed the nil-rate band, so tax may also be due on the excess gift value (reduced by taper relief) — not included in the figure above.'
+      : (r.estate>2000000&&r.rnrb>0?'Note: this estate is in the taper zone — each extra £2 of estate removes £1 of residence band, an effective 60% marginal rate.':'');
+  }
+  ['estate','home','spouse-nrb','spouse-rnrb','gifts'].forEach(id=>$(id).addEventListener('input',render)); render();
+</script>

@@ -97,6 +97,7 @@ export const MARKET_NAV = {
     ],
     topics: [
       { href: '/uk/stamp-duty-calculator', label: 'Stamp Duty' },
+      { href: '/uk/inheritance-tax-calculator', label: 'Inheritance Tax' },
       { href: '/uk/child-benefit-tax-charge-calculator', label: 'Child Benefit Tax' },
       { href: '/uk/maternity-allowance-calculator', label: 'Maternity Allowance' },
     ],

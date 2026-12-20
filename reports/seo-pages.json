@@ -5552,6 +5552,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/uk/inheritance-tax-calculator",
+    "primaryTopic": "How Much Inheritance Tax Will Be Due?",
+    "title": "UK Inheritance Tax Calculator — Nil-Rate Band, RNRB & 40% Rate | KodaTools",
+    "description": "Estimate UK inheritance tax: £325,000 nil-rate band, £175,000 residence nil-rate band, spouse transfer, the £2 million taper and the 40% rate, broken down step by step.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/uk/maternity-allowance-calculator",
     "primaryTopic": "Maternity Allowance Calculator 2026/27",
     "title": "Maternity Allowance Calculator 2026/27 — SMP vs MA vs Occupational Pay | KodaTools",

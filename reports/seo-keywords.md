@@ -470,6 +470,7 @@
 | /uk/annual-leave-planner-2027 | UK Annual Leave Planner 2027: Long Weekends | UK Annual Leave Planner 2027 — Turn 7 Days into 19 Days Off — KodaTools |
 | /uk/child-benefit-tax-charge-calculator | How Much Child Benefit Will I Pay Back? | High Income Child Benefit Charge Calculator 2026/27 — £60,000 to £80,000 — KodaTools |
 | /uk | UK numbers, checked properly | Free UK Tools: Amount in Words & Maternity Pay — KodaTools |
+| /uk/inheritance-tax-calculator | How Much Inheritance Tax Will Be Due? | UK Inheritance Tax Calculator — Nil-Rate Band, RNRB & 40% Rate — KodaTools |
 | /uk/maternity-allowance-calculator | Maternity Allowance Calculator 2026/27 | Maternity Allowance Calculator 2026/27 — SMP vs MA vs Occupational Pay — KodaTools |
 | /uk/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator (UK) — Chase Overdue Invoices Politely — KodaTools |
 | /uk/stamp-duty-calculator | How Much Stamp Duty Will I Pay? | UK Stamp Duty Calculator 2026 — SDLT, First-Time Buyer & Second Home — KodaTools |

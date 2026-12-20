@@ -171,3 +171,36 @@ export function sdlt({ price = 0, buyer = 'main', nonResident = false } = {}) {
   tax = Math.floor(tax);
   return { price: p, tax, effectiveRate: p ? tax / p : 0, rows, reliefLost: buyer === 'first' && p > 500000 };
 }
+
+// Inheritance Tax (UK-wide), thresholds checked 2026-12-20 against GOV.UK:
+// NRB £325,000, RNRB up to £175,000 (home to direct descendants, capped at
+// the home's value), both frozen to 2030/31; RNRB tapered £1 per £2 of net
+// estate over £2,000,000 (taper cuts the maximum band, incl. any transferred
+// share, before the home-value cap); rate 40% above the bands. Unused NRB /
+// RNRB transfer from a spouse or civil partner as a percentage. Gifts in the
+// 7 years before death use the NRB first (tax on gifts above the NRB, with
+// taper relief, is NOT calculated here). Charity 36% rate not modelled.
+export const IHT_NRB = 325000, IHT_RNRB = 175000, IHT_TAPER_THRESHOLD = 2000000, IHT_RATE = 0.40;
+export function inheritanceTax({ estate = 0, homeToDescendants = 0, spouseUnusedNrbPercent = 0, spouseUnusedRnrbPercent = 0, giftsLast7Years = 0 } = {}) {
+  const e = Math.max(0, Number(estate) || 0);
+  const home = Math.min(e, Math.max(0, Number(homeToDescendants) || 0));
+  const pct = (v) => Math.min(100, Math.max(0, Number(v) || 0)) / 100;
+  const nrbTotal = IHT_NRB * (1 + pct(spouseUnusedNrbPercent));
+  const gifts = Math.max(0, Number(giftsLast7Years) || 0);
+  const nrbAfterGifts = Math.max(0, nrbTotal - gifts);
+  const rnrbMax = IHT_RNRB * (1 + pct(spouseUnusedRnrbPercent));
+  const taperReduction = Math.min(rnrbMax, Math.max(0, (e - IHT_TAPER_THRESHOLD) / 2));
+  const rnrbAfterTaper = rnrbMax - taperReduction;
+  const rnrb = Math.min(home, rnrbAfterTaper);
+  const allowances = nrbAfterGifts + rnrb;
+  const taxable = Math.max(0, e - allowances);
+  const tax = Math.round(taxable * IHT_RATE);
+  return {
+    estate: e, home, nrbTotal, gifts, nrbAfterGifts,
+    giftsExceedNrb: gifts > nrbTotal,
+    rnrbMax, taperReduction, rnrbAfterTaper, rnrb,
+    rnrbCappedByHome: home > 0 && home < rnrbAfterTaper,
+    allowances, taxable, tax, rate: IHT_RATE,
+    effectiveRate: e ? tax / e : 0,
+  };
+}

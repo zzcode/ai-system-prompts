@@ -202,6 +202,7 @@ const staticPages = [
   { url: '/uk/student-loan-repayment-calculator', priority: '0.8', changefreq: 'monthly' },
   { url: '/uk/child-benefit-tax-charge-calculator', priority: '0.8', changefreq: 'monthly' },
   { url: '/uk/stamp-duty-calculator', priority: '0.9', changefreq: 'monthly' },
+  { url: '/uk/inheritance-tax-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/es/calculadora-itp-vivienda', priority: '0.9', changefreq: 'monthly' },
   { url: '/ar/real-estate-transaction-tax-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/th/invoice-generator', priority: '0.8', changefreq: 'monthly' },

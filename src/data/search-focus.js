@@ -1,5 +1,6 @@
 // Only update these dates when the page's main content materially changes.
 export const reviewedPages = {
+  '/uk/inheritance-tax-calculator': '2026-12-20',
   '/uk/stamp-duty-calculator': '2026-12-19',
   '/es/calculadora-itp-vivienda': '2026-12-19',
   '/ar/real-estate-transaction-tax-calculator': '2026-12-19',
