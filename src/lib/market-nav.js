@@ -53,6 +53,7 @@ export const MARKET_NAV = {
       { href: '/th/land-unit-converter', label: 'แปลงหน่วยที่ดิน' },
       { href: '/th/buddhist-year-converter', label: 'แปลงปี พ.ศ.' },
       { href: '/th/salary-withholding-calculator', label: 'ภาษีเงินเดือน' },
+      { href: '/th/employee-welfare-fund-calculator', label: 'กองทุนสงเคราะห์ลูกจ้าง' },
     ],
   },
   es: {
@@ -152,6 +153,7 @@ export const MARKET_NAV = {
     topics: [
       { href: '/id/kalkulator-gaji-bersih', label: 'BPJS & PPh 21' },
       { href: '/id/surat-lamaran-kerja', label: 'Surat Kerja' },
+      { href: '/id/ump-2027', label: 'UMP 2027' },
     ],
   },
 };

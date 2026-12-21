@@ -414,3 +414,88 @@ export function hitungThr({ gajiPokok = 0, tunjanganTetap = 0, masaKerjaBulan = 
   const tambahanPajak = Math.max(0, pajakBulanThr - pajakBiasa);
   return { upahSebulan, masaKerjaBulan: masa, berhak, thr, batasBayar, bruto, tarifBiasa, tarifThr, pajakBiasa, pajakBulanThr, tambahanPajak, thrBersih: thr - tambahanPajak };
 }
+
+// ---------------------------------------------------------------- UMP 2027
+// Upah Minimum Provinsi 2027, berlaku 1 Januari 2027. Rekap Kemnaker
+// 8 Desember 2026 (disusun ulang XPND); angka resmi mengikuti keputusan
+// gubernur masing-masing provinsi. Papua Pegunungan dan Papua Tengah
+// belum menerbitkan keputusan per 30 November 2026, jadi ump2027 null
+// (belum terkonfirmasi) dan hanya angka 2026 yang ditampilkan.
+// Diperiksa 21 Desember 2026.
+export const UMP_2027 = [
+  { provinsi: 'DKI Jakarta', ump2026: 5729876, ump2027: 6136941, kenaikanPersen: 7.10 },
+  { provinsi: 'Papua Selatan', ump2026: 4508100, ump2027: 4771600, kenaikanPersen: 5.85 },
+  { provinsi: 'Papua', ump2026: 4436283, ump2027: 4661424, kenaikanPersen: 5.07 },
+  { provinsi: 'Bali', ump2026: 3207459, ump2027: 4559287, kenaikanPersen: 42.15 },
+  { provinsi: 'Sulawesi Utara', ump2026: 4002630, ump2027: 4323465, kenaikanPersen: 8.02 },
+  { provinsi: 'Kepulauan Bangka Belitung', ump2026: 4035000, ump2027: 4299000, kenaikanPersen: 6.54 },
+  { provinsi: 'Sulawesi Selatan', ump2026: 3921088, ump2027: 4233913, kenaikanPersen: 7.98 },
+  { provinsi: 'Kepulauan Riau', ump2026: 3879520, ump2027: 4229356, kenaikanPersen: 9.02 },
+  { provinsi: 'Sumatera Selatan', ump2026: 3942963, ump2027: 4210059, kenaikanPersen: 6.77 },
+  { provinsi: 'Aceh', ump2026: 3932552, ump2027: 4197134, kenaikanPersen: 6.73 },
+  { provinsi: 'Papua Barat', ump2026: 3841000, ump2027: 4118000, kenaikanPersen: 7.21 },
+  { provinsi: 'Kalimantan Selatan', ump2026: 3725000, ump2027: 4055221, kenaikanPersen: 8.86 },
+  { provinsi: 'Kalimantan Timur', ump2026: 3762431, ump2027: 4046360, kenaikanPersen: 7.55 },
+  { provinsi: 'Papua Barat Daya', ump2026: 3766000, ump2027: 4042500, kenaikanPersen: 7.34 },
+  { provinsi: 'Riau', ump2026: 3780495, ump2027: 4031142, kenaikanPersen: 6.63 },
+  { provinsi: 'Kalimantan Utara', ump2026: 3775243, ump2027: 4027901, kenaikanPersen: 6.69 },
+  { provinsi: 'Kalimantan Tengah', ump2026: 3686138, ump2027: 3949697, kenaikanPersen: 7.15 },
+  { provinsi: 'Gorontalo', ump2026: 3405144, ump2027: 3748000, kenaikanPersen: 10.07 },
+  { provinsi: 'Jambi', ump2026: 3471497, ump2027: 3711516, kenaikanPersen: 6.91 },
+  { provinsi: 'Maluku Utara', ump2026: 3510240, ump2027: 3650650, kenaikanPersen: 4.00 },
+  { provinsi: 'Maluku', ump2026: 3334490, ump2027: 3584844, kenaikanPersen: 7.51 },
+  { provinsi: 'Sulawesi Tenggara', ump2026: 3306496, ump2027: 3568198, kenaikanPersen: 7.91 },
+  { provinsi: 'Sulawesi Barat', ump2026: 3315934, ump2027: 3502290, kenaikanPersen: 5.62 },
+  { provinsi: 'Sulawesi Tengah', ump2026: 3179565, ump2027: 3452372, kenaikanPersen: 8.58 },
+  { provinsi: 'Sumatera Utara', ump2026: 3228949, ump2027: 3410000, kenaikanPersen: 5.61 },
+  { provinsi: 'Sumatera Barat', ump2026: 3182955, ump2027: 3383258, kenaikanPersen: 6.29 },
+  { provinsi: 'Banten', ump2026: 3100881, ump2027: 3372828, kenaikanPersen: 8.77 },
+  { provinsi: 'Kalimantan Barat', ump2026: 3054552, ump2027: 3316862, kenaikanPersen: 8.59 },
+  { provinsi: 'Lampung', ump2026: 3047734, ump2027: 3285152, kenaikanPersen: 7.79 },
+  { provinsi: 'Bengkulu', ump2026: 2827250, ump2027: 3059085, kenaikanPersen: 8.20 },
+  { provinsi: 'Jawa Barat', ump2026: 2317601, ump2027: 3000000, kenaikanPersen: 29.44 },
+  { provinsi: 'Nusa Tenggara Barat', ump2026: 2673861, ump2027: 2921059, kenaikanPersen: 9.24 },
+  { provinsi: 'Jawa Timur', ump2026: 2446880, ump2027: 2730000, kenaikanPersen: 11.57 },
+  { provinsi: 'DI Yogyakarta', ump2026: 2417495, ump2027: 2725000, kenaikanPersen: 12.72 },
+  { provinsi: 'Jawa Tengah', ump2026: 2327386, ump2027: 2655454, kenaikanPersen: 14.10 },
+  { provinsi: 'Nusa Tenggara Timur', ump2026: 2455898, ump2027: 2602441, kenaikanPersen: 5.97 },
+  { provinsi: 'Papua Pegunungan', ump2026: 4508714, ump2027: null, kenaikanPersen: null },
+  { provinsi: 'Papua Tengah', ump2026: 4285848, ump2027: null, kenaikanPersen: null },
+];
+// UMK 2027 kota/kabupaten industri utama; bila UMK lebih tinggi dari
+// UMP provinsi, UMK yang berlaku untuk pekerja di daerah itu.
+export const UMK_2027 = [
+  { daerah: 'Kota Bekasi', umk2027: 6480058 },
+  { daerah: 'Kab. Bekasi', umk2027: 6427656 },
+  { daerah: 'Kab. Karawang', umk2027: 6296284 },
+  { daerah: 'Kota Cilegon', umk2027: 5926224 },
+  { daerah: 'Kota Depok', umk2027: 5924988 },
+  { daerah: 'Kota Bogor', umk2027: 5822374 },
+  { daerah: 'Kota Batam', umk2027: 5816625 },
+  { daerah: 'Kota Tangerang', umk2027: 5750389 },
+  { daerah: 'Kota Surabaya', umk2027: 5659012 },
+  { daerah: 'Kab. Tangerang', umk2027: 5580783 },
+  { daerah: 'Kab. Gresik', umk2027: 5559079 },
+  { daerah: 'Kota Tangerang Selatan', umk2027: 5556970 },
+  { daerah: 'Kab. Sidoarjo', umk2027: 5554949 },
+  { daerah: 'Kab. Mojokerto', umk2027: 5544950 },
+  { daerah: 'Kab. Bogor', umk2027: 5514215 },
+  { daerah: 'Kab. Pasuruan', umk2027: 5507242 },
+  { daerah: 'Kab. Purwakarta', umk2027: 5425150 },
+  { daerah: 'Kota Semarang', umk2027: 4011616 },
+];
+export function cekUpahMinimum(provinsi, upahSebulan) {
+  const row = UMP_2027.find((r) => r.provinsi === provinsi);
+  if (!row) throw new Error(`Provinsi tidak dikenal: ${provinsi}`);
+  const upah = Math.max(0, Number(upahSebulan) || 0);
+  const terkonfirmasi = row.ump2027 != null;
+  // Unconfirmed provinces: compare against 2026 only as a provisional
+  // reference, never presented as the 2027 figure.
+  const basis = terkonfirmasi ? row.ump2027 : row.ump2026;
+  return {
+    ...row, terkonfirmasi, basis, upah,
+    memenuhi: upah >= basis,
+    selisih: upah - basis,
+    persenDariBasis: basis > 0 ? (upah / basis) * 100 : 0,
+  };
+}

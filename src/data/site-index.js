@@ -150,5 +150,7 @@ export const extraSearchEntries = [
   { href: '/vi/tinh-thue-luong-thang-13-thuong-tet', name: 'Thuế Lương Tháng 13 & Thưởng Tết', category: 'Việt Nam', desc: 'Khấu trừ trong tháng nhận thưởng và hoàn thuế quyết toán.', keywords: 'luong thang 13 thuong tet thue tncn quyet toan hoan thue' },
   { href: '/vi/tinh-phi-san-shopee-tiktok-shop', name: 'Tính Phí Sàn Shopee & TikTok Shop', category: 'Việt Nam', desc: 'Lợi nhuận mỗi đơn sau phí cố định, phí giao dịch 6% và thuế 1,5%.', keywords: 'tinh phi san shopee tiktok shop phi co dinh loi nhuan ban hang' },
   { href: '/vi/lich-nghi-le-2027', name: 'Lịch Nghỉ Lễ 2027', category: 'Việt Nam', desc: 'Tết nghỉ 7 ngày, Quốc khánh 4 ngày, gợi ý xin phép nối kỳ nghỉ dài.', keywords: 'lich nghi le 2027 nghi tet nguyen dan quoc khanh xin nghi phep' },
+  { href: '/th/employee-welfare-fund-calculator', name: "คำนวณกองทุนสงเคราะห์ลูกจ้าง", category: "ประเทศไทย", desc: "เริ่มเก็บ 1 มกราคม 2570 ฝ่ายละ 0.25% ไม่มีเพดานค่าจ้าง ลูกจ้าง 10 คนขึ้นไป", keywords: "employee welfare fund thailand กองทุนสงเคราะห์ลูกจ้าง 0.25% นายจ้าง" },
+  { href: '/id/ump-2027', name: 'UMP 2027 Semua Provinsi', category: 'Indonesia', desc: 'Upah minimum provinsi 2027: tabel 38 provinsi, UMK industri, cek gaji.', keywords: 'ump 2027 upah minimum provinsi umk 2027 gaji minimum dki jakarta bali' },
   { href: '/guides', name: 'Guides', category: 'Guides', desc: 'Plain-English guides to escrow, unemployment, renovation quantities and money basics.', keywords: 'guides how much why' },
 ];

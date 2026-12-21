@@ -294,6 +294,9 @@ const staticPages = [
   { url: '/vi/tinh-luong-gross-net', priority: '0.9', changefreq: 'monthly' },
   { url: '/vi/tinh-phi-san-shopee-tiktok-shop', priority: '0.9', changefreq: 'monthly' },
   { url: '/vi/lich-nghi-le-2027', priority: '0.9', changefreq: 'monthly' },
+  // Daily intel 2026-12-21: TH Employee Welfare Fund (from 2027-01-01), ID UMP 2027
+  { url: '/th/employee-welfare-fund-calculator', priority: '0.9', changefreq: 'monthly' },
+  { url: '/id/ump-2027', priority: '0.9', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },

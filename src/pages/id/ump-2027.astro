@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { UMP_2027, UMK_2027, formatRupiah } from '../../lib/id-tools.js';
+const url = 'https://www.kodatools.com/id/ump-2027';
+const persen = (n) => n == null ? '—' : n.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+const faq = [
+  ["UMP 2027 berlaku mulai kapan?", "Upah Minimum Provinsi 2027 berlaku mulai 1 Januari 2027. Angka resmi setiap provinsi mengikuti keputusan gubernur; tabel di halaman ini berdasarkan rekap Kemnaker 8 Desember 2026."],
+  ["Apa bedanya UMP dan UMK?", "UMP adalah upah minimum tingkat provinsi, sedangkan UMK berlaku untuk kota/kabupaten tertentu. Bila UMK daerah tempat Anda bekerja lebih tinggi dari UMP provinsi, yang wajib dibayar adalah UMK. Contohnya Kota Bekasi Rp6.480.058, lebih tinggi dari UMP Jawa Barat Rp3.000.000. Upah minimum sektoral yang lebih tinggi juga mengalahkan UMP/UMK umum."],
+  ["UMP berlaku untuk pekerja dengan masa kerja berapa?", "Upah minimum menjadi acuan terutama untuk pekerja dengan masa kerja kurang dari 1 tahun. Pekerja dengan masa kerja 1 tahun atau lebih diupah berdasarkan struktur dan skala upah perusahaan, yang seharusnya di atas upah minimum."],
+  ["Apakah usaha mikro dan kecil wajib membayar penuh UMP?", "Ada pengecualian: usaha mikro dan kecil dapat membayar upah di bawah upah minimum berdasarkan kesepakatan dengan pekerja, dengan batas paling rendah 50% dari rata-rata konsumsi masyarakat tingkat provinsi atau kabupaten/kota. Di luar pengecualian itu, perusahaan wajib membayar sekurang-kurangnya upah minimum yang berlaku."],
+  ["Kenapa Papua Pegunungan dan Papua Tengah belum ada angka 2027?", "Kedua provinsi itu belum menerbitkan keputusan UMP 2027 per 30 November 2026, jadi angkanya belum terkonfirmasi. Tabel hanya menampilkan angka 2026 sebagai acuan sementara sampai keputusan gubernur terbit."],
+  ["Gaji saya di bawah UMP 2027, harus bagaimana?", "Catat selisihnya dari kalkulator di atas, lalu tanyakan ke HRD dasar penetapan upah Anda, termasuk apakah daerah Anda punya UMK atau upah sektoral yang lebih tinggi. Bila tidak ada pengecualian usaha mikro/kecil, upah di bawah minimum dapat dilaporkan ke dinas ketenagakerjaan setempat."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'UMP 2027 Semua Provinsi — Cek Gaji Sesuai Upah Minimum', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: 'UMP 2027 Semua Provinsi', item: url }] },
+];
+---
+<BaseLayout lang="id" title="UMP 2027 Semua Provinsi — Cek Gaji Sesuai Upah Minimum" description="UMP 2027 berlaku 1 Januari 2027: DKI Jakarta Rp6.136.941, Bali naik 42,15% jadi Rp4.559.287, terendah NTT Rp2.602.441. Tabel 38 provinsi, UMK kota industri, dan cek gaji Anda memenuhi upah minimum." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>UMP 2027 Semua Provinsi</nav>
+    <p class="eyebrow">Indonesia · Upah minimum 2027</p>
+    <h1>UMP 2027 Semua Provinsi — Cek Gaji Anda</h1>
+    <p class="subtitle"><strong>Jawaban langsung:</strong> UMP 2027 berlaku <strong>1 Januari 2027</strong>. Tertinggi DKI Jakarta <strong>Rp6.136.941</strong> (naik 7,10%), kenaikan terbesar Bali <strong>42,15%</strong> menjadi Rp4.559.287, terendah Nusa Tenggara Timur Rp2.602.441. Pilih provinsi dan masukkan gaji Anda untuk cek apakah sudah memenuhi upah minimum.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="provinsi">Provinsi tempat bekerja</label><input type="text" id="provinsi" list="daftar-provinsi" value="DKI Jakarta" autocomplete="off" placeholder="Ketik nama provinsi, mis. Bali">
+          <datalist id="daftar-provinsi">{UMP_2027.map((r) => <option value={r.provinsi}></option>)}</datalist>
+          <p class="hint">Ketik untuk mencari dari 38 provinsi, lalu pilih nama lengkapnya.</p></div>
+        <div class="field"><label for="gaji">Gaji pokok + tunjangan tetap / bulan (Rp)</label><input type="number" id="gaji" min="0" step="50000" value="6000000" inputmode="numeric"><p class="hint">Upah minimum dibandingkan dengan gaji pokok ditambah tunjangan tetap, sebelum potongan BPJS dan pajak.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label" id="r-label">UMP 2027</div><div class="result-value" id="r-ump">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">UMP 2026</span><span class="rr-value" id="r-2026">—</span></div>
+          <div class="result-row"><span class="rr-label">Kenaikan 2027</span><span class="rr-value" id="r-naik">—</span></div>
+          <div class="result-row"><span class="rr-label">Gaji Anda</span><span class="rr-value" id="r-gaji">—</span></div>
+          <div class="result-row"><span class="rr-label">Status terhadap upah minimum</span><span class="rr-value" id="r-status">—</span></div>
+          <div class="result-row"><span class="rr-label">Selisih</span><span class="rr-value" id="r-selisih">—</span></div>
+        </div>
+        <p class="hint">Bila kota/kabupaten Anda punya UMK atau upah sektoral lebih tinggi, angka yang lebih tinggi itulah yang berlaku — lihat tabel UMK di bawah.</p>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>Bagikan:</span><a id="wa-share" href="#" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><a id="copy-link" href="#">Salin tautan</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Tabel UMP 2027 — 38 provinsi</h2>
+      <table class="ref-table"><thead><tr><th>Provinsi</th><th>UMP 2026</th><th>UMP 2027</th><th>Kenaikan</th></tr></thead><tbody>
+      {UMP_2027.map((r) => <tr><td>{r.provinsi}</td><td>{formatRupiah(r.ump2026)}</td><td>{r.ump2027 == null ? 'belum terkonfirmasi' : formatRupiah(r.ump2027)}</td><td>{persen(r.kenaikanPersen)}</td></tr>)}
+      </tbody></table>
+      <p>Papua Pegunungan dan Papua Tengah belum menerbitkan keputusan UMP 2027 per 30 November 2026, sehingga hanya angka 2026 yang ditampilkan sebagai acuan sementara. Kenaikan paling mencolok adalah Bali (42,15%) dan Jawa Barat (29,44%, dibulatkan menjadi Rp3.000.000); sebagian besar provinsi lain naik 4–15%.</p>
+      <h2>UMK 2027 kota/kabupaten industri utama</h2>
+      <p>Di kawasan industri, UMK biasanya jauh di atas UMP provinsi. Bila UMK lebih tinggi, UMK yang wajib dibayar:</p>
+      <table class="ref-table"><thead><tr><th>Kota / Kabupaten</th><th>UMK 2027</th></tr></thead><tbody>
+      {UMK_2027.map((r) => <tr><td>{r.daerah}</td><td>{formatRupiah(r.umk2027)}</td></tr>)}
+      </tbody></table>
+      <h2>Ketentuan yang sering terlewat</h2>
+      <p>Upah minimum adalah acuan untuk pekerja dengan masa kerja <strong>kurang dari 1 tahun</strong>; setelah itu berlaku struktur dan skala upah perusahaan. Usaha mikro dan kecil punya pengecualian terbatas (kesepakatan dengan pekerja, paling rendah 50% dari rata-rata konsumsi masyarakat), dan UMK atau upah minimum sektoral yang lebih tinggi selalu mengalahkan UMP. Setelah tahu upah minimum Anda, hitung gaji bersihnya di <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> dan hak THR di <a href="/id/kalkulator-thr">kalkulator THR 2027</a>.</p>
+      <p class="source-note">Diperiksa 21 Desember 2026 berdasarkan rekap UMP 2027 Kemnaker 8 Desember 2026 (disusun ulang XPND); angka resmi mengikuti keputusan gubernur masing-masing provinsi, lihat <a href="https://kemnaker.go.id" rel="noopener">Kemnaker</a>. Halaman ini alat bantu cek, bukan nasihat hukum; untuk sengketa upah hubungi dinas ketenagakerjaan setempat. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+      <p>Alat Indonesia lain: <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> · <a href="/id/kalkulator-thr">kalkulator THR 2027</a> · <a href="/id/kalkulator-pph21-ter">kalkulator PPh 21 TER</a> · <a href="/id">pusat alat Indonesia</a>.</p>
+    </div>
+    <div class="content-section">
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { UMP_2027, cekUpahMinimum, formatRupiah } from '../../lib/id-tools.js';
+const $ = (id) => document.getElementById(id);
+const persen = (n) => n == null ? '—' : n.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+function render() {
+  const nama = $('provinsi').value.trim();
+  const row = UMP_2027.find((r) => r.provinsi.toLowerCase() === nama.toLowerCase());
+  if (!row) {
+    $('r-label').textContent = 'UMP 2027';
+    $('r-ump').textContent = '—';
+    $('r-sub').textContent = 'Pilih nama provinsi dari daftar untuk melihat angkanya.';
+    ['r-2026', 'r-naik', 'r-gaji', 'r-status', 'r-selisih'].forEach((id) => $(id).textContent = '—');
+    return;
+  }
+  const gaji = Number($('gaji').value) || 0;
+  const r = cekUpahMinimum(row.provinsi, gaji);
+  if (r.terkonfirmasi) {
+    $('r-label').textContent = 'UMP 2027 — ' + r.provinsi;
+    $('r-ump').textContent = formatRupiah(r.ump2027);
+    $('r-sub').textContent = 'Berlaku 1 Januari 2027 · naik ' + persen(r.kenaikanPersen) + ' dari 2026';
+    $('r-naik').textContent = '+' + formatRupiah(r.ump2027 - r.ump2026) + ' (' + persen(r.kenaikanPersen) + ')';
+  } else {
+    $('r-label').textContent = 'UMP 2027 — ' + r.provinsi;
+    $('r-ump').textContent = 'Belum terkonfirmasi';
+    $('r-sub').textContent = 'Keputusan gubernur belum terbit per 30 November 2026; perbandingan di bawah memakai UMP 2026 sebagai acuan sementara.';
+    $('r-naik').textContent = '—';
+  }
+  $('r-2026').textContent = formatRupiah(r.ump2026);
+  $('r-gaji').textContent = formatRupiah(gaji);
+  const acuan = r.terkonfirmasi ? 'UMP 2027' : 'UMP 2026 (sementara)';
+  $('r-status').textContent = r.memenuhi ? 'Memenuhi ' + acuan : 'Di bawah ' + acuan;
+  $('r-selisih').textContent = (r.selisih >= 0 ? '+' : '−') + formatRupiah(Math.abs(r.selisih)) + ' (' + persen(r.persenDariBasis) + ' dari acuan)';
+}
+['provinsi', 'gaji'].forEach((id) => $(id).addEventListener('input', render));
+render();
+document.getElementById('wa-share').href = 'https://wa.me/?text=' + encodeURIComponent(document.title + ' ' + location.href);
+document.getElementById('copy-link').addEventListener('click', (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); e.target.textContent = 'Tautan tersalin'; });
+</script>

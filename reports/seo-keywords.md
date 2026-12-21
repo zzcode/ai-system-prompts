@@ -396,6 +396,7 @@
 | /id/sembunyikan-rahasia-sebelum-ke-ai | Sembunyikan Rahasia Sebelum Tempel ke AI | Sembunyikan API Key & Kata Sandi Sebelum Tempel ke ChatGPT — KodaTools |
 | /id/surat-lamaran-kerja | Generator Surat Lamaran Kerja, Resign & Izin | Generator Surat Lamaran Kerja, Resign & Izin Sakit — KodaTools |
 | /id/terbilang-rupiah | Terbilang Rupiah Online — Angka ke Huruf | Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi — KodaTools |
+| /id/ump-2027 | UMP 2027 Semua Provinsi — Cek Gaji Anda | UMP 2027 Semua Provinsi — Cek Gaji Sesuai Upah Minimum — KodaTools |
 | /id/validator-konfigurasi-mcp | Validator Konfigurasi MCP | Validator Konfigurasi MCP Bahasa Indonesia — Cek mcp.json Anda — KodaTools |
 | /id/validator-skill-md | Validator SKILL.md | Validator SKILL.md Bahasa Indonesia — Cek Skill Agent Anda — KodaTools |
 | / | Check the numbers behind big decisions | Free Online Tools by Country — KodaTools |
@@ -450,6 +451,7 @@
 | /th/baht-amount-in-words | เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน) | เขียนจำนวนเงินเป็นตัวอักษร บาทถ้วน สตางค์ — แปลงตัวเลขเป็นคำอ่านไทย — KodaTools |
 | /th/buddhist-year-converter | แปลงปี พ.ศ. ↔ ค.ศ. | แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. — KodaTools |
 | /th/design-md-generator | ตัวสร้างไฟล์ DESIGN.md | ตัวสร้างไฟล์ DESIGN.md ภาษาไทย — Design Token สำหรับ AI Agent — KodaTools |
+| /th/employee-welfare-fund-calculator | คำนวณกองทุนสงเคราะห์ลูกจ้าง | คำนวณกองทุนสงเคราะห์ลูกจ้าง — ฝ่ายละ 0.25% เริ่ม 1 มกราคม 2570 — KodaTools |
 | /th/hidden-character-detector | ตรวจอักขระล่องหน | ตรวจอักขระล่องหน — หาข้อความที่มองไม่เห็น — KodaTools |
 | /th/hide-secrets-before-ai | ซ่อนความลับก่อนวางให้ AI | ซ่อน API Key และรหัสผ่านก่อนวางใน ChatGPT — KodaTools |
 | /th | เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย | เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย — KodaTools |

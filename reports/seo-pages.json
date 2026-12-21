@@ -4687,6 +4687,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/ump-2027",
+    "primaryTopic": "UMP 2027 Semua Provinsi — Cek Gaji Anda",
+    "title": "UMP 2027 Semua Provinsi — Cek Gaji Sesuai Upah Minimum | KodaTools",
+    "description": "UMP 2027 berlaku 1 Januari 2027: DKI Jakarta Rp6.136.941, Bali naik 42,15% jadi Rp4.559.287, terendah NTT Rp2.602.441. Tabel 38 provinsi, UMK kota industri, dan cek gaji Anda memenuhi upah minimum.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id/validator-konfigurasi-mcp",
     "primaryTopic": "Validator Konfigurasi MCP",
     "title": "Validator Konfigurasi MCP Bahasa Indonesia — Cek mcp.json Anda | KodaTools",
@@ -5308,6 +5320,18 @@
     "primaryTopic": "ตัวสร้างไฟล์ DESIGN.md",
     "title": "ตัวสร้างไฟล์ DESIGN.md ภาษาไทย — Design Token สำหรับ AI Agent | KodaTools",
     "description": "สร้าง DESIGN.md ฟอร์แมตเปิดของ Google: token สี ตัวอักษร ระยะห่าง มุมโค้ง ใน YAML พร้อมคำอธิบาย Markdown ให้ AI coding agent เลิกเดาสีและขนาดเอง ทำงานในเบราว์เซอร์",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/th/employee-welfare-fund-calculator",
+    "primaryTopic": "คำนวณกองทุนสงเคราะห์ลูกจ้าง",
+    "title": "คำนวณกองทุนสงเคราะห์ลูกจ้าง — ฝ่ายละ 0.25% เริ่ม 1 มกราคม 2570 | KodaTools",
+    "description": "กองทุนสงเคราะห์ลูกจ้างเริ่มเก็บ 1 มกราคม 2570 นายจ้างและลูกจ้างจ่ายฝ่ายละ 0.25% ของค่าจ้าง (0.50% ตั้งแต่ปี 2575) สำหรับกิจการลูกจ้าง 10 คนขึ้นไปที่ไม่มีกองทุนสำรองเลี้ยงชีพ ไม่มีเพดานค่าจ้าง",
     "structuredData": [
       "WebApplication",
       "FAQPage",

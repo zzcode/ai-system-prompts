@@ -121,3 +121,37 @@ export function socialSecurityEmployer(wages = []) {
   const sum = (k) => Math.round(rows.reduce((s, r) => s + r[k], 0) * 100) / 100;
   return { rows, wages: sum('wage'), employee: sum('employee'), employer: sum('employer'), total: sum('total'), employerCost: sum('employerCost'), annualEmployerCost: sum('employerCost') * 12 };
 }
+
+// Employee Welfare Fund (กองทุนสงเคราะห์ลูกจ้าง): contributions start
+// 2027-01-01 (royal decree published 2026-10-22, postponed from
+// 2026-10-01). Employer and employee each pay 0.25% of wages from
+// 2027-01-01 to 2031-12-31, then 0.50% each from 2032-01-01
+// (ministerial regulation published 2026-11-13). Applies to employers
+// with 10+ employees that have no provident fund
+// (กองทุนสำรองเลี้ยงชีพ). No wage ceiling, unlike SSO's 17,500 baht.
+// Wage base is pay for normal working time; overtime, bonuses and
+// holiday pay are in principle excluded. Checked 2026-12-21.
+export const EWF_RATE_2027 = 0.0025, EWF_RATE_2032 = 0.005, EWF_MIN_EMPLOYEES = 10;
+export function employeeWelfareFund({ monthlyWage = 0, employees = 0, hasProvidentFund = false, rate = EWF_RATE_2027 } = {}) {
+  const wage = Math.max(0, Number(monthlyWage) || 0);
+  const count = Math.max(0, Math.floor(Number(employees) || 0));
+  const r = Math.max(0, Number(rate) || 0);
+  const reasons = [];
+  if (count < EWF_MIN_EMPLOYEES) reasons.push('too-few-employees');
+  if (hasProvidentFund) reasons.push('provident-fund');
+  const applicable = reasons.length === 0;
+  const round2 = (n) => Math.round(n * 100) / 100;
+  const perPerson = applicable ? round2(wage * r) : 0;
+  const monthlyEach = round2(perPerson * count);
+  const monthlyTotal = round2(monthlyEach * 2);
+  return {
+    applicable, reasons, wage, employees: count, rate: r,
+    perEmployee: perPerson, perEmployer: perPerson,
+    monthlyEmployee: monthlyEach, monthlyEmployer: monthlyEach,
+    monthlyTotal, annualEach: round2(monthlyEach * 12),
+    annualTotal: round2(monthlyTotal * 12),
+    // What one person would pay if the fund applied (for explanation
+    // when the employer is exempt).
+    hypotheticalPerPerson: round2(wage * r),
+  };
+}

@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/th/employee-welfare-fund-calculator';
+const faq = [
+["กองทุนสงเคราะห์ลูกจ้างเริ่มเก็บเมื่อไร อัตราเท่าไร?", "เริ่มเก็บตั้งแต่วันที่ 1 มกราคม 2570 (เลื่อนจากกำหนดเดิม 1 ตุลาคม 2569) นายจ้างและลูกจ้างจ่ายฝ่ายละ 0.25% ของค่าจ้างในช่วงปี 2570–2574 และปรับเป็นฝ่ายละ 0.50% ตั้งแต่ 1 มกราคม 2575"],
+["กิจการแบบไหนต้องจ่ายเข้ากองทุนนี้?", "นายจ้างที่มีลูกจ้างตั้งแต่ 10 คนขึ้นไป และยังไม่มีกองทุนสำรองเลี้ยงชีพให้ลูกจ้าง หากมีลูกจ้างไม่ถึง 10 คน หรือมีกองทุนสำรองเลี้ยงชีพอยู่แล้ว ไม่ต้องนำส่งเข้ากองทุนสงเคราะห์ลูกจ้าง"],
+["มีเพดานค่าจ้างเหมือนประกันสังคมไหม?", "ไม่มีเพดาน คิดจากค่าจ้างเต็มจำนวน ต่างจากประกันสังคมมาตรา 33 ที่ฐานค่าจ้างสูงสุด 17,500 บาทต่อเดือน ตัวอย่างเงินเดือน 100,000 บาท จ่ายฝ่ายละ 250 บาทต่อเดือนที่อัตรา 0.25%"],
+["ค่าจ้างที่ใช้เป็นฐานรวมอะไรบ้าง?", "ฐานคือค่าตอบแทนสำหรับการทำงานตามเวลาปกติ ค่าล่วงเวลา โบนัส และค่าจ้างวันหยุด โดยหลักไม่นำมาคิด หากบริษัทจ่ายค่าตอบแทนหลายประเภท โปรดยืนยันองค์ประกอบค่าจ้างกับกรมสวัสดิการและคุ้มครองแรงงานหรือนักบัญชี"],
+["ต้องนำส่งเงินเข้ากองทุนเมื่อไร?", "กำหนดเวลาและช่องทางนำส่งให้ยึดตามประกาศของกรมสวัสดิการและคุ้มครองแรงงานเป็นหลัก โปรดตรวจสอบประกาศล่าสุดก่อนถึงกำหนด อย่ายึดวันที่จากเว็บไซต์ทั่วไปเพียงอย่างเดียว"],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'คำนวณกองทุนสงเคราะห์ลูกจ้าง', url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เครื่องมือภาษาไทย', item: 'https://www.kodatools.com/th' }, { '@type': 'ListItem', position: 2, name: 'คำนวณกองทุนสงเคราะห์ลูกจ้าง', item: url }] },
+];
+---
+<BaseLayout lang="th" title="คำนวณกองทุนสงเคราะห์ลูกจ้าง — ฝ่ายละ 0.25% เริ่ม 1 มกราคม 2570" description="กองทุนสงเคราะห์ลูกจ้างเริ่มเก็บ 1 มกราคม 2570 นายจ้างและลูกจ้างจ่ายฝ่ายละ 0.25% ของค่าจ้าง (0.50% ตั้งแต่ปี 2575) สำหรับกิจการลูกจ้าง 10 คนขึ้นไปที่ไม่มีกองทุนสำรองเลี้ยงชีพ ไม่มีเพดานค่าจ้าง" schema={schema} alternates={[{ hreflang: 'th', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>คำนวณกองทุนสงเคราะห์ลูกจ้าง</nav>
+    <p class="eyebrow">ประเทศไทย · นายจ้างและฝ่ายบุคคล</p>
+    <h1>คำนวณกองทุนสงเคราะห์ลูกจ้าง</h1>
+    <p class="subtitle">กองทุนสงเคราะห์ลูกจ้างเริ่มเก็บ <strong>1 มกราคม 2570</strong> นายจ้างและลูกจ้างจ่ายฝ่ายละ <strong>0.25%</strong> ของค่าจ้าง (ปี 2570–2574) และฝ่ายละ <strong>0.50%</strong> ตั้งแต่ปี 2575 ใช้กับกิจการที่มีลูกจ้าง <strong>10 คนขึ้นไป</strong> และยังไม่มีกองทุนสำรองเลี้ยงชีพ <strong>ไม่มีเพดานค่าจ้าง</strong> ต่างจากประกันสังคม เงินเดือน 30,000 บาทจ่ายฝ่ายละ 75 บาทต่อเดือน</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="wage">ค่าจ้างรายเดือนต่อคน (บาท)</label><input type="number" id="wage" min="0" step="any" value="30000" inputmode="decimal"><p class="hint">ค่าตอบแทนเวลาทำงานปกติ ไม่รวมค่าล่วงเวลา โบนัส และค่าจ้างวันหยุดโดยหลัก</p></div>
+        <div class="field"><label for="employees">จำนวนลูกจ้างทั้งหมด (คน)</label><input type="number" id="employees" min="0" step="1" value="12" inputmode="numeric"><p class="hint">เกณฑ์บังคับคือลูกจ้างตั้งแต่ 10 คนขึ้นไป</p></div>
+        <div class="field"><label for="provident">บริษัทมีกองทุนสำรองเลี้ยงชีพหรือไม่</label><select id="provident">
+          <option value="no" selected>ไม่มีกองทุนสำรองเลี้ยงชีพ</option>
+          <option value="yes">มีกองทุนสำรองเลี้ยงชีพแล้ว</option>
+        </select></div>
+        <div class="field"><label for="rate">ช่วงอัตราเงินสมทบ</label><select id="rate">
+          <option value="0.0025" selected>ปี 2570–2574 — ฝ่ายละ 0.25%</option>
+          <option value="0.005">ตั้งแต่ปี 2575 — ฝ่ายละ 0.50%</option>
+        </select></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">ยอดนำส่งรวม / เดือน</div><div class="result-value" id="r-total">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">หักจากลูกจ้าง ต่อคน / เดือน</span><span class="rr-value" id="r-per-employee">—</span></div>
+          <div class="result-row"><span class="rr-label">นายจ้างสมทบ ต่อคน / เดือน</span><span class="rr-value" id="r-per-employer">—</span></div>
+          <div class="result-row"><span class="rr-label">รวมหักจากลูกจ้างทั้งบริษัท / เดือน</span><span class="rr-value" id="r-monthly-employee">—</span></div>
+          <div class="result-row"><span class="rr-label">รวมนายจ้างสมทบทั้งบริษัท / เดือน</span><span class="rr-value" id="r-monthly-employer">—</span></div>
+          <div class="result-row"><span class="rr-label">ยอดนำส่งรวมทั้งปี</span><span class="rr-value" id="r-annual">—</span></div>
+        </div>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">คัดลอกสรุปส่งนักบัญชี / LINE</button>
+      </div>
+    </div></div>
+    <div class="share-row no-print"><span>แชร์เครื่องมือนี้:</span><a id="line-share" href="#" target="_blank" rel="noopener">LINE</a><a id="copy-link" href="#">คัดลอกลิงก์</a></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>ตารางตัวอย่างที่อัตรา 0.25% (ต่อคน ต่อเดือน)</h2>
+      <table class="ref-table"><thead><tr><th>ค่าจ้าง</th><th>ลูกจ้างจ่าย</th><th>นายจ้างจ่าย</th><th>รวมต่อคน</th></tr></thead><tbody>
+      <tr><td>15,000 บาท</td><td>37.50</td><td>37.50</td><td>75</td></tr>
+      <tr><td>30,000 บาท</td><td>75</td><td>75</td><td>150</td></tr>
+      <tr><td>50,000 บาท</td><td>125</td><td>125</td><td>250</td></tr>
+      <tr><td>100,000 บาท</td><td>250</td><td>250</td><td>500</td></tr>
+      </tbody></table>
+      <p>ตัวอย่างทั้งบริษัท: ลูกจ้าง 12 คน เงินเดือนคนละ 30,000 บาท หักจากลูกจ้างรวม 900 บาท นายจ้างสมทบอีก 900 บาท นำส่งรวมเดือนละ 1,800 บาท หรือปีละ 21,600 บาท ที่อัตรา 0.50% ตั้งแต่ปี 2575 ตัวเลขทั้งหมดจะเพิ่มเป็นสองเท่า</p>
+      <h2>เงื่อนไขที่ต้องรู้ก่อนทำเงินเดือนปี 2570</h2>
+      <p>กองทุนนี้แยกจากประกันสังคมและกองทุนสำรองเลี้ยงชีพ หน้าที่นำส่งเกิดเมื่อมีลูกจ้างตั้งแต่ 10 คนขึ้นไปและไม่มีกองทุนสำรองเลี้ยงชีพ หากบริษัทตั้งกองทุนสำรองเลี้ยงชีพในภายหลัง หน้าที่นำส่งกองทุนสงเคราะห์ลูกจ้างจะสิ้นสุดตามเงื่อนไขของกฎหมาย ฐานค่าจ้างไม่มีเพดาน จึงต่างจาก<a href="/th/social-security-calculator">เงินสมทบประกันสังคมมาตรา 33</a>ที่ฐานสูงสุด 17,500 บาท และเงินหักส่วนนี้กระทบเงินเดือนสุทธิร่วมกับ<a href="/th/salary-withholding-calculator">ภาษีหัก ณ ที่จ่ายเงินเดือน</a></p>
+      <p>กำหนดเวลาและช่องทางนำส่งให้ยึดตามประกาศของกรมสวัสดิการและคุ้มครองแรงงานเป็นหลัก เนื่องจากรายละเอียดการยื่นแบบและวันครบกำหนดอาจมีประกาศเพิ่มเติมก่อนเริ่มเก็บจริง</p>
+      <p class="source-note">ตรวจทาน 21 ธันวาคม 2026 อ้างอิงพระราชกฤษฎีกากำหนดเวลาเริ่มดำเนินการจัดเก็บเงินสะสมและเงินสมทบกองทุนสงเคราะห์ลูกจ้าง (ประกาศ 22 ตุลาคม 2569 เลื่อนจาก 1 ตุลาคม 2569) และกฎกระทรวงกำหนดอัตราเงินสะสมและเงินสมทบ (ประกาศ 13 พฤศจิกายน 2569) ดูประกาศล่าสุดที่ <a href="https://www.labour.go.th" rel="noopener">กรมสวัสดิการและคุ้มครองแรงงาน</a> ผลลัพธ์เป็นค่าประมาณเพื่อวางแผนเงินเดือน โปรดยืนยันกับประกาศทางการหรือนักบัญชีก่อนนำส่งจริง เนื้อหาภาษาไทยอยู่ระหว่างการตรวจทานโดยเจ้าของภาษา</p>
+      <p>เครื่องมืออื่น: <a href="/th/social-security-calculator">คำนวณเงินสมทบประกันสังคม</a> · <a href="/th/salary-withholding-calculator">คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน</a> · <a href="/th/invoice-generator">สร้างใบแจ้งหนี้ / ใบกำกับภาษี</a> · <a href="/th">เครื่องมือภาษาไทยทั้งหมด</a></p>
+    </div>
+    <div class="content-section">
+      <h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { employeeWelfareFund } from '../../lib/th-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const fmt=(n)=>n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})+' บาท';
+  function render(){
+    const r=employeeWelfareFund({
+      monthlyWage: parseFloat($('wage').value)||0,
+      employees: parseInt($('employees').value,10)||0,
+      hasProvidentFund: $('provident').value==='yes',
+      rate: parseFloat($('rate').value),
+    });
+    if(!r.applicable){
+      const why=r.reasons.map((x)=>x==='provident-fund'?'บริษัทมีกองทุนสำรองเลี้ยงชีพแล้ว':'ลูกจ้างไม่ถึง 10 คน').join(' และ ');
+      $('r-total').textContent='ไม่ต้องนำส่ง';
+      $('r-sub').textContent=why+' จึงไม่อยู่ในเกณฑ์กองทุนสงเคราะห์ลูกจ้าง (หากเข้าเกณฑ์ จะหักฝ่ายละ '+fmt(r.hypotheticalPerPerson)+' ต่อคน)';
+    }else{
+      $('r-total').textContent=fmt(r.monthlyTotal);
+      $('r-sub').textContent='ลูกจ้าง '+r.employees+' คน · อัตราฝ่ายละ '+(r.rate*100).toFixed(2)+'% · ทั้งปี '+fmt(r.annualTotal);
+    }
+    $('r-per-employee').textContent=fmt(r.perEmployee);
+    $('r-per-employer').textContent=fmt(r.perEmployer);
+    $('r-monthly-employee').textContent=fmt(r.monthlyEmployee);
+    $('r-monthly-employer').textContent=fmt(r.monthlyEmployer);
+    $('r-annual').textContent=fmt(r.annualTotal);
+    $('copy-btn').dataset.summary=r.applicable
+      ? 'สรุปกองทุนสงเคราะห์ลูกจ้าง\nลูกจ้าง '+r.employees+' คน ค่าจ้างคนละ '+fmt(r.wage)+' อัตราฝ่ายละ '+(r.rate*100).toFixed(2)+'%\nหักลูกจ้างคนละ '+fmt(r.perEmployee)+' นายจ้างสมทบคนละ '+fmt(r.perEmployer)+'\nนำส่งรวม '+fmt(r.monthlyTotal)+'/เดือน · '+fmt(r.annualTotal)+'/ปี'
+      : 'สรุปกองทุนสงเคราะห์ลูกจ้าง: ไม่ต้องนำส่ง ('+$('r-sub').textContent+')';
+  }
+  ['wage','employees','provident','rate'].forEach((id)=>$(id).addEventListener('input',render));
+  $('copy-btn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('copy-btn').dataset.summary||'');$('copy-btn').textContent='คัดลอกแล้ว';setTimeout(()=>$('copy-btn').textContent='คัดลอกสรุปส่งนักบัญชี / LINE',1400);});
+  const u=encodeURIComponent(location.href);
+  $('line-share').href='https://social-plugins.line.me/lineit/share?url='+u;
+  $('copy-link').addEventListener('click',e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);$('copy-link').textContent='คัดลอกลิงก์แล้ว';});
+  render();
+</script>
