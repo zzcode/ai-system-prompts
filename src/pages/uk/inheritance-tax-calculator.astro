@@ -26,7 +26,8 @@ const schema = [
   <section class="container">
     <div class="calc-shell"><div class="calc-grid">
       <form id="f">
-        <div class="field"><label for="estate">Net estate value (£)</label><input type="number" id="estate" min="0" step="5000" value="600000" inputmode="decimal"><p class="hint">Everything owned at death, including the home, minus debts and funeral costs. Leave out anything passing to a spouse, civil partner or charity — those are exempt.</p></div>
+        <div class="field"><label for="estate">Estate value after debts (£)</label><input type="number" id="estate" min="0" step="5000" value="600000" inputmode="decimal"><p class="hint">Everything owned at death, including the home, minus debts and funeral costs — but <strong>including</strong> anything passing to a spouse, civil partner or charity. HMRC tests the £2 million taper threshold on this figure, before exemptions.</p></div>
+        <div class="field"><label for="exempt">Passing to spouse or charity (£)</label><input type="number" id="exempt" min="0" step="5000" value="0" inputmode="decimal"><p class="hint">The exempt part of the estate above. It escapes tax, but it still counts towards the £2 million taper threshold.</p></div>
         <div class="field"><label for="home">Home left to direct descendants (£)</label><input type="number" id="home" min="0" step="5000" value="400000" inputmode="decimal"><p class="hint">Value of the home (or share) going to children, grandchildren, adopted, foster or stepchildren. Enter 0 if there is no home or it goes to someone else.</p></div>
         <div class="field"><label for="spouse-nrb">Late spouse's unused nil-rate band (%)</label><input type="number" id="spouse-nrb" min="0" max="100" step="1" value="0" inputmode="decimal"><p class="hint">100 if they left everything to their spouse and used none of their £325,000 band.</p></div>
         <div class="field"><label for="spouse-rnrb">Late spouse's unused residence band (%)</label><input type="number" id="spouse-rnrb" min="0" max="100" step="1" value="0" inputmode="decimal"></div>
@@ -61,9 +62,10 @@ const schema = [
       <p><strong>Single, £600,000 including a £400,000 home to her children:</strong> allowances £325,000 + £175,000 = £500,000; taxable £100,000; tax £40,000. If the same estate had no qualifying home, only the £325,000 band applies and the tax is £110,000.</p>
       <p><strong>Couple, £1,000,000 on the second death</strong> with a £600,000 home to their children and both first-death allowances unused: £650,000 + £350,000 shelters the whole estate, tax £0.</p>
       <p><strong>Home worth less than the band:</strong> a £550,000 estate with a £120,000 home to a daughter gets a residence band of £120,000, not £175,000 — allowances £445,000, taxable £105,000, tax £42,000.</p>
+      <p><strong>Exempt gifts still count for the taper:</strong> a £2,400,000 estate after debts with £800,000 passing to a spouse leaves a chargeable estate of £1,600,000 — but the taper is tested on the full £2,400,000, so the residence band is wiped out entirely and tax is 40% of (£1,600,000 − £325,000) = £510,000. Deducting the exempt part first would wrongly keep the residence band and understate the bill by £70,000.</p>
       <p><strong>Taper zone:</strong> a single £2,350,000 estate loses the whole residence band (£350,000 over the £2 million threshold removes £175,000 of band), so tax is 40% of £2,025,000 = £810,000. At £2,100,000 the band is £125,000 — still worth claiming.</p>
       <h2>What this calculator does not include</h2>
-      <p>The reduced 36% rate where at least 10% of the net estate goes to charity (charity gifts themselves are exempt — leave them out of the estate value above), tax on gifts above the nil-rate band and taper relief on them, trusts, business or agricultural relief, foreign assets and domicile rules, and downsizing addition where a home was sold after 8 July 2015. From 6 April 2027 most unused pension funds count as part of the estate, so add them to the estate value for deaths on or after that date. This is an estimate, not tax advice; executors should confirm the return with HMRC guidance or a solicitor.</p>
+      <p>The reduced 36% rate where at least 10% of the net estate goes to charity (charity gifts themselves are exempt — enter them in the spouse-or-charity field, not deducted from the estate value, because they still count towards the £2 million taper threshold), tax on gifts above the nil-rate band and taper relief on them, trusts, business or agricultural relief, foreign assets and domicile rules, and downsizing addition where a home was sold after 8 July 2015. From 6 April 2027 most unused pension funds count as part of the estate, so add them to the estate value for deaths on or after that date. This is an estimate, not tax advice; executors should confirm the return with HMRC guidance or a solicitor.</p>
       <p class="source-note">Thresholds checked December 20, 2026 against <a href="https://www.gov.uk/inheritance-tax" rel="noopener">GOV.UK — Inheritance Tax</a> and <a href="https://www.gov.uk/guidance/check-if-you-can-get-an-additional-inheritance-tax-threshold" rel="noopener">GOV.UK — residence nil-rate band guidance</a>: nil-rate band £325,000, residence nil-rate band £175,000, taper from £2,000,000, all frozen to 2030/31.</p>
       <p>Related: <a href="/uk/stamp-duty-calculator">stamp duty calculator (SDLT)</a> · <a href="/uk/take-home-pay-calculator">take-home pay calculator</a> · <a href="/uk/child-benefit-tax-charge-calculator">Child Benefit tax charge</a> · <a href="/uk">all UK tools</a></p>
     </div>
@@ -81,6 +83,7 @@ const schema = [
   function render(){
     const r=inheritanceTax({
       estate:parseFloat($('estate').value)||0,
+      exempt:parseFloat($('exempt').value)||0,
       homeToDescendants:parseFloat($('home').value)||0,
       spouseUnusedNrbPercent:parseFloat($('spouse-nrb').value)||0,
       spouseUnusedRnrbPercent:parseFloat($('spouse-rnrb').value)||0,
@@ -94,13 +97,13 @@ const schema = [
     $('r-taxable').textContent=gbp(r.taxable);
     $('r-rate').textContent=(r.effectiveRate*100).toFixed(1)+'%';
     const steps=[
-      'Net estate: '+gbp(r.estate)+'.',
+      'Estate after debts: '+gbp(r.estate)+(r.exempt?', of which '+gbp(r.exempt)+' passes exempt to a spouse or charity, leaving a chargeable estate of '+gbp(r.chargeable):'')+'.',
       'Nil-rate band: '+gbp(r.nrbTotal)+(r.gifts?' minus '+gbp(r.gifts)+' of gifts in the last 7 years = '+gbp(r.nrbAfterGifts)+' left for the estate.':'.'),
       r.home===0
         ? 'Residence nil-rate band: £0 — no home passing to direct descendants.'
         : 'Residence nil-rate band: up to '+gbp(r.rnrbMax)+(r.taperReduction?', tapered by '+gbp(r.taperReduction)+' because the estate is over £2,000,000, leaving '+gbp(r.rnrbAfterTaper):'')+(r.rnrbCappedByHome?', capped at the '+gbp(r.home)+' home value':'')+' = '+gbp(r.rnrb)+'.',
       'Total allowances: '+gbp(r.nrbAfterGifts)+' + '+gbp(r.rnrb)+' = '+gbp(r.allowances)+'.',
-      'Taxable estate: '+gbp(r.estate)+' − '+gbp(r.allowances)+' = '+gbp(r.taxable)+' (never below £0).',
+      'Taxable estate: '+gbp(r.chargeable)+' − '+gbp(r.allowances)+' = '+gbp(r.taxable)+' (never below £0).',
       'Tax at 40%: '+gbp(r.taxable)+' × 40% = '+gbp(r.tax)+'.',
     ];
     $('steps').innerHTML=steps.map(s=>'<li>'+s+'</li>').join('');
@@ -108,5 +111,5 @@ const schema = [
       ? 'Note: gifts in the last 7 years exceed the nil-rate band, so tax may also be due on the excess gift value (reduced by taper relief) — not included in the figure above.'
       : (r.estate>2000000&&r.rnrb>0?'Note: this estate is in the taper zone — each extra £2 of estate removes £1 of residence band, an effective 60% marginal rate.':'');
   }
-  ['estate','home','spouse-nrb','spouse-rnrb','gifts'].forEach(id=>$(id).addEventListener('input',render)); render();
+  ['estate','exempt','home','spouse-nrb','spouse-rnrb','gifts'].forEach(id=>$(id).addEventListener('input',render)); render();
 </script>

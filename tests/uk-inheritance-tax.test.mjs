@@ -71,3 +71,11 @@ test('inputs are clamped: home cannot exceed estate, percents 0-100', () => {
   assert.equal(r.rnrbMax, 175000);
   assert.equal(r.tax, 0);
 });
+
+// HMRC IHTM46012: RNRB taper tested on estate after debts, BEFORE spouse/charity exemptions.
+test('exempt spouse share does not save the residence band from taper', () => {
+  const r = inheritanceTax({ estate: 2400000, exempt: 800000, homeToDescendants: 1000000 });
+  assert.equal(r.chargeable, 1600000);
+  assert.equal(r.rnrb, 0);
+  assert.equal(r.tax, 510000);
+});

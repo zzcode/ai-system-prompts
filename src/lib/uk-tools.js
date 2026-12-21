@@ -181,8 +181,13 @@ export function sdlt({ price = 0, buyer = 'main', nonResident = false } = {}) {
 // 7 years before death use the NRB first (tax on gifts above the NRB, with
 // taper relief, is NOT calculated here). Charity 36% rate not modelled.
 export const IHT_NRB = 325000, IHT_RNRB = 175000, IHT_TAPER_THRESHOLD = 2000000, IHT_RATE = 0.40;
-export function inheritanceTax({ estate = 0, homeToDescendants = 0, spouseUnusedNrbPercent = 0, spouseUnusedRnrbPercent = 0, giftsLast7Years = 0 } = {}) {
+export function inheritanceTax({ estate = 0, exempt = 0, homeToDescendants = 0, spouseUnusedNrbPercent = 0, spouseUnusedRnrbPercent = 0, giftsLast7Years = 0 } = {}) {
+  // estate = value after debts/funeral costs but BEFORE spouse/charity exemptions.
+  // HMRC (IHTM46012): the £2m RNRB taper test uses that pre-exemption value;
+  // exemptions only reduce the chargeable estate.
   const e = Math.max(0, Number(estate) || 0);
+  const ex = Math.min(e, Math.max(0, Number(exempt) || 0));
+  const chargeable = e - ex;
   const home = Math.min(e, Math.max(0, Number(homeToDescendants) || 0));
   const pct = (v) => Math.min(100, Math.max(0, Number(v) || 0)) / 100;
   const nrbTotal = IHT_NRB * (1 + pct(spouseUnusedNrbPercent));
@@ -193,10 +198,10 @@ export function inheritanceTax({ estate = 0, homeToDescendants = 0, spouseUnused
   const rnrbAfterTaper = rnrbMax - taperReduction;
   const rnrb = Math.min(home, rnrbAfterTaper);
   const allowances = nrbAfterGifts + rnrb;
-  const taxable = Math.max(0, e - allowances);
+  const taxable = Math.max(0, chargeable - allowances);
   const tax = Math.round(taxable * IHT_RATE);
   return {
-    estate: e, home, nrbTotal, gifts, nrbAfterGifts,
+    estate: e, exempt: ex, chargeable, home, nrbTotal, gifts, nrbAfterGifts,
     giftsExceedNrb: gifts > nrbTotal,
     rnrbMax, taperReduction, rnrbAfterTaper, rnrb,
     rnrbCappedByHome: home > 0 && home < rnrbAfterTaper,
