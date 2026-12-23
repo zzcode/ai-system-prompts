@@ -767,5 +767,15 @@
     "name": "SKILL.md Validator",
     "desc": "Check agent skills against the Agent Skills specification, locally.",
     "icon": "✓"
+  },
+  {
+    "href": "/tools/claude-5-6-request-checker",
+    "title": "Claude 5.6 API Migration Checker — Will Your Request 400?",
+    "description": "Paste a Claude API request or code and check it against the Opus 5.6 / Sonnet 5.6 rules: sampling params, forced tool_choice, thinking, prefill, schema keywords. Runs locally.",
+    "category": "Converters",
+    "categoryHref": "/converters",
+    "name": "Claude 5.6 Request Checker",
+    "desc": "Check a Claude request against the 5.6 rules before it 400s, locally.",
+    "icon": "✓"
   }
 ]

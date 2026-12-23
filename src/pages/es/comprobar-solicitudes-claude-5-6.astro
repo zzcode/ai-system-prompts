@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = "https://www.kodatools.com/es/comprobar-solicitudes-claude-5-6";
+const alternates = [
+  { hreflang: 'en', href: "https://www.kodatools.com/tools/claude-5-6-request-checker" },
+  { hreflang: 'th', href: "https://www.kodatools.com/th/claude-5-6-request-checker" },
+  { hreflang: 'id', href: "https://www.kodatools.com/id/cek-request-claude-5-6" },
+  { hreflang: 'es', href: url },
+  { hreflang: 'x-default', href: "https://www.kodatools.com/tools/claude-5-6-request-checker" },
+];
+const example = "{\n  \"model\": \"claude-opus-5-5\",\n  \"max_tokens\": 300000,\n  \"temperature\": 0.7,\n  \"tool_choice\": { \"type\": \"any\" },\n  \"thinking\": { \"type\": \"enabled\", \"budget_tokens\": 4000 },\n  \"tools\": [{ \"type\": \"computer_20251124\", \"name\": \"computer\" }],\n  \"input_schema\": { \"type\": \"object\", \"properties\": { \"note\": { \"type\": \"string\", \"nullable\": true } } },\n  \"messages\": [\n    { \"role\": \"user\", \"content\": \"Summarize this ticket\" },\n    { \"role\": \"assistant\", \"content\": \"Summary:\" }\n  ]\n}";
+const faq = [
+  ["¿Qué se lanzó exactamente y cuánto cuesta?", "Claude Opus 5.6 (claude-opus-5-6) a 4 USD de entrada / 20 USD de salida por millón de tokens y Claude Sonnet 5.6 (claude-sonnet-5-6) a 2 / 10 USD, lanzados el 21 de diciembre de 2026. La salida máxima de Opus 5.6 es 128K tokens. Confirma el precio vigente con Anthropic antes de presupuestar."],
+  ["¿Todos estos cambios que rompen son nuevos en 5.6?", "No. Varias reglas — por ejemplo el rechazo de parámetros de muestreo y del prefill — ya aplicaban en 5.5. Esta página marca lo que devuelve 400 en 5.6 sin importar cuándo llegó la regla, que es lo que importa al cambiar el ID del modelo."],
+  ["¿Mi solicitud o código se sube a algún servidor?", "No. El análisis corre con JavaScript en tu navegador. Aun así, borra claves API y datos de clientes antes de pegar una solicitud en cualquier sitio, incluido este."],
+  ["El comprobador dice limpio. ¿Ya terminé?", "Todavía no. Un análisis de texto no ve la retención de datos de 30 días que exige Opus 5.6, los bloques de thinking ligados a su conversación ni las salidas estructuradas que terminan en schema_enforcement_failed. Completa la lista manual de esta página y prueba con tráfico de staging."],
+  ["Uso Amazon Bedrock. ¿Algo especial?", "Sí: sustituye el tipo de herramienta computer_20251124 por computer_toolset_20260801 y confirma la disponibilidad del modelo y las condiciones de retención de datos en tu región de Bedrock antes de cambiar."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Comprobar solicitudes Claude 5.6", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "Herramientas en español", item: "https://www.kodatools.com/es" }, { '@type': 'ListItem', position: 2, name: "Comprobar solicitudes Claude 5.6", item: url }] },
+];
+---
+<BaseLayout lang="es" title="Migración a Claude 5.6 — comprueba si tu solicitud dará 400" description="Pega una solicitud de la API de Claude o tu código y compruébalo contra las reglas de Opus 5.6 / Sonnet 5.6: muestreo, tool_choice forzado, thinking, prefill y esquema. Local, sin subir nada." schema={schema} alternates={alternates}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Comprobar solicitudes Claude 5.6</nav>
+    <p class="eyebrow">Español · Gratis · Sin registro</p>
+    <h1>¿Tu solicitud a Claude se romperá en 5.6?</h1>
+    <p class="subtitle">Anthropic lanzó <strong>Claude Opus 5.6</strong> (claude-opus-5-6, 4 USD de entrada / 20 USD de salida por millón de tokens) y <strong>Sonnet 5.6</strong> (claude-sonnet-5-6, 2 / 10 USD) el 21 de diciembre de 2026. Si tienes un bot de WhatsApp para clientes, una automatización en n8n o Make, o un SaaS pequeño en España o Latinoamérica que llama a la API de Claude, pega el cuerpo de la solicitud o el código que la construye. Marcamos los patrones que devuelven <strong>400 en 5.6</strong> antes de que cambies el modelo en producción. Todo se analiza en tu navegador; no se sube nada.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">Tu JSON de solicitud o código</label><textarea id="text" rows="14" spellcheck="false">{example}</textarea><p class="hint">Pega el cuerpo de la solicitud, la llamada al SDK o la configuración. Borra las claves API antes. Nada sale de tu navegador.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Resultado</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-sub"></div></div>
+        <ul id="r-issues"></ul>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Copiar informe</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Qué devuelve 400 en 5.6 y cómo corregirlo</h2>
+      <table class="ref-table"><thead><tr><th>Patrón</th><th>Corrección</th></tr></thead><tbody>
+      <tr><td>temperature, top_p, top_k</td><td>Elimina los parámetros de muestreo por completo; orienta el estilo desde el prompt.</td></tr>
+      <tr><td>tool_choice con type "any" o "tool"</td><td>Forzar herramientas se rechaza. Usa "auto" (o "none") y pide la herramienta en el prompt.</td></tr>
+      <tr><td>thinking con type "disabled"</td><td>El thinking está siempre activo en 5.6 y no se puede apagar. Controla la profundidad con effort.</td></tr>
+      <tr><td>thinking con budget_tokens</td><td>El presupuesto heredado se rechaza. Usa thinking adaptativo más un nivel de effort.</td></tr>
+      <tr><td>Último mensaje con role "assistant" (prefill)</td><td>El prefill se rechaza. Termina con un mensaje de usuario y describe el formato en el prompt.</td></tr>
+      <tr><td>Palabras clave de JSON Schema no estándar como nullable</td><td>La mayoría de palabras no estándar devuelven 400. Usa esquema estándar, por ejemplo "type": ["string", "null"].</td></tr>
+      <tr><td>Tipo de herramienta computer_20251124</td><td>Pasa a computer_toolset_20260801; importa especialmente en Amazon Bedrock.</td></tr>
+      <tr><td>Cabecera beta output-300k-2026-03-24</td><td>La cabecera no hace nada en 5.6. La salida máxima de Opus 5.6 es 128K tokens; un max_tokens sobre el límite estándar da error.</td></tr>
+      </tbody></table>
+      <p>Con honestidad: no todas las reglas anteriores son nuevas en 5.6; varias ya aplicaban en 5.5. Este comprobador solo afirma que estos patrones devuelven 400 en 5.6, así que también sirve si te saltaste 5.5. Es un análisis de texto, no una llamada real a la API: un resultado limpio reduce el riesgo, no garantiza que la solicitud funcione.</p>
+      <h2>Lo que un análisis de texto no ve: revísalo a mano</h2>
+      <ul>
+      <li>Retención de datos: Opus 5.6 exige retención de 30 días, salvo organizaciones con elegibilidad de Zero Data Retention. Confirma que tu organización cumple antes de pasar tráfico de producción.</li>
+      <li>Los bloques de thinking están ligados a su conversación: al devolver un bloque de thinking no cambies el prompt de sistema, las herramientas ni los mensajes anteriores, o la API devuelve un 400 de tipo bound to a different conversation.</li>
+      <li>Las salidas estructuradas pueden terminar con stop reason schema_enforcement_failed. Gestiona ese stop reason de forma explícita en vez de asumir que siempre vuelve JSON válido.</li>
+      <li>Cambia los ID de modelo antiguos por claude-opus-5-6 o claude-sonnet-5-6 y vuelve a probar tus prompts reales en español — saludos, precios, reclamaciones — porque el tono y la longitud pueden cambiar aunque el código no dé error.</li>
+      </ul>
+      <p class="source-note">Reglas comprobadas el 23 de diciembre de 2026 contra la guía oficial de migración de Anthropic: <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" rel="noopener">platform.claude.com/docs/en/models/opus-5-6/migration-guide</a> y <a href="https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6" rel="noopener">novedades de Opus 5.6</a>. Comprobador independiente, sin afiliación con Anthropic. Precios y límites pueden cambiar; confirma la tarifa vigente antes de presupuestar.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Relacionado: <a href="/es/comprobar-modelos-openai-retirados">comprobar modelos OpenAI retirados</a> · <a href="/es/contador-de-tokens">contador de tokens IA</a> · <a href="/es">herramientas en español</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { scanClaude56Request } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const MSGS = {"empty": "Nada que comprobar todavía: pega una solicitud o código.", "sampling-param": "Línea {line}: {detail} se rechaza en 5.6 (400). Elimina el parámetro.", "tool-choice-forced": "Línea {line}: tool_choice con type \"{detail}\" fuerza la herramienta y se rechaza en 5.6 (400). Usa \"auto\" y pídelo en el prompt.", "thinking-disabled": "Línea {line}: el thinking no se puede desactivar en 5.6 (400). Quítalo y controla la profundidad con effort.", "thinking-budget": "Línea {line}: budget_tokens se rechaza en 5.6 (400). Usa thinking adaptativo más effort.", "assistant-prefill": "Línea {line}: el último mensaje es role \"assistant\": el prefill se rechaza en 5.6 (400). Termina con un mensaje de usuario.", "schema-nonstandard": "Línea {line}: \"{detail}\" es una palabra clave de JSON Schema no estándar; la mayoría devuelve 400 en 5.6. Usa esquema estándar como \"type\": [\"string\", \"null\"].", "computer-tool-old": "Línea {line}: computer_20251124 debe pasar a computer_toolset_20260801 en 5.6 (sobre todo en Bedrock).", "beta-header-300k": "Línea {line}: la cabecera beta output-300k-2026-03-24 no hace nada en 5.6; la salida máxima de Opus 5.6 es 128K tokens.", "max-tokens-over": "Línea {line}: max_tokens es {detail}, por encima del límite estándar de salida de Opus 5.6 (128.000): espera un error.", "old-model-id": "Línea {line}: {detail} es un ID de modelo antiguo. Para 5.6 usa claude-opus-5-6 o claude-sonnet-5-6."};
+const L = {"bad": "{n} error(es) grave(s): dará 400 en 5.6", "warn": "Sin errores graves, {n} aviso(s)", "ok": "Sin bloqueos conocidos de 5.6", "empty": "Pega una solicitud para comprobar", "sub56": "Hay un ID de modelo 5.6 en el texto.", "subNo56": "Aún no hay ID claude-opus-5-6 / claude-sonnet-5-6 en el texto.", "clean": "Sin parámetros de muestreo, tool_choice forzado, thinking desactivado o con presupuesto, prefill, nullable, herramienta de ordenador antigua ni cabecera beta muerta. Completa aun así la lista manual de abajo (retención de datos, bloques de thinking, schema_enforcement_failed)."};
+const COPY = "Copiar informe", COPIED = "Informe copiado";
+let report = '';
+function render() {
+  const r = scanClaude56Request($('text').value);
+  const empty = r.issues.length === 1 && r.issues[0].code === 'empty';
+  $('r-verdict').textContent = empty ? L.empty : r.errors ? L.bad.replace('{n}', r.errors) : r.warnings ? L.warn.replace('{n}', r.warnings) : L.ok;
+  $('r-sub').textContent = empty ? '' : (r.has56 ? L.sub56 : L.subNo56);
+  const items = empty ? [] : r.issues.length ? r.issues.map((i) => (i.level === 'error' ? '✗ ' : '⚠ ') + (MSGS[i.code] || i.code).replace('{line}', i.line).replace('{detail}', i.detail)) : [L.clean];
+  $('r-issues').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-issues').appendChild(li); }
+  report = $('r-verdict').textContent + ($('r-sub').textContent ? '\n' + $('r-sub').textContent : '') + (items.length ? '\n' + items.join('\n') : '');
+}
+$('text').addEventListener('input', render);
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(report); e.target.textContent = COPIED; setTimeout(() => e.target.textContent = COPY, 1400); });
+</script>

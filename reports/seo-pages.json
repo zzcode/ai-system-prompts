@@ -2981,6 +2981,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/es/comprobar-solicitudes-claude-5-6",
+    "primaryTopic": "¿Tu solicitud a Claude se romperá en 5.6?",
+    "title": "Migración a Claude 5.6 — comprueba si tu solicitud dará 400 | KodaTools",
+    "description": "Pega una solicitud de la API de Claude o tu código y compruébalo contra las reglas de Opus 5.6 / Sonnet 5.6: muestreo, tool_choice forzado, thinking, prefill y esquema. Local, sin subir nada.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/es/contador-de-tokens",
     "primaryTopic": "Contador de tokens IA en español",
     "title": "Contador de tokens IA en español — estima tokens y costo de API | KodaTools",
@@ -4494,6 +4506,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/cek-request-claude-5-6",
+    "primaryTopic": "Request Claude Anda akan error di 5.6?",
+    "title": "Migrasi Claude 5.6 — Cek Request API Anda Sebelum Kena 400 | KodaTools",
+    "description": "Tempel request Claude API atau kode dan periksa terhadap aturan Opus 5.6 / Sonnet 5.6: parameter sampling, tool_choice paksa, thinking, prefill, kata kunci skema. Lokal, tanpa unggah.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id/detektor-karakter-tersembunyi",
     "primaryTopic": "Detektor Karakter Tersembunyi",
     "title": "Detektor Karakter Tersembunyi — Temukan Teks Tak Terlihat | KodaTools",
@@ -5316,6 +5340,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/th/claude-5-6-request-checker",
+    "primaryTopic": "คำขอ Claude ของคุณจะพังบน 5.6 ไหม?",
+    "title": "ย้ายไป Claude 5.6 — ตรวจว่าคำขอ API จะโดน 400 ไหม | KodaTools",
+    "description": "วางคำขอ Claude API หรือโค้ด แล้วตรวจตามกฎ Opus 5.6 / Sonnet 5.6: พารามิเตอร์สุ่มตัวอย่าง tool_choice แบบบังคับ thinking prefill และคีย์เวิร์ดสคีมา ตรวจในเครื่อง ไม่อัปโหลด",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/th/design-md-generator",
     "primaryTopic": "ตัวสร้างไฟล์ DESIGN.md",
     "title": "ตัวสร้างไฟล์ DESIGN.md ภาษาไทย — Design Token สำหรับ AI Agent | KodaTools",
@@ -5487,6 +5523,18 @@
     "description": "เครื่องคำนวณ VAT 7% แยกจากยอดรวมและบวกเพิ่ม พร้อมภาษีหัก ณ ที่จ่าย 3% และยอดรับสุทธิ สำหรับฟรีแลนซ์และร้านค้าไทย ฟรี ไม่ต้องสมัคร",
     "structuredData": [
       "WebApplication"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/tools/claude-5-6-request-checker",
+    "primaryTopic": "Will your Claude request break on 5.6?",
+    "title": "Claude 5.6 API Migration Checker — Will Your Request 400? | KodaTools",
+    "description": "Paste a Claude API request or code and check it against the Opus 5.6 / Sonnet 5.6 rules: sampling params, forced tool_choice, thinking, prefill, schema keywords. Runs locally, nothing uploaded.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "technicalSEO": "pass"
   },

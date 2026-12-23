@@ -252,6 +252,7 @@
 | /es/carta-de-renuncia-mexico | Carta de renuncia — México | Carta de renuncia México: formato breve para imprimir — KodaTools |
 | /es/carta-de-renuncia-peru | Carta de renuncia — Perú | Carta de renuncia Perú: modelo con preaviso de 30 días — KodaTools |
 | /es/comprobar-modelos-openai-retirados | ¿Tu código usa un modelo de OpenAI que se apaga? | Modelos OpenAI retirados: comprueba tu código antes del 14 ene 2027 — KodaTools |
+| /es/comprobar-solicitudes-claude-5-6 | ¿Tu solicitud a Claude se romperá en 5.6? | Migración a Claude 5.6 — comprueba si tu solicitud dará 400 — KodaTools |
 | /es/contador-de-tokens | Contador de tokens IA en español | Contador de tokens IA en español — estima tokens y costo de API — KodaTools |
 | /es/convertir-numero-a-letra | Convertir número a letra | Convertir número a letra: cantidad en letra para cheques y facturas — KodaTools |
 | /es/factura | Generador de facturas | Generador de facturas gratis en PDF, con IVA o IGV — KodaTools |
@@ -380,6 +381,7 @@
 | /health/tdee-calculator | TDEE Calculator | TDEE Calculator - Total Daily Energy Expenditure — KodaTools |
 | /health/water-intake-calculator | Water Intake Calculator | Water Intake Calculator - Daily Hydration Goal — KodaTools |
 | /id/cek-model-openai-dihentikan | Kode Anda masih memakai model OpenAI yang akan dimatikan? | Model OpenAI Dihentikan 14 Jan 2027 — Cek Kode Anda Sekarang — KodaTools |
+| /id/cek-request-claude-5-6 | Request Claude Anda akan error di 5.6? | Migrasi Claude 5.6 — Cek Request API Anda Sebelum Kena 400 — KodaTools |
 | /id/detektor-karakter-tersembunyi | Detektor Karakter Tersembunyi | Detektor Karakter Tersembunyi — Temukan Teks Tak Terlihat — KodaTools |
 | /id/generator-agents-md | Generator & Validator AGENTS.md | Generator AGENTS.md Bahasa Indonesia — Buat & Validasi Berkas — KodaTools |
 | /id/generator-design-md | Generator DESIGN.md | Generator DESIGN.md Bahasa Indonesia — Token Desain untuk AI Agent — KodaTools |
@@ -450,6 +452,7 @@
 | /th/ai-voice-agent-cost-calculator | คำนวณต้นทุนเอเจนต์เสียง AI | คำนวณต้นทุนเอเจนต์เสียง AI — ค่าใช้จ่ายต่อนาทีเทียบพนักงาน — KodaTools |
 | /th/baht-amount-in-words | เขียนจำนวนเงินเป็นตัวอักษร (บาทถ้วน) | เขียนจำนวนเงินเป็นตัวอักษร บาทถ้วน สตางค์ — แปลงตัวเลขเป็นคำอ่านไทย — KodaTools |
 | /th/buddhist-year-converter | แปลงปี พ.ศ. ↔ ค.ศ. | แปลงปี พ.ศ. เป็น ค.ศ. และ ค.ศ. เป็น พ.ศ. — KodaTools |
+| /th/claude-5-6-request-checker | คำขอ Claude ของคุณจะพังบน 5.6 ไหม? | ย้ายไป Claude 5.6 — ตรวจว่าคำขอ API จะโดน 400 ไหม — KodaTools |
 | /th/design-md-generator | ตัวสร้างไฟล์ DESIGN.md | ตัวสร้างไฟล์ DESIGN.md ภาษาไทย — Design Token สำหรับ AI Agent — KodaTools |
 | /th/employee-welfare-fund-calculator | คำนวณกองทุนสงเคราะห์ลูกจ้าง | คำนวณกองทุนสงเคราะห์ลูกจ้าง — ฝ่ายละ 0.25% เริ่ม 1 มกราคม 2570 — KodaTools |
 | /th/hidden-character-detector | ตรวจอักขระล่องหน | ตรวจอักขระล่องหน — หาข้อความที่มองไม่เห็น — KodaTools |
@@ -465,6 +468,7 @@
 | /th/skill-md-validator | ตรวจ SKILL.md | ตรวจ SKILL.md ภาษาไทย — เช็ก skill ของเอเจนต์ตามสเปก — KodaTools |
 | /th/social-security-calculator | คำนวณเงินสมทบประกันสังคม | คำนวณเงินสมทบประกันสังคม มาตรา 33 — ลูกจ้างและนายจ้าง (เพดาน 17,500 บาท) — KodaTools |
 | /th/vat-withholding-calculator | คำนวณ VAT และภาษีหัก ณ ที่จ่าย | คำนวณ VAT 7% และภาษีหัก ณ ที่จ่าย 3% — KodaTools |
+| /tools/claude-5-6-request-checker | Will your Claude request break on 5.6? | Claude 5.6 API Migration Checker — Will Your Request 400? — KodaTools |
 | /tools/excel-to-json | Excel to JSON Converter | Excel to JSON Converter: XLSX & CSV, No Upload — KodaTools |
 | /tools/skill-md-validator | SKILL.md Validator | SKILL.md Validator — Check Agent Skills Against the Spec — KodaTools |
 | /uk/ai-receptionist-cost-calculator | AI Receptionist Cost Calculator (UK) | AI Receptionist Cost Calculator UK — AI vs Hiring a Receptionist — KodaTools |

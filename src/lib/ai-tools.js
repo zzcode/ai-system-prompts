@@ -581,3 +581,77 @@ export function restoreSecrets(text, map) {
   for (const [ph, v] of Object.entries(map || {})) out = out.split(ph).join(v);
   return out;
 }
+
+// ---- Claude 5.6 request migration checker (2026-12-23 intel) ----
+// Anthropic released Claude Opus 5.6 (claude-opus-5-6) and Sonnet 5.6
+// (claude-sonnet-5-6) on 2026-12-21. Rules checked 2026-12-23 against
+// platform.claude.com/docs/en/models/opus-5-6/migration-guide. Several
+// of these already applied on 5.5; the checker only claims "this
+// returns 400 on 5.6", not "new in 5.6". Text scan like
+// scanRetiredModels: pasted JSON or code, runs locally, heuristic —
+// a clean scan is not proof the request will succeed (data-retention,
+// thinking-block binding and schema_enforcement_failed cannot be seen
+// statically and are listed on the pages instead).
+export const CLAUDE_56 = {
+  opus: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6',
+  opusInput: 4, opusOutput: 20, sonnetInput: 2, sonnetOutput: 10,
+  opusMaxOutput: 128000, released: '2026-12-21', checked: '2026-12-23',
+};
+
+export function scanClaude56Request(text) {
+  const src = String(text ?? '');
+  const issues = [];
+  const lineOf = (idx) => src.slice(0, idx).split('\n').length;
+  const add = (code, level, detail, idx) => issues.push({ code, level, detail, line: lineOf(idx) });
+  if (!src.trim()) return { issues: [{ code: 'empty', level: 'error', detail: '', line: 1 }], errors: 1, warnings: 0, ok: false, has56: false };
+  // 1. Sampling parameters are rejected (400): remove them.
+  for (const m of src.matchAll(/["']?(temperature|top_p|top_k)["']?\s*[:=]/g)) {
+    add('sampling-param', 'error', m[1], m.index);
+  }
+  // 2. Forced tool use is rejected: tool_choice type any/tool -> auto.
+  for (const m of src.matchAll(/["']?tool_choice["']?\s*[:=]\s*\{[^}]{0,160}?["']?type["']?\s*[:=]\s*["'](any|tool)["']/g)) {
+    add('tool-choice-forced', 'error', m[1], m.index);
+  }
+  // 3a. Thinking cannot be disabled on 5.6; control depth with effort.
+  for (const m of src.matchAll(/["']?thinking["']?\s*[:=]\s*\{[^}]{0,160}?["']?type["']?\s*[:=]\s*["']disabled["']/g)) {
+    add('thinking-disabled', 'error', 'disabled', m.index);
+  }
+  // 3b. Legacy thinking budget is rejected: adaptive + effort instead.
+  for (const m of src.matchAll(/["']?budget_tokens["']?\s*[:=]/g)) {
+    add('thinking-budget', 'error', 'budget_tokens', m.index);
+  }
+  // 4. Assistant prefill: last message must not be role assistant.
+  const roles = [...src.matchAll(/["']?role["']?\s*[:=]\s*["'](user|assistant|system)["']/g)];
+  if (roles.length && roles[roles.length - 1][1] === 'assistant') {
+    add('assistant-prefill', 'error', 'assistant', roles[roles.length - 1].index);
+  }
+  // 5. Nonstandard JSON Schema keywords (e.g. nullable) return 400.
+  for (const m of src.matchAll(/["']?nullable["']?\s*[:=]/g)) {
+    add('schema-nonstandard', 'error', 'nullable', m.index);
+  }
+  // 6. Old computer-use tool type must move to the toolset type.
+  for (const m of src.matchAll(/computer_20251124/g)) {
+    add('computer-tool-old', 'error', 'computer_20251124', m.index);
+  }
+  // 7. The 300K-output beta header does nothing on 5.6.
+  for (const m of src.matchAll(/output-300k-2026-03-24/g)) {
+    add('beta-header-300k', 'error', 'output-300k-2026-03-24', m.index);
+  }
+  // max_tokens above the Opus 5.6 standard output cap (128K) errors.
+  for (const m of src.matchAll(/["']?max_tokens["']?\s*[:=]\s*(\d[\d_]*)/g)) {
+    const v = Number(m[1].replaceAll('_', ''));
+    if (v > CLAUDE_56.opusMaxOutput) add('max-tokens-over', 'warning', String(v), m.index);
+  }
+  // Older model IDs: suggest the 5.6 IDs. 5.6 IDs themselves pass.
+  const oldId = /claude-(?:(?:opus|sonnet|haiku)-\d+(?:-\d+)?(?:-\d{8})?|\d(?:-\d)?-(?:opus|sonnet|haiku)(?:-\d{8})?|2(?:\.\d)?|instant-\d(?:\.\d)?)(?![A-Za-z0-9-])/g;
+  for (const m of src.matchAll(oldId)) {
+    if (/-(?:opus|sonnet|haiku)-5-6(?:-\d{8})?$/.test(m[0])) continue;
+    add('old-model-id', 'warning', m[0], m.index);
+  }
+  issues.sort((a, b) => a.line - b.line);
+  const errors = issues.filter((i) => i.level === 'error').length;
+  return {
+    issues, errors, warnings: issues.length - errors, ok: errors === 0,
+    has56: /claude-(?:opus|sonnet)-5-6(?:-\d{8})?(?![A-Za-z0-9-])/.test(src),
+  };
+}

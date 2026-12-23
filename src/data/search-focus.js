@@ -1,5 +1,9 @@
 // Only update these dates when the page's main content materially changes.
 export const reviewedPages = {
+  '/tools/claude-5-6-request-checker': '2026-12-23',
+  '/th/claude-5-6-request-checker': '2026-12-23',
+  '/id/cek-request-claude-5-6': '2026-12-23',
+  '/es/comprobar-solicitudes-claude-5-6': '2026-12-23',
   '/th/employee-welfare-fund-calculator': '2026-12-21',
   '/id/ump-2027': '2026-12-21',
   '/uk/inheritance-tax-calculator': '2026-12-20',

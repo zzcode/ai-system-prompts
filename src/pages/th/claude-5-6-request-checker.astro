@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = "https://www.kodatools.com/th/claude-5-6-request-checker";
+const alternates = [
+  { hreflang: 'en', href: "https://www.kodatools.com/tools/claude-5-6-request-checker" },
+  { hreflang: 'th', href: url },
+  { hreflang: 'id', href: "https://www.kodatools.com/id/cek-request-claude-5-6" },
+  { hreflang: 'es', href: "https://www.kodatools.com/es/comprobar-solicitudes-claude-5-6" },
+  { hreflang: 'x-default', href: "https://www.kodatools.com/tools/claude-5-6-request-checker" },
+];
+const example = "{\n  \"model\": \"claude-opus-5-5\",\n  \"max_tokens\": 300000,\n  \"temperature\": 0.7,\n  \"tool_choice\": { \"type\": \"any\" },\n  \"thinking\": { \"type\": \"enabled\", \"budget_tokens\": 4000 },\n  \"tools\": [{ \"type\": \"computer_20251124\", \"name\": \"computer\" }],\n  \"input_schema\": { \"type\": \"object\", \"properties\": { \"note\": { \"type\": \"string\", \"nullable\": true } } },\n  \"messages\": [\n    { \"role\": \"user\", \"content\": \"Summarize this ticket\" },\n    { \"role\": \"assistant\", \"content\": \"Summary:\" }\n  ]\n}";
+const faq = [
+  ["เปิดตัวอะไรบ้าง ราคาเท่าไร?", "Claude Opus 5.6 (claude-opus-5-6) ราคา 4 ดอลลาร์ขาเข้า / 20 ดอลลาร์ขาออก ต่อหนึ่งล้านโทเคน และ Claude Sonnet 5.6 (claude-sonnet-5-6) ราคา 2 / 10 ดอลลาร์ เปิดตัว 21 ธันวาคม 2026 Opus 5.6 ตอบได้สูงสุด 128K โทเคน ยืนยันราคาปัจจุบันกับ Anthropic ก่อนตั้งงบ"],
+  ["การเปลี่ยนแปลงที่ทำให้พังทั้งหมดนี้ใหม่ใน 5.6 ใช่ไหม?", "ไม่ใช่ หลายกฎ เช่น การปฏิเสธพารามิเตอร์สุ่มตัวอย่างและ prefill ใช้ตั้งแต่ 5.5 แล้ว หน้านี้ชี้สิ่งที่โดน 400 บน 5.6 ไม่ว่ากฎจะมาตั้งแต่เมื่อไร ซึ่งเป็นสิ่งที่สำคัญตอนสลับ ID โมเดล"],
+  ["คำขอหรือโค้ดของฉันถูกอัปโหลดไหม?", "ไม่ การตรวจทำด้วย JavaScript ในเบราว์เซอร์ของคุณ แต่ควรลบ API key และข้อมูลลูกค้าออกก่อนวางคำขอไว้ที่ใดก็ตาม รวมถึงที่นี่"],
+  ["เครื่องมือบอกว่าสะอาด แปลว่าเสร็จแล้วใช่ไหม?", "ยังไม่เสร็จ การสแกนข้อความมองไม่เห็นเงื่อนไขเก็บข้อมูล 30 วันของ Opus 5.6 thinking block ที่ผูกกับบทสนทนา หรือ structured outputs ที่จบด้วย schema_enforcement_failed ทำตามรายการตรวจเองบนหน้านี้ แล้วทดสอบกับทราฟฟิกทดสอบก่อน"],
+  ["ใช้ Amazon Bedrock อยู่ มีอะไรพิเศษไหม?", "มี: เปลี่ยนเครื่องมือชนิด computer_20251124 เป็น computer_toolset_20260801 และยืนยันว่าโมเดลพร้อมใช้และเงื่อนไขเก็บข้อมูลในภูมิภาค Bedrock ของคุณก่อนสลับ"]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "ตรวจคำขอ Claude 5.6", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "เครื่องมือภาษาไทย", item: "https://www.kodatools.com/th" }, { '@type': 'ListItem', position: 2, name: "ตรวจคำขอ Claude 5.6", item: url }] },
+];
+---
+<BaseLayout lang="th" title="ย้ายไป Claude 5.6 — ตรวจว่าคำขอ API จะโดน 400 ไหม" description="วางคำขอ Claude API หรือโค้ด แล้วตรวจตามกฎ Opus 5.6 / Sonnet 5.6: พารามิเตอร์สุ่มตัวอย่าง tool_choice แบบบังคับ thinking prefill และคีย์เวิร์ดสคีมา ตรวจในเครื่อง ไม่อัปโหลด" schema={schema} alternates={alternates}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/th">เครื่องมือภาษาไทย</a><span class="sep">/</span>ตรวจคำขอ Claude 5.6</nav>
+    <p class="eyebrow">ภาษาไทย · ฟรี · ไม่ต้องสมัคร</p>
+    <h1>คำขอ Claude ของคุณจะพังบน 5.6 ไหม?</h1>
+    <p class="subtitle">Anthropic เปิดตัว <strong>Claude Opus 5.6</strong> (claude-opus-5-6 ราคา 4 ดอลลาร์ขาเข้า / 20 ดอลลาร์ขาออก ต่อหนึ่งล้านโทเคน) และ <strong>Sonnet 5.6</strong> (claude-sonnet-5-6 ราคา 2 / 10 ดอลลาร์) เมื่อ 21 ธันวาคม 2026 ถ้าคุณดูแลบอทตอบลูกค้าบน LINE OA ระบบช่วยงานร้านค้า หรือเครื่องมือภายในที่เรียก Claude API วางตัวคำขอหรือโค้ดที่สร้างคำขอไว้ที่นี่ เราจะชี้รูปแบบที่ <strong>โดน 400 บน 5.6</strong> ก่อนที่คุณจะสลับโมเดลจริง ทุกอย่างตรวจในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลด</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">JSON คำขอหรือโค้ดของคุณ</label><textarea id="text" rows="14" spellcheck="false">{example}</textarea><p class="hint">วางตัวคำขอ โค้ดเรียก SDK หรือไฟล์ตั้งค่า ลบ API key ออกก่อน ไม่มีอะไรออกจากเบราว์เซอร์ของคุณ</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">ผลการตรวจ</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-sub"></div></div>
+        <ul id="r-issues"></ul>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">คัดลอกรายงาน</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>อะไรโดน 400 บน 5.6 และแก้อย่างไร</h2>
+      <table class="ref-table"><thead><tr><th>รูปแบบ</th><th>วิธีแก้</th></tr></thead><tbody>
+      <tr><td>temperature, top_p, top_k</td><td>ลบพารามิเตอร์สุ่มตัวอย่างออกทั้งหมด แล้วคุมสไตล์คำตอบในพรอมต์แทน</td></tr>
+      <tr><td>tool_choice type "any" หรือ "tool"</td><td>การบังคับใช้เครื่องมือถูกปฏิเสธ ใช้ "auto" (หรือ "none") แล้วสั่งในพรอมต์ให้เรียกเครื่องมือ</td></tr>
+      <tr><td>thinking type "disabled"</td><td>thinking เปิดตลอดบน 5.6 ปิดไม่ได้ คุมความลึกด้วย effort แทน</td></tr>
+      <tr><td>thinking budget_tokens</td><td>งบแบบเดิมถูกปฏิเสธ ใช้ adaptive thinking คู่กับระดับ effort</td></tr>
+      <tr><td>ข้อความสุดท้าย role "assistant" (prefill)</td><td>prefill ถูกปฏิเสธ ให้จบด้วยข้อความของผู้ใช้ แล้วบอกฟอร์แมตที่ต้องการในพรอมต์</td></tr>
+      <tr><td>คีย์เวิร์ด JSON Schema นอกมาตรฐาน เช่น nullable</td><td>คีย์เวิร์ดนอกมาตรฐานส่วนใหญ่โดน 400 ใช้สคีมามาตรฐาน เช่น "type": ["string", "null"]</td></tr>
+      <tr><td>เครื่องมือชนิด computer_20251124</td><td>เปลี่ยนเป็น computer_toolset_20260801 สำคัญเป็นพิเศษบน Amazon Bedrock</td></tr>
+      <tr><td>beta header output-300k-2026-03-24</td><td>header นี้ไม่มีผลบน 5.6 Opus 5.6 ตอบได้สูงสุด 128K โทเคน max_tokens เกินเพดานมาตรฐานจะ error</td></tr>
+      </tbody></table>
+      <p>พูดตรง ๆ: ไม่ใช่ทุกกฎข้างต้นใหม่ใน 5.6 หลายกฎใช้ตั้งแต่ 5.5 แล้ว เครื่องมือนี้อ้างแค่ว่ารูปแบบเหล่านี้โดน 400 บน 5.6 จึงใช้ตรวจก่อนย้ายได้แม้คุณข้าม 5.5 มา และนี่คือการสแกนข้อความ ไม่ใช่การเรียก API จริง ผลสะอาดช่วยลดความเสี่ยง แต่ไม่รับประกันว่าคำขอจะสำเร็จ</p>
+      <h2>สิ่งที่การสแกนข้อความมองไม่เห็น — ตรวจเองด้วยมือ</h2>
+      <ul>
+      <li>การเก็บข้อมูล: Opus 5.6 กำหนดเก็บข้อมูล 30 วัน ยกเว้นองค์กรที่มีสิทธิ์ Zero Data Retention ยืนยันสิทธิ์ขององค์กรก่อนสลับทราฟฟิกจริง</li>
+      <li>thinking block ผูกกับบทสนทนาเดิม: เมื่อส่ง thinking block กลับไป ห้ามแก้ system prompt เครื่องมือ หรือข้อความก่อนหน้า ไม่อย่างนั้น API จะตอบ 400 แบบ bound to a different conversation</li>
+      <li>structured outputs อาจจบด้วย stop reason ชื่อ schema_enforcement_failed ต้องจัดการ stop reason นี้แยกต่างหาก อย่าสมมติว่าจะได้ JSON ที่ถูกต้องเสมอ</li>
+      <li>เปลี่ยน ID โมเดลเก่าเป็น claude-opus-5-6 หรือ claude-sonnet-5-6 แล้วทดสอบพรอมต์ภาษาไทยจริงของคุณอีกครั้ง เช่น ทักทายลูกค้า แจ้งราคา ตอบข้อร้องเรียน เพราะน้ำเสียงและความยาวคำตอบอาจเปลี่ยนแม้โค้ดไม่ error</li>
+      </ul>
+      <p class="source-note">กฎตรวจทานเมื่อ 23 ธันวาคม 2026 จากคู่มือย้ายระบบอย่างเป็นทางการของ Anthropic: <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" rel="noopener">platform.claude.com/docs/en/models/opus-5-6/migration-guide</a> และ <a href="https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6" rel="noopener">สิ่งใหม่ใน Opus 5.6</a> เครื่องมือนี้เป็นอิสระ ไม่เกี่ยวข้องกับ Anthropic ราคาและขีดจำกัดเปลี่ยนได้ ยืนยันราคาปัจจุบันก่อนตั้งงบ เนื้อหาภาษาไทยอยู่ระหว่างการตรวจทานโดยเจ้าของภาษา</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>คำถามที่พบบ่อย</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>ที่เกี่ยวข้อง: <a href="/th/openai-model-retirement-check">ตรวจโมเดล OpenAI ที่จะหยุดให้บริการ</a> · <a href="/th/ai-token-counter">นับโทเคน AI ภาษาไทย</a> · <a href="/th">เครื่องมือภาษาไทย</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { scanClaude56Request } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const MSGS = {"empty": "ยังไม่มีอะไรให้ตรวจ — วางคำขอหรือโค้ดก่อน", "sampling-param": "บรรทัด {line}: {detail} ถูกปฏิเสธบน 5.6 (400) ลบพารามิเตอร์นี้ออก", "tool-choice-forced": "บรรทัด {line}: tool_choice type \"{detail}\" คือการบังคับใช้เครื่องมือ ถูกปฏิเสธบน 5.6 (400) ใช้ \"auto\" แล้วสั่งในพรอมต์", "thinking-disabled": "บรรทัด {line}: ปิด thinking บน 5.6 ไม่ได้ (400) เอาออกแล้วคุมความลึกด้วย effort", "thinking-budget": "บรรทัด {line}: budget_tokens ถูกปฏิเสธบน 5.6 (400) ใช้ adaptive thinking คู่กับ effort", "assistant-prefill": "บรรทัด {line}: ข้อความสุดท้ายเป็น role \"assistant\" — prefill ถูกปฏิเสธบน 5.6 (400) ให้จบด้วยข้อความของผู้ใช้", "schema-nonstandard": "บรรทัด {line}: \"{detail}\" เป็นคีย์เวิร์ด JSON Schema นอกมาตรฐาน ส่วนใหญ่โดน 400 บน 5.6 ใช้สคีมามาตรฐาน เช่น \"type\": [\"string\", \"null\"]", "computer-tool-old": "บรรทัด {line}: computer_20251124 ต้องเปลี่ยนเป็น computer_toolset_20260801 บน 5.6 (โดยเฉพาะบน Bedrock)", "beta-header-300k": "บรรทัด {line}: beta header output-300k-2026-03-24 ไม่มีผลบน 5.6 Opus 5.6 ตอบได้สูงสุด 128K โทเคน", "max-tokens-over": "บรรทัด {line}: max_tokens คือ {detail} เกินเพดานผลลัพธ์มาตรฐานของ Opus 5.6 ที่ 128,000 — คาดว่าจะ error", "old-model-id": "บรรทัด {line}: {detail} เป็น ID โมเดลเก่า สำหรับ 5.6 ใช้ claude-opus-5-6 หรือ claude-sonnet-5-6"};
+const L = {"bad": "พบข้อผิดพลาดร้ายแรง {n} จุด — จะโดน 400 บน 5.6", "warn": "ไม่พบข้อผิดพลาดร้ายแรง มีคำเตือน {n} จุด", "ok": "ไม่พบตัวขวาง 5.6 ที่รู้จัก", "empty": "วางคำขอเพื่อตรวจ", "sub56": "พบ ID โมเดล 5.6 ในข้อความแล้ว", "subNo56": "ยังไม่พบ ID claude-opus-5-6 / claude-sonnet-5-6 ในข้อความ", "clean": "ไม่พบพารามิเตอร์สุ่มตัวอย่าง tool_choice แบบบังคับ thinking ที่ปิดหรือมีงบ prefill nullable เครื่องมือคอมพิวเตอร์เก่า หรือ beta header ที่ใช้ไม่ได้ ยังต้องทำรายการตรวจเองด้านล่าง (การเก็บข้อมูล thinking block schema_enforcement_failed)"};
+const COPY = "คัดลอกรายงาน", COPIED = "คัดลอกรายงานแล้ว";
+let report = '';
+function render() {
+  const r = scanClaude56Request($('text').value);
+  const empty = r.issues.length === 1 && r.issues[0].code === 'empty';
+  $('r-verdict').textContent = empty ? L.empty : r.errors ? L.bad.replace('{n}', r.errors) : r.warnings ? L.warn.replace('{n}', r.warnings) : L.ok;
+  $('r-sub').textContent = empty ? '' : (r.has56 ? L.sub56 : L.subNo56);
+  const items = empty ? [] : r.issues.length ? r.issues.map((i) => (i.level === 'error' ? '✗ ' : '⚠ ') + (MSGS[i.code] || i.code).replace('{line}', i.line).replace('{detail}', i.detail)) : [L.clean];
+  $('r-issues').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-issues').appendChild(li); }
+  report = $('r-verdict').textContent + ($('r-sub').textContent ? '\n' + $('r-sub').textContent : '') + (items.length ? '\n' + items.join('\n') : '');
+}
+$('text').addEventListener('input', render);
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(report); e.target.textContent = COPIED; setTimeout(() => e.target.textContent = COPY, 1400); });
+</script>

@@ -179,3 +179,55 @@ test('secret redactor thai id checksum + phone, rejects bad checksum', () => {
   assert.equal(r.counts.phone, 1);
   assert.ok(r.redacted.includes('1234567890123'));
 });
+
+import { scanClaude56Request } from '../src/lib/ai-tools.js';
+test('claude 5.6 checker flags every hard-error rule with line numbers', () => {
+  const bad = [
+    '{',
+    '  "model": "claude-opus-5-5",',
+    '  "temperature": 0.7, "top_p": 0.9,',
+    '  "tool_choice": {"type": "any"},',
+    '  "thinking": {"type": "disabled"},',
+    '  "thinking2": {"type": "enabled", "budget_tokens": 4000},',
+    '  "tools": [{"type": "computer_20251124", "name": "computer"}],',
+    '  "headers": {"anthropic-beta": "output-300k-2026-03-24"},',
+    '  "input_schema": {"type": "object", "properties": {"note": {"type": "string", "nullable": true}}},',
+    '  "messages": [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "Sure, here is"}]',
+    '}',
+  ].join('\n');
+  const r = scanClaude56Request(bad);
+  const codes = r.issues.map((i) => i.code);
+  for (const c of ['sampling-param', 'tool-choice-forced', 'thinking-disabled', 'thinking-budget', 'computer-tool-old', 'beta-header-300k', 'schema-nonstandard', 'assistant-prefill', 'old-model-id']) assert.ok(codes.includes(c), c);
+  assert.equal(r.issues.filter((i) => i.code === 'sampling-param').length, 2);
+  assert.equal(r.issues.find((i) => i.code === 'sampling-param').line, 3);
+  assert.equal(r.issues.find((i) => i.code === 'old-model-id').level, 'warning');
+  assert.equal(r.ok, false);
+  assert.ok(r.errors >= 8);
+});
+test('claude 5.6 checker passes a clean 5.6 request (negative cases)', () => {
+  const good = JSON.stringify({
+    model: 'claude-sonnet-5-6', max_tokens: 4096,
+    tool_choice: { type: 'auto' },
+    thinking: { type: 'adaptive' },
+    output_config: { effort: 'medium' },
+    tools: [{ type: 'computer_toolset_20260801', name: 'computer' }],
+    input_schema: { type: 'object', properties: { note: { type: ['string', 'null'] } } },
+    messages: [{ role: 'assistant', content: 'Earlier reply' }, { role: 'user', content: 'Next question' }],
+  }, null, 2);
+  const r = scanClaude56Request(good);
+  assert.deepEqual(r.issues, []);
+  assert.equal(r.ok, true);
+  assert.equal(r.has56, true);
+  // tool_choice none is allowed; dated 5.6 id is not "old"
+  assert.deepEqual(scanClaude56Request('tool_choice={"type":"none"} model="claude-opus-5-6-20261221"').issues, []);
+});
+test('claude 5.6 checker: python kwargs, old ids, max_tokens cap, empty', () => {
+  const py = 'client.messages.create(model="claude-3-5-sonnet-20241022", temperature=0.2, top_k=40, max_tokens=300000)';
+  const r = scanClaude56Request(py);
+  assert.equal(r.issues.filter((i) => i.code === 'sampling-param').length, 2);
+  assert.equal(r.issues.find((i) => i.code === 'old-model-id').detail, 'claude-3-5-sonnet-20241022');
+  assert.equal(r.issues.find((i) => i.code === 'max-tokens-over').level, 'warning');
+  assert.equal(scanClaude56Request('model="claude-sonnet-5-5"').issues[0].code, 'old-model-id');
+  assert.equal(scanClaude56Request('').issues[0].code, 'empty');
+  assert.equal(scanClaude56Request('just some prose about temperature and thinking').issues.length, 0);
+});

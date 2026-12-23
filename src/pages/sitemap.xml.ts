@@ -297,6 +297,11 @@ const staticPages = [
   // Daily intel 2026-12-21: TH Employee Welfare Fund (from 2027-01-01), ID UMP 2027
   { url: '/th/employee-welfare-fund-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/id/ump-2027', priority: '0.9', changefreq: 'monthly' },
+  // Daily intel 2026-12-23: Claude 5.6 request migration checker en/th/id/es
+  { url: '/tools/claude-5-6-request-checker', priority: '0.9', changefreq: 'monthly' },
+  { url: '/th/claude-5-6-request-checker', priority: '0.9', changefreq: 'monthly' },
+  { url: '/id/cek-request-claude-5-6', priority: '0.9', changefreq: 'monthly' },
+  { url: '/es/comprobar-solicitudes-claude-5-6', priority: '0.9', changefreq: 'monthly' },
   // Compliance
   { url: '/about', priority: '0.4', changefreq: 'yearly' },
   { url: '/contact', priority: '0.4', changefreq: 'yearly' },

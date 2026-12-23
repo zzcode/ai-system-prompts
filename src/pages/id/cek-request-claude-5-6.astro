@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = "https://www.kodatools.com/id/cek-request-claude-5-6";
+const alternates = [
+  { hreflang: 'en', href: "https://www.kodatools.com/tools/claude-5-6-request-checker" },
+  { hreflang: 'th', href: "https://www.kodatools.com/th/claude-5-6-request-checker" },
+  { hreflang: 'id', href: url },
+  { hreflang: 'es', href: "https://www.kodatools.com/es/comprobar-solicitudes-claude-5-6" },
+  { hreflang: 'x-default', href: "https://www.kodatools.com/tools/claude-5-6-request-checker" },
+];
+const example = "{\n  \"model\": \"claude-opus-5-5\",\n  \"max_tokens\": 300000,\n  \"temperature\": 0.7,\n  \"tool_choice\": { \"type\": \"any\" },\n  \"thinking\": { \"type\": \"enabled\", \"budget_tokens\": 4000 },\n  \"tools\": [{ \"type\": \"computer_20251124\", \"name\": \"computer\" }],\n  \"input_schema\": { \"type\": \"object\", \"properties\": { \"note\": { \"type\": \"string\", \"nullable\": true } } },\n  \"messages\": [\n    { \"role\": \"user\", \"content\": \"Summarize this ticket\" },\n    { \"role\": \"assistant\", \"content\": \"Summary:\" }\n  ]\n}";
+const faq = [
+  ["Apa yang dirilis, dan berapa harganya?", "Claude Opus 5.6 (claude-opus-5-6) seharga 4 USD input / 20 USD output per juta token dan Claude Sonnet 5.6 (claude-sonnet-5-6) 2 / 10 USD, dirilis 21 Desember 2026. Output maksimum Opus 5.6 adalah 128K token. Konfirmasi harga terkini ke Anthropic sebelum membuat anggaran."],
+  ["Semua perubahan yang bikin error ini baru di 5.6?", "Tidak. Beberapa aturan — misalnya penolakan parameter sampling dan prefill — sudah berlaku sejak 5.5. Halaman ini menandai yang kena 400 di 5.6 kapan pun aturannya mulai berlaku, karena itulah yang penting saat Anda mengganti ID model."],
+  ["Apakah request atau kode saya diunggah?", "Tidak. Pemindaian berjalan dengan JavaScript di browser Anda. Tetap hapus API key dan data pelanggan sebelum menempel request di mana pun, termasuk di sini."],
+  ["Pemeriksa bilang bersih. Berarti selesai?", "Belum. Pemindaian teks tidak bisa melihat kewajiban retensi data 30 hari untuk Opus 5.6, thinking block yang terikat percakapan, atau structured outputs yang berakhir schema_enforcement_failed. Selesaikan daftar periksa manual di halaman ini, lalu uji di trafik staging."],
+  ["Saya memakai Amazon Bedrock. Ada yang khusus?", "Ada: ganti tipe tool computer_20251124 menjadi computer_toolset_20260801, dan pastikan ketersediaan model serta ketentuan retensi data di region Bedrock Anda sebelum beralih."]
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: "Cek Request Claude 5.6", url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: "Alat Indonesia", item: "https://www.kodatools.com/id" }, { '@type': 'ListItem', position: 2, name: "Cek Request Claude 5.6", item: url }] },
+];
+---
+<BaseLayout lang="id" title="Migrasi Claude 5.6 — Cek Request API Anda Sebelum Kena 400" description="Tempel request Claude API atau kode dan periksa terhadap aturan Opus 5.6 / Sonnet 5.6: parameter sampling, tool_choice paksa, thinking, prefill, kata kunci skema. Lokal, tanpa unggah." schema={schema} alternates={alternates}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Cek Request Claude 5.6</nav>
+    <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
+    <h1>Request Claude Anda akan error di 5.6?</h1>
+    <p class="subtitle">Anthropic merilis <strong>Claude Opus 5.6</strong> (claude-opus-5-6, 4 USD input / 20 USD output per juta token) dan <strong>Sonnet 5.6</strong> (claude-sonnet-5-6, 2 / 10 USD) pada 21 Desember 2026. Kalau Anda menjalankan chatbot WhatsApp untuk UMKM, bot CS toko online, atau workflow n8n yang memanggil Claude API, tempel body request atau kode pembuatnya di sini. Kami tandai pola yang <strong>kena 400 di 5.6</strong> sebelum Anda mengganti model di produksi. Semua dipindai di browser Anda; tidak ada yang diunggah.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="text">JSON request atau kode Anda</label><textarea id="text" rows="14" spellcheck="false">{example}</textarea><p class="hint">Tempel body request, panggilan SDK, atau konfigurasi. Hapus API key dulu. Tidak ada yang keluar dari browser Anda.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Hasil</div><div class="result-value" id="r-verdict">—</div><div class="result-sub" id="r-sub"></div></div>
+        <ul id="r-issues"></ul>
+        <button type="button" class="btn btn-primary no-print" id="copy-btn" style="width:100%">Salin laporan</button>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <h2>Yang kena 400 di 5.6, dan perbaikannya</h2>
+      <table class="ref-table"><thead><tr><th>Pola</th><th>Perbaikan</th></tr></thead><tbody>
+      <tr><td>temperature, top_p, top_k</td><td>Hapus parameter sampling sama sekali; atur gaya jawaban lewat prompt.</td></tr>
+      <tr><td>tool_choice type "any" atau "tool"</td><td>Pemaksaan tool ditolak. Pakai "auto" (atau "none") dan minta tool-nya di prompt.</td></tr>
+      <tr><td>thinking type "disabled"</td><td>Thinking selalu aktif di 5.6 dan tidak bisa dimatikan. Atur kedalamannya dengan effort.</td></tr>
+      <tr><td>thinking budget_tokens</td><td>Budget lama ditolak. Pakai adaptive thinking plus level effort.</td></tr>
+      <tr><td>Pesan terakhir role "assistant" (prefill)</td><td>Prefill ditolak. Akhiri dengan pesan user dan sebutkan format yang diinginkan di prompt.</td></tr>
+      <tr><td>Kata kunci JSON Schema nonstandar seperti nullable</td><td>Kebanyakan kata kunci nonstandar kena 400. Pakai skema standar, misalnya "type": ["string", "null"].</td></tr>
+      <tr><td>Tipe tool computer_20251124</td><td>Pindah ke computer_toolset_20260801 — ini terutama penting di Amazon Bedrock.</td></tr>
+      <tr><td>Beta header output-300k-2026-03-24</td><td>Header itu tidak berpengaruh di 5.6. Output maksimum Opus 5.6 adalah 128K token; max_tokens di atas batas standar akan error.</td></tr>
+      </tbody></table>
+      <p>Jujur saja: tidak semua aturan di atas baru di 5.6 — beberapa sudah berlaku sejak 5.5. Pemeriksa ini hanya menyatakan pola-pola ini kena 400 di 5.6, jadi tetap berguna kalau Anda melewatkan 5.5. Ini pemindaian teks, bukan panggilan API sungguhan: hasil bersih menurunkan risiko, bukan jaminan request pasti berhasil.</p>
+      <h2>Yang tidak terlihat pemindaian teks — periksa manual</h2>
+      <ul>
+      <li>Retensi data: Opus 5.6 mewajibkan retensi data 30 hari, kecuali organisasi yang memenuhi syarat Zero Data Retention. Pastikan organisasi Anda memenuhi syarat sebelum mengalihkan trafik produksi.</li>
+      <li>Thinking block terikat ke percakapannya: saat mengirim balik thinking block, jangan ubah system prompt, tools, atau pesan sebelumnya, atau API mengembalikan 400 "bound to a different conversation".</li>
+      <li>Structured outputs bisa berakhir dengan stop reason schema_enforcement_failed. Tangani stop reason itu secara eksplisit, jangan berasumsi JSON valid selalu kembali.</li>
+      <li>Ganti ID model lama ke claude-opus-5-6 atau claude-sonnet-5-6, lalu uji lagi prompt Bahasa Indonesia Anda yang sebenarnya — sapaan pelanggan, daftar harga, komplain — karena gaya dan panjang jawaban bisa berubah walau kode tidak error.</li>
+      </ul>
+      <p class="source-note">Aturan diperiksa 23 Desember 2026 terhadap panduan migrasi resmi Anthropic: <a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" rel="noopener">platform.claude.com/docs/en/models/opus-5-6/migration-guide</a> dan <a href="https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6" rel="noopener">yang baru di Opus 5.6</a>. Pemeriksa independen, tidak berafiliasi dengan Anthropic. Harga dan batas bisa berubah; konfirmasi tarif berlaku sebelum membuat anggaran.</p>
+    </div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Pertanyaan yang sering diajukan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+      <p>Terkait: <a href="/id/cek-model-openai-dihentikan">cek model OpenAI yang dihentikan</a> · <a href="/id/penghitung-token">penghitung token AI</a> · <a href="/id">alat Indonesia</a></p>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+import { scanClaude56Request } from '../../lib/ai-tools.js';
+const $ = (id) => document.getElementById(id);
+const MSGS = {"empty": "Belum ada yang diperiksa — tempel request atau kode dulu.", "sampling-param": "Baris {line}: {detail} ditolak di 5.6 (400). Hapus parameternya.", "tool-choice-forced": "Baris {line}: tool_choice type \"{detail}\" memaksa pemakaian tool dan ditolak di 5.6 (400). Pakai \"auto\" dan minta di prompt.", "thinking-disabled": "Baris {line}: thinking tidak bisa dimatikan di 5.6 (400). Hapus dan atur kedalaman dengan effort.", "thinking-budget": "Baris {line}: budget_tokens ditolak di 5.6 (400). Pakai adaptive thinking plus effort.", "assistant-prefill": "Baris {line}: pesan terakhir role \"assistant\" — prefill ditolak di 5.6 (400). Akhiri dengan pesan user.", "schema-nonstandard": "Baris {line}: \"{detail}\" adalah kata kunci JSON Schema nonstandar; kebanyakan kena 400 di 5.6. Pakai skema standar seperti \"type\": [\"string\", \"null\"].", "computer-tool-old": "Baris {line}: computer_20251124 harus pindah ke computer_toolset_20260801 di 5.6 (terutama di Bedrock).", "beta-header-300k": "Baris {line}: beta header output-300k-2026-03-24 tidak berpengaruh di 5.6; output maksimum Opus 5.6 adalah 128K token.", "max-tokens-over": "Baris {line}: max_tokens {detail}, di atas batas output standar Opus 5.6 sebesar 128.000 — siap-siap error.", "old-model-id": "Baris {line}: {detail} adalah ID model lama. Untuk 5.6 pakai claude-opus-5-6 atau claude-sonnet-5-6."};
+const L = {"bad": "{n} error fatal — akan kena 400 di 5.6", "warn": "Tidak ada error fatal, {n} peringatan", "ok": "Tidak ditemukan penghalang 5.6 yang dikenal", "empty": "Tempel request untuk diperiksa", "sub56": "ID model 5.6 ditemukan di teks.", "subNo56": "ID claude-opus-5-6 / claude-sonnet-5-6 belum ditemukan di teks.", "clean": "Tidak ditemukan parameter sampling, tool_choice paksa, thinking mati/berbudget, prefill, nullable, tool komputer lama, atau beta header mati. Tetap selesaikan daftar periksa manual di bawah (retensi data, thinking block, schema_enforcement_failed)."};
+const COPY = "Salin laporan", COPIED = "Laporan disalin";
+let report = '';
+function render() {
+  const r = scanClaude56Request($('text').value);
+  const empty = r.issues.length === 1 && r.issues[0].code === 'empty';
+  $('r-verdict').textContent = empty ? L.empty : r.errors ? L.bad.replace('{n}', r.errors) : r.warnings ? L.warn.replace('{n}', r.warnings) : L.ok;
+  $('r-sub').textContent = empty ? '' : (r.has56 ? L.sub56 : L.subNo56);
+  const items = empty ? [] : r.issues.length ? r.issues.map((i) => (i.level === 'error' ? '✗ ' : '⚠ ') + (MSGS[i.code] || i.code).replace('{line}', i.line).replace('{detail}', i.detail)) : [L.clean];
+  $('r-issues').innerHTML = '';
+  for (const t of items) { const li = document.createElement('li'); li.textContent = t; $('r-issues').appendChild(li); }
+  report = $('r-verdict').textContent + ($('r-sub').textContent ? '\n' + $('r-sub').textContent : '') + (items.length ? '\n' + items.join('\n') : '');
+}
+$('text').addEventListener('input', render);
+render();
+$('copy-btn').addEventListener('click', (e) => { navigator.clipboard && navigator.clipboard.writeText(report); e.target.textContent = COPIED; setTimeout(() => e.target.textContent = COPY, 1400); });
+</script>
