@@ -53,6 +53,12 @@ const home=fs.readFileSync('dist/index.html','utf8');
 const newTools=['/finance/escrow-analysis-checker','/finance/unemployment-benefits-by-state'];
 // December seasonal featured (2026-12-16): Amazon card yields to 13th month/aguinaldo until January restore.
 const promoted=new Set([...newTools, '/construction/material-planner',
+ // GSC 2026-12-23 advantage pages (concrete 3.9, bmi 4.6, loan 6.0, tip 7.0,
+ // compound 7.9) + new Claude 5.6 checker: homepage popular strip expands
+ // proven rankings and gives the new page a homepage referrer.
+ '/construction/concrete-calculator', '/finance/loan-calculator',
+ '/health/bmi-calculator', '/finance/tip-calculator',
+ '/finance/compound-interest-calculator', '/tools/claude-5-6-request-checker',
  // v4 footer market columns intentionally expose flagship tools per market
  '/finance/quarterly-estimated-tax-calculator', '/ph/invoice-generator', '/ph/payslip-generator',
  '/ph/sss-contribution-table', '/ph/holidays-2026', '/th/promptpay-qr', '/th/vat-withholding-calculator', '/th/buddhist-year-converter', '/th/land-unit-converter']);
@@ -66,7 +72,7 @@ for(const t of tools){
  assert.equal(hasLink(home,t.href),promoted.has(t.href),`Incorrect home exposure: ${t.href}`);
 }
 for(const route of promoted) assert.ok(hasLink(home,route),`Missing homepage link: ${route}`);
-for(const route of ['/ph/13th-month-pay-calculator','/es/calculadora-aguinaldo']) assert.ok(hasLink(home,route),`Missing seasonal homepage link: ${route}`);
+for(const route of ['/ph/13th-month-pay-calculator','/es/calculadora-aguinaldo','/es/calculadora-prima-servicios-colombia']) assert.ok(hasLink(home,route),`Missing seasonal homepage link: ${route}`);
 for(const name of ['sitemap.xml','sitemap-core.xml']) {
  const xml=fs.readFileSync(`dist/${name}`,'utf8');
  for(const route of newTools) assert.ok(xml.includes(`<loc>https://www.kodatools.com${route}</loc>`),`Missing URL in ${name}: ${route}`);

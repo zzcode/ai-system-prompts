@@ -7,16 +7,17 @@ const faqs = [
   { q: "How do I split a tip between multiple people?", a: "Enter the bill amount, choose a tip percentage, and set the number of people. The calculator shows the tip per person and total per person, so everyone pays their fair share." },
   { q: "What is a standard tip percentage?", a: "The most common tip in the U.S. is 18–20% for table service. For quick service or takeout, 10–15% is typical. For delivery, 15–20% is standard." },
   { q: "Do you tip on tax?", a: "Etiquette experts recommend calculating the tip on the pre-tax amount, but many people tip on the final total for simplicity. The difference is usually small." },
+  { q: "How much is a 20% tip on a $60 bill?", a: "A 20% tip on $60 is $12.00, for a total of $72.00. Split four ways, that is $18.00 per person including tip." },
   { q: "Is this tip calculator free?", a: "Yes. It's completely free, works on any device, requires no sign-up, and runs entirely in your browser." }
 ];
 
 const related = [
   { href: "/math/percentage-calculator", icon: "%", title: "Percentage Calculator", desc: "Percent of a number & change" },
-  { href: "/finance/mortgage-calculator", icon: "🏠", title: "Mortgage Calculator", desc: "Home loan payment & interest" },
+  { href: "/finance/sales-tax-calculator", icon: "🧾", title: "Sales Tax Calculator", desc: "Find the pre-tax subtotal on a receipt" },
   { href: "/finance/loan-calculator", icon: "💳", title: "Loan Calculator", desc: "Loan payment & total cost" },
   { href: "/finance/compound-interest-calculator", icon: "📈", title: "Compound Interest", desc: "Watch savings grow" },
-  { href: "/health/calorie-calculator", icon: "🔥", title: "Calorie Calculator", desc: "Daily calorie needs" },
-  { href: "/date-time/age-calculator", icon: "🎂", title: "Age Calculator", desc: "Exact age in years & days" }
+  { href: "/finance/discount-calculator", icon: "🏷️", title: "Discount Calculator", desc: "Sale price and percent off" },
+  { href: "/everyday/qr-code-generator", icon: "🔳", title: "QR Code Generator", desc: "Make a QR code for a payment link" }
 ];
 ---
 
@@ -141,6 +142,10 @@ const related = [
       </tbody>
     </table>
 
+    <h2>Splitting the bill with tip: an example</h2>
+    <p>Four people share a $60 bill and tip 20%: the tip is $12.00, the total is $72.00, and each person pays $18.00. If your receipt only shows a tax-inclusive total, work out the pre-tax subtotal first with the <a href="/finance/sales-tax-calculator">sales tax calculator</a>, then tip on that amount. For any other percentage of a bill, the <a href="/math/percentage-calculator">percentage calculator</a> shows the same math step by step.</p>
+    <h2>Quick mental math at the table</h2>
+    <p>For a 20% tip, move the decimal point one place left (that is 10%) and double it: on $85, 10% is $8.50, so 20% is $17.00. For 15%, take 10% plus half of it: $8.50 + $4.25 = $12.75. Rounding up to the nearest dollar keeps the split simple.</p>
     <h2>Tipping Etiquette Basics</h2>
     <ul>
       <li><strong>Sit-down restaurants:</strong> 15–20% of the pre-tax bill</li>

@@ -19,7 +19,8 @@ const featured = [
   { href: '/ph/13th-month-pay-calculator', category: 'PHILIPPINES · DUE DEC 24', title: '13th Month Pay Calculator', description: 'Check your 13th month pay before the December 24 deadline: DOLE formula, pro-rated pay for mid-year hires and the tax-free limit.', action: 'Compute 13th month pay' },
   { href: '/finance/escrow-analysis-checker', category: 'U.S. HOMEOWNERS', title: 'Escrow Analysis Checker', description: 'Break down a mortgage escrow increase. See what changed in taxes and insurance, what is temporary, and what to verify on your statement.', action: 'Check an escrow statement' },
   { href: '/finance/unemployment-benefits-by-state', category: 'U.S. JOB LOSS', title: 'Unemployment Benefits by State', description: 'Find the official unemployment agency for any U.S. state or D.C. Compare published weekly limits and durations where we have verified them.', action: 'Look up a state' },
-  { href: '/es/calculadora-aguinaldo', category: 'MEXICO · DUE DEC 20', title: 'Aguinaldo Calculator (Spanish tool)', description: 'Mexico year-end bonus is due before December 20. Open the Spanish calculator for the 15-day minimum, pro-rated amount and tax-free part.', action: 'Open the Spanish tool' },
+  { href: '/es/calculadora-aguinaldo', category: 'MEXICO · YEAR-END BONUS', title: 'Aguinaldo Calculator (Spanish tool)', description: 'Mexico year-end bonus was due before December 20. Open the Spanish calculator to check the 15-day minimum, pro-rated amount and tax-free part you should have received.', action: 'Open the Spanish tool' },
+  { href: '/es/calculadora-prima-servicios-colombia', category: 'COLOMBIA · DECEMBER PRIMA', title: 'Prima de Servicios Calculator (Spanish tool)', description: 'Colombia December prima was due within the first 20 days of December. Open the Spanish calculator to verify the semester amount, including the transport allowance.', action: 'Open the Spanish tool' },
   { href: '/ph/tax-refund-calculator', category: 'PHILIPPINES · YEAR-END', title: 'Tax Refund Calculator (Annualization)', description: 'Year-end annualization: check whether your employer withheld too much and a refund is due, with the official BIR table.', action: 'Check your tax refund' },
   { href: '/id/kalkulator-thr', category: 'INDONESIA · THR 2027', title: 'Kalkulator THR 2027 (Indonesian tool)', description: 'Estimate your 2027 THR holiday allowance and its PPh 21 tax with the official formula, in Indonesian.', action: 'Open the Indonesian tool' },
 ];
@@ -65,6 +66,18 @@ const description = 'Free tools by country: U.S. escrow, Philippine invoices, Th
         <p>{tool.description}</p>
         <a href={tool.href}>{tool.action} →</a>
       </article>)}
+    </div>
+  </section>
+  <section class="container" aria-labelledby="popular" style="padding-bottom:8px">
+    <p class="eyebrow">Everyday calculators</p>
+    <h2 class="section-title" id="popular">Popular calculators, one tap away</h2>
+    <div class="topic-grid">
+      <a href="/construction/concrete-calculator"><strong>Concrete bag calculator</strong><span>How many bags for a slab, walkway or fence post holes.</span></a>
+      <a href="/finance/loan-calculator"><strong>Loan payment calculator</strong><span>Monthly payment and total interest for any fixed-rate loan.</span></a>
+      <a href="/health/bmi-calculator"><strong>BMI calculator</strong><span>Body Mass Index in metric or imperial, with WHO categories.</span></a>
+      <a href="/finance/tip-calculator"><strong>Tip calculator</strong><span>Tip amount, total bill and an even split between people.</span></a>
+      <a href="/finance/compound-interest-calculator"><strong>Compound interest calculator</strong><span>Growth with monthly contributions, year by year.</span></a>
+      <a href="/tools/claude-5-6-request-checker"><strong>Claude 5.6 request checker</strong><span>Paste a Claude API request and flag what returns 400 on 5.6.</span></a>
     </div>
   </section>
   <div class="container"><AdSlot /></div>

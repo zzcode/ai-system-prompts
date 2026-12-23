@@ -11,13 +11,17 @@ const faqs = [
   { q: "How can I pay less total interest?", a: "Choose a shorter loan term, make extra payments toward principal, improve your credit score to get a lower rate, or make a larger down payment. Even small extra payments significantly reduce total interest." },
   { q: "What is an amortization schedule?", a: "An amortization schedule shows each payment broken into principal and interest over the life of the loan. The interest share declines as the balance falls; the split depends on the rate and term." },
   { q: "Does this calculator work for auto and personal loans?", a: "Yes. Any fixed-rate installment loan — auto, personal, student, or home — uses the same amortization formula. Just enter the loan amount, rate, and term." },
+  { q: "What is the monthly payment on a $10,000 loan?", a: "It depends on the rate and term. At 8% annual interest over 5 years, a $10,000 loan costs about $202.76 per month, with about $2,165.84 in total interest. Enter your own rate and term above for your exact figures." },
   { q: "Is this calculator free?", a: "Yes. Completely free, no sign-up, and all calculations run in your browser. The values entered into the calculator are processed locally." }
 ];
 
 const related = [
   { href: "/finance/amortization-calculator", icon: "📋", title: "Amortization Calculator", desc: "See principal and interest by payment" },
   { href: "/finance/auto-loan-calculator", icon: "🚗", title: "Auto Loan Calculator", desc: "Include a down payment and trade-in" },
-  { href: "/finance/credit-card-payoff-calculator", icon: "💳", title: "Credit Card Payoff", desc: "Estimate time to clear a card balance" }
+  { href: "/finance/credit-card-payoff-calculator", icon: "💳", title: "Credit Card Payoff", desc: "Estimate time to clear a card balance" },
+  { href: "/finance/mortgage-calculator", icon: "🏠", title: "Mortgage Calculator", desc: "Home loan payment with taxes & insurance" },
+  { href: "/finance/compound-interest-calculator", icon: "📈", title: "Compound Interest", desc: "See savings grow with monthly deposits" },
+  { href: "/finance/savings-calculator", icon: "💰", title: "Savings Calculator", desc: "Plan a savings balance" }
 ];
 ---
 
@@ -136,6 +140,8 @@ const related = [
         {terms.map(term => <tr><td>{term.years} years</td><td>{money(term.payment)}</td><td>{money(term.interest)}</td></tr>)}
       </tbody>
     </table>
+    <h2>Comparing two loan offers</h2>
+    <p>Compare offers on total interest, not just the monthly payment. On the $25,000 loan at 8% above, stretching the term from 3 to 6 years cuts the payment from about $783 to about $438 a month, but total interest roughly doubles, from about $3,203 to about $6,560. Run each offer through this calculator with its own rate and term, then check the payment split month by month in the <a href="/finance/amortization-calculator">amortization schedule calculator</a>. Buying a car? The <a href="/finance/auto-loan-calculator">auto loan calculator</a> adds a down payment and trade-in; for a home, the <a href="/finance/mortgage-calculator">mortgage calculator</a> includes taxes and insurance.</p>
     <p style="font-size:0.85rem;color:var(--text-muted);"><em>Disclaimer: Estimates only, not financial advice. Actual loan terms vary by lender.</em></p>
   </section>
 </CalculatorLayout>

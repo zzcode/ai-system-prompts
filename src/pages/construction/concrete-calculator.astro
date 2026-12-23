@@ -11,6 +11,7 @@ const faqs=[
 {q:"How many 80 lb bags for a 10x10 slab at 4 inches?",a:"The slab is 33.33 cubic feet before allowance. At 0.60 cubic feet per 80 lb bag, round up to 56 bags. With 10% extra, the estimate is 62 bags. Confirm the yield on your concrete mix label."},
 {q:"How many bags of concrete equal 1 cubic yard?",a:"It takes about 45 bags of 80lb concrete mix to make 1 cubic yard, or 60 bags of 60lb mix. Each 80lb bag yields about 0.6 cubic feet."},
 {q:"How thick should a concrete slab be?",a:"Enter the thickness specified for your project. This volume calculator does not determine structural thickness, reinforcement or load capacity; those depend on the design and local requirements."},
+{q:"How many bags of concrete for a 4x20 walkway?",a:"A 4 ft × 20 ft walkway at 4 inches deep is 26.67 cubic feet. With 10% extra that is 29.33 cubic feet, which rounds up to 49 bags of 80 lb mix at 0.60 cubic feet per bag (66 bags at 60 lb)."},
 {q:"How much does concrete cost?",a:"Enter a current supplier quote per cubic yard for a material estimate. Delivery, minimum loads, tax, labor and reinforcement are excluded. A blank price leaves the cost estimate hidden."}
 ];
 const related=[
@@ -92,6 +93,9 @@ ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));calc
 <table class="ref-table"><thead><tr><th>Slab and thickness</th><th>Exact yd³</th><th>80 lb bags, no extra</th><th>80 lb bags + 10%</th></tr></thead><tbody>
 {slabExamples.map(({l,w,d,exact,order}) => <tr><td>{l} × {w} ft, {d} in</td><td>{exact.yards.toFixed(2)}</td><td>{exact.bags[80]}</td><td>{order.bags[80]}</td></tr>)}
 </tbody></table>
+<h2>Walkways, footings and other rectangular pours</h2>
+<p>The same length × width × depth math covers any rectangular pour, not just slabs. A 4 × 20 ft walkway at 4 inches deep needs 49 bags of 80 lb mix with 10% extra. A straight footing trench 20 ft long, 1 ft wide and 1 ft deep (enter 12 inches) is 20 cubic feet before allowance, or 37 bags of 80 lb mix with 10% extra. For L-shaped or stepped pours, split the shape into rectangles, add the volumes, and round bags up once at the end.</p>
+<p>Planning the whole job? Add this pour to a <a href="/construction/material-planner">combined material list</a> with paint and tile, and estimate the base layer with the <a href="/construction/gravel-calculator">gravel calculator for tons and cubic yards</a>. This tool estimates volume only; footing size and reinforcement come from your project design and local requirements.</p>
 <h2>Bagged concrete or ready-mix: compare the same volume</h2>
 <p>The yardage and bag counts are alternatives for the same volume, not quantities to add together. For bagged mix, multiply your selected bag count by its quoted price. The optional price field above instead uses your ready-mix price per cubic yard. Compare delivery fees and minimum orders separately; the calculator does not estimate installation labor.</p>
 </section>

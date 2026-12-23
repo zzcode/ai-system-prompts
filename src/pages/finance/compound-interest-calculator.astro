@@ -19,7 +19,10 @@ const faqs = [
 const related = [
   { href: "/finance/savings-calculator", icon: "💰", title: "Savings Calculator", desc: "Plan a savings balance" },
   { href: "/finance/inflation-calculator", icon: "📉", title: "Inflation Calculator", desc: "Compare future purchasing power" },
-  { href: "/finance/investment-calculator", icon: "📈", title: "Investment Calculator", desc: "Explore contribution scenarios" }
+  { href: "/finance/investment-calculator", icon: "📈", title: "Investment Calculator", desc: "Explore contribution scenarios" },
+  { href: "/finance/retirement-calculator", icon: "🌅", title: "Retirement Calculator", desc: "Plan retirement savings" },
+  { href: "/finance/loan-calculator", icon: "💳", title: "Loan Calculator", desc: "Monthly payment & total interest" },
+  { href: "/guides/how-does-compound-interest-work", icon: "📖", title: "How Compound Interest Works", desc: "Plain-English guide with examples" }
 ];
 ---
 
@@ -204,6 +207,18 @@ const related = [
         {frequencies.map(frequency => <tr><td>{frequency.name}</td><td>{money(compoundBalance(10000, 0, 7, 20, frequency.n).balance)}</td></tr>)}
       </tbody>
     </table>
+    <h2>How long to double your money? The Rule of 72</h2>
+    <p>Divide 72 by the annual rate to estimate the years needed to double a lump sum with no added deposits:</p>
+    <table class="ref-table">
+      <thead><tr><th>Annual rate</th><th>Years to double (approx.)</th></tr></thead>
+      <tbody>
+        <tr><td>4%</td><td>18 years</td></tr>
+        <tr><td>6%</td><td>12 years</td></tr>
+        <tr><td>8%</td><td>9 years</td></tr>
+        <tr><td>10%</td><td>7.2 years</td></tr>
+      </tbody>
+    </table>
+    <p>Compounding also works against you on debt: a loan balance grows the same way when payments do not cover the interest. Compare the cost side with the <a href="/finance/loan-calculator">loan payment calculator</a>, and plan the savings side with the <a href="/finance/savings-calculator">savings calculator</a> or the <a href="/finance/retirement-calculator">retirement calculator</a>. New to the idea? Read <a href="/guides/how-does-compound-interest-work">how compound interest works</a> first.</p>
     <p style="font-size:0.85rem;color:var(--text-muted);"><em>Disclaimer: Projections are hypothetical and for education only. Investment returns vary and are not guaranteed. Not financial advice.</em></p>
   </section>
 </CalculatorLayout>

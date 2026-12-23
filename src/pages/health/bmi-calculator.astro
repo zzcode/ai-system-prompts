@@ -8,6 +8,7 @@ const faqs = [
   { q: "What BMI is considered obese?", a: "A BMI of 30 or higher is classified as obese. Obesity is further divided into Class 1 (30–34.9), Class 2 (35–39.9), and Class 3 (40 or higher, sometimes called severe obesity)." },
   { q: "Does this calculator work for children?", a: "This calculator uses the adult BMI formula. For children and teens (ages 2–19), BMI is interpreted using age- and sex-specific percentile charts, so the standard adult categories do not apply." },
   { q: "Is my data stored or shared?", a: "No. All calculations run entirely in your browser. Nothing you enter is stored, transmitted, or shared." },
+  { q: "What weight is a BMI of 25 at 5 ft 9 in?", a: "About 169 lb (76.8 kg). BMI 25 is the start of the overweight range, so at 5 ft 9 in the normal-weight range tops out just below that. Enter your own height above to see your category." },
   { q: "Is this medical advice?", a: "No. This tool is for informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Consult a qualified healthcare provider about your health." }
 ];
 
@@ -15,9 +16,9 @@ const related = [
   { href: "/health/calorie-calculator", icon: "🔥", title: "Calorie Calculator", desc: "Daily calorie needs (BMR & TDEE)" },
   { href: "/date-time/age-calculator", icon: "🎂", title: "Age Calculator", desc: "Exact age in years & days" },
   { href: "/math/percentage-calculator", icon: "%", title: "Percentage Calculator", desc: "Percent of a number & change" },
-  { href: "/finance/tip-calculator", icon: "💵", title: "Tip Calculator", desc: "Tip amount and bill splitting" },
-  { href: "/finance/mortgage-calculator", icon: "🏠", title: "Mortgage Calculator", desc: "Monthly payment & interest" },
-  { href: "/finance/compound-interest-calculator", icon: "📈", title: "Compound Interest", desc: "Watch savings grow" }
+  { href: "/health/body-fat-calculator", icon: "📐", title: "Body Fat Calculator", desc: "Estimate body fat from measurements" },
+  { href: "/health/ideal-weight-calculator", icon: "⚖️", title: "Ideal Weight Calculator", desc: "Healthy weight range for your height" },
+  { href: "/health/tdee-calculator", icon: "🔥", title: "TDEE Calculator", desc: "Total daily energy expenditure" }
 ];
 ---
 
@@ -217,6 +218,8 @@ const related = [
       </tbody>
     </table>
 
+    <h2>Healthy weight range for your height</h2>
+    <p>Working backwards from the categories: at 175 cm, the normal range (BMI 18.5–24.9) corresponds to roughly 56.7 kg to 76.3 kg. At 5 ft 9 in, BMI 25 — the start of the overweight range — is about 169 lb. To see the full range for your height, use the <a href="/health/ideal-weight-calculator">ideal weight calculator</a>; to estimate how much of that weight is fat rather than muscle, pair this result with the <a href="/health/body-fat-calculator">body fat calculator</a> and your daily energy needs from the <a href="/health/calorie-calculator">calorie calculator</a>.</p>
     <h2>Limitations of BMI</h2>
     <p>BMI is a simple, widely used screening measure, but it does not tell the whole story. It cannot distinguish muscle from fat, so athletes and muscular individuals may register as overweight despite low body fat. It also does not reflect where fat is distributed, which matters for health risk. For a fuller picture, consider pairing BMI with a body fat estimate and waist measurement, and consult a healthcare professional.</p>
     <p style="font-size:0.85rem;color:var(--text-muted);"><em>Disclaimer: This tool is for informational purposes only and is not medical advice. Always consult a qualified healthcare provider.</em></p>
