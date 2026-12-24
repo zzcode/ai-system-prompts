@@ -9,9 +9,16 @@ export function getStaticPaths() {
 const { state } = Astro.props;
 const related = state.related.map((slug) => unemploymentStatePages.find((s) => s.slug === slug)).filter(Boolean);
 const url = `https://www.kodatools.com/finance/unemployment-benefits/${state.slug}`;
+// Keep the title ≤60 chars (site-wide cap): use the full "/Week … Weeks"
+// form when it fits, the compact "/wk … wks" form for long state names,
+// and the DC abbreviation for District of Columbia.
+const titleLong = `${state.name} Unemployment Benefits 2026: Max $${state.max}/Week, ${state.weeksTitle}`;
+const titleShort = `${state.name} Unemployment Benefits 2026: $${state.max}/wk, ${state.weeksTitle.replace('Weeks', 'wks')}`;
 const title = state.slug === 'ohio'
   ? 'Ohio Unemployment Benefits 2026: Max $624–$842/Week'
-  : `${state.name} Unemployment Benefits 2026: Max $${state.max}/Week for ${state.weeksTitle}`;
+  : state.slug === 'district-of-columbia'
+    ? `DC Unemployment Benefits 2026: Max $${state.max}/Week, ${state.weeksTitle}`
+    : titleLong.length <= 60 ? titleLong : titleShort;
 const description = `${state.name} unemployment benefits 2026: max $${state.max}/week for ${state.weeks}. Eligibility, calculation and where to apply via ${state.short}.`;
 const faq = [
   [`What is the maximum unemployment benefit in ${state.name} in 2026?`, `The maximum is ${state.maxLabel}. Your actual amount is based on base-period wages and is set by ${state.agency} when you file.`],

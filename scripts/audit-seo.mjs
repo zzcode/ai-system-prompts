@@ -37,7 +37,13 @@ for(const file of walk('dist').filter(p=>p.endsWith('.html'))){
  // descriptions, descriptive anchor text, no meta keywords stuffing.
  assert.ok(!/name="keywords"/.test(html),`Meta keywords must not be used: ${route}`);
  if(route!=='/404'&&!route.startsWith('/convert/')){
-  assert.ok(title.length<=95,`Title too long (${title.length}): ${route}`);
+  // Title caps (Ahrefs 2026-12-24 flagged 138 titles >70 chars; user ordered
+  // the fix same day): Latin-script ≤60, Thai ≤70 (combining marks inflate
+  // the count), Arabic ≤65. BaseLayout only appends " | KodaTools" when the
+  // result still fits the cap.
+  const pageLang=html.match(/<html[^>]*lang="([^"]+)"/)?.[1]||'en';
+  const titleCap=pageLang==='th'?70:pageLang==='ar'?65:60;
+  assert.ok(title.length<=titleCap,`Title too long (${title.length}>${titleCap}, ${pageLang}): ${route}`);
   // ≤160 chars in every locale (Ahrefs 2026-12-23 flagged 166 pages >160;
   // user ordered the fix 2026-12-24). Thai/Arabic snippets render denser,
   // so the same cap is safe there and keeps the audit warning at zero.

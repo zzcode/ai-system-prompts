@@ -34,7 +34,16 @@ const {
 const externalServices = externalServicesEnabled({ ...import.meta.env, VERCEL_ENV: process.env.VERCEL_ENV });
 const siteUrl = 'https://www.kodatools.com';
 const canonicalUrl = canonical || new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', siteUrl).href;
-const fullTitle = title.includes('KodaTools') ? title : `${title} | KodaTools`;
+// Title length caps (Ahrefs 2026-12-24 flagged 138 titles >70 chars):
+// Latin-script titles ≤60 chars, Thai ≤70 (combining marks inflate the
+// count), Arabic ≤65. The brand suffix is only appended when it fits the
+// cap — Google appends the site name itself, so a long title keeps its
+// keywords instead of being truncated in results.
+const titleCap = lang === 'th' ? 70 : lang === 'ar' ? 65 : 60;
+const bareTitle = title.replace(/\s*\|\s*KodaTools$/, '');
+const fullTitle = bareTitle.includes('KodaTools') || bareTitle.length + ' | KodaTools'.length > titleCap
+  ? bareTitle
+  : `${bareTitle} | KodaTools`;
 
 // Phase 5 IA: one navigation language on every page. Markets are the
 // primary axis (where the visitor lives), topics the secondary axis.
