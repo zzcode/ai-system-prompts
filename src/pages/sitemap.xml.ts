@@ -1,4 +1,5 @@
 import { reviewedPages } from '../data/search-focus.js';
+import { noindexPages } from '../data/index-focus.js';
 
 const SITE = 'https://www.kodatools.com';
 
@@ -314,7 +315,7 @@ export function GET() {
   // reachable from the converters directory, but leave the main sitemap so
   // crawl and quality signals concentrate on core tools and guides. They are
   // GSC 2026-12-14: zero impressions across all 205, now noindexed (pages stay live).
-  const allPages = staticPages;
+  const allPages = staticPages.filter((p) => !noindexPages.has(p.url));
 
   const urls = allPages
     .map(

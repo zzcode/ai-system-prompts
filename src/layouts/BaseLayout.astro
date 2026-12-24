@@ -4,6 +4,7 @@ import { externalServicesEnabled, adClient } from '../config/advertising.js';
 import { LOCALE_HUBS, localeForLanguageTag, detectLocale, autoRedirectTarget } from '../lib/locale.js';
 import { menuI18nForMarket } from '../lib/menu-i18n.js';
 import { marketNavFor } from '../lib/market-nav.js';
+import { noindexPages } from '../data/index-focus.js';
 
 interface Props {
   title: string;
@@ -138,7 +139,7 @@ const localeAutoScript = `try{var LOCALE_HUBS=${JSON.stringify(LOCALE_HUBS)};var
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
 
-  <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+  <meta name="robots" content={(noindex || noindexPages.has(Astro.url.pathname.replace(/\/+$/, '') || '/')) ? "noindex, follow" : "index, follow"} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 

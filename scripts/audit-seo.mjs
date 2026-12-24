@@ -3,6 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 function walk(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);}
 const decode=s=>s.replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/<[^>]+>/g,'');
+const noindexSet=new Set([...fs.readFileSync('src/data/index-focus.js','utf8').matchAll(/'(\/[^']+)'/g)].map(m=>m[1]));
 const rows=[]; const titles=new Set(),descriptions=new Set();
 for(const file of walk('dist').filter(p=>p.endsWith('.html'))){
  const html=fs.readFileSync(file,'utf8');const route='/'+path.relative('dist',file).replace(/(?:^|\/)index.html$/,'').replace(/\.html$/,'');
@@ -31,7 +32,7 @@ for(const file of walk('dist').filter(p=>p.endsWith('.html'))){
  assert.ok(!titles.has(title),`Duplicate title: ${route}`);titles.add(title);
  assert.ok(!descriptions.has(description),`Duplicate description: ${route}`);descriptions.add(description);
  // /convert/* numeric pages: GSC showed zero impressions (2026-12-14), noindexed but kept live.
- if(route!=='/404'&&route!=='/search'&&!route.startsWith('/convert/'))assert.ok(!html.includes('noindex, follow'),`Unexpected noindex: ${route}`); // /search: utility page, noindex by design (phase 5)
+ if(route!=='/404'&&route!=='/search'&&!route.startsWith('/convert/')&&!noindexSet.has(route))assert.ok(!html.includes('noindex, follow'),`Unexpected noindex: ${route}`); if(noindexSet.has(route))assert.ok(html.includes('noindex, follow'),`Index-focus page must be noindex: ${route}`); // /search: utility page, noindex by design (phase 5)
  if(route.startsWith('/convert/'))assert.ok(html.includes('noindex, follow'),`Conversion page must be noindex: ${route}`);
  // Google SEO starter guide rules (2026-12-18 audit): concise unique titles/
  // descriptions, descriptive anchor text, no meta keywords stuffing.
@@ -98,7 +99,7 @@ for(const route of newTools) {
  const inSitemap=new Set(entries.map(m=>m[1]||'/'));
  for(const m of entries)assert.ok(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(m[2]),`Sitemap lastmod missing: ${m[1]||'/'}`);
  for(const r of rows){
-  const indexable=r.route!=='/404'&&r.route!=='/search'&&!r.route.startsWith('/convert/');
+  const indexable=r.route!=='/404'&&r.route!=='/search'&&!r.route.startsWith('/convert/')&&!noindexSet.has(r.route);
   assert.equal(inSitemap.has(r.route),indexable,`Sitemap/indexable mismatch: ${r.route}`);
  }
 }
