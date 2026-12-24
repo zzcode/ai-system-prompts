@@ -130,7 +130,7 @@
     "route": "/construction/gravel-calculator",
     "primaryTopic": "How Many Tons of Gravel Do I Need?",
     "title": "How Many Tons of Gravel Do I Need? Gravel Calculator — Tons & Cubic Yards | KodaTools",
-    "description": "Gravel calculator with compaction and waste: cubic yards and tons for driveways, paths and French drains. 40×10 ft at 4 inches orders 5.70 cu yd, about 7.99 tons.",
+    "description": "Gravel calculator with compaction and waste: cubic yards and tons for driveways, paths and drains. 40×10 ft at 4 in orders 5.70 cu yd, about 7.99 tons.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -142,7 +142,7 @@
     "route": "/construction",
     "primaryTopic": "Construction Calculators",
     "title": "Construction Calculators - Area & Materials | KodaTools",
-    "description": "Free construction calculators: square footage, concrete, paint, tile, mulch, gravel and deck boards. Estimate materials and costs for DIY and construction projects. No sign-up.",
+    "description": "Free construction calculators: square footage, concrete, paint, tile, mulch, gravel and deck boards. Estimate material costs for DIY projects. No sign-up.",
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
@@ -166,7 +166,7 @@
     "route": "/construction/mulch-calculator",
     "primaryTopic": "How Much Mulch Do I Need?",
     "title": "How Much Mulch Do I Need? Mulch Calculator — Bags & Cubic Yards | KodaTools",
-    "description": "Mulch calculator: enter bed size and depth for cubic feet, cubic yards and 1.5/2/3 cu ft bags, with a bagged-vs-bulk cost comparison. 200 sq ft at 3 inches needs 25 bags.",
+    "description": "Mulch calculator: enter bed size and depth for cubic feet, cubic yards and 1.5/2/3 cu ft bags, plus bagged-vs-bulk costs. 200 sq ft at 3 inches needs 25 bags.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2768,7 +2768,7 @@
     "route": "/es/calculadora-aguinaldo",
     "primaryTopic": "Calculadora de aguinaldo — México",
     "title": "Calculadora de aguinaldo México — 15 días y parte proporcional | KodaTools",
-    "description": "Calcula tu aguinaldo en México: 15 días de salario mínimo legal, parte proporcional si entraste a mitad de año y monto exento de ISR (30 UMA). Pago antes del 20 de diciembre.",
+    "description": "Calcula tu aguinaldo en México: 15 días de salario como mínimo, parte proporcional y exención de ISR (30 UMA). Pago antes del 20 de diciembre.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2780,7 +2780,7 @@
     "route": "/es/calculadora-finiquito",
     "primaryTopic": "Calculadora de finiquito — México",
     "title": "Calculadora de finiquito México — renuncia y despido (LFT) | KodaTools",
-    "description": "Calcula tu finiquito en México: salarios pendientes, aguinaldo proporcional, vacaciones y prima vacacional, prima de antigüedad e indemnización por despido injustificado.",
+    "description": "Calcula tu finiquito en México: salarios pendientes, aguinaldo proporcional, vacaciones y prima vacacional, prima de antigüedad e indemnización.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2792,7 +2792,7 @@
     "route": "/es/calculadora-indemnizacion-despido-colombia",
     "primaryTopic": "Indemnización por despido sin justa causa — Colombia",
     "title": "Indemnización por despido sin justa causa Colombia 2026 (art. 64 CST) | KodaTools",
-    "description": "Calcula la indemnización por despido sin justa causa en Colombia según el artículo 64 del CST: término indefinido (30+20 o 20+15 días), término fijo y obra o labor, con ejemplos 2026.",
+    "description": "Indemnización por despido sin justa causa en Colombia (art. 64 CST): término indefinido (30+20 o 20+15 días), fijo y obra o labor, con ejemplos 2026.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2804,7 +2804,7 @@
     "route": "/es/calculadora-itp-vivienda",
     "primaryTopic": "¿Cuánto ITP pagas por una vivienda usada?",
     "title": "Calculadora ITP 2026 — Impuesto de Transmisiones por Comunidad | KodaTools",
-    "description": "Cuánto ITP pagas al comprar vivienda usada en 2026: tipo general de cada comunidad autónoma (6 % Madrid a 13 % Cataluña), base el mayor entre precio y valor de referencia.",
+    "description": "Cuánto ITP pagas por vivienda usada en 2026: tipo de cada comunidad autónoma (6 % Madrid a 13 % Cataluña), sobre el mayor entre precio y valor de referencia.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2816,7 +2816,7 @@
     "route": "/es/calculadora-liquidacion-colombia",
     "primaryTopic": "Calculadora de liquidación laboral — Colombia",
     "title": "Calculadora de liquidación laboral Colombia 2026: cesantías y prima | KodaTools",
-    "description": "Calcula tu liquidación laboral en Colombia 2026: cesantías e intereses del 12%, prima, vacaciones y salario pendiente, con salario mínimo de $1.750.905. Renuncia o despido.",
+    "description": "Calcula tu liquidación en Colombia 2026: cesantías e intereses del 12%, prima, vacaciones y salario pendiente (mínimo $1.750.905), por renuncia o despido.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2828,7 +2828,7 @@
     "route": "/es/calculadora-prima-servicios-colombia",
     "primaryTopic": "Calculadora de prima de servicios — Colombia",
     "title": "Calculadora de prima de servicios Colombia 2026: junio y diciembre | KodaTools",
-    "description": "Calcula tu prima de servicios de junio y diciembre en Colombia 2026: (salario + auxilio de transporte) × días del semestre ÷ 360. Con salario mínimo, semestre completo = $1.000.000.",
+    "description": "Calcula tu prima de servicios de junio y diciembre en Colombia 2026: (salario + auxilio de transporte) × días ÷ 360. Con el mínimo, semestre = $1.000.000.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2840,7 +2840,7 @@
     "route": "/es/carta-de-cobro-colombia",
     "primaryTopic": "Carta de cobro — Colombia",
     "title": "Carta de cobro en Colombia: modelo para factura vencida (Ley 2024 de 2020) | KodaTools",
-    "description": "Modelo de carta de cobranza para Colombia con la Ley de plazos justos: pago máximo a 45 días calendario en operaciones comerciales y costos de cobranza. Monto en letras en pesos.",
+    "description": "Modelo de carta de cobranza en Colombia (Ley de plazos justos): pago máximo a 45 días calendario y costos de cobranza. Monto en letras en pesos.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2852,7 +2852,7 @@
     "route": "/es/carta-de-cobro-espana",
     "primaryTopic": "Carta de reclamación de deuda — España",
     "title": "Carta de reclamación de deuda en España (Ley 3/2004) | KodaTools",
-    "description": "Modelo para reclamar una factura impagada entre empresas o autónomos en España: plazo de 30/60 días, mora automática, interés legal y 40 € de costes de cobro (Ley 3/2004).",
+    "description": "Reclama una factura impagada entre empresas o autónomos en España: plazo de 30/60 días, mora automática, interés legal y 40 € de cobro (Ley 3/2004).",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2864,7 +2864,7 @@
     "route": "/es/carta-de-cobro-peru",
     "primaryTopic": "Carta de cobranza — Perú",
     "title": "Carta de cobranza en Perú: modelo amable, formal y notarial | KodaTools",
-    "description": "Modelo de carta de cobro para Perú en tres tonos: recordatorio amable, carta formal y texto previo a carta notarial. Calcula días de mora y monto en letras en soles.",
+    "description": "Modelo de carta de cobro para Perú en tres tonos: amable, formal y previo a carta notarial. Calcula días de mora y monto en letras en soles.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2876,7 +2876,7 @@
     "route": "/es/carta-de-recomendacion-colombia",
     "primaryTopic": "Carta de recomendación y certificación laboral — Colombia",
     "title": "Carta de recomendación laboral y certificación laboral Colombia: modelos | KodaTools",
-    "description": "Modelos para Colombia: certificación laboral obligatoria (tiempo de servicio, labor y salario, art. 57 CST) y carta de recomendación voluntaria. Dos modos en una herramienta.",
+    "description": "Modelos para Colombia: certificación laboral obligatoria (servicio, labor y salario, art. 57 CST) y carta de recomendación voluntaria en una herramienta.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2888,7 +2888,7 @@
     "route": "/es/carta-de-recomendacion-peru",
     "primaryTopic": "Carta de recomendación y certificado de trabajo — Perú",
     "title": "Carta de recomendación laboral y certificado de trabajo Perú: modelos | KodaTools",
-    "description": "Modelos para Perú: certificado de trabajo (obligatorio, 48 horas tras el cese) y carta de recomendación laboral. Dos modos en una herramienta, lista para imprimir.",
+    "description": "Modelos para Perú: certificado de trabajo obligatorio en 48 horas tras el cese y carta de recomendación laboral. Dos modos, listo para imprimir.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2924,7 +2924,7 @@
     "route": "/es/carta-de-renuncia-colombia",
     "primaryTopic": "Carta de renuncia — Colombia",
     "title": "Carta de renuncia Colombia: modelo con preaviso de 30 días | KodaTools",
-    "description": "Modelo de carta de renuncia para Colombia con el preaviso de 30 días calendario del artículo 47 del CST, más formato de solicitud de permiso. Completa y descarga.",
+    "description": "Modelo de carta de renuncia para Colombia con preaviso de 30 días calendario (artículo 47 del CST), más solicitud de permiso. Completa y descarga.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2936,7 +2936,7 @@
     "route": "/es/carta-de-renuncia-espana",
     "primaryTopic": "Carta de renuncia en España (dimisión / baja voluntaria)",
     "title": "Carta de renuncia en España (dimisión / baja voluntaria): modelo con preaviso | KodaTools",
-    "description": "Modelo de carta de dimisión para España: el preaviso lo fija tu convenio colectivo (art. 49.1.d del Estatuto de los Trabajadores), no una ley de 15 días. Calcula tu último día y descarga la carta.",
+    "description": "Modelo de dimisión en España: el preaviso lo fija tu convenio colectivo (art. 49.1.d ET), no una ley de 15 días. Calcula tu último día y descarga la carta.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2948,7 +2948,7 @@
     "route": "/es/carta-de-renuncia-mexico",
     "primaryTopic": "Carta de renuncia — México",
     "title": "Carta de renuncia México: formato breve para imprimir | KodaTools",
-    "description": "Formato de carta de renuncia voluntaria para México: completa tus datos, tu puesto y tu último día, y descárgala lista para entregar. Sin renunciar a tu finiquito.",
+    "description": "Formato de carta de renuncia voluntaria para México: completa tus datos, puesto y último día, y descárgala lista para entregar sin perder tu finiquito.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2960,7 +2960,7 @@
     "route": "/es/carta-de-renuncia-peru",
     "primaryTopic": "Carta de renuncia — Perú",
     "title": "Carta de renuncia Perú: modelo con preaviso de 30 días | KodaTools",
-    "description": "Redacta tu carta de renuncia para Perú con el preaviso de 30 días del D. Leg. 728 y la solicitud de exoneración. Completa tus datos y descárgala lista para firmar.",
+    "description": "Redacta tu carta de renuncia para Perú con preaviso de 30 días (D. Leg. 728) y solicitud de exoneración. Completa tus datos y descárgala para firmar.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2972,7 +2972,7 @@
     "route": "/es/comprobar-modelos-openai-retirados",
     "primaryTopic": "¿Tu código usa un modelo de OpenAI que se apaga?",
     "title": "Modelos OpenAI retirados: comprueba tu código antes del 14 ene 2027 | KodaTools",
-    "description": "Pega tu código o configuración y detecta gpt-4o, gpt-4o-mini, gpt-4.1 y gpt-4.1-mini, que se apagan el 14 de enero de 2027. Reemplazo, precios y fecha de Azure. Local, sin subir nada.",
+    "description": "Detecta en tu código gpt-4o, gpt-4o-mini, gpt-4.1 y gpt-4.1-mini, que se apagan el 14 de enero de 2027. Reemplazo, precios y fecha de Azure. Sin subir nada.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -2984,7 +2984,7 @@
     "route": "/es/comprobar-solicitudes-claude-5-6",
     "primaryTopic": "¿Tu solicitud a Claude se romperá en 5.6?",
     "title": "Migración a Claude 5.6 — comprueba si tu solicitud dará 400 | KodaTools",
-    "description": "Pega una solicitud de la API de Claude o tu código y compruébalo contra las reglas de Opus 5.6 / Sonnet 5.6: muestreo, tool_choice forzado, thinking, prefill y esquema. Local, sin subir nada.",
+    "description": "Comprueba tu solicitud de la API de Claude contra Opus 5.6 / Sonnet 5.6: muestreo, tool_choice forzado, thinking, prefill y esquema. Sin subir nada.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3008,7 +3008,7 @@
     "route": "/es/convertir-numero-a-letra",
     "primaryTopic": "Convertir número a letra",
     "title": "Convertir número a letra: cantidad en letra para cheques y facturas | KodaTools",
-    "description": "Pasa cualquier cantidad a letra en pesos, euros o soles, con centavos y según las reglas de la RAE. Gratis, al instante y listo para copiar en tu cheque, factura o contrato.",
+    "description": "Pasa cualquier cantidad a letra en pesos, euros o soles, con centavos y reglas de la RAE. Gratis y listo para copiar en cheques, facturas o contratos.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3020,7 +3020,7 @@
     "route": "/es/factura",
     "primaryTopic": "Generador de facturas",
     "title": "Generador de facturas gratis en PDF, con IVA o IGV | KodaTools",
-    "description": "Crea tu factura en minutos: datos del emisor y del cliente, impuesto según tu país (IVA, IGV), total en número y en letra. Descarga en PDF o imprime, sin registro.",
+    "description": "Crea tu factura en minutos: emisor, cliente, impuesto según tu país (IVA, IGV) y total en número y letra. Descarga en PDF o imprime, sin registro.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3056,7 +3056,7 @@
     "route": "/es",
     "primaryTopic": "Herramientas gratuitas en español, listas en un minuto",
     "title": "Herramientas gratuitas en español: facturas, cartas y conversores | KodaTools",
-    "description": "Crea facturas y recibos, convierte números a letra, redacta cartas de renuncia, permiso, recomendación y cobro para Perú, Colombia y España, y valida tu CURP o CLABE. Gratis y sin subir tus datos.",
+    "description": "Facturas, números a letra, cartas de renuncia, permiso, recomendación y cobro para Perú, Colombia y España, y validador CURP/CLABE. Gratis, sin subir datos.",
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
@@ -3069,7 +3069,7 @@
     "route": "/es/puentes-2027",
     "primaryTopic": "Puentes 2027 en España: planificador de vacaciones",
     "title": "Puentes 2027 en España — Calendario laboral y planificador de vacaciones | KodaTools",
-    "description": "Todos los puentes de 2027 con los festivos nacionales: pide 1 día en diciembre y descansa 5, o convierte 7 días de vacaciones en 24 de descanso. Ajusta tu presupuesto y tu comunidad autónoma.",
+    "description": "Todos los puentes de 2027 y festivos nacionales: pide 1 día en diciembre y descansa 5, o convierte 7 de vacaciones en 24. Ajusta presupuesto y comunidad.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3093,7 +3093,7 @@
     "route": "/es/recordatorio-de-pago",
     "primaryTopic": "Generador de recordatorio de pago",
     "title": "Recordatorio de pago: cobra una factura vencida sin sonar agresivo | KodaTools",
-    "description": "Genera un recordatorio de pago amable, firme o final para una factura vencida, con cálculo opcional de intereses de mora. Gratis y listo para copiar a WhatsApp o correo.",
+    "description": "Genera un recordatorio de pago amable, firme o final para una factura vencida, con intereses de mora opcionales. Listo para WhatsApp o correo.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3105,7 +3105,7 @@
     "route": "/es/solicitud-permiso-laboral-colombia",
     "primaryTopic": "Solicitud de permiso laboral — Colombia",
     "title": "Carta de permiso laboral en Colombia: modelo de licencia remunerada | KodaTools",
-    "description": "Modelo de solicitud de permiso laboral para Colombia: licencia por luto de 5 días hábiles y demás licencias remuneradas del art. 57 del Código Sustantivo del Trabajo. Completa y descarga.",
+    "description": "Modelo de permiso laboral para Colombia: licencia por luto de 5 días hábiles y demás licencias remuneradas del art. 57 del CST. Completa y descarga.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3117,7 +3117,7 @@
     "route": "/es/solicitud-permiso-laboral-espana",
     "primaryTopic": "Solicitud de permiso retribuido — España",
     "title": "Solicitud de permiso retribuido en España: modelo con días por motivo | KodaTools",
-    "description": "Modelo para pedir un permiso retribuido en España: matrimonio 15 días, enfermedad grave de familiar 5, fallecimiento 2 (+2 por desplazamiento), mudanza 1. Art. 37 del Estatuto de los Trabajadores.",
+    "description": "Modelo de permiso retribuido en España: matrimonio 15 días, enfermedad grave de familiar 5, fallecimiento 2 (+2 por desplazamiento), mudanza 1 (art. 37 ET).",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3129,7 +3129,7 @@
     "route": "/es/solicitud-permiso-laboral-peru",
     "primaryTopic": "Solicitud de permiso laboral — Perú",
     "title": "Solicitud de permiso laboral en Perú: modelo y licencia por fallecimiento | KodaTools",
-    "description": "Modelo de solicitud de permiso laboral para Perú: 5 días por fallecimiento de familiar (Ley 31602), vacaciones de 30 días y permiso personal negociado. Completa tus datos y descarga la carta.",
+    "description": "Modelo de permiso laboral para Perú: 5 días por fallecimiento de familiar (Ley 31602), vacaciones de 30 días y permiso personal. Completa y descarga.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3141,7 +3141,7 @@
     "route": "/es/validador-skill-md",
     "primaryTopic": "Validador de SKILL.md",
     "title": "Validador de SKILL.md en español — revisa tu skill de agente | KodaTools",
-    "description": "Pega tu SKILL.md y revísalo contra la especificación Agent Skills: límites de name y description, campos permitidos, coincidencia con la carpeta, tamaño y patrones de riesgo. En tu navegador.",
+    "description": "Pega tu SKILL.md y revísalo contra la especificación Agent Skills: límites de name y description, campos, carpeta, tamaño y riesgo. En tu navegador.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3165,7 +3165,7 @@
     "route": "/es/validar-curp",
     "primaryTopic": "Validar CURP",
     "title": "Validar CURP: comprueba los 18 caracteres y el dígito verificador | KodaTools",
-    "description": "Pega tu CURP y verifica al instante su estructura, fecha, entidad y dígito verificador. Sin registro y sin enviar tus datos: la comprobación ocurre en tu navegador.",
+    "description": "Pega tu CURP y verifica al instante su estructura, fecha, entidad y dígito verificador. Sin registro ni enviar datos: todo ocurre en tu navegador.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3261,7 +3261,7 @@
     "route": "/finance/1099-tax-deadlines-2026",
     "primaryTopic": "1099 Tax Deadlines 2026: Quarterly Due Dates",
     "title": "1099 Tax Deadlines 2026 — Quarterly Estimated Tax Due Dates & Safe Harbor | KodaTools",
-    "description": "2026 quarterly estimated tax due dates for 1099 and self-employed workers: Apr 15, Jun 15, Sep 15 and Jan 15, 2027. Safe harbor 90/100/110% rules and the new $2,000 1099-NEC threshold.",
+    "description": "2026 quarterly estimated tax dates for 1099 and self-employed: Apr 15, Jun 15, Sep 15, Jan 15, 2027. Safe harbor 90/100/110%, $2,000 1099-NEC threshold.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3273,7 +3273,7 @@
     "route": "/finance/ai-receptionist-cost-calculator",
     "primaryTopic": "AI Receptionist Cost Calculator",
     "title": "AI Receptionist Cost Calculator — AI vs Hiring a Receptionist | KodaTools",
-    "description": "Compare an AI receptionist plan (monthly fee, included minutes, overage) with hiring a human receptionist, plus the value of missed calls. Enter your own vendor quote.",
+    "description": "Compare an AI receptionist plan (fee, included minutes, overage) with a human receptionist, plus the value of missed calls. Enter your own vendor quote.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3319,7 +3319,7 @@
     "route": "/finance/compound-interest-calculator",
     "primaryTopic": "Compound Interest Calculator",
     "title": "Compound Interest Calculator with Monthly Contributions | KodaTools",
-    "description": "Free compound interest calculator. See how your savings and investments grow over time with compounding. Add monthly contributions and view a year-by-year breakdown.",
+    "description": "Free compound interest calculator: see how savings and investments grow with compounding, add monthly contributions and view a year-by-year breakdown.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3367,7 +3367,7 @@
     "route": "/finance/gig-driver-tax-calculator",
     "primaryTopic": "Gig Driver Tax Calculator 2026",
     "title": "Gig Driver Tax Calculator 2026: DoorDash, Uber, Instacart | KodaTools",
-    "description": "Estimate 2026 taxes for gig drivers: platform gross pay minus the split 72.5¢/76¢ mileage deduction, then self-employment and federal income tax with quarterly amounts.",
+    "description": "Estimate 2026 gig driver taxes: platform gross pay minus the split 72.5¢/76¢ mileage deduction, then self-employment and federal tax, by quarter.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3379,7 +3379,7 @@
     "route": "/finance/gig-tax-set-aside-calculator",
     "primaryTopic": "Gig Tax Set-Aside Calculator",
     "title": "Gig Tax Set-Aside Calculator 2026 — What % of 1099 Income to Reserve | KodaTools",
-    "description": "Work out what percentage of gig and 1099 income to set aside for 2026 federal and state taxes, including W-2 withholding, missed quarterly payments and per-quarter amounts.",
+    "description": "Work out what share of gig and 1099 income to set aside for 2026 federal and state taxes, including W-2 withholding and missed quarterly payments.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3451,7 +3451,7 @@
     "route": "/finance/mileage-deduction-calculator",
     "primaryTopic": "Mileage Deduction Calculator 2026",
     "title": "Mileage Deduction Calculator 2026: 72.5¢ / 76¢ IRS Rates | KodaTools",
-    "description": "Calculate your 2026 mileage deduction with the split IRS rates: 72.5 cents per business mile Jan–Jun and 76 cents Jul–Dec 2026. Medical and charity rates included.",
+    "description": "Calculate your 2026 mileage deduction at split IRS rates: 72.5 cents per business mile Jan–Jun, 76 cents Jul–Dec. Medical and charity rates included.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3487,7 +3487,7 @@
     "route": "/finance/payment-reminder-generator",
     "primaryTopic": "Payment Reminder Email Generator",
     "title": "Payment Reminder Email Generator (US) — Chase Overdue Invoices Politely | KodaTools",
-    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with late-payment interest. Free and copy-ready for US freelancers and small businesses.",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with late interest. Free and copy-ready for US freelancers and small businesses.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -3571,7 +3571,7 @@
     "route": "/finance/unemployment-benefits/alabama",
     "primaryTopic": "Alabama Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Alabama Unemployment Benefits 2026: Max $275/Week for 14 Weeks | KodaTools",
-    "description": "Alabama's maximum weekly unemployment benefit is $275 for currently up to 14 weeks in 2026. See how ADOW calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Alabama unemployment benefits 2026: max $275/week for currently up to 14 weeks. Eligibility, calculation and where to apply via ADOW.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3583,7 +3583,7 @@
     "route": "/finance/unemployment-benefits/alaska",
     "primaryTopic": "Alaska Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Alaska Unemployment Benefits 2026: Max $370/Week for 16–26 Weeks | KodaTools",
-    "description": "Alaska's maximum weekly unemployment benefit is $370 for 16–26 weeks in 2026. See how DOLWD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Alaska unemployment benefits 2026: max $370/week for 16–26 weeks. Eligibility, calculation and where to apply via DOLWD.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3595,7 +3595,7 @@
     "route": "/finance/unemployment-benefits/arizona",
     "primaryTopic": "Arizona Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Arizona Unemployment Benefits 2026: Max $320/Week for 24 Weeks | KodaTools",
-    "description": "Arizona's maximum weekly unemployment benefit is $320 for up to 24 weeks at the current trigger in 2026. See how DES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Arizona unemployment benefits 2026: max $320/week for up to 24 weeks at the current trigger. Eligibility, calculation and where to apply via DES.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3607,7 +3607,7 @@
     "route": "/finance/unemployment-benefits/arkansas",
     "primaryTopic": "Arkansas Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Arkansas Unemployment Benefits 2026: Max $451/Week for 12 Weeks | KodaTools",
-    "description": "Arkansas's maximum weekly unemployment benefit is $451 for up to 12 weeks in 2026. See how ADWS calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Arkansas unemployment benefits 2026: max $451/week for up to 12 weeks. Eligibility, calculation and where to apply via ADWS.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3619,7 +3619,7 @@
     "route": "/finance/unemployment-benefits/california",
     "primaryTopic": "California Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "California Unemployment Benefits 2026: Max $450/Week for 26 Weeks | KodaTools",
-    "description": "California's maximum weekly unemployment benefit is $450 for up to 26 weeks in 2026. See how EDD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "California unemployment benefits 2026: max $450/week for up to 26 weeks. Eligibility, calculation and where to apply via EDD.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3631,7 +3631,7 @@
     "route": "/finance/unemployment-benefits/colorado",
     "primaryTopic": "Colorado Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Colorado Unemployment Benefits 2026: Max $884/Week for 26 Weeks | KodaTools",
-    "description": "Colorado's maximum weekly unemployment benefit is $884 for up to 26 weeks in 2026. See how CDLE calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Colorado unemployment benefits 2026: max $884/week for up to 26 weeks. Eligibility, calculation and where to apply via CDLE.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3643,7 +3643,7 @@
     "route": "/finance/unemployment-benefits/connecticut",
     "primaryTopic": "Connecticut Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Connecticut Unemployment Benefits 2026: Max $721/Week for 26 Weeks | KodaTools",
-    "description": "Connecticut's maximum weekly unemployment benefit is $721 for up to 26 weeks in 2026. See how CTDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Connecticut unemployment benefits 2026: max $721/week for up to 26 weeks. Eligibility, calculation and where to apply via CTDOL.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3655,7 +3655,7 @@
     "route": "/finance/unemployment-benefits/delaware",
     "primaryTopic": "Delaware Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Delaware Unemployment Benefits 2026: Max $450/Week for 26 Weeks | KodaTools",
-    "description": "Delaware's maximum weekly unemployment benefit is $450 for up to 26 weeks in 2026. See how DUI calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Delaware unemployment benefits 2026: max $450/week for up to 26 weeks. Eligibility, calculation and where to apply via DUI.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3667,7 +3667,7 @@
     "route": "/finance/unemployment-benefits/district-of-columbia",
     "primaryTopic": "District of Columbia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "District of Columbia Unemployment Benefits 2026: Max $444/Week for 26 Weeks | KodaTools",
-    "description": "District of Columbia's maximum weekly unemployment benefit is $444 for up to 26 weeks in 2026. See how DOES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "District of Columbia unemployment benefits 2026: max $444/week for up to 26 weeks. Eligibility, calculation and where to apply via DOES.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3679,7 +3679,7 @@
     "route": "/finance/unemployment-benefits/florida",
     "primaryTopic": "Florida Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Florida Unemployment Benefits 2026: Max $275/Week for 12 Weeks | KodaTools",
-    "description": "Florida's maximum weekly unemployment benefit is $275 for up to 12 weeks in 2026. See how FloridaCommerce calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Florida unemployment benefits 2026: max $275/week for up to 12 weeks. Eligibility, calculation and where to apply via FloridaCommerce.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3691,7 +3691,7 @@
     "route": "/finance/unemployment-benefits/georgia",
     "primaryTopic": "Georgia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Georgia Unemployment Benefits 2026: Max $365/Week for 14 Weeks | KodaTools",
-    "description": "Georgia's maximum weekly unemployment benefit is $365 for currently up to 14 weeks in 2026. See how GDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Georgia unemployment benefits 2026: max $365/week for currently up to 14 weeks. Eligibility, calculation and where to apply via GDOL.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3703,7 +3703,7 @@
     "route": "/finance/unemployment-benefits/hawaii",
     "primaryTopic": "Hawaii Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Hawaii Unemployment Benefits 2026: Max $868/Week for 26 Weeks | KodaTools",
-    "description": "Hawaii's maximum weekly unemployment benefit is $868 for up to 26 weeks in 2026. See how DLIR calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Hawaii unemployment benefits 2026: max $868/week for up to 26 weeks. Eligibility, calculation and where to apply via DLIR.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3715,7 +3715,7 @@
     "route": "/finance/unemployment-benefits/idaho",
     "primaryTopic": "Idaho Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Idaho Unemployment Benefits 2026: Max $624/Week for 21 Weeks | KodaTools",
-    "description": "Idaho's maximum weekly unemployment benefit is $624 for currently 10–21 weeks in 2026. See how Idaho Labor calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Idaho unemployment benefits 2026: max $624/week for currently 10–21 weeks. Eligibility, calculation and where to apply via Idaho Labor.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3727,7 +3727,7 @@
     "route": "/finance/unemployment-benefits/illinois",
     "primaryTopic": "Illinois Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Illinois Unemployment Benefits 2026: Max $628/Week for 26 Weeks | KodaTools",
-    "description": "Illinois's maximum weekly unemployment benefit is $628 for up to 26 weeks in 2026. See how IDES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Illinois unemployment benefits 2026: max $628/week for up to 26 weeks. Eligibility, calculation and where to apply via IDES.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3739,7 +3739,7 @@
     "route": "/finance/unemployment-benefits/indiana",
     "primaryTopic": "Indiana Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Indiana Unemployment Benefits 2026: Max $390/Week for 26 Weeks | KodaTools",
-    "description": "Indiana's maximum weekly unemployment benefit is $390 for up to 26 weeks in 2026. See how DWD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Indiana unemployment benefits 2026: max $390/week for up to 26 weeks. Eligibility, calculation and where to apply via DWD.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3751,7 +3751,7 @@
     "route": "/finance/unemployment-benefits/iowa",
     "primaryTopic": "Iowa Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Iowa Unemployment Benefits 2026: Max $644/Week for 16 Weeks | KodaTools",
-    "description": "Iowa's maximum weekly unemployment benefit is $644 for up to 16 weeks in 2026. See how IWD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Iowa unemployment benefits 2026: max $644/week for up to 16 weeks. Eligibility, calculation and where to apply via IWD.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3763,7 +3763,7 @@
     "route": "/finance/unemployment-benefits/kansas",
     "primaryTopic": "Kansas Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Kansas Unemployment Benefits 2026: Max $663/Week for 16 Weeks | KodaTools",
-    "description": "Kansas's maximum weekly unemployment benefit is $663 for currently up to 16 weeks in 2026. See how KDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Kansas unemployment benefits 2026: max $663/week for currently up to 16 weeks. Eligibility, calculation and where to apply via KDOL.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3775,7 +3775,7 @@
     "route": "/finance/unemployment-benefits/kentucky",
     "primaryTopic": "Kentucky Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Kentucky Unemployment Benefits 2026: Max $746/Week for 16 Weeks | KodaTools",
-    "description": "Kentucky's maximum weekly unemployment benefit is $746 for currently up to 16 weeks in 2026. See how OUI calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Kentucky unemployment benefits 2026: max $746/week for currently up to 16 weeks. Eligibility, calculation and where to apply via OUI.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3787,7 +3787,7 @@
     "route": "/finance/unemployment-benefits/louisiana",
     "primaryTopic": "Louisiana Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Louisiana Unemployment Benefits 2026: Max $282/Week for 12 Weeks | KodaTools",
-    "description": "Louisiana's maximum weekly unemployment benefit is $282 for currently up to 12 weeks in 2026. See how LWC calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Louisiana unemployment benefits 2026: max $282/week for currently up to 12 weeks. Eligibility, calculation and where to apply via LWC.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3799,7 +3799,7 @@
     "route": "/finance/unemployment-benefits/maine",
     "primaryTopic": "Maine Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Maine Unemployment Benefits 2026: Max $649/Week for 26 Weeks | KodaTools",
-    "description": "Maine's maximum weekly unemployment benefit is $649 for up to 26 weeks in 2026. See how MDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Maine unemployment benefits 2026: max $649/week for up to 26 weeks. Eligibility, calculation and where to apply via MDOL.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3811,7 +3811,7 @@
     "route": "/finance/unemployment-benefits/maryland",
     "primaryTopic": "Maryland Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Maryland Unemployment Benefits 2026: Max $430/Week for 26 Weeks | KodaTools",
-    "description": "Maryland's maximum weekly unemployment benefit is $430 for up to 26 weeks in 2026. See how MD Labor calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Maryland unemployment benefits 2026: max $430/week for up to 26 weeks. Eligibility, calculation and where to apply via MD Labor.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3823,7 +3823,7 @@
     "route": "/finance/unemployment-benefits/massachusetts",
     "primaryTopic": "Massachusetts Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Massachusetts Unemployment Benefits 2026: Max $1154/Week for 30 Weeks | KodaTools",
-    "description": "Massachusetts's maximum weekly unemployment benefit is $1154 for up to 30 weeks in 2026. See how DUA calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Massachusetts unemployment benefits 2026: max $1154/week for up to 30 weeks. Eligibility, calculation and where to apply via DUA.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3835,7 +3835,7 @@
     "route": "/finance/unemployment-benefits/michigan",
     "primaryTopic": "Michigan Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Michigan Unemployment Benefits 2026: Max $530/Week for 26 Weeks | KodaTools",
-    "description": "Michigan's maximum weekly unemployment benefit is $530 for up to 26 weeks in 2026. See how Michigan UIA calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Michigan unemployment benefits 2026: max $530/week for up to 26 weeks. Eligibility, calculation and where to apply via Michigan UIA.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3847,7 +3847,7 @@
     "route": "/finance/unemployment-benefits/minnesota",
     "primaryTopic": "Minnesota Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Minnesota Unemployment Benefits 2026: Max $983/Week for 26 Weeks | KodaTools",
-    "description": "Minnesota's maximum weekly unemployment benefit is $983 for up to 26 weeks in 2026. See how DEED calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Minnesota unemployment benefits 2026: max $983/week for up to 26 weeks. Eligibility, calculation and where to apply via DEED.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3859,7 +3859,7 @@
     "route": "/finance/unemployment-benefits/mississippi",
     "primaryTopic": "Mississippi Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Mississippi Unemployment Benefits 2026: Max $235/Week for 26 Weeks | KodaTools",
-    "description": "Mississippi's maximum weekly unemployment benefit is $235 for up to 26 weeks in 2026. See how MDES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Mississippi unemployment benefits 2026: max $235/week for up to 26 weeks. Eligibility, calculation and where to apply via MDES.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3871,7 +3871,7 @@
     "route": "/finance/unemployment-benefits/missouri",
     "primaryTopic": "Missouri Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Missouri Unemployment Benefits 2026: Max $320/Week for 20 Weeks | KodaTools",
-    "description": "Missouri's maximum weekly unemployment benefit is $320 for up to 20 weeks in 2026. See how DES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Missouri unemployment benefits 2026: max $320/week for up to 20 weeks. Eligibility, calculation and where to apply via DES.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3883,7 +3883,7 @@
     "route": "/finance/unemployment-benefits/montana",
     "primaryTopic": "Montana Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Montana Unemployment Benefits 2026: Max $805/Week for 8–24 Weeks | KodaTools",
-    "description": "Montana's maximum weekly unemployment benefit is $805 for 8–24 weeks in 2026. See how DLI calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Montana unemployment benefits 2026: max $805/week for 8–24 weeks. Eligibility, calculation and where to apply via DLI.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3895,7 +3895,7 @@
     "route": "/finance/unemployment-benefits/nebraska",
     "primaryTopic": "Nebraska Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Nebraska Unemployment Benefits 2026: Max $582/Week for 26 Weeks | KodaTools",
-    "description": "Nebraska's maximum weekly unemployment benefit is $582 for up to 26 weeks in 2026. See how NDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Nebraska unemployment benefits 2026: max $582/week for up to 26 weeks. Eligibility, calculation and where to apply via NDOL.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3907,7 +3907,7 @@
     "route": "/finance/unemployment-benefits/nevada",
     "primaryTopic": "Nevada Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Nevada Unemployment Benefits 2026: Max $657/Week for 26 Weeks | KodaTools",
-    "description": "Nevada's maximum weekly unemployment benefit is $657 for up to 26 weeks in 2026. See how DETR calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Nevada unemployment benefits 2026: max $657/week for up to 26 weeks. Eligibility, calculation and where to apply via DETR.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3919,7 +3919,7 @@
     "route": "/finance/unemployment-benefits/new-hampshire",
     "primaryTopic": "New Hampshire Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "New Hampshire Unemployment Benefits 2026: Max $427/Week for 26 Weeks | KodaTools",
-    "description": "New Hampshire's maximum weekly unemployment benefit is $427 for up to 26 weeks in 2026. See how NHES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "New Hampshire unemployment benefits 2026: max $427/week for up to 26 weeks. Eligibility, calculation and where to apply via NHES.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3931,7 +3931,7 @@
     "route": "/finance/unemployment-benefits/new-jersey",
     "primaryTopic": "New Jersey Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "New Jersey Unemployment Benefits 2026: Max $905/Week for 26 Weeks | KodaTools",
-    "description": "New Jersey's maximum weekly unemployment benefit is $905 for up to 26 weeks in 2026. See how NJDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "New Jersey unemployment benefits 2026: max $905/week for up to 26 weeks. Eligibility, calculation and where to apply via NJDOL.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3943,7 +3943,7 @@
     "route": "/finance/unemployment-benefits/new-mexico",
     "primaryTopic": "New Mexico Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "New Mexico Unemployment Benefits 2026: Max $624/Week for 26 Weeks | KodaTools",
-    "description": "New Mexico's maximum weekly unemployment benefit is $624 for up to 26 weeks in 2026. See how NMDWS calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "New Mexico unemployment benefits 2026: max $624/week for up to 26 weeks. Eligibility, calculation and where to apply via NMDWS.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3955,7 +3955,7 @@
     "route": "/finance/unemployment-benefits/new-york",
     "primaryTopic": "New York Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "New York Unemployment Benefits 2026: Max $869/Week for 26 Weeks | KodaTools",
-    "description": "New York's maximum weekly unemployment benefit is $869 for up to 26 weeks in 2026. See how NYSDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "New York unemployment benefits 2026: max $869/week for up to 26 weeks. Eligibility, calculation and where to apply via NYSDOL.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3967,7 +3967,7 @@
     "route": "/finance/unemployment-benefits/north-carolina",
     "primaryTopic": "North Carolina Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "North Carolina Unemployment Benefits 2026: Max $350/Week for 12 Weeks | KodaTools",
-    "description": "North Carolina's maximum weekly unemployment benefit is $350 for currently up to 12 weeks in 2026. See how N.C. DES calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "North Carolina unemployment benefits 2026: max $350/week for currently up to 12 weeks. Eligibility, calculation and where to apply via N.C. DES.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3979,7 +3979,7 @@
     "route": "/finance/unemployment-benefits/north-dakota",
     "primaryTopic": "North Dakota Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "North Dakota Unemployment Benefits 2026: Max $800/Week for 12–26 Weeks | KodaTools",
-    "description": "North Dakota's maximum weekly unemployment benefit is $800 for 12–26 weeks in 2026. See how JSND calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "North Dakota unemployment benefits 2026: max $800/week for 12–26 weeks. Eligibility, calculation and where to apply via JSND.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -3991,7 +3991,7 @@
     "route": "/finance/unemployment-benefits/ohio",
     "primaryTopic": "Ohio Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Ohio Unemployment Benefits 2026: Max $624–$842/Week | KodaTools",
-    "description": "Ohio's maximum weekly unemployment benefit is $624 for 20–26 weeks in 2026. See how ODJFS calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Ohio unemployment benefits 2026: max $624/week for 20–26 weeks. Eligibility, calculation and where to apply via ODJFS.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4003,7 +4003,7 @@
     "route": "/finance/unemployment-benefits/oklahoma",
     "primaryTopic": "Oklahoma Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Oklahoma Unemployment Benefits 2026: Max $649/Week for 16 Weeks | KodaTools",
-    "description": "Oklahoma's maximum weekly unemployment benefit is $649 for currently up to 16 weeks in 2026. See how OESC calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Oklahoma unemployment benefits 2026: max $649/week for currently up to 16 weeks. Eligibility, calculation and where to apply via OESC.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4015,7 +4015,7 @@
     "route": "/finance/unemployment-benefits/oregon",
     "primaryTopic": "Oregon Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Oregon Unemployment Benefits 2026: Max $902/Week for 26 Weeks | KodaTools",
-    "description": "Oregon's maximum weekly unemployment benefit is $902 for up to 26 weeks in 2026. See how OED calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Oregon unemployment benefits 2026: max $902/week for up to 26 weeks. Eligibility, calculation and where to apply via OED.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4027,7 +4027,7 @@
     "route": "/finance/unemployment-benefits/pennsylvania",
     "primaryTopic": "Pennsylvania Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Pennsylvania Unemployment Benefits 2026: Max $605/Week for 18–26 Weeks | KodaTools",
-    "description": "Pennsylvania's maximum weekly unemployment benefit is $605 for 18–26 weeks in 2026. See how PA L&I calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Pennsylvania unemployment benefits 2026: max $605/week for 18–26 weeks. Eligibility, calculation and where to apply via PA L&I.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4039,7 +4039,7 @@
     "route": "/finance/unemployment-benefits/rhode-island",
     "primaryTopic": "Rhode Island Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Rhode Island Unemployment Benefits 2026: Max $777/Week for 26 Weeks | KodaTools",
-    "description": "Rhode Island's maximum weekly unemployment benefit is $777 for up to 26 weeks in 2026. See how DLT calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Rhode Island unemployment benefits 2026: max $777/week for up to 26 weeks. Eligibility, calculation and where to apply via DLT.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4051,7 +4051,7 @@
     "route": "/finance/unemployment-benefits/south-carolina",
     "primaryTopic": "South Carolina Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "South Carolina Unemployment Benefits 2026: Max $350/Week for 20 Weeks | KodaTools",
-    "description": "South Carolina's maximum weekly unemployment benefit is $350 for up to 20 weeks in 2026. See how DEW calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "South Carolina unemployment benefits 2026: max $350/week for up to 20 weeks. Eligibility, calculation and where to apply via DEW.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4063,7 +4063,7 @@
     "route": "/finance/unemployment-benefits/south-dakota",
     "primaryTopic": "South Dakota Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "South Dakota Unemployment Benefits 2026: Max $575/Week for 26 Weeks | KodaTools",
-    "description": "South Dakota's maximum weekly unemployment benefit is $575 for up to 26 weeks in 2026. See how DLR calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "South Dakota unemployment benefits 2026: max $575/week for up to 26 weeks. Eligibility, calculation and where to apply via DLR.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4075,7 +4075,7 @@
     "route": "/finance/unemployment-benefits/tennessee",
     "primaryTopic": "Tennessee Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Tennessee Unemployment Benefits 2026: Max $325/Week for 12 Weeks | KodaTools",
-    "description": "Tennessee's maximum weekly unemployment benefit is $325 for 12 weeks at the current trigger (up to 20) in 2026. See how TDLWD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Tennessee unemployment benefits 2026: max $325/week for 12 weeks at the current trigger (up to 20). Eligibility, calculation and where to apply via TDLWD.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4087,7 +4087,7 @@
     "route": "/finance/unemployment-benefits/texas",
     "primaryTopic": "Texas Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Texas Unemployment Benefits 2026: Max $619/Week for 26 Weeks | KodaTools",
-    "description": "Texas's maximum weekly unemployment benefit is $619 for up to 26 weeks in 2026. See how TWC calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Texas unemployment benefits 2026: max $619/week for up to 26 weeks. Eligibility, calculation and where to apply via TWC.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4099,7 +4099,7 @@
     "route": "/finance/unemployment-benefits/utah",
     "primaryTopic": "Utah Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Utah Unemployment Benefits 2026: Max $806/Week for 10–26 Weeks | KodaTools",
-    "description": "Utah's maximum weekly unemployment benefit is $806 for 10–26 weeks in 2026. See how DWS calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Utah unemployment benefits 2026: max $806/week for 10–26 weeks. Eligibility, calculation and where to apply via DWS.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4111,7 +4111,7 @@
     "route": "/finance/unemployment-benefits/vermont",
     "primaryTopic": "Vermont Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Vermont Unemployment Benefits 2026: Max $751/Week for 26 Weeks | KodaTools",
-    "description": "Vermont's maximum weekly unemployment benefit is $751 for up to 26 weeks in 2026. See how VDOL calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Vermont unemployment benefits 2026: max $751/week for up to 26 weeks. Eligibility, calculation and where to apply via VDOL.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4123,7 +4123,7 @@
     "route": "/finance/unemployment-benefits/virginia",
     "primaryTopic": "Virginia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Virginia Unemployment Benefits 2026: Max $478/Week for 26 Weeks | KodaTools",
-    "description": "Virginia's maximum weekly unemployment benefit is $478 for 12 to 26 weeks in 2026. See how VEC calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Virginia unemployment benefits 2026: max $478/week for 12 to 26 weeks. Eligibility, calculation and where to apply via VEC.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4135,7 +4135,7 @@
     "route": "/finance/unemployment-benefits/washington",
     "primaryTopic": "Washington Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Washington Unemployment Benefits 2026: Max $1208/Week for 26 Weeks | KodaTools",
-    "description": "Washington's maximum weekly unemployment benefit is $1208 for up to 26 weeks in 2026. See how ESD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Washington unemployment benefits 2026: max $1208/week for up to 26 weeks. Eligibility, calculation and where to apply via ESD.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4147,7 +4147,7 @@
     "route": "/finance/unemployment-benefits/west-virginia",
     "primaryTopic": "West Virginia Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "West Virginia Unemployment Benefits 2026: Max $662/Week for 26 Weeks | KodaTools",
-    "description": "West Virginia's maximum weekly unemployment benefit is $662 for up to 26 weeks in 2026. See how WFWV calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "West Virginia unemployment benefits 2026: max $662/week for up to 26 weeks. Eligibility, calculation and where to apply via WFWV.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4159,7 +4159,7 @@
     "route": "/finance/unemployment-benefits/wisconsin",
     "primaryTopic": "Wisconsin Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Wisconsin Unemployment Benefits 2026: Max $370/Week for 26 Weeks | KodaTools",
-    "description": "Wisconsin's maximum weekly unemployment benefit is $370 for up to 26 weeks in 2026. See how DWD calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Wisconsin unemployment benefits 2026: max $370/week for up to 26 weeks. Eligibility, calculation and where to apply via DWD.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4171,7 +4171,7 @@
     "route": "/finance/unemployment-benefits/wyoming",
     "primaryTopic": "Wyoming Unemployment Benefits: Maximum Weekly Amount & Weeks (2026)",
     "title": "Wyoming Unemployment Benefits 2026: Max $671/Week for 26 Weeks | KodaTools",
-    "description": "Wyoming's maximum weekly unemployment benefit is $671 for up to 26 weeks in 2026. See how DWS calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.",
+    "description": "Wyoming unemployment benefits 2026: max $671/week for up to 26 weeks. Eligibility, calculation and where to apply via DWS.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -4195,7 +4195,7 @@
     "route": "/guides/escrow-shortage-lump-sum-vs-spread",
     "primaryTopic": "Escrow Shortage: Lump Sum vs. Spreading It Over 12 Months",
     "title": "Escrow Shortage: Pay Lump Sum or Spread Over 12 Months? | KodaTools",
-    "description": "An escrow shortage can be spread over at least 12 months, and a voluntary lump sum is usually accepted. Compare the monthly payment impact and when each choice wins.",
+    "description": "An escrow shortage can be spread over at least 12 months, or paid as a voluntary lump sum. Compare the monthly impact and when each choice wins.",
     "structuredData": [
       "Article",
       "FAQPage"
@@ -4206,7 +4206,7 @@
     "route": "/guides/escrow-shortage-vs-deficiency",
     "primaryTopic": "Escrow Shortage vs. Deficiency: The Difference That Changes Your Repayment Timeline",
     "title": "Escrow Shortage vs. Deficiency: What's the Difference? | KodaTools",
-    "description": "A shortage means your escrow balance is below target; a deficiency means it went negative. See how Regulation X treats each, repayment timelines, and what to check.",
+    "description": "A shortage means your escrow balance is below target; a deficiency means it went negative. See how Regulation X treats each and repayment timelines.",
     "structuredData": [
       "Article",
       "FAQPage"
@@ -4268,7 +4268,7 @@
     "route": "/guides/how-much-paint-for-12x12-room",
     "primaryTopic": "How Much Paint for a 12x12 Room?",
     "title": "How Much Paint for a 12x12 Room? Gallons for Two Coats | KodaTools",
-    "description": "A 12x12 room with 8 ft ceilings needs about 2 gallons of wall paint for two coats at 350 sq ft per gallon. See the math for ceilings, taller walls, and coverage rates.",
+    "description": "A 12x12 room with 8 ft ceilings needs about 2 gallons of wall paint for two coats at 350 sq ft per gallon. See the math for ceilings and taller walls.",
     "structuredData": [
       "Article",
       "FAQPage"
@@ -4289,7 +4289,7 @@
     "route": "/guides/how-much-unemployment-will-i-get",
     "primaryTopic": "How Much Unemployment Will I Get?",
     "title": "How Much Unemployment Will I Get? | KodaTools",
-    "description": "Understand how U.S. unemployment benefits are calculated, why the weekly amount varies by state, and how to find your state’s official program and benefit limits.",
+    "description": "Understand how U.S. unemployment benefits are calculated, why weekly amounts vary by state, and how to find your state’s official limits.",
     "structuredData": [
       "FAQPage"
     ],
@@ -4331,7 +4331,7 @@
     "route": "/guides/why-did-my-escrow-payment-go-up",
     "primaryTopic": "Why Did My Escrow Payment Go Up?",
     "title": "Why Did My Escrow Payment Go Up? | KodaTools",
-    "description": "Learn why your mortgage escrow payment increased. We break down property taxes, insurance premiums, and temporary shortage installments, and show how to verify your statement.",
+    "description": "Learn why your mortgage escrow payment increased: property taxes, insurance premiums and shortage installments, plus how to verify your statement.",
     "structuredData": [
       "FAQPage"
     ],
@@ -4497,7 +4497,7 @@
     "route": "/id/cek-model-openai-dihentikan",
     "primaryTopic": "Kode Anda masih memakai model OpenAI yang akan dimatikan?",
     "title": "Model OpenAI Dihentikan 14 Jan 2027 — Cek Kode Anda Sekarang | KodaTools",
-    "description": "Tempel kode atau konfigurasi dan temukan gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini yang dimatikan 14 Januari 2027. Pengganti, harga, dan tanggal Azure. Lokal, tanpa unggah.",
+    "description": "Tempel kode dan temukan gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini yang dimatikan 14 Januari 2027. Pengganti, harga, dan tanggal Azure. Lokal, tanpa unggah.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4509,7 +4509,7 @@
     "route": "/id/cek-request-claude-5-6",
     "primaryTopic": "Request Claude Anda akan error di 5.6?",
     "title": "Migrasi Claude 5.6 — Cek Request API Anda Sebelum Kena 400 | KodaTools",
-    "description": "Tempel request Claude API atau kode dan periksa terhadap aturan Opus 5.6 / Sonnet 5.6: parameter sampling, tool_choice paksa, thinking, prefill, kata kunci skema. Lokal, tanpa unggah.",
+    "description": "Tempel request Claude API dan periksa aturan Opus 5.6 / Sonnet 5.6: sampling, tool_choice paksa, thinking, prefill, kata kunci skema. Lokal, tanpa unggah.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4521,7 +4521,7 @@
     "route": "/id/detektor-karakter-tersembunyi",
     "primaryTopic": "Detektor Karakter Tersembunyi",
     "title": "Detektor Karakter Tersembunyi — Temukan Teks Tak Terlihat | KodaTools",
-    "description": "Tempel teks, email, atau prompt dan temukan karakter tak terlihat: lebar nol, kontrol bidi, pesan tag Unicode yang dibaca AI, dan huruf mirip. Bersihkan lalu salin. Jalan di browser.",
+    "description": "Tempel teks, email, atau prompt, temukan karakter tak terlihat: lebar nol, kontrol bidi, tag Unicode yang dibaca AI, dan huruf mirip. Bersihkan lalu salin.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4533,7 +4533,7 @@
     "route": "/id/generator-agents-md",
     "primaryTopic": "Generator & Validator AGENTS.md",
     "title": "Generator AGENTS.md Bahasa Indonesia — Buat & Validasi Berkas | KodaTools",
-    "description": "Buat AGENTS.md untuk Codex, Cursor, Copilot, dan Claude Code dari formulir sederhana, lalu validasi berkas yang sudah ada: panjang, perintah, token bocor, teks tersembunyi. Jalan di browser.",
+    "description": "Buat AGENTS.md untuk Codex, Cursor, Copilot, dan Claude Code dari formulir sederhana, lalu validasi berkas lama: panjang, perintah, token bocor. Di browser.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4545,7 +4545,7 @@
     "route": "/id/generator-design-md",
     "primaryTopic": "Generator DESIGN.md",
     "title": "Generator DESIGN.md Bahasa Indonesia — Token Desain untuk AI Agent | KodaTools",
-    "description": "Buat DESIGN.md format terbuka Google: token warna, tipografi, jarak, dan radius dalam YAML plus penjelasan Markdown, agar AI coding agent berhenti mengarang warna dan ukuran. Jalan di browser.",
+    "description": "Buat DESIGN.md format terbuka Google: token warna, tipografi, jarak, dan radius dalam YAML plus Markdown, agar AI agent berhenti mengarang warna. Di browser.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4581,7 +4581,7 @@
     "route": "/id",
     "primaryTopic": "Berapa gaji yang benar-benar masuk ke rekening?",
     "title": "Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah | KodaTools",
-    "description": "Alat gratis Bahasa Indonesia: kalkulator gaji bersih (PPh 21 TER + BPJS), tabel TER A/B/C, generator surat lamaran/resign/izin, dan terbilang rupiah. Tanpa daftar, jalan di ponsel.",
+    "description": "Alat gratis Bahasa Indonesia: kalkulator gaji bersih (PPh 21 TER + BPJS), tabel TER A/B/C, surat lamaran/resign/izin, dan terbilang rupiah. Tanpa daftar.",
     "structuredData": [
       "CollectionPage",
       "FAQPage",
@@ -4594,7 +4594,7 @@
     "route": "/id/kalkulator-biaya-agen-suara-ai",
     "primaryTopic": "Kalkulator Biaya Agen Suara AI",
     "title": "Kalkulator Biaya Agen Suara AI — Biaya per Menit vs Agen Manusia | KodaTools",
-    "description": "Hitung biaya agen suara AI dalam rupiah: tarif per menit platform dan teleponi, menit termasuk, tingkat containment, dibandingkan biaya tim agen manusia. Isi penawaran vendor Anda.",
+    "description": "Hitung biaya agen suara AI dalam rupiah: tarif per menit platform dan teleponi, menit termasuk, containment, vs biaya tim agen manusia. Isi penawaran vendor.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4606,7 +4606,7 @@
     "route": "/id/kalkulator-gaji-bersih",
     "primaryTopic": "Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS",
     "title": "Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS | KodaTools",
-    "description": "Hitung take home pay pegawai tetap: gaji Rp8.000.000 status TK/0 bersih Rp7.554.552 setelah BPJS Rp320.000 dan PPh 21 TER Rp125.448. Termasuk THR/bonus dan pratinjau Desember.",
+    "description": "Hitung take home pay pegawai tetap: gaji Rp8.000.000 TK/0 bersih Rp7.554.552 setelah BPJS Rp320.000 dan PPh 21 TER Rp125.448. Termasuk THR/bonus.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4618,7 +4618,7 @@
     "route": "/id/kalkulator-pph21-ter",
     "primaryTopic": "Kalkulator PPh 21 TER & Tabel TER A, B, C",
     "title": "Kalkulator PPh 21 TER 2026 — Tabel TER Kategori A, B, C | KodaTools",
-    "description": "Cek tarif TER PPh 21 dari penghasilan bruto dan status PTKP: bruto Rp8.363.200 status TK/0 kena 1,5% = Rp125.448. Tabel lengkap 125 lapisan PP 58/2023 dan penjelasan hitungan Desember.",
+    "description": "Cek tarif TER PPh 21 dari bruto dan status PTKP: bruto Rp8.363.200 TK/0 kena 1,5% = Rp125.448. Tabel 125 lapisan PP 58/2023 dan hitungan Desember.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4630,7 +4630,7 @@
     "route": "/id/kalkulator-thr",
     "primaryTopic": "Kalkulator THR 2027: Penuh, Prorata, Setelah Pajak",
     "title": "Kalkulator THR 2027 — THR Lebaran, Prorata & Setelah Pajak | KodaTools",
-    "description": "Hitung THR penuh atau prorata menurut Permenaker 6/2016 dari tanggal mulai kerja dan upah sebulan, lengkap batas bayar H-7 (Lebaran 2027: 3 Maret) dan perkiraan potongan PPh 21.",
+    "description": "Hitung THR penuh atau prorata menurut Permenaker 6/2016 dari tanggal mulai dan upah sebulan, batas bayar H-7 Lebaran 2027 (3 Maret) dan potongan PPh 21.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4642,7 +4642,7 @@
     "route": "/id/libur-panjang-2027",
     "primaryTopic": "Libur Panjang 2027: Perencana Cuti",
     "title": "Libur Panjang 2027 — Perencana Cuti dan Cuti Bersama | KodaTools",
-    "description": "Semua libur panjang 2027 di Indonesia: 7 hari cuti bisa jadi 26 hari libur. Atur jatah cuti Anda, lihat jembatan terbaik di sekitar Idul Fitri, Idul Adha, Waisak dan Hari Kemerdekaan.",
+    "description": "Semua libur panjang 2027 di Indonesia: 7 hari cuti bisa jadi 26 hari libur. Atur jatah cuti dan lihat jembatan terbaik Idul Fitri, Idul Adha, dan Waisak.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4666,7 +4666,7 @@
     "route": "/id/pengingat-pembayaran",
     "primaryTopic": "Generator Pengingat Pembayaran",
     "title": "Pengingat Pembayaran: Tagih Invoice Jatuh Tempo dengan Sopan | KodaTools",
-    "description": "Buat pengingat pembayaran ramah, tegas, atau terakhir untuk invoice yang jatuh tempo, dengan hitungan bunga keterlambatan opsional. Gratis, siap salin ke WhatsApp atau email.",
+    "description": "Buat pengingat pembayaran ramah, tegas, atau terakhir untuk invoice jatuh tempo, dengan bunga keterlambatan opsional. Gratis, siap salin ke WhatsApp/email.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4678,7 +4678,7 @@
     "route": "/id/sembunyikan-rahasia-sebelum-ke-ai",
     "primaryTopic": "Sembunyikan Rahasia Sebelum Tempel ke AI",
     "title": "Sembunyikan API Key & Kata Sandi Sebelum Tempel ke ChatGPT | KodaTools",
-    "description": "Tempel log, kode, atau berkas .env: kunci API, kata sandi, email, nomor ponsel, dan NIK diganti penanda seperti [API_KEY_1] sebelum Anda tempel ke ChatGPT atau Claude. Jalan lokal di browser, tanpa unggah.",
+    "description": "Tempel log, kode, atau .env: kunci API, kata sandi, email, ponsel, dan NIK diganti penanda seperti [API_KEY_1] sebelum ke ChatGPT/Claude. Lokal, tanpa unggah.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4690,7 +4690,7 @@
     "route": "/id/surat-lamaran-kerja",
     "primaryTopic": "Generator Surat Lamaran Kerja, Resign & Izin",
     "title": "Generator Surat Lamaran Kerja, Resign & Izin Sakit | KodaTools",
-    "description": "Buat surat lamaran kerja, surat resign (cek pemberitahuan 30 hari), dan surat izin sakit siap salin, versi WhatsApp, unduh .txt, atau cetak PDF. Tanpa daftar; data tidak dikirim ke server.",
+    "description": "Buat surat lamaran, resign (cek pemberitahuan 30 hari), dan izin sakit siap salin, versi WhatsApp, unduh .txt, atau cetak PDF. Tanpa daftar, data lokal.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4702,7 +4702,7 @@
     "route": "/id/terbilang-rupiah",
     "primaryTopic": "Terbilang Rupiah Online — Angka ke Huruf",
     "title": "Terbilang Rupiah Online — Angka ke Huruf untuk Kwitansi | KodaTools",
-    "description": "Ubah angka menjadi huruf Bahasa Indonesia: 1.250.500 = satu juta dua ratus lima puluh ribu lima ratus rupiah. Format kwitansi # … #, sen, huruf kapital, siap salin.",
+    "description": "Ubah angka menjadi huruf Bahasa Indonesia: 1.250.500 = satu juta dua ratus lima puluh ribu lima ratus rupiah. Format kwitansi, sen, siap salin.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4714,7 +4714,7 @@
     "route": "/id/ump-2027",
     "primaryTopic": "UMP 2027 Semua Provinsi — Cek Gaji Anda",
     "title": "UMP 2027 Semua Provinsi — Cek Gaji Sesuai Upah Minimum | KodaTools",
-    "description": "UMP 2027 berlaku 1 Januari 2027: DKI Jakarta Rp6.136.941, Bali naik 42,15% jadi Rp4.559.287, terendah NTT Rp2.602.441. Tabel 38 provinsi, UMK kota industri, dan cek gaji Anda memenuhi upah minimum.",
+    "description": "UMP 2027 berlaku 1 Januari 2027: DKI Jakarta Rp6.136.941, Bali naik 42,15% jadi Rp4.559.287, terendah NTT Rp2.602.441. Tabel 38 provinsi, UMK kota industri.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4726,7 +4726,7 @@
     "route": "/id/validator-konfigurasi-mcp",
     "primaryTopic": "Validator Konfigurasi MCP",
     "title": "Validator Konfigurasi MCP Bahasa Indonesia — Cek mcp.json Anda | KodaTools",
-    "description": "Tempel mcp.json atau claude_desktop_config.json dan temukan kenapa server MCP tidak termuat: JSON rusak, kunci salah, args/env salah tipe, token bocor. Jalan di browser.",
+    "description": "Tempel mcp.json atau claude_desktop_config.json dan temukan kenapa server MCP tidak termuat: JSON rusak, kunci salah, args/env salah, token bocor.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4738,7 +4738,7 @@
     "route": "/id/validator-skill-md",
     "primaryTopic": "Validator SKILL.md",
     "title": "Validator SKILL.md Bahasa Indonesia — Cek Skill Agent Anda | KodaTools",
-    "description": "Tempel SKILL.md dan periksa terhadap spesifikasi Agent Skills: batas name dan description, field yang diizinkan, kesesuaian folder, ukuran isi, dan pola berisiko. Jalan di browser.",
+    "description": "Tempel SKILL.md dan periksa spesifikasi Agent Skills: batas name dan description, field diizinkan, kesesuaian folder, ukuran, pola berisiko. Di browser.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4750,7 +4750,7 @@
     "route": "/",
     "primaryTopic": "Check the numbers behind big decisions",
     "title": "Free Online Tools by Country | KodaTools",
-    "description": "Free tools by country: U.S. escrow, Philippine invoices, Thai PromptPay, Spanish letters, Arabic tafqit, UK pay, Nigeria PAYE, Kenya net pay, Indonesia and Vietnam salary & tax.",
+    "description": "Free tools by country: US escrow, Philippine invoices, Thai PromptPay, Spanish letters, Arabic tafqit, UK pay, Nigeria PAYE, Kenya, Indonesia, Vietnam tax.",
     "structuredData": [
       "WebSite"
     ],
@@ -4760,7 +4760,7 @@
     "route": "/ke/employer-cost-calculator",
     "primaryTopic": "Kenya Employer Cost Calculator",
     "title": "Kenya Employer Cost Calculator — NSSF & Housing Levy on Top of Salary | KodaTools",
-    "description": "True cost of a Kenya hire: gross salary plus matching NSSF (max KSh 6,480 from Feb 2026) and employer 1.5% Affordable Housing Levy, with employee net pay and remittance deadlines.",
+    "description": "True cost of a Kenya hire: salary plus matching NSSF (max KSh 6,480 from Feb 2026) and employer 1.5% Affordable Housing Levy, plus net pay and deadlines.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4772,7 +4772,7 @@
     "route": "/ke",
     "primaryTopic": "Kenya payslip & KCSE numbers, checked properly",
     "title": "Kenya Salary, PAYE & KCSE Tools — Net Pay, Employer Cost, KUCCPS | KodaTools",
-    "description": "Free Kenya tools: net pay and PAYE with NSSF, SHIF and Housing Levy in the right order, employer cost, KUCCPS cluster points and KCSE mean grade. No sign-up; runs on your phone.",
+    "description": "Free Kenya tools: net pay and PAYE with NSSF, SHIF and Housing Levy in order, employer cost, KUCCPS cluster points and KCSE mean grade. No sign-up.",
     "structuredData": [
       "CollectionPage",
       "FAQPage",
@@ -4785,7 +4785,7 @@
     "route": "/ke/kcse-points-calculator",
     "primaryTopic": "KCSE Points & Mean Grade Calculator",
     "title": "KCSE Points & Mean Grade Calculator — 7 Subjects, out of 84 | KodaTools",
-    "description": "KCSE aggregate and mean grade under the 7-subject rule: Mathematics, your better language, best five others. Grade points A=12 to E=1, aggregate out of 84, ready for KUCCPS.",
+    "description": "KCSE aggregate and mean grade under the 7-subject rule: Mathematics, better language, best five others. Points A=12 to E=1, aggregate of 84, for KUCCPS.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4797,7 +4797,7 @@
     "route": "/ke/kuccps-cluster-calculator",
     "primaryTopic": "KUCCPS Cluster Points Calculator",
     "title": "KUCCPS Cluster Points Calculator — Weighted Points out of 48 | KodaTools",
-    "description": "KUCCPS weighted cluster points calculator: C = sqrt((r/48) x (t/84)) x 48 from your four cluster subject grades and KCSE aggregate, shown step by step to 3 decimals.",
+    "description": "KUCCPS weighted cluster points: C = sqrt((r/48) x (t/84)) x 48 from four cluster subject grades and KCSE aggregate, step by step to 3 decimals.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4809,7 +4809,7 @@
     "route": "/ke/net-pay-calculator",
     "primaryTopic": "Kenya Net Pay & PAYE Calculator 2026",
     "title": "Kenya Net Pay & PAYE Calculator 2026 — NSSF, SHIF, Housing Levy | KodaTools",
-    "description": "Kenya net salary calculator 2026: NSSF Year 4 limits, SHIF 2.75%, Housing Levy 1.5% before PAYE, five PAYE bands, KSh 2,400 relief. Gross-from-net reverse mode included.",
+    "description": "Kenya net salary calculator 2026: NSSF Year 4 limits, SHIF 2.75%, Housing Levy 1.5% before PAYE, five PAYE bands and KSh 2,400 relief. Reverse mode included.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4821,7 +4821,7 @@
     "route": "/ke/payment-reminder-generator",
     "primaryTopic": "Payment Reminder Email Generator",
     "title": "Payment Reminder Email Generator (Kenya) — Chase Overdue Invoices | KodaTools",
-    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in Kenya.",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with late-payment interest. Free and copy-ready for freelancers in Kenya.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4917,7 +4917,7 @@
     "route": "/math/scientific-calculator",
     "primaryTopic": "Scientific Calculator",
     "title": "Scientific Calculator - Trig, Logs & Powers | KodaTools",
-    "description": "Free scientific calculator online. Perform calculations with trigonometry, logarithms, exponents, square roots, factorials, π, and e. No sign-up, works in browser.",
+    "description": "Free scientific calculator online: trigonometry, logarithms, exponents, square roots, factorials, π and e. No sign-up, works in your browser.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4929,7 +4929,7 @@
     "route": "/ng",
     "primaryTopic": "Nigeria admission & salary numbers, checked properly",
     "title": "Nigeria Admission Aggregate Calculators — JAMB & Post-UTME, PAYE 2026 | KodaTools",
-    "description": "Free Nigeria tools: JAMB aggregate and Post-UTME target calculators, UI aggregate, O'Level points, and PAYE net salary under the 2026 Nigeria Tax Act. No sign-up; runs on your phone.",
+    "description": "Free Nigeria tools: JAMB aggregate, Post-UTME target and UI aggregate calculators, O'Level points and PAYE net salary for 2026. No sign-up, phone-friendly.",
     "structuredData": [
       "CollectionPage",
       "FAQPage",
@@ -4942,7 +4942,7 @@
     "route": "/ng/jamb-aggregate-calculator",
     "primaryTopic": "JAMB Aggregate Score Calculator",
     "title": "JAMB Aggregate Score Calculator 2026/2027 — UTME + Post-UTME Formula | KodaTools",
-    "description": "Calculate your JAMB aggregate score: (UTME ÷ 8) + (Post-UTME ÷ 2) for the common 50/50 model, with custom weights, any Post-UTME maximum and optional O'Level points. Free, no sign-up.",
+    "description": "Calculate your JAMB aggregate: (UTME ÷ 8) + (Post-UTME ÷ 2) for the common 50/50 model, with custom weights and optional O'Level points. Free, no sign-up.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4966,7 +4966,7 @@
     "route": "/ng/paye-salary-calculator",
     "primaryTopic": "Nigeria PAYE Salary Calculator 2026",
     "title": "Nigeria PAYE Salary Calculator 2026 — New Tax Act Bands, Pension & Rent Relief | KodaTools",
-    "description": "Net salary under the Nigeria Tax Act 2025 (from 1 Jan 2026): first ₦800,000 tax-free, 15–25% bands, 8% pension on basic+housing+transport, NHF and 20% rent relief capped at ₦500,000.",
+    "description": "Nigeria net salary, Tax Act 2025 (from 1 Jan 2026): ₦800,000 tax-free, 15–25% bands, 8% pension on basic+housing+transport, NHF, 20% rent relief to ₦500,000.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4978,7 +4978,7 @@
     "route": "/ng/payment-reminder-generator",
     "primaryTopic": "Payment Reminder Email Generator",
     "title": "Payment Reminder Email Generator (Nigeria) — Chase Overdue Invoices | KodaTools",
-    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with optional late-payment interest calculation. Free and copy-ready for freelancers and small businesses in Nigeria.",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with late-payment interest. Free and copy-ready for freelancers in Nigeria.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -4990,7 +4990,7 @@
     "route": "/ng/post-utme-score-needed",
     "primaryTopic": "What Post-UTME Score Do I Need?",
     "title": "What Post-UTME Score Do I Need? Target Aggregate Calculator | KodaTools",
-    "description": "Work backwards: enter your UTME score and target aggregate to see the exact Post-UTME score you need under 50/50 or custom weights — and whether the target is reachable at all.",
+    "description": "Work backwards: enter your UTME score and target aggregate to see the exact Post-UTME score needed under 50/50 or custom weights — and if it is reachable.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5002,7 +5002,7 @@
     "route": "/ng/ui-aggregate-calculator",
     "primaryTopic": "University of Ibadan (UI) Aggregate Score Calculator",
     "title": "UI Aggregate Score Calculator — University of Ibadan UTME ÷ 8 + Post-UTME ÷ 2 | KodaTools",
-    "description": "University of Ibadan (UI) aggregate calculator: (UTME ÷ 8) + (Post-UTME ÷ 2), the 50/50 model where O'Level grades are an eligibility requirement, not points. Free, no sign-up.",
+    "description": "UI aggregate calculator for University of Ibadan: (UTME ÷ 8) + (Post-UTME ÷ 2) 50/50 model, where O'Level is eligibility, not points. Free, no sign-up.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5014,7 +5014,7 @@
     "route": "/ph/13th-month-pay-calculator",
     "primaryTopic": "13th Month Pay Calculator",
     "title": "13th Month Pay Calculator Philippines 2026 — Pro-Rated & Tax-Free Limit | KodaTools",
-    "description": "Compute your 13th month pay the DOLE way: total basic salary earned in the year divided by 12. Handles mid-year hires, resignations and the ₱90,000 tax-free limit.",
+    "description": "Compute 13th month pay the DOLE way: basic salary earned in the year divided by 12. Handles mid-year hires, resignations and the ₱90,000 tax-free limit.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5038,7 +5038,7 @@
     "route": "/ph/ai-voice-agent-cost-calculator",
     "primaryTopic": "AI Voice Agent Cost Calculator (Philippines)",
     "title": "AI Voice Agent Cost Calculator Philippines — Peso Cost per Minute vs Agents | KodaTools",
-    "description": "Price an AI voice agent in pesos: per-minute platform and telephony rates, included minutes, containment rate, compared with your human agent team cost. Enter your vendor quote.",
+    "description": "Price an AI voice agent in pesos: per-minute platform and telephony rates, included minutes and containment, vs your human team cost. Enter your quote.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5072,7 +5072,7 @@
     "route": "/ph/final-pay-calculator",
     "primaryTopic": "Philippines Final Pay Calculator",
     "title": "Final Pay Calculator Philippines — Last Pay, 13th Month & SIL Conversion | KodaTools",
-    "description": "Estimate your Philippine final pay: unpaid salary, pro-rated 13th month, unused service incentive leave, separation or retirement pay, less deductions. DOLE 30-day rule explained.",
+    "description": "Estimate Philippine final pay: unpaid salary, pro-rated 13th month, unused leave, separation or retirement pay, less deductions. DOLE 30-day rule explained.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5084,7 +5084,7 @@
     "route": "/ph/freelancer-contributions-tax-calculator",
     "primaryTopic": "Freelancer Contributions & Tax Calculator",
     "title": "Freelancer SSS, PhilHealth, Pag-IBIG & Tax Calculator Philippines 2026 | KodaTools",
-    "description": "For Filipino freelancers and self-employed: both-share SSS, PhilHealth and Pag-IBIG contributions plus TRAIN income tax with 40% OSD or itemized expenses, in one monthly set-aside.",
+    "description": "For Filipino freelancers: both-share SSS, PhilHealth and Pag-IBIG plus TRAIN income tax with 40% OSD or itemized expenses, in one monthly set-aside.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5096,7 +5096,7 @@
     "route": "/ph/holiday-pay-calculator",
     "primaryTopic": "Holiday Pay Calculator Philippines",
     "title": "Holiday Pay Calculator Philippines: Regular & Special Day Rates | KodaTools",
-    "description": "Compute Philippine holiday pay: regular holiday 200% worked / 100% unworked, special non-working 130%, rest-day and overtime premiums, daily-paid or monthly-paid. DOLE rules.",
+    "description": "Compute Philippine holiday pay: regular 200% worked / 100% unworked, special non-working 130%, rest-day and overtime premiums, daily or monthly paid.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5108,7 +5108,7 @@
     "route": "/ph/holidays-2026",
     "primaryTopic": "Philippines Holidays 2026",
     "title": "Philippines Holidays 2026: Regular & Special Non-Working Days | KodaTools",
-    "description": "Complete list of Philippine holidays in 2026 from Proclamation No. 1006: 12 regular holidays including Eid'l Fitr and Eid'l Adha, plus special non-working days with dates.",
+    "description": "Philippine holidays in 2026 from Proclamation No. 1006: 12 regular holidays including Eid'l Fitr and Eid'l Adha, plus special non-working days and dates.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -5132,7 +5132,7 @@
     "route": "/ph",
     "primaryTopic": "Business documents, done right",
     "title": "Free Philippines Business Tools: Invoice, Receipt, Payslip | KodaTools",
-    "description": "Free tools made for the Philippines: invoice generator with TIN and VAT, official receipt and quotation templates, payslip generator and peso amount-in-words. No sign-up, data stays on your device.",
+    "description": "Free Philippines tools: invoice generator with TIN and VAT, official receipt and quotation templates, payslip generator and peso amount-in-words. No sign-up.",
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
@@ -5145,7 +5145,7 @@
     "route": "/ph/invoice-generator",
     "primaryTopic": "Invoice Generator Philippines",
     "title": "Invoice Generator Philippines: TIN & 12% VAT, Free PDF | KodaTools",
-    "description": "Free Philippine invoice generator with seller and buyer TIN, 12% VAT options, itemised totals and amount in words. Print or save as PDF. No sign-up, data stays on your device.",
+    "description": "Free Philippine invoice generator with seller and buyer TIN, 12% VAT options, itemised totals and amount in words. Print or save as PDF, no sign-up.",
     "structuredData": [
       "WebApplication"
     ],
@@ -5155,7 +5155,7 @@
     "route": "/ph/long-weekends-2027",
     "primaryTopic": "Philippines Long Weekends 2027: Leave Planner",
     "title": "Philippines Long Weekends 2027 — Leave Planner (9 Days → 28 Days Off) | KodaTools",
-    "description": "Plan your 2027 Philippine long weekends: every bridge around regular holidays and special non-working days, and the best breaks for your leave budget. 9 leave days can buy 28 days off.",
+    "description": "Plan 2027 Philippine long weekends: bridges around regular and special non-working holidays, and the best breaks for your leave. 9 leave days, 28 days off.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5167,7 +5167,7 @@
     "route": "/ph/minimum-wage",
     "primaryTopic": "Minimum Wage Philippines 2026 by Region",
     "title": "Minimum Wage Philippines 2026 by Region: NCR ₱755, All 17 Wage Boards | KodaTools",
-    "description": "Philippine minimum wage by region in 2026: NCR ₱755/day, all 17 wage boards from ₱426 to ₱755, kasambahay monthly rates, wage orders, effectivity dates and upcoming tranches. NWPC sources.",
+    "description": "Philippine minimum wage by region in 2026: NCR ₱755/day, all 17 wage boards from ₱426 to ₱755, kasambahay rates, wage orders and effectivity dates.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -5189,7 +5189,7 @@
     "route": "/ph/payment-reminder-generator",
     "primaryTopic": "Payment Reminder Email Generator",
     "title": "Payment Reminder Email Generator — Chase Overdue Invoices Politely | KodaTools",
-    "description": "Generate a polite, firm or final payment reminder email for an overdue invoice, with optional late-payment interest calculation. Free, copy-ready, for freelancers and small businesses.",
+    "description": "Generate a polite, firm or final payment reminder email for an overdue invoice, with late-payment interest. Free and copy-ready for freelancers.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5221,7 +5221,7 @@
     "route": "/ph/salary-calculator",
     "primaryTopic": "Philippines Salary Calculator",
     "title": "Philippines Salary Calculator 2026 — Take-Home Pay After SSS & Tax | KodaTools",
-    "description": "Enter your monthly salary and see your exact take-home pay in the Philippines: SSS, PhilHealth and Pag-IBIG deductions plus TRAIN income tax, broken down line by line.",
+    "description": "Enter your monthly salary to see exact take-home pay in the Philippines: SSS, PhilHealth, Pag-IBIG and TRAIN income tax, broken down line by line.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5245,7 +5245,7 @@
     "route": "/ph/tax-refund-calculator",
     "primaryTopic": "Tax Refund Calculator: Year-End Annualization 2026",
     "title": "Tax Refund Calculator Philippines 2026 — Year-End Annualization | KodaTools",
-    "description": "Estimate your December tax refund or extra withholding: annual tax on your salary, 13th month and bonuses vs tax withheld January to November. Refunds are due by 25 January 2027.",
+    "description": "Estimate your December tax refund or extra withholding: annual tax on salary, 13th month and bonuses vs tax withheld Jan–Nov. Refunds due by 25 Jan 2027.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5257,7 +5257,7 @@
     "route": "/ph/zip-code",
     "primaryTopic": "Philippines ZIP Code Finder",
     "title": "Philippines ZIP Codes — Postal Codes for Major Cities | KodaTools",
-    "description": "Find 4-digit Philippine ZIP (postal) codes fast: Manila 1000, Quezon City 1100, Makati 1200, Cebu City 6000, Davao City 8000 and 40+ major cities, with address format examples.",
+    "description": "Find 4-digit Philippine ZIP codes fast: Manila 1000, Quezon City 1100, Makati 1200, Cebu City 6000, Davao City 8000 and 40+ major cities, with examples.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5343,7 +5343,7 @@
     "route": "/th/claude-5-6-request-checker",
     "primaryTopic": "คำขอ Claude ของคุณจะพังบน 5.6 ไหม?",
     "title": "ย้ายไป Claude 5.6 — ตรวจว่าคำขอ API จะโดน 400 ไหม | KodaTools",
-    "description": "วางคำขอ Claude API หรือโค้ด แล้วตรวจตามกฎ Opus 5.6 / Sonnet 5.6: พารามิเตอร์สุ่มตัวอย่าง tool_choice แบบบังคับ thinking prefill และคีย์เวิร์ดสคีมา ตรวจในเครื่อง ไม่อัปโหลด",
+    "description": "วางคำขอ Claude API หรือโค้ด ตรวจตามกฎ Opus 5.6 / Sonnet 5.6: sampling, tool_choice บังคับ, thinking, prefill, คีย์เวิร์ดสคีมา ตรวจในเครื่อง ไม่อัปโหลด",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5355,7 +5355,7 @@
     "route": "/th/design-md-generator",
     "primaryTopic": "ตัวสร้างไฟล์ DESIGN.md",
     "title": "ตัวสร้างไฟล์ DESIGN.md ภาษาไทย — Design Token สำหรับ AI Agent | KodaTools",
-    "description": "สร้าง DESIGN.md ฟอร์แมตเปิดของ Google: token สี ตัวอักษร ระยะห่าง มุมโค้ง ใน YAML พร้อมคำอธิบาย Markdown ให้ AI coding agent เลิกเดาสีและขนาดเอง ทำงานในเบราว์เซอร์",
+    "description": "สร้าง DESIGN.md ฟอร์แมตเปิดของ Google: token สี ตัวอักษร ระยะห่าง มุมโค้งใน YAML พร้อม Markdown ให้ AI agent เลิกเดาสีและขนาดเอง ทำงานในเบราว์เซอร์",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5367,7 +5367,7 @@
     "route": "/th/employee-welfare-fund-calculator",
     "primaryTopic": "คำนวณกองทุนสงเคราะห์ลูกจ้าง",
     "title": "คำนวณกองทุนสงเคราะห์ลูกจ้าง — ฝ่ายละ 0.25% เริ่ม 1 มกราคม 2570 | KodaTools",
-    "description": "กองทุนสงเคราะห์ลูกจ้างเริ่มเก็บ 1 มกราคม 2570 นายจ้างและลูกจ้างจ่ายฝ่ายละ 0.25% ของค่าจ้าง (0.50% ตั้งแต่ปี 2575) สำหรับกิจการลูกจ้าง 10 คนขึ้นไปที่ไม่มีกองทุนสำรองเลี้ยงชีพ ไม่มีเพดานค่าจ้าง",
+    "description": "กองทุนสงเคราะห์ลูกจ้างเริ่ม 1 ม.ค. 2570 นายจ้าง-ลูกจ้างจ่ายฝ่ายละ 0.25% ค่าจ้าง (0.50% ตั้งแต่ 2575) กิจการ 10 คนขึ้นไปที่ไม่มีกองทุนสำรองเลี้ยงชีพ ไม่มีเพดาน",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5391,7 +5391,7 @@
     "route": "/th/hide-secrets-before-ai",
     "primaryTopic": "ซ่อนความลับก่อนวางให้ AI",
     "title": "ซ่อน API Key และรหัสผ่านก่อนวางใน ChatGPT | KodaTools",
-    "description": "วางล็อก โค้ด หรือไฟล์ .env: API key รหัสผ่าน อีเมล เบอร์มือถือ และเลขบัตรประชาชนจะถูกแทนด้วยตัวแทนอย่าง [API_KEY_1] ก่อนคุณวางใน ChatGPT หรือ Claude ทำงานในเบราว์เซอร์ ไม่อัปโหลด",
+    "description": "วางล็อก โค้ด หรือไฟล์ .env: API key รหัสผ่าน อีเมล เบอร์มือถือ และเลขบัตรประชาชนถูกแทนด้วย [API_KEY_1] ก่อนวางใน ChatGPT หรือ Claude ไม่อัปโหลด",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5416,7 +5416,7 @@
     "route": "/th/invoice-generator",
     "primaryTopic": "สร้างใบแจ้งหนี้และใบกำกับภาษี",
     "title": "สร้างใบแจ้งหนี้ / ใบกำกับภาษีออนไลน์ ฟรี — มี VAT และหัก ณ ที่จ่าย | KodaTools",
-    "description": "สร้างใบแจ้งหนี้และใบกำกับภาษีเต็มรูปออนไลน์ฟรี คำนวณ VAT 7% ภาษีหัก ณ ที่จ่าย ยอดรับสุทธิ และจำนวนเงินตัวอักษรอัตโนมัติ พิมพ์หรือบันทึก PDF ได้ ข้อมูลอยู่ในเครื่องของคุณ",
+    "description": "สร้างใบแจ้งหนี้และใบกำกับภาษีเต็มรูปออนไลน์ฟรี คำนวณ VAT 7% ภาษีหัก ณ ที่จ่าย ยอดรับสุทธิ และจำนวนเงินตัวอักษรอัตโนมัติ พิมพ์หรือบันทึก PDF ได้",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5450,7 +5450,7 @@
     "route": "/th/openai-model-retirement-check",
     "primaryTopic": "โค้ดของคุณยังใช้โมเดล OpenAI ที่กำลังจะหยุดอยู่ไหม?",
     "title": "โมเดล OpenAI หยุดให้บริการ 14 ม.ค. 2027 — ตรวจโค้ดของคุณ | KodaTools",
-    "description": "วางโค้ดหรือไฟล์ตั้งค่าแล้วค้นหา gpt-4o, gpt-4o-mini, gpt-4.1 และ gpt-4.1-mini ที่จะหยุด 14 มกราคม 2027 พร้อมโมเดลทดแทน ราคา และวันที่ของ Azure ตรวจในเครื่อง ไม่อัปโหลด",
+    "description": "วางโค้ดหรือไฟล์ตั้งค่า ค้นหา gpt-4o, gpt-4o-mini, gpt-4.1 และ gpt-4.1-mini ที่จะหยุด 14 มกราคม 2027 พร้อมโมเดลทดแทน ราคา และวันที่ Azure ไม่อัปโหลด",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5508,7 +5508,7 @@
     "route": "/th/social-security-calculator",
     "primaryTopic": "คำนวณเงินสมทบประกันสังคม",
     "title": "คำนวณเงินสมทบประกันสังคม มาตรา 33 — ลูกจ้างและนายจ้าง (เพดาน 17,500 บาท) | KodaTools",
-    "description": "คำนวณเงินสมทบประกันสังคมมาตรา 33 สำหรับนายจ้าง: ฝ่ายละ 5% ฐานค่าจ้าง 1,650–17,500 บาท สูงสุดฝ่ายละ 875 บาทต่อเดือน ใส่เงินเดือนหลายคน สรุปต้นทุนรวม คัดลอกส่งนักบัญชีได้",
+    "description": "คำนวณเงินสมทบประกันสังคมมาตรา 33 สำหรับนายจ้าง: ฝ่ายละ 5% ฐานค่าจ้าง 1,650–17,500 บาท สูงสุดฝ่ายละ 875 บาท/เดือน สรุปต้นทุนรวม คัดลอกส่งนักบัญชีได้",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5530,7 +5530,7 @@
     "route": "/tools/claude-5-6-request-checker",
     "primaryTopic": "Will your Claude request break on 5.6?",
     "title": "Claude 5.6 API Migration Checker — Will Your Request 400? | KodaTools",
-    "description": "Paste a Claude API request or code and check it against the Opus 5.6 / Sonnet 5.6 rules: sampling params, forced tool_choice, thinking, prefill, schema keywords. Runs locally, nothing uploaded.",
+    "description": "Paste a Claude API request and check it against Opus 5.6 / Sonnet 5.6 rules: sampling, tool_choice, thinking, prefill and schema keywords. Runs locally.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5542,7 +5542,7 @@
     "route": "/tools/excel-to-json",
     "primaryTopic": "Excel to JSON Converter",
     "title": "Excel to JSON Converter: XLSX & CSV, No Upload | KodaTools",
-    "description": "Convert XLSX or CSV to JSON in your browser. Export one worksheet or all sheets, preview the result and download JSON. Files stay on your device. No account or upload.",
+    "description": "Convert XLSX or CSV to JSON in your browser: export one worksheet or all sheets, preview and download. Files stay on your device, no account or upload.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5554,7 +5554,7 @@
     "route": "/tools/skill-md-validator",
     "primaryTopic": "SKILL.md Validator",
     "title": "SKILL.md Validator — Check Agent Skills Against the Spec | KodaTools",
-    "description": "Paste a SKILL.md and check it against the Agent Skills specification: name and description limits, allowed fields, folder match, body size and risky patterns. Runs in your browser.",
+    "description": "Paste a SKILL.md and check it against the Agent Skills spec: name and description limits, allowed fields, folder match, body size and risky patterns.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5566,7 +5566,7 @@
     "route": "/uk/ai-receptionist-cost-calculator",
     "primaryTopic": "AI Receptionist Cost Calculator (UK)",
     "title": "AI Receptionist Cost Calculator UK — AI vs Hiring a Receptionist | KodaTools",
-    "description": "Compare an AI receptionist plan (monthly fee, included minutes, overage) with hiring a human receptionist in the UK, plus the value of missed calls. Enter your own vendor quote.",
+    "description": "Compare an AI receptionist plan (fee, included minutes, overage) with a human receptionist in the UK, plus the value of missed calls. Enter your vendor quote.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5578,7 +5578,7 @@
     "route": "/uk/amount-in-words",
     "primaryTopic": "Amount in Words (Pounds & Pence)",
     "title": "Amount in Words — Pounds and Pence Converter for Cheques | KodaTools",
-    "description": "Convert any amount to words in British English for cheques and documents: £342.50 becomes “Three hundred and forty-two pounds and fifty pence only”. Free, instant, copy-ready.",
+    "description": "Convert amounts to words in British English for cheques: £342.50 becomes “Three hundred and forty-two pounds and fifty pence only”. Free and copy-ready.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5602,7 +5602,7 @@
     "route": "/uk/child-benefit-tax-charge-calculator",
     "primaryTopic": "How Much Child Benefit Will I Pay Back?",
     "title": "High Income Child Benefit Charge Calculator 2026/27 — £60,000 to £80,000 | KodaTools",
-    "description": "Work out the High Income Child Benefit Charge for 2026/27: 1% repaid per £200 of adjusted net income over £60,000, full repayment at £80,000, with a pension scenario.",
+    "description": "High Income Child Benefit Charge for 2026/27: 1% repaid per £200 of adjusted net income over £60,000, full repayment at £80,000, with a pension scenario.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5614,7 +5614,7 @@
     "route": "/uk",
     "primaryTopic": "UK numbers, checked properly",
     "title": "Free UK Tools: Amount in Words & Maternity Pay | KodaTools",
-    "description": "Free tools for the UK: take-home pay, student loan repayments, Child Benefit tax charge, maternity pay and pounds-and-pence amount in words for 2026/27. No sign-up, official sources cited.",
+    "description": "Free UK tools: take-home pay, student loan repayments, Child Benefit tax charge, maternity pay and amount in words for 2026/27. No sign-up, sources cited.",
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
@@ -5627,7 +5627,7 @@
     "route": "/uk/inheritance-tax-calculator",
     "primaryTopic": "How Much Inheritance Tax Will Be Due?",
     "title": "UK Inheritance Tax Calculator — Nil-Rate Band, RNRB & 40% Rate | KodaTools",
-    "description": "Estimate UK inheritance tax: £325,000 nil-rate band, £175,000 residence nil-rate band, spouse transfer, the £2 million taper and the 40% rate, broken down step by step.",
+    "description": "Estimate UK inheritance tax: £325,000 nil-rate band, £175,000 residence band, spouse transfer, £2 million taper and 40% rate, broken down step by step.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5639,7 +5639,7 @@
     "route": "/uk/maternity-allowance-calculator",
     "primaryTopic": "Maternity Allowance Calculator 2026/27",
     "title": "Maternity Allowance Calculator 2026/27 — SMP vs MA vs Occupational Pay | KodaTools",
-    "description": "Compare Statutory Maternity Pay, Maternity Allowance (£194.32/week, tax-free) and occupational maternity pay for 2026/27, and plan savings for time off with a baby.",
+    "description": "Compare Statutory Maternity Pay, Maternity Allowance (£194.32/week, tax-free) and occupational pay for 2026/27, and plan savings for time off.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5651,7 +5651,7 @@
     "route": "/uk/payment-reminder-generator",
     "primaryTopic": "Payment Reminder Email Generator",
     "title": "Payment Reminder Email Generator (UK) — Chase Overdue Invoices Politely | KodaTools",
-    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with late-payment interest. Free and copy-ready for UK freelancers and small businesses.",
+    "description": "Generate a polite, firm or final payment reminder for an overdue invoice, with late interest. Free and copy-ready for UK freelancers and small businesses.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5663,7 +5663,7 @@
     "route": "/uk/stamp-duty-calculator",
     "primaryTopic": "How Much Stamp Duty Will I Pay?",
     "title": "UK Stamp Duty Calculator 2026 — SDLT, First-Time Buyer & Second Home | KodaTools",
-    "description": "Stamp Duty Land Tax for England and Northern Ireland at rates from 1 April 2025: home mover, first-time buyer relief to £500,000, +5% additional property, +2% non-resident.",
+    "description": "Stamp Duty Land Tax for England and Northern Ireland from 1 April 2025: home mover, first-time buyer relief to £500,000, +5% additional, +2% non-resident.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5675,7 +5675,7 @@
     "route": "/uk/statutory-maternity-pay-calculator",
     "primaryTopic": "Statutory Maternity Pay Calculator",
     "title": "Statutory Maternity Pay Calculator 2026/27 — SMP at 90% Then £194.32 | KodaTools",
-    "description": "Work out Statutory Maternity Pay for 2026/27: 90% of average weekly earnings for 6 weeks, then £194.32 a week (or 90% if lower) for 33 weeks. 39-week total before tax.",
+    "description": "Statutory Maternity Pay for 2026/27: 90% of average weekly earnings for 6 weeks, then £194.32 a week (or 90% if lower) for 33 weeks. 39-week total.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5687,7 +5687,7 @@
     "route": "/uk/student-loan-repayment-calculator",
     "primaryTopic": "How Much Student Loan Will I Repay?",
     "title": "UK Student Loan Repayment Calculator 2026/27 — Plan 1, 2, 4, 5 & Postgraduate | KodaTools",
-    "description": "How much student loan you repay in 2026/27 by plan: 9% above the threshold (Plan 2 £29,385), postgraduate 6% above £21,000, plus a pay-it-off vs write-off projection.",
+    "description": "How much student loan you repay in 2026/27 by plan: 9% above the threshold (Plan 2 £29,385), postgraduate 6% over £21,000, plus pay-off vs write-off.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5699,7 +5699,7 @@
     "route": "/uk/take-home-pay-calculator",
     "primaryTopic": "UK Take-Home Pay Calculator 2026/27",
     "title": "UK Take-Home Pay Calculator 2026/27 — After Tax, NI & Pension | KodaTools",
-    "description": "Work out UK take-home pay for 2026/27: income tax, National Insurance, auto-enrolment pension and student loan plans 1, 2, 4, 5 and postgraduate. England, Wales & NI rates.",
+    "description": "UK take-home pay for 2026/27: income tax, National Insurance, auto-enrolment pension and student loan plans 1, 2, 4, 5 and postgraduate. England, Wales & NI.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5711,7 +5711,7 @@
     "route": "/vi",
     "primaryTopic": "Quy định đổi năm 2026, bạn phải nộp bao nhiêu?",
     "title": "Tính Thuế Hộ Kinh Doanh, Lương Gross Net & Phí Sàn Shopee | KodaTools",
-    "description": "Công cụ tiếng Việt miễn phí theo quy định 2026–2027: tính thuế hộ kinh doanh sau khi bỏ thuế khoán, lương Gross sang Net, thuế lương tháng 13, phí sàn Shopee/TikTok Shop và lịch nghỉ lễ 2027.",
+    "description": "Công cụ tiếng Việt miễn phí 2026–2027: thuế hộ kinh doanh sau bỏ thuế khoán, lương Gross sang Net, thuế tháng 13, phí Shopee/TikTok Shop và lịch nghỉ 2027.",
     "structuredData": [
       "CollectionPage",
       "FAQPage",
@@ -5724,7 +5724,7 @@
     "route": "/vi/lich-nghi-le-2027",
     "primaryTopic": "Lịch Nghỉ Lễ 2027 & Gợi Ý Xin Nghỉ Phép",
     "title": "Lịch Nghỉ Lễ 2027 Việt Nam — Tết 7 Ngày, Gợi Ý Xin Phép | KodaTools",
-    "description": "13 ngày nghỉ lễ hưởng lương năm 2027, Tết nghỉ 04–10/02, Quốc khánh 02–05/09, thêm ngày 27/07 và 24/11. Nhập số ngày phép, công cụ xếp kỳ nghỉ dài nhất: 8 ngày phép thành 29 ngày nghỉ.",
+    "description": "13 ngày nghỉ lễ hưởng lương năm 2027, Tết 04–10/02, Quốc khánh 02–05/09, thêm 27/07 và 24/11. Xếp kỳ nghỉ dài nhất: 8 ngày phép thành 29 ngày nghỉ.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5736,7 +5736,7 @@
     "route": "/vi/tinh-luong-gross-net",
     "primaryTopic": "Tính Lương Gross sang Net 2027",
     "title": "Tính Lương Gross sang Net 2027 — Thuế 5 Bậc, Bảo Hiểm 10,5% | KodaTools",
-    "description": "Lương Gross 20.000.000đ thực nhận 17.780.000đ năm 2027 sau bảo hiểm 10,5% và thuế TNCN biểu 5 bậc, giảm trừ bản thân 15,5 triệu. Đổi ngược Net sang Gross, tính cả chi phí doanh nghiệp.",
+    "description": "Lương Gross 20.000.000đ thực nhận 17.780.000đ 2027 sau bảo hiểm 10,5% và thuế TNCN 5 bậc, giảm trừ 15,5 triệu. Đổi Net sang Gross, tính chi phí doanh nghiệp.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5748,7 +5748,7 @@
     "route": "/vi/tinh-phi-san-shopee-tiktok-shop",
     "primaryTopic": "Tính Phí Sàn Shopee & TikTok Shop",
     "title": "Tính Phí Sàn Shopee & TikTok Shop — Lợi Nhuận Mỗi Đơn | KodaTools",
-    "description": "Đơn thời trang 200.000đ trên Shopee mất 51.000đ phí (cố định 16,5%, giao dịch 6%, 3.000đ/đơn, thuế 1,5%). Tính lợi nhuận và giá hòa vốn theo ngành hàng cho cả Shopee và TikTok Shop.",
+    "description": "Đơn thời trang 200.000đ trên Shopee mất 51.000đ (cố định 16,5%, giao dịch 6%, 3.000đ/đơn, thuế 1,5%). Tính lợi nhuận, giá hòa vốn cho Shopee và TikTok Shop.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5760,7 +5760,7 @@
     "route": "/vi/tinh-thue-ho-kinh-doanh",
     "primaryTopic": "Tính Thuế Hộ Kinh Doanh 2026–2027",
     "title": "Tính Thuế Hộ Kinh Doanh 2026–2027 — Bỏ Thuế Khoán | KodaTools",
-    "description": "Hộ bán lẻ doanh thu 2 tỷ năm 2026 nộp tổng 19.500.000đ thuế (GTGT 16 triệu + TNCN 3,5 triệu sau giảm 30%). So sánh hai cách tính TNCN, ngưỡng miễn 1 tỷ và hạn nộp 31/01/2027.",
+    "description": "Hộ bán lẻ doanh thu 2 tỷ năm 2026 nộp 19.500.000đ thuế (GTGT 16 triệu + TNCN 3,5 triệu sau giảm 30%). So hai cách tính TNCN, ngưỡng miễn 1 tỷ, hạn 31/01/2027.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
@@ -5772,7 +5772,7 @@
     "route": "/vi/tinh-thue-luong-thang-13-thuong-tet",
     "primaryTopic": "Tính Thuế Lương Tháng 13 & Thưởng Tết",
     "title": "Tính Thuế Lương Tháng 13 & Thưởng Tết 2026–2027 | KodaTools",
-    "description": "Lương 20 triệu, thưởng tháng 13 là 20 triệu trả 12/2026: khấu trừ thêm 1.620.000đ trong tháng, quyết toán hoàn 620.000đ. Tính thuế thưởng Tết theo biểu 5 bậc, không trừ bảo hiểm.",
+    "description": "Lương 20 triệu, thưởng tháng 13 là 20 triệu trả 12/2026: khấu trừ thêm 1.620.000đ, quyết toán hoàn 620.000đ. Thuế thưởng Tết 5 bậc, không trừ bảo hiểm.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

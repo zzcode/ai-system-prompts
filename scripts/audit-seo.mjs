@@ -38,7 +38,10 @@ for(const file of walk('dist').filter(p=>p.endsWith('.html'))){
  assert.ok(!/name="keywords"/.test(html),`Meta keywords must not be used: ${route}`);
  if(route!=='/404'&&!route.startsWith('/convert/')){
   assert.ok(title.length<=95,`Title too long (${title.length}): ${route}`);
-  assert.ok(description.length>=50&&description.length<=215,`Description length ${description.length}: ${route}`);
+  // ≤160 chars in every locale (Ahrefs 2026-12-23 flagged 166 pages >160;
+  // user ordered the fix 2026-12-24). Thai/Arabic snippets render denser,
+  // so the same cap is safe there and keeps the audit warning at zero.
+  assert.ok(description.length>=50&&description.length<=160,`Description length ${description.length}: ${route}`);
  }
  for(const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)){
   if(!/href="[^"]+"/.test(m[1]))continue; // JS-filled banner link gets href+text together

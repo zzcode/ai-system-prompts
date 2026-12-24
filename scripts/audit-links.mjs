@@ -22,6 +22,31 @@ const sitemap = [...fs.readFileSync('dist/sitemap.xml', 'utf8')
   .matchAll(/<loc>https:\/\/www\.kodatools\.com([^<]*)<\/loc>/g)]
   .map((m) => m[1] || '/');
 
+// Redirect hygiene (GSC "page with redirect" 12 pages, user ordered fix
+// 2026-12-24): internal links must go straight to the final URL — never to
+// a trailing-slash variant (308), a .html variant, a vercel.json redirect
+// source, or the bare domain (308 to www).
+const redirectSources = new Set(
+  JSON.parse(fs.readFileSync('vercel.json', 'utf8')).redirects.map((r) => r.source));
+const redirectLinks = [];
+for (const [route, html] of pages) {
+  for (const m of html.matchAll(/href="([^"]+)"/g)) {
+    const href = m[1];
+    if (href.startsWith('https://kodatools.com') || href.startsWith('http://')) {
+      redirectLinks.push(`${route} -> ${href}`);
+      continue;
+    }
+    if (!href.startsWith('/')) continue;
+    const target = href.split(/[?#]/)[0];
+    if ((target.length > 1 && target.endsWith('/')) || target.endsWith('.html')
+        || redirectSources.has(target)) {
+      redirectLinks.push(`${route} -> ${href}`);
+    }
+  }
+}
+assert.deepEqual(redirectLinks, [],
+  `Internal links must not point at redirecting URLs:\n${redirectLinks.join('\n')}`);
+
 const outLinks = new Map();
 const inLinks = new Map([...pages.keys()].map((r) => [r, new Set()]));
 for (const [route, html] of pages) {

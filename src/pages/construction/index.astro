@@ -9,7 +9,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `https://www.kodatools.com${t.href}` })) },
 ];
 ---
-<BaseLayout title="Construction Calculators - Area & Materials" description="Free construction calculators: square footage, concrete, paint, tile, mulch, gravel and deck boards. Estimate materials and costs for DIY and construction projects. No sign-up." schema={schema}>
+<BaseLayout title="Construction Calculators - Area & Materials" description="Free construction calculators: square footage, concrete, paint, tile, mulch, gravel and deck boards. Estimate material costs for DIY projects. No sign-up." schema={schema}>
   <div class="container">
     <div class="page-head">
       <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Construction</span></nav>

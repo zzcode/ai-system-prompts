@@ -12,7 +12,7 @@ const url = `https://www.kodatools.com/finance/unemployment-benefits/${state.slu
 const title = state.slug === 'ohio'
   ? 'Ohio Unemployment Benefits 2026: Max $624–$842/Week'
   : `${state.name} Unemployment Benefits 2026: Max $${state.max}/Week for ${state.weeksTitle}`;
-const description = `${state.name}'s maximum weekly unemployment benefit is $${state.max} for ${state.weeks} in 2026. See how ${state.short} calculates your amount, who qualifies, and where to apply. Reviewed Dec 14, 2026.`;
+const description = `${state.name} unemployment benefits 2026: max $${state.max}/week for ${state.weeks}. Eligibility, calculation and where to apply via ${state.short}.`;
 const faq = [
   [`What is the maximum unemployment benefit in ${state.name} in 2026?`, `The maximum is ${state.maxLabel}. Your actual amount is based on base-period wages and is set by ${state.agency} when you file.`],
   [`How many weeks of unemployment can you get in ${state.name}?`, `${state.duration} The maximum is an upper limit, not a guarantee.`],

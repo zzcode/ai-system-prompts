@@ -5,10 +5,10 @@ export const checkedOn = '2026-11-23';
 
 // Publish amounts only where a state agency source supports the figure.
 const checked = {
-  CA: [450, 26, 'https://edd.ca.gov/en/unemployment/Calculator/', 'https://edd.ca.gov/en/about_edd/news_releases_and_announcements/federal-workers-government-shutdown/', 'EDD publishes a weekly benefit range of $40–$450.'],
+  CA: [450, 26, 'https://edd.ca.gov/en/Unemployment/UI-Calculator', 'https://edd.ca.gov/en/about_edd/news_releases_and_announcements/federal-workers-government-shutdown/', 'EDD publishes a weekly benefit range of $40–$450.'],
   MA: [1154, 30, 'https://www.mass.gov/info-details/how-your-unemployment-benefits-are-determined', null, 'Base weekly maximum as of October 4, 2026; dependency allowances can apply.'],
   MO: [320, 20, 'https://labor.mo.gov/faqs/knowledge-base/how-are-my-benefits-figured'],
-  NC: [350, 12, 'https://www.des.nc.gov/apply-unemployment', null, 'Current duration listed by the agency at review; the state unemployment rate can change the limit.'],
+  NC: [350, 12, 'https://www.des.nc.gov/individuals/apply-ui', null, 'Current duration listed by the agency at review; the state unemployment rate can change the limit.'],
   NJ: [905, 26, 'https://www.nj.gov/labor/myunemployment/before/about/calculator/', null, 'State agency lists this weekly cap for 2026.'],
   NY: [869, 26, 'https://dol.ny.gov/mbr', 'https://unemployment.labor.ny.gov', 'Maximum is 26 times the weekly benefit rate in the benefit year.'],
   SC: [350, 20, 'https://dew.sc.gov/individuals/how-unemployment-insurance-works/weekly-benefit-amount'],
