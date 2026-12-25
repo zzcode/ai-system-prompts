@@ -209,3 +209,35 @@ export function inheritanceTax({ estate = 0, exempt = 0, homeToDescendants = 0, 
     effectiveRate: e ? tax / e : 0,
   };
 }
+
+// SDLT higher-rates refund (England & NI), checked 2026-12-25 against GOV.UK
+// "Higher rates of SDLT" + "Apply for a refund of the higher rates": sell or
+// give away the previous main home within 3 years of buying the new home
+// (period begins day after effective date, so last day = 3rd anniversary);
+// claim must reach HMRC within 12 months of the later of the sale date and
+// the filing date of the new-home return (filing date = 14 days after the
+// effective date). Refund = higher-rates tax minus standard-rates tax at the
+// rates in force on the purchase date; this uses current bands (+5pp since
+// 31 Oct 2024; it was +3pp before), so pre-Nov-2024 purchases differ.
+function addYearsClamped(d, years) {
+  const r = new Date(Date.UTC(d.getUTCFullYear() + years, d.getUTCMonth(), d.getUTCDate()));
+  if (r.getUTCMonth() !== d.getUTCMonth()) r.setUTCDate(0); // 29 Feb -> 28 Feb
+  return r;
+}
+const isoDay = (d) => d.toISOString().slice(0, 10);
+export function sdltRefund({ price = 0, completionDate = '', saleDate = '' } = {}) {
+  const refund = sdlt({ price, buyer: 'additional' }).tax - sdlt({ price, buyer: 'main' }).tax;
+  const completion = completionDate ? new Date(completionDate + 'T00:00:00Z') : null;
+  if (!completion || isNaN(completion)) return { refund, sellBy: null, filingDate: null, claimBy: null, soldInTime: null };
+  const sellBy = addYearsClamped(completion, 3);
+  const filingDate = new Date(completion.getTime() + 14 * 86400000);
+  let claimBy = null, soldInTime = null;
+  const sale = saleDate ? new Date(saleDate + 'T00:00:00Z') : null;
+  if (sale && !isNaN(sale)) {
+    soldInTime = sale <= sellBy;
+    const fromSale = addYearsClamped(sale, 1);
+    const fromFiling = addYearsClamped(filingDate, 1);
+    claimBy = isoDay(fromSale > fromFiling ? fromSale : fromFiling);
+  }
+  return { refund, sellBy: isoDay(sellBy), filingDate: isoDay(filingDate), claimBy, soldInTime };
+}

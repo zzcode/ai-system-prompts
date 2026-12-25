@@ -47,3 +47,37 @@ test('RETT taxable, first home and exempt', () => {
   assert.equal(r.stateBears, 50000);
   assert.equal(rettSaudi({ value: 2000000, exempt: true }).tax, 0);
 });
+
+import { sdltRefund } from '../src/lib/uk-tools.js';
+import { whiteLandFee } from '../src/lib/ar-tools.js';
+
+test('SDLT higher-rates refund amount and dual deadlines', () => {
+  // £295,000: additional £19,500 - main £4,750 = £14,750 (= 5% of price)
+  const r = sdltRefund({ price: 295000, completionDate: '2026-06-01', saleDate: '2027-03-15' });
+  assert.equal(r.refund, 14750);
+  assert.equal(r.sellBy, '2029-06-01');
+  assert.equal(r.filingDate, '2026-06-15');
+  assert.equal(r.claimBy, '2028-03-15'); // 12 months after sale (later than filing+12m)
+  assert.equal(r.soldInTime, true);
+  // Sale after the 3-year window: no standard refund
+  assert.equal(sdltRefund({ price: 295000, completionDate: '2026-06-01', saleDate: '2029-06-02' }).soldInTime, false);
+  // Sold on the last day still counts
+  assert.equal(sdltRefund({ price: 295000, completionDate: '2026-06-01', saleDate: '2029-06-01' }).soldInTime, true);
+  // Quick sale: claim deadline driven by filing date + 12 months
+  assert.equal(sdltRefund({ price: 295000, completionDate: '2026-06-01', saleDate: '2026-06-10' }).claimBy, '2027-06-15');
+  // Leap-day completion clamps to 28 Feb three years on
+  assert.equal(sdltRefund({ price: 100000, completionDate: '2028-02-29' }).sellBy, '2031-02-28');
+  // No dates: amount only
+  assert.equal(sdltRefund({ price: 600000 }).refund, 30000);
+});
+
+test('Saudi white land fee bands and 5,000 m² threshold', () => {
+  assert.equal(whiteLandFee({ landValue: 10000000, band: 1, totalAreaSqm: 6000 }).annualFee, 1000000);
+  assert.equal(whiteLandFee({ landValue: 10000000, band: 2, totalAreaSqm: 5000 }).annualFee, 750000);
+  assert.equal(whiteLandFee({ landValue: 10000000, band: 3, totalAreaSqm: 8000 }).annualFee, 500000);
+  assert.equal(whiteLandFee({ landValue: 10000000, band: 4, totalAreaSqm: 8000 }).annualFee, 250000);
+  assert.equal(whiteLandFee({ landValue: 10000000, band: 5, totalAreaSqm: 8000 }).annualFee, 0);
+  const under = whiteLandFee({ landValue: 10000000, band: 1, totalAreaSqm: 4999 });
+  assert.equal(under.meetsThreshold, false);
+  assert.equal(under.annualFee, 0);
+});

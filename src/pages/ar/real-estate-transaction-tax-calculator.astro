@@ -8,6 +8,8 @@ const faq = [
 ["كيف يعمل تحمل الدولة للمسكن الأول؟", "تتحمل الدولة ضريبة التصرفات العقارية للمواطن عند شراء مسكنه الأول بما لا يزيد عن مليون ريال من السعر، أي حتى 50,000 ريال ضريبة. ما زاد عن المليون يُحاسب بنسبة 5٪: مسكن أول بقيمة 1,200,000 ريال ضريبته 10,000 ريال فقط."],
 ["هل تشمل قيمة التصرف كلفة التمويل؟", "لا. قيمة التصرف هي القيمة المتفق عليها بين الطرفين متى كانت في حدود القيمة السوقية العادلة، وكلفة الأجل في التمويل من الجهات المرخصة لا تدخل في الوعاء. وللهيئة التحقق من القيمة خلال ثلاث سنوات."],
 ["متى تُسدد الضريبة؟", "تستحق عند التصرف وتُسدد قبل أو أثناء الإفراغ عبر بوابة التصرفات العقارية لدى هيئة الزكاة والضريبة والجمارك، سواء تم التوثيق أم لم يتم. التأخير يعرضك لغرامة شهرية."],
+["كم رسوم الأراضي البيضاء على أرض قيمتها 10 ملايين ريال؟", "حسب شريحة الأولوية: الشريحة الأولى 10٪ أي مليون ريال سنويًا، الثانية 7.5٪ أي 750,000، الثالثة 5٪ أي 500,000، الرابعة 2.5٪ أي 250,000، والخامسة خارج نطاق الأولويات بلا رسم. يشترط أن يبلغ مجموع الأراضي البيضاء التي تملكها في المدينة 5,000 متر مربع فأكثر، والقيمة المعتمدة هي قيمة البرنامج لا سعر السوق الذي تقدّره."],
+["متى تصدر فواتير رسوم الأراضي البيضاء في الرياض لعام 2027؟", "النطاقات المضافة في تحديث 22 نوفمبر 2026 (أكثر من 21 مليون متر مربع) تبدأ فوترتها في 1 يناير 2027، أما الفواتير الصادرة سابقًا في الرياض فآخر مهلة لسدادها 31 ديسمبر 2026. ومنذ 27 نوفمبر 2026 يجب سداد الرسم قبل توثيق أي تصرف ناقل للملكية في أرض خاضعة لم يكتمل تطويرها، إلا ما تستثنيه اللجنة الوزارية."],
 ];
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'حاسبة ضريبة التصرفات العقارية', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'SAR' } },
@@ -56,6 +58,35 @@ const schema = [
       <p>أدوات ذات صلة: <a href="/ar/gosi-salary-calculator">حاسبة التأمينات والراتب</a> · <a href="/ar/hasibat-al-zakat">حاسبة الزكاة</a> · <a href="/ar/tafqit">تفقيط المبلغ بالحروف</a></p>
     </div>
     <div class="content-section">
+      <h2>رسوم الأراضي البيضاء: خمس شرائح وفواتير الرياض 2027</h2>
+      <p>إذا كنت تملك أرضًا فضاء غير مطورة داخل النطاق العمراني المعلن، فقد تخضع لرسوم الأراضي البيضاء السنوية بدلًا من ضريبة التصرفات. حدّثت وزارة البلديات والإسكان نطاقات الرياض في 22 نوفمبر 2026 مضيفة أكثر من 21 مليون متر مربع من الأراضي السكنية والتجارية والمختلطة، وتبدأ فواتير النطاقات المضافة في <strong>1 يناير 2027</strong>، بينما آخر مهلة لسداد الفواتير الصادرة سابقًا في الرياض هي <strong>31 ديسمبر 2026</strong> — لا تخلط بين الموعدين. ومنذ 27 نوفمبر 2026 يجب سداد الرسم قبل توثيق أي تصرف ناقل للملكية في أرض خاضعة لم يكتمل تطويرها أو بناؤها، إلا ما تستثنيه اللجنة الوزارية.</p>
+      <table class="ref-table"><thead><tr><th>الشريحة</th><th>أولوية التطوير</th><th>الرسم السنوي</th><th>على أرض بقيمة 10 ملايين ريال</th></tr></thead><tbody>
+      <tr><td>الأولى</td><td>قصوى</td><td>10٪ من قيمة الأرض</td><td>1,000,000 ريال</td></tr>
+      <tr><td>الثانية</td><td>عالية</td><td>7.5٪</td><td>750,000 ريال</td></tr>
+      <tr><td>الثالثة</td><td>متوسطة</td><td>5٪</td><td>500,000 ريال</td></tr>
+      <tr><td>الرابعة</td><td>منخفضة</td><td>2.5٪</td><td>250,000 ريال</td></tr>
+      <tr><td>الخامسة</td><td>خارج نطاق الأولويات</td><td>لا رسم</td><td>0 — لكنها تُحتسب ضمن مجموع أراضيك</td></tr>
+      </tbody></table>
+      <div class="calc-shell"><div class="calc-grid">
+        <form id="wl">
+          <div class="field"><label for="wl-value">قيمة الأرض المعتمدة (ريال)</label><input type="number" id="wl-value" min="0" step="100000" value="10000000" inputmode="decimal"><p class="hint">القيمة التي يعتمدها البرنامج، لا تقديرك لسعر السوق.</p></div>
+          <div class="field"><label for="wl-band">شريحة الأولوية</label><select id="wl-band">
+            <option value="1">الأولى — أولوية قصوى (10٪)</option>
+            <option value="2">الثانية — أولوية عالية (7.5٪)</option>
+            <option value="3">الثالثة — أولوية متوسطة (5٪)</option>
+            <option value="4">الرابعة — أولوية منخفضة (2.5٪)</option>
+            <option value="5">الخامسة — خارج نطاق الأولويات (لا رسم)</option>
+          </select></div>
+          <div class="field"><label for="wl-area">مجموع أراضيك البيضاء في المدينة (م²)</label><input type="number" id="wl-area" min="0" step="100" value="6000" inputmode="decimal"><p class="hint">الشرط على مجموع ما تملكه في المدينة، لا على صك واحد.</p></div>
+        </form>
+        <div class="result-panel" aria-live="polite">
+          <div class="result-main"><div class="result-label">الرسم السنوي التقديري</div><div class="result-value" id="wl-fee">—</div><div class="result-sub" id="wl-status"></div></div>
+        </div>
+      </div></div>
+      <p>شرط الخضوع: أرض فضاء قابلة للتطوير داخل النطاق المعلن لمدينتك، ومجموع ما تملكه من أراضٍ بيضاء في المدينة 5,000 متر مربع فأكثر. النطاقات تُحدد لكل مدينة على حدة، فلا تعمّم حكم الرياض على مدينة أخرى، وحدود الشريحة قد تمر داخل الحي الواحد. اعرف شريحة أرضك وسجّلها عبر بوابة البرنامج الرسمية <a href="https://idlelands.momah.gov.sa" rel="noopener">idlelands.momah.gov.sa</a>، ويمكن الاعتراض على الفاتورة خلال 60 يومًا.</p>
+      <p class="source-note">الشرائح والمواعيد مراجعة بتاريخ 25 ديسمبر 2026 من إعلانات وزارة البلديات والإسكان واللائحة التنفيذية لرسوم الأراضي البيضاء (22 أغسطس 2025، المادة السادسة) وقرار الوزير المنشور في أم القرى في 27 نوفمبر 2026. النتيجة تقديرية؛ الفاتورة الرسمية تعتمد قيمة البرنامج وشريحة أرضك على الخريطة. الصياغة العربية قيد المراجعة اللغوية النهائية.</p>
+    </div>
+    <div class="content-section">
       <h2>الأسئلة الشائعة</h2>
       {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
     </div>
@@ -63,7 +94,7 @@ const schema = [
   </section>
 </BaseLayout>
 <script>
-  import { rettSaudi } from '../../lib/ar-tools.js';
+  import { rettSaudi, whiteLandFee } from '../../lib/ar-tools.js';
   const $=(id)=>document.getElementById(id);
   const sar=(n)=>n.toLocaleString('ar-SA',{maximumFractionDigits:0})+' ريال';
   function render(){
@@ -75,5 +106,11 @@ const schema = [
     $('r-state').textContent=sar(r.stateBears);
     $('r-total').textContent=sar(r.totalWithTax ?? r.value);
   }
+  function renderWhiteLand(){
+    const r=whiteLandFee({landValue:parseFloat($('wl-value').value)||0,band:Number($('wl-band').value),totalAreaSqm:parseFloat($('wl-area').value)||0});
+    $('wl-fee').textContent=sar(r.annualFee);
+    $('wl-status').textContent=!r.meetsThreshold?'مجموع أراضيك أقل من 5,000 م² — لا رسم':(r.rate===0?'الشريحة الخامسة بلا رسم، لكنها تُحتسب ضمن المجموع':'سنويًا بنسبة '+(r.rate*100)+'% من قيمة الأرض المعتمدة');
+  }
   ['value','case'].forEach(id=>$(id).addEventListener('input',render)); render();
+  ['wl-value','wl-band','wl-area'].forEach(id=>$(id).addEventListener('input',renderWhiteLand)); renderWhiteLand();
 </script>

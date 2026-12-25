@@ -138,3 +138,22 @@ export function rettSaudi({ value = 0, firstHomeCitizen = false, exempt = false 
   const taxable = v - covered;
   return { value: v, taxable, tax: taxable * 0.05, stateBears: covered * 0.05, totalWithTax: v + taxable * 0.05 };
 }
+
+// Saudi white land fees (رسوم الأراضي البيضاء), checked 2026-12-25 against
+// MOMAH announcements via Umm Al-Qura reporting: implementing regulations
+// (22 Aug 2025) Art. 6 set five priority bands — 10% / 7.5% / 5% / 2.5% of
+// assessed land value per year, band 5 outside priority areas pays nothing
+// but still counts toward the owner's total. Applies to undeveloped land in
+// announced zones when the owner's combined white land in the city is
+// >= 5,000 m². Riyadh zones expanded 22 Nov 2026 (>21M m² added), invoices
+// for the added zones from 1 Jan 2027; already-issued Riyadh invoices due
+// 31 Dec 2026. Since 27 Nov 2026 the fee must be paid before notarising a
+// transfer of fee-subject undeveloped land (ministerial exceptions aside).
+// Band and assessed value are set by the programme — check idlelands portal.
+export const WHITE_LAND_BANDS = { 1: 0.10, 2: 0.075, 3: 0.05, 4: 0.025, 5: 0 };
+export function whiteLandFee({ landValue = 0, band = 1, totalAreaSqm = 0 } = {}) {
+  const v = Math.max(0, Number(landValue) || 0);
+  const rate = WHITE_LAND_BANDS[band] ?? 0;
+  const meetsThreshold = (Number(totalAreaSqm) || 0) >= 5000;
+  return { rate, meetsThreshold, annualFee: meetsThreshold ? v * rate : 0 };
+}

@@ -8,6 +8,8 @@ const faq = [
 ["Does this cover Scotland and Wales?", "No. Scotland charges Land and Buildings Transaction Tax (LBTT, 0% to £145,000, £175,000 for first-time buyers) and Wales charges Land Transaction Tax (LTT, 0% to £225,000, no first-time relief). This calculator is England and Northern Ireland SDLT only."],
 ["What counts as an additional property?", "If after the purchase you own more than one residential property — a second home or buy-to-let — the higher rates add 5 percentage points to every band, including the normally zero band. Replacing your main home usually avoids it if you sell the old one, subject to HMRC's timing rules."],
 ["When is SDLT due?", "The SDLT return and payment are due within 14 days of the effective date, usually completion. Your conveyancer normally files it, but the liability is yours, so check the figure against this estimate before completion."],
+["Can I get the 5% additional-property surcharge back?", "Yes, if you bought your new main home before selling the old one. Sell or give away the previous main home within 3 years of buying the new one and HMRC refunds the higher-rates part — 5% of the price at current rates, so £14,750 on a £295,000 home. The claim must reach HMRC within 12 months of the later of the sale and the filing date of your new-home return."],
+["What if selling the old home takes more than 3 years?", "You can still apply if you bought the new home on or after 1 January 2017 and exceptional circumstances beyond your control stopped the sale, provided you sell without further delay once the obstacle ends. HMRC decides case by case; write to BT Stamp Duty Land Tax, HM Revenue and Customs, BX9 1HD with an explanation."],
 ];
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'UK Stamp Duty Calculator (SDLT)', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
@@ -64,6 +66,30 @@ const schema = [
       <p>Related: <a href="/uk/inheritance-tax-calculator">inheritance tax calculator</a> · <a href="/uk/take-home-pay-calculator">take-home pay calculator</a> · <a href="/uk/child-benefit-tax-charge-calculator">Child Benefit tax charge</a> · <a href="/uk/student-loan-repayment-calculator">student loan repayments</a> · <a href="/uk">all UK tools</a></p>
     </div>
     <div class="content-section">
+      <h2>Bought before you sold? Claim the 5% surcharge back</h2>
+      <p>If your old home had not sold by the day your new main home completed, you paid the higher rates — the extra 5 percentage points on every band. That extra is refundable: sell or give away the previous main home <strong>within 3 years of buying the new one</strong> and HMRC repays the higher-rates part, which at current rates is 5% of the price (£14,750 on £295,000; £30,000 on £600,000). Two deadlines decide it, and missing either loses the money:</p>
+      <table class="ref-table"><thead><tr><th>Deadline</th><th>Rule</th></tr></thead><tbody>
+      <tr><td>Sell the old home</td><td>Within 3 years of buying the new home — the period starts the day after completion, so the last day is the third anniversary of completion. Exchange of contracts is not enough; the sale must complete.</td></tr>
+      <tr><td>Claim the refund</td><td>HMRC must receive the claim within 12 months of whichever is later: the sale of the old home, or the filing date of the SDLT return for the new home (14 days after completion).</td></tr>
+      </tbody></table>
+      <div class="calc-shell"><div class="calc-grid">
+        <form id="rf">
+          <div class="field"><label for="rf-completion">New home completion date</label><input type="date" id="rf-completion" value="2026-06-01"></div>
+          <div class="field"><label for="rf-sale">Old home sale completion date (if sold)</label><input type="date" id="rf-sale"></div>
+          <p class="hint">Uses the property price from the calculator above. Refund uses current bands; purchases before 31 October 2024 paid a 3% surcharge, so the refund is smaller.</p>
+        </form>
+        <div class="result-panel" aria-live="polite">
+          <div class="result-main"><div class="result-label">Refund if you sell in time</div><div class="result-value" id="rf-amount">—</div><div class="result-sub" id="rf-status"></div></div>
+          <div class="result-rows">
+            <div class="result-row"><span class="rr-label">Sell the old home by</span><span class="rr-value" id="rf-sellby">—</span></div>
+            <div class="result-row"><span class="rr-label">Claim must reach HMRC by</span><span class="rr-value" id="rf-claimby">—</span></div>
+          </div>
+        </div>
+      </div></div>
+      <p>Conditions HMRC checks: the old home was your only or main residence at some point in the 3 years before you bought the new one; you intended the new home to be your only or main residence; and neither you nor your spouse or civil partner still owns any part of the old home. The main buyer claims, online with HMRC sign-in details or on paper form SDLT16, with the SDLT unique transaction reference number from the new-home purchase. Scotland (LBTT Additional Dwelling Supplement, 8%, sold within 36 months) and Wales (LTT higher rates, sold within 3 years) run separate refund schemes through Revenue Scotland and the Welsh Revenue Authority.</p>
+      <p class="source-note">Refund rules checked December 25, 2026 against <a href="https://www.gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property" rel="noopener">GOV.UK — Higher rates of Stamp Duty Land Tax</a> and <a href="https://www.gov.uk/guidance/apply-for-a-refund-of-the-higher-rates-of-stamp-duty-land-tax" rel="noopener">GOV.UK — Apply for a refund of the higher rates</a>.</p>
+    </div>
+    <div class="content-section">
       <h2>Frequently asked questions</h2>
       {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
     </div>
@@ -71,7 +97,7 @@ const schema = [
   </section>
 </BaseLayout>
 <script>
-  import { sdlt } from '../../lib/uk-tools.js';
+  import { sdlt, sdltRefund } from '../../lib/uk-tools.js';
   const $=(id)=>document.getElementById(id);
   const gbp=(n)=>'£'+n.toLocaleString('en-GB',{maximumFractionDigits:0});
   function render(){
@@ -85,5 +111,15 @@ const schema = [
     $('r-first').textContent=gbp(sdlt({price,buyer:'first',nonResident}).tax);
     $('r-add').textContent=gbp(sdlt({price,buyer:'additional',nonResident}).tax);
   }
-  ['price','buyer','resident'].forEach(id=>$(id).addEventListener('input',render)); render();
+  const fmtDate=(iso)=>iso?new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'—';
+  function renderRefund(){
+    const r=sdltRefund({price:parseFloat($('price').value)||0,completionDate:$('rf-completion').value,saleDate:$('rf-sale').value});
+    $('rf-amount').textContent=gbp(r.refund);
+    $('rf-sellby').textContent=fmtDate(r.sellBy);
+    $('rf-claimby').textContent=r.claimBy?fmtDate(r.claimBy):'12 months after the sale';
+    $('rf-status').textContent=r.soldInTime===null?'Sell the old home by the date below to qualify':(r.soldInTime?'Sold within 3 years — claim by the date below':'Sold after 3 years — standard refund lost; exceptional circumstances only');
+  }
+  ['price','buyer','resident'].forEach(id=>$(id).addEventListener('input',()=>{render();renderRefund();}));
+  ['rf-completion','rf-sale'].forEach(id=>$(id).addEventListener('input',renderRefund));
+  render(); renderRefund();
 </script>
