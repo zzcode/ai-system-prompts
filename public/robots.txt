@@ -2,3 +2,13 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.kodatools.com/sitemap.xml
+Sitemap: https://www.kodatools.com/sitemap-us.xml
+Sitemap: https://www.kodatools.com/sitemap-ph.xml
+Sitemap: https://www.kodatools.com/sitemap-id.xml
+Sitemap: https://www.kodatools.com/sitemap-es.xml
+Sitemap: https://www.kodatools.com/sitemap-uk.xml
+Sitemap: https://www.kodatools.com/sitemap-th.xml
+Sitemap: https://www.kodatools.com/sitemap-ar.xml
+Sitemap: https://www.kodatools.com/sitemap-vi.xml
+Sitemap: https://www.kodatools.com/sitemap-ke.xml
+Sitemap: https://www.kodatools.com/sitemap-ng.xml

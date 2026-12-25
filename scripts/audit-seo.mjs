@@ -102,6 +102,18 @@ for(const route of newTools) {
   const indexable=r.route!=='/404'&&r.route!=='/search'&&!r.route.startsWith('/convert/')&&!noindexSet.has(r.route);
   assert.equal(inSitemap.has(r.route),indexable,`Sitemap/indexable mismatch: ${r.route}`);
  }
+ // Per-market sitemaps partition the main sitemap exactly (2026-12-25):
+ // union = main set, no duplicates, no noindex page in any group.
+ const grouped=[];
+ for(const g of ['us','ph','id','es','uk','th','ar','vi','ke','ng']){
+  const gxml=fs.readFileSync(`dist/sitemap-${g}.xml`,'utf8');
+  const locs=[...gxml.matchAll(/<loc>https:\/\/www\.kodatools\.com([^<]*)<\/loc>/g)].map(m=>m[1]||'/');
+  assert.ok(locs.length>0,`Empty grouped sitemap: sitemap-${g}.xml`);
+  for(const r of locs)assert.ok(!noindexSet.has(r),`Noindex page in sitemap-${g}.xml: ${r}`);
+  grouped.push(...locs);
+ }
+ assert.equal(grouped.length,inSitemap.size,'Grouped sitemap counts must sum to the main sitemap');
+ assert.deepEqual(new Set(grouped),inSitemap,'Grouped sitemap union must equal the main sitemap');
 }
 // Policy/money (YMYL) pages must link the official source they cite AND show
 // when the figures were checked against it (hard gate, 2026-12-18 research).

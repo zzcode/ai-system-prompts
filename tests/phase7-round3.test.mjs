@@ -120,7 +120,7 @@ test('round 3 pages exist and are indexed', () => {
     '/es/carta-de-cobro-peru', '/es/carta-de-cobro-colombia', '/es/carta-de-cobro-espana',
   ];
   const tools = JSON.parse(fs.readFileSync('src/data/tools.json', 'utf8'));
-  const sitemap = fs.readFileSync('src/pages/sitemap.xml.ts', 'utf8');
+  const sitemap = fs.readFileSync('src/data/sitemap-pages.js', 'utf8');
   for (const r of routes) {
     assert.ok(fs.existsSync(`src/pages${r}.astro`), r);
     assert.ok(reviewedPages[r], `search-focus ${r}`);

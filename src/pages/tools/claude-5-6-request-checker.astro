@@ -54,6 +54,22 @@ const schema = [
       <tr><td>output-300k-2026-03-24 beta header</td><td>The header does nothing on 5.6. Opus 5.6 max output is 128K tokens; max_tokens above the standard cap errors.</td></tr>
       </tbody></table>
       <p>Honest wording: not every rule above is new in 5.6 — several already applied on 5.5. This checker only claims these patterns return 400 on 5.6, so it is also a useful pre-flight if you skipped 5.5. It is a text scan, not a live API call: a clean result lowers risk, it does not guarantee the request succeeds.</p>
+      <h2>Worked example: a request that breaks, fixed</h2>
+      <p>A support-bot request that worked on 5.5 can return 400 on 5.6 for three separate reasons at once. Before:</p>
+      <pre><code>{`{
+  "model": "claude-opus-5-6",
+  "temperature": 0.2,
+  "thinking": { "type": "disabled" },
+  "tool_choice": { "type": "tool", "name": "lookup_order" },
+  "messages": [{ "role": "user", "content": "Where is order 123?" }]
+}`}</code></pre>
+      <p>The checker flags all three: <code>temperature</code> must be deleted, thinking cannot be disabled (control depth with effort), and forced <code>tool_choice</code> must become <code>"auto"</code>. After:</p>
+      <pre><code>{`{
+  "model": "claude-opus-5-6",
+  "tool_choice": { "type": "auto" },
+  "messages": [{ "role": "user", "content": "Where is order 123? Use lookup_order." }]
+}`}</code></pre>
+      <p>Paste either version above to see the flags change. A clean scan lowers risk; it is not a live API call and does not guarantee the request succeeds.</p>
       <h2>What a static scan cannot see — check these by hand</h2>
       <ul>
       <li>Data retention: Opus 5.6 requires 30-day data retention, except for organizations with Zero Data Retention eligibility. Confirm your org qualifies before switching production traffic.</li>
