@@ -1,8 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/ph/payslip-generator';
+const faq = [
+  ["How is net take-home pay computed on the payslip?", "Net pay = gross pay − total deductions. Gross pay is basic pay plus allowances, overtime/night differential and other earnings; total deductions is SSS, PhilHealth, Pag-IBIG, withholding tax and any other deductions added together. Example: gross ₱16,750 minus deductions ₱1,150 gives net take-home pay of ₱15,600."],
+  ["Does the generator compute SSS, PhilHealth and Pag-IBIG for me?", "No — you enter the deduction amounts from your payroll computation, because contribution tables change and hard-coded rates go stale. Use the contributions calculator on this site to estimate the employee shares, then verify against the current SSS, PhilHealth and Pag-IBIG tables before paying."],
+  ["Is employee data uploaded anywhere?", "No. The payslip is generated entirely in your browser. Nothing is sent to a server, which matters for payroll privacy."],
+  ["Can I use this for semi-monthly payroll?", "Yes — set the pay period to the cut-off dates (for example 1–15 or 16–end of month) and enter the amounts for that cut-off."],
+  ["How do I save or print the payslip?", "Use the Print / Save PDF button and choose your printer or \u201cSave as PDF\u201d in the print dialog. The copy-summary button puts a one-line gross, deductions and net summary on your clipboard for chat or email."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Payslip Generator Philippines', url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Payslip Generator', item: url }] },
+];
 ---
-<BaseLayout lang="en-PH" title="Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG | KodaTools" description="Free Philippine payslip generator with earnings and SSS, PhilHealth, Pag-IBIG and withholding tax deduction lines. Print or save as PDF, no sign-up." schema={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Payslip Generator Philippines', url: 'https://www.kodatools.com/ph/payslip-generator', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } }}>
+<BaseLayout lang="en-PH" title="Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG | KodaTools" description="Free Philippine payslip generator with earnings and SSS, PhilHealth, Pag-IBIG and withholding tax deduction lines. Print or save as PDF, no sign-up." schema={schema}>
 
   <section class="container page-head">
     <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Payslip Generator</nav>
@@ -65,18 +78,20 @@ import AdSlot from '../../components/AdSlot.astro';
     <div class="content-section">
       <h2>What a Philippine payslip should show</h2>
       <p>Employees are entitled to a payslip that lets them verify their pay: the pay period, basic pay, allowances and overtime, each deduction itemised — SSS, PhilHealth, Pag-IBIG and withholding tax — and the net take-home pay. A single “less deductions” lump sum invites disputes; itemising each line, as this generator does, prevents most of them.</p>
+      <p><strong>Net take-home pay = gross pay − total deductions</strong>, where gross pay = basic pay + allowances + overtime/night differential + other earnings, and total deductions = SSS + PhilHealth + Pag-IBIG + withholding tax + other deductions.</p>
+      <h3>Worked example</h3>
+      <p>Basic pay ₱15,000 + allowances ₱1,000 + overtime ₱750 = gross pay ₱16,750. Deductions: SSS ₱675 + PhilHealth ₱375 + Pag-IBIG ₱100 + withholding tax ₱0 = ₱1,150. Net take-home pay = ₱16,750 − ₱1,150 = <strong>₱15,600</strong>. Click “Load example” above to see the same figures in the generator.</p>
       <h3>Where the deduction amounts come from</h3>
       <p>SSS, PhilHealth and Pag-IBIG employee shares follow official contribution tables based on monthly salary credit, and withholding tax follows the BIR tax table for the payroll period. Those tables are updated from time to time, so this tool deliberately asks you to enter the computed amounts instead of hard-coding rates that could go stale. Verify current tables at <a href="https://www.sss.gov.ph" rel="noopener">SSS</a>, <a href="https://www.philhealth.gov.ph" rel="noopener">PhilHealth</a>, <a href="https://www.pagibigfund.gov.ph" rel="noopener">Pag-IBIG Fund</a> and the <a href="https://www.bir.gov.ph" rel="noopener">BIR</a>. Reviewed December 14, 2026.</p>
       <h3>13th month pay</h3>
       <p>Rank-and-file employees are entitled to 13th month pay of at least one-twelfth of total basic salary earned in the calendar year, paid on or before December 24. When you release it, add it under “Other earnings” so the payslip shows it as its own line.</p>
       <h2>Frequently asked questions</h2>
-      <details class="faq-item"><summary>Is employee data uploaded anywhere?</summary><p class="faq-answer">No. The payslip is generated entirely in your browser. Nothing is sent to a server, which matters for payroll privacy.</p></details>
-      <details class="faq-item"><summary>Can I use this for semi-monthly payroll?</summary><p class="faq-answer">Yes — set the pay period to the cut-off dates (for example 1–15 or 16–end of month) and enter the amounts for that cut-off.</p></details>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
     </div>
     <AdSlot />
 <p class="no-print">More Philippines tools: <a href="/ph/invoice-generator">Invoice Generator</a> · <a href="/ph/official-receipt-template">Official Receipt Template</a> · <a href="/ph/quotation-template">Quotation Template</a> · <a href="/ph/amount-in-words-pesos">Amount in Words (Pesos)</a> · <a href="/ph">All Philippines tools</a></p>
   </section>
-      <p>Philippines payroll cluster: <a href="/ph/13th-month-pay-calculator">13th month pay calculator</a> · <a href="/ph/salary-calculator">salary / take-home pay calculator</a> · <a href="/ph/final-pay-calculator">final pay calculator</a> · <a href="/ph/holiday-pay-calculator">holiday pay calculator</a> · <a href="/ph/tax-refund-calculator">tax refund (annualization) calculator</a> · <a href="/ph/contributions-calculator">SSS, PhilHealth &amp; Pag-IBIG contributions</a> · <a href="/ph/sss-contribution-table">SSS contribution table</a> · <a href="/ph/income-tax-calculator">income tax calculator</a> · <a href="/ph/minimum-wage">minimum wage by region</a>.</p>
+      <p>Philippines payroll cluster: <a href="/ph/13th-month-pay-calculator">13th month pay calculator</a> · <a href="/ph/salary-calculator">salary / take-home pay calculator</a> · <a href="/ph/final-pay-calculator">final pay calculator</a> · <a href="/ph/holiday-pay-calculator">holiday pay calculator</a> · <a href="/ph/tax-refund-calculator">tax refund (annualization) calculator</a> · <a href="/ph/contributions-calculator">SSS, PhilHealth &amp; Pag-IBIG contributions</a> · <a href="/ph/sss-contribution-table">SSS contribution table</a> · <a href="/ph/income-tax-calculator">income tax calculator</a> · <a href="/ph/minimum-wage">minimum wage by region</a> · <a href="/ph/freelancer-contributions-tax-calculator">freelancer contributions &amp; tax calculator</a>.</p>
 </BaseLayout>
 <script>
   import { pesoWords, formatPeso } from '../../lib/amount-words.js';

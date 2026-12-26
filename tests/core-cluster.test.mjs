@@ -38,7 +38,7 @@ test('core seed pages carry formula/example/source modules', () => {
 
 test('PH and ID payroll clusters interlink every member', () => {
   const clusters = {
-    ph: ['13th-month-pay-calculator', 'salary-calculator', 'final-pay-calculator', 'holiday-pay-calculator', 'tax-refund-calculator', 'contributions-calculator', 'sss-contribution-table', 'payslip-generator', 'income-tax-calculator', 'minimum-wage'],
+    ph: ['13th-month-pay-calculator', 'salary-calculator', 'final-pay-calculator', 'holiday-pay-calculator', 'tax-refund-calculator', 'contributions-calculator', 'sss-contribution-table', 'payslip-generator', 'income-tax-calculator', 'minimum-wage', 'freelancer-contributions-tax-calculator'],
     id: ['kalkulator-thr', 'kalkulator-gaji-bersih', 'kalkulator-pph21-ter', 'ump-2027', 'terbilang-rupiah'],
   };
   for (const [prefix, members] of Object.entries(clusters))

@@ -5203,7 +5203,9 @@
     "title": "Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG",
     "description": "Free Philippine payslip generator with earnings and SSS, PhilHealth, Pag-IBIG and withholding tax deduction lines. Print or save as PDF, no sign-up.",
     "structuredData": [
-      "WebApplication"
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "technicalSEO": "pass"
   },
