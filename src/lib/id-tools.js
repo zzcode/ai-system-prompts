@@ -418,10 +418,14 @@ export function hitungThr({ gajiPokok = 0, tunjanganTetap = 0, masaKerjaBulan = 
 // ---------------------------------------------------------------- UMP 2027
 // Upah Minimum Provinsi 2027, berlaku 1 Januari 2027. Rekap Kemnaker
 // 8 Desember 2026 (disusun ulang XPND); angka resmi mengikuti keputusan
-// gubernur masing-masing provinsi. Papua Pegunungan dan Papua Tengah
-// belum menerbitkan keputusan per 30 November 2026, jadi ump2027 null
-// (belum terkonfirmasi) dan hanya angka 2026 yang ditampilkan.
-// Diperiksa 21 Desember 2026.
+// gubernur masing-masing provinsi. Papua Tengah ditetapkan tetap sama
+// dengan 2026 (Rp4.285.848) lewat Keputusan Gubernur Papua Tengah
+// No. 100.3.3.1/309 Tahun 2026, ditandatangani 20 November 2026 dan
+// berlaku 1 Januari 2027; UMSP sektor konstruksi Rp4.485.848. Hanya
+// Papua Pegunungan yang belum terkonfirmasi (belum ada teks keputusan
+// dan angka pemberitaan tidak konsisten), jadi ump2027-nya null dan
+// hanya angka 2026 yang ditampilkan.
+// Diperiksa 27 Desember 2026.
 export const UMP_2027 = [
   { provinsi: 'DKI Jakarta', ump2026: 5729876, ump2027: 6136941, kenaikanPersen: 7.10 },
   { provinsi: 'Papua Selatan', ump2026: 4508100, ump2027: 4771600, kenaikanPersen: 5.85 },
@@ -429,6 +433,7 @@ export const UMP_2027 = [
   { provinsi: 'Bali', ump2026: 3207459, ump2027: 4559287, kenaikanPersen: 42.15 },
   { provinsi: 'Sulawesi Utara', ump2026: 4002630, ump2027: 4323465, kenaikanPersen: 8.02 },
   { provinsi: 'Kepulauan Bangka Belitung', ump2026: 4035000, ump2027: 4299000, kenaikanPersen: 6.54 },
+  { provinsi: 'Papua Tengah', ump2026: 4285848, ump2027: 4285848, kenaikanPersen: 0 },
   { provinsi: 'Sulawesi Selatan', ump2026: 3921088, ump2027: 4233913, kenaikanPersen: 7.98 },
   { provinsi: 'Kepulauan Riau', ump2026: 3879520, ump2027: 4229356, kenaikanPersen: 9.02 },
   { provinsi: 'Sumatera Selatan', ump2026: 3942963, ump2027: 4210059, kenaikanPersen: 6.77 },
@@ -460,7 +465,6 @@ export const UMP_2027 = [
   { provinsi: 'Jawa Tengah', ump2026: 2327386, ump2027: 2655454, kenaikanPersen: 14.10 },
   { provinsi: 'Nusa Tenggara Timur', ump2026: 2455898, ump2027: 2602441, kenaikanPersen: 5.97 },
   { provinsi: 'Papua Pegunungan', ump2026: 4508714, ump2027: null, kenaikanPersen: null },
-  { provinsi: 'Papua Tengah', ump2026: 4285848, ump2027: null, kenaikanPersen: null },
 ];
 // UMK 2027 kota/kabupaten industri utama; bila UMK lebih tinggi dari
 // UMP provinsi, UMK yang berlaku untuk pekerja di daerah itu.

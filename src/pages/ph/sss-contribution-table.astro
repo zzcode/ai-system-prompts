@@ -6,7 +6,7 @@ const url = 'https://www.kodatools.com/ph/sss-contribution-table';
 const rows = sssTable();
 const peso = (n) => '₱' + n.toLocaleString('en-PH');
 const faq = [
-  ['What is the SSS contribution rate in 2026?', '15% of the monthly salary credit (MSC): the employee pays 5%, the employer pays 10% plus the EC premium (₱10 for MSC up to ₱14,500, ₱30 above). The schedule is SSS Circular No. 2024-006, effective January 2025 and still in force in 2026.'],
+  ['What is the SSS contribution rate in 2027?', 'Still 15% of the monthly salary credit (MSC): the employee pays 5%, the employer pays 10% plus the EC premium (₱10 for MSC up to ₱14,500, ₱30 above). SSS confirmed in November 2026 that there is no contribution rate increase in 2027, so Circular No. 2024-006 (effective January 2025) remains in force.'],
   ['How is my monthly salary credit (MSC) determined?', 'Your monthly compensation is matched to the nearest ₱500 bracket between ₱5,000 and ₱35,000. For example, pay of ₱20,000 falls in the ₱20,000 MSC bracket: employee ₱1,000, employer ₱2,030 including EC, total ₱3,030.'],
   ['Do self-employed and voluntary members pay the same?', 'They pay the full 15% themselves under separate SSS schedules, without the employer EC premium. Check the SSS contribution table for your member type.'],
 ];
@@ -42,7 +42,7 @@ const schema = [
       <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Monthly salary credit</th><th>Employee (5%)</th><th>Employer (10% + EC)</th><th>Total</th></tr></thead><tbody>
         {rows.map((r) => <tr><td>{peso(r.msc)}</td><td>{peso(r.employee)}</td><td>{peso(r.employer)}</td><td>{peso(r.total)}</td></tr>)}
       </tbody></table></div>
-      <p class="source-note">Source: SSS Circular No. 2024-006, Schedule of SSS Contributions effective January 2025, still in force for 2026 (RA 11199 final 15% step). EC is ₱10 for MSC up to ₱14,500 and ₱30 above; amounts above ₱20,000 MSC are partly credited to the MySSS Pension Booster (MPF). Reviewed December 14, 2026. Confirm at <a href="https://www.sss.gov.ph" rel="noopener">sss.gov.ph</a>.</p>
+      <p class="source-note">Source: SSS Circular No. 2024-006, Schedule of SSS Contributions effective January 2025, still in force for 2027 — SSS confirmed in November 2026 that the 15% rate does not increase in 2027 (RA 11199 final 15% step). EC is ₱10 for MSC up to ₱14,500 and ₱30 above; amounts above ₱20,000 MSC are partly credited to the MySSS Pension Booster (MPF). Reviewed December 27, 2026. Confirm at <a href="https://www.sss.gov.ph" rel="noopener">sss.gov.ph</a>.</p>
       <h2>Frequently asked questions</h2>
       {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
       <p>Use it on a payslip with the <a href="/ph/payslip-generator">payslip generator</a>, and check the <a href="/ph/minimum-wage">NCR minimum wage</a> and <a href="/ph/holidays-2026">2026 holidays</a> for payroll planning.</p>
