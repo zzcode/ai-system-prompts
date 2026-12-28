@@ -54,6 +54,22 @@ const schema = [
       <tr><td>Beta header output-300k-2026-03-24</td><td>Header itu tidak berpengaruh di 5.6. Output maksimum Opus 5.6 adalah 128K token; max_tokens di atas batas standar akan error.</td></tr>
       </tbody></table>
       <p>Jujur saja: tidak semua aturan di atas baru di 5.6 — beberapa sudah berlaku sejak 5.5. Pemeriksa ini hanya menyatakan pola-pola ini kena 400 di 5.6, jadi tetap berguna kalau Anda melewatkan 5.5. Ini pemindaian teks, bukan panggilan API sungguhan: hasil bersih menurunkan risiko, bukan jaminan request pasti berhasil.</p>
+      <h2>Contoh nyata: request yang rusak, lalu diperbaiki</h2>
+      <p>Request bot layanan pelanggan yang jalan di 5.5 bisa kena 400 di 5.6 karena tiga sebab sekaligus. Sebelum:</p>
+      <pre><code>{`{
+  "model": "claude-opus-5-6",
+  "temperature": 0.2,
+  "thinking": { "type": "disabled" },
+  "tool_choice": { "type": "tool", "name": "lookup_order" },
+  "messages": [{ "role": "user", "content": "Where is order 123?" }]
+}`}</code></pre>
+      <p>Pemeriksa menandai ketiganya: <code>temperature</code> harus dihapus, thinking tidak bisa dimatikan (atur kedalaman lewat effort), dan <code>tool_choice</code> paksa harus jadi <code>"auto"</code>. Sesudah:</p>
+      <pre><code>{`{
+  "model": "claude-opus-5-6",
+  "tool_choice": { "type": "auto" },
+  "messages": [{ "role": "user", "content": "Where is order 123? Use lookup_order." }]
+}`}</code></pre>
+      <p>Tempel salah satu versi di atas untuk melihat tandanya berubah. Hasil bersih menurunkan risiko; ini bukan panggilan API sungguhan dan tidak menjamin request pasti berhasil.</p>
       <h2>Yang tidak terlihat pemindaian teks — periksa manual</h2>
       <ul>
       <li>Retensi data: Opus 5.6 mewajibkan retensi data 30 hari, kecuali organisasi yang memenuhi syarat Zero Data Retention. Pastikan organisasi Anda memenuhi syarat sebelum mengalihkan trafik produksi.</li>
