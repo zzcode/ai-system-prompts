@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 
 const title = 'How Much Unemployment Will I Get?';
-const description = 'Understand how U.S. unemployment benefits are calculated, why weekly amounts vary by state, and how to find your state\u2019s official limits.';
+const description = 'How U.S. unemployment benefits are calculated, January 2027 maximum changes, and how Form 1099-G taxes your benefits.';
 const canonical = 'https://www.kodatools.com/guides/how-much-unemployment-will-i-get';
 const schema = {
   '@context': 'https://schema.org',
@@ -31,6 +31,22 @@ const schema = {
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Weekly maximums vary widely by state. Some states cap benefits below $300 a week while others allow $800 or more, and maximum durations range from about 12 to 26 weeks depending on state law.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Do unemployment maximums change in January 2027?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'In at least three states, for new claims only: New Jersey rises from $905 to $937 a week and Michigan from $530 to $614 on January 1, 2027, and Alaska from $370 to $470 for claims filed on or after January 3, 2027. Claims already open generally keep the maximum in effect when they were filed.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How is Form 1099-G reported for unemployment?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Box 1 shows unemployment compensation paid during the year and goes on Schedule 1 (Form 1040), line 7. Box 4 shows federal income tax withheld and goes on Form 1040, line 25b. For benefits paid in 2026 the form is due by February 1, 2027, because January 31 is a Sunday.'
       }
     }
   ]
@@ -79,6 +95,25 @@ const schema = {
 
       <AdSlot />
 
+      <h2>What changes in January 2027</h2>
+      <p>January moves two things at once: the wage quarters a new claim reads, and — in a few states — the weekly maximum. A standard base period for a claim beginning in January, February or March 2027 covers wages from <strong>October–December 2025 through July–September 2026</strong> (the first four of the last five completed quarters); states with an alternate base period may look at more recent wages if you do not qualify on the standard one.</p>
+      <p>Three states have published higher maximums for <strong>new claims</strong> in January 2027. A claim already open generally keeps the maximum from when it was filed, so the higher cap alone is rarely a reason to delay filing — waiting also costs payable weeks.</p>
+      <ul>
+        <li><strong>New Jersey:</strong> $905 → <strong>$937 a week</strong> from January 1, 2027. The earnings test rises too: $319 a week for 20 base weeks, or $16,000 in the base year. (<a href="https://www.nj.gov/labor/lwdhome/press/2026/20261221_benefit_rates.shtml" rel="noopener">NJ Department of Labor, December 21, 2026</a>)</li>
+        <li><strong>Michigan:</strong> $530 → <strong>$614 a week</strong> for new claims filed on or after January 1, 2027, and the dependent allowance rises from $19.33 to $26 per dependent, up to five. (<a href="https://www.michigan.gov/leo/news/2026/12/09/maximum-weekly-unemployment-benefit-rate-increases-to-$614-on-jan-1-2027" rel="noopener">Michigan LEO, December 9, 2026</a>)</li>
+        <li><strong>Alaska:</strong> $370 → <strong>$470 a week</strong> for new claims filed on or after January 3, 2027, with the dependent allowance rising from $24 to $72 per child, up to three. (Alaska Department of Labor release, November 30, 2026)</li>
+      </ul>
+      <p>Most states make no January change — California's $450 cap and New York's $869 maximum, for example, carry into 2027 unchanged. Check your state in the <a href="/finance/unemployment-benefits-by-state">state-by-state table</a> before assuming a new figure applies to you.</p>
+
+      <h2>Taxes: Form 1099-G and the 10% withholding choice</h2>
+      <p>Unemployment benefits are taxable federal income, but <strong>no tax is withheld unless you ask</strong>. With Form W-4V (or your state agency's own switch) the agency withholds a flat <strong>10% of each payment</strong> — that is the only rate allowed, so if your benefits land in the 12% bracket or higher, 10% will not cover the whole bill.</p>
+      <p>After the year ends, the agency that paid you sends <strong>Form 1099-G</strong>. For benefits paid in 2026 it is due by <strong>February 1, 2027</strong> (January 31 is a Sunday). Two boxes matter:</p>
+      <ul>
+        <li><strong>Box 1</strong> — unemployment compensation paid during the year. Report it on <strong>Schedule 1 (Form 1040), line 7</strong>. If two states paid you, add both Box 1 amounts.</li>
+        <li><strong>Box 4</strong> — federal income tax withheld. Report it on <strong>Form 1040, line 25b</strong> as tax already paid.</li>
+      </ul>
+      <p><strong>Worked example:</strong> $400 a week for 20 weeks in 2026 puts $8,000 in Box 1. With 10% withholding, Box 4 shows $800. If those benefit dollars are taxed at 12%, the tax on them is $960 — leaving $160 to cover from a refund, other withholding, or an estimated payment. The last 2026 estimated-tax payment is due <strong>January 15, 2027</strong>; our <a href="/finance/quarterly-estimated-tax-calculator">quarterly estimated tax calculator</a> can size it. Payments count in the year they were issued, so a December week paid in January lands on next year's form. State tax treatment varies — some states do not tax benefits at all.</p>
+
       <h2>Find your state's official program</h2>
       <p>The only reliable way to know your number is to check your state's official unemployment agency, which publishes its current weekly limits and duration. Our lookup tool gathers each state's official agency and compares verified benefit limits where available, so you can start in the right place.</p>
       <p><a href="/finance/unemployment-benefits-by-state">Find your state's unemployment program →</a></p>
@@ -90,13 +125,15 @@ const schema = {
       <h3>Can I work part-time and still collect?</h3>
       <p>Often yes. Many states allow partial benefits if you earn less than your weekly benefit amount, but your earnings will reduce the benefit. Report all income accurately.</p>
       <h3>Is unemployment income taxable?</h3>
-      <p>Yes. Unemployment benefits are generally taxable at the federal level, and most states tax them too. You can choose to have taxes withheld when you file.</p>
+      <p>Yes. Unemployment benefits are taxable federal income and are reported on Form 1099-G (Box 1 to Schedule 1, line 7). Nothing is withheld unless you ask for the flat 10% via Form W-4V — see the 1099-G section above. Most states tax benefits too, but some do not.</p>
 
       <h2>Frequently asked questions</h2>
       <details class="faq-item"><summary>How much unemployment will I get?</summary><p class="faq-answer">Your weekly unemployment benefit depends on your state and your earnings during a recent base period. Each state sets its own formula, weekly maximum, and benefit duration, so the amount can differ significantly from one state to the next.</p></details>
       <details class="faq-item"><summary>How is unemployment calculated?</summary><p class="faq-answer">Most states base your benefit on wages earned during a one-year base period, typically the first four of the last five completed calendar quarters. Your weekly amount is usually a percentage of those wages, capped at the state’s maximum.</p></details>
       <details class="faq-item"><summary>What is the maximum unemployment benefit by state?</summary><p class="faq-answer">Weekly maximums vary widely by state. Some states cap benefits below $300 a week while others allow $800 or more, and maximum durations range from about 12 to 26 weeks depending on state law.</p></details>
-      <p class="privacy-note">Checked December 18, 2026. For general education only. Benefit rules, amounts, and durations change and vary by state — always confirm with your state's official unemployment agency — find it via the <a href="https://www.dol.gov" rel="noopener">U.S. Department of Labor</a>.</p>
+      <details class="faq-item"><summary>Do unemployment maximums change in January 2027?</summary><p class="faq-answer">In at least three states, for new claims only: New Jersey rises from $905 to $937 a week and Michigan from $530 to $614 on January 1, 2027, and Alaska from $370 to $470 for claims filed on or after January 3, 2027. Claims already open generally keep the maximum in effect when they were filed.</p></details>
+      <details class="faq-item"><summary>How is Form 1099-G reported for unemployment?</summary><p class="faq-answer">Box 1 shows unemployment compensation paid during the year and goes on Schedule 1 (Form 1040), line 7. Box 4 shows federal income tax withheld and goes on Form 1040, line 25b. For benefits paid in 2026 the form is due by February 1, 2027, because January 31 is a Sunday.</p></details>
+      <p class="privacy-note">Checked December 29, 2026 against the NJ Department of Labor (December 21, 2026), Michigan LEO (December 9, 2026) and Alaska Department of Labor (November 30, 2026) releases and IRS Form 1099-G reporting rules. For general education only. Benefit rules, amounts, and durations change and vary by state — always confirm with your state's official unemployment agency — find it via the <a href="https://www.dol.gov" rel="noopener">U.S. Department of Labor</a>.</p>
     </section>
 
     <section class="content-section">
