@@ -47,21 +47,29 @@ test('EWF: exempt under 10 employees or with provident fund', () => {
   assert.deepEqual(both.reasons, ['too-few-employees', 'provident-fund']);
 });
 
-// UMP 2027: 38 provinces, Kemnaker recap 2026-12-08; Papua Tengah
-// frozen at the 2026 rate by Keputusan Gubernur No. 100.3.3.1/309
-// Tahun 2026 (signed 2026-11-20); only Papua Pegunungan unconfirmed.
-test('UMP 2027: 38 provinces, 1 unconfirmed, percentages recompute', () => {
+// UMP 2027: 38 provinces, official Bakom RI list 2026-12-10 (Kemnaker
+// recap 2026-12-08); Papua Tengah frozen at the 2026 rate by Keputusan
+// Gubernur No. 100.3.3.1/309 Tahun 2026 (signed 2026-11-20); Papua
+// Pegunungan Rp4.285.850, the only province that fell (-4.94%).
+test('UMP 2027: 38 provinces all confirmed, percentages recompute', () => {
   assert.equal(UMP_2027.length, 38);
-  const unconfirmed = UMP_2027.filter((r) => r.ump2027 == null).map((r) => r.provinsi);
-  assert.deepEqual(unconfirmed.sort(), ['Papua Pegunungan']);
+  assert.deepEqual(UMP_2027.filter((r) => r.ump2027 == null), []);
   const tengah = UMP_2027.find((r) => r.provinsi === 'Papua Tengah');
   assert.equal(tengah.ump2027, 4285848);
   assert.equal(tengah.kenaikanPersen, 0);
+  const pegunungan = UMP_2027.find((r) => r.provinsi === 'Papua Pegunungan');
+  assert.equal(pegunungan.ump2026, 4508714);
+  assert.equal(pegunungan.ump2027, 4285850);
+  assert.equal(pegunungan.kenaikanPersen, -4.94);
+  assert.equal(pegunungan.ump2027 - tengah.ump2027, 2); // Rp2 apart
+  assert.deepEqual(UMP_2027.filter((r) => r.ump2027 < r.ump2026).map((r) => r.provinsi), ['Papua Pegunungan']);
   for (const r of UMP_2027) {
-    if (r.ump2027 == null) { assert.equal(r.kenaikanPersen, null); continue; }
     const pct = (r.ump2027 / r.ump2026 - 1) * 100;
     assert.ok(Math.abs(pct - r.kenaikanPersen) < 0.01, `${r.provinsi}: ${pct} vs ${r.kenaikanPersen}`);
-    assert.ok(r.ump2027 >= r.ump2026, r.provinsi); // Papua Tengah frozen at 2026 rate
+  }
+  // Table is sorted by 2027 rate, highest first.
+  for (let i = 1; i < UMP_2027.length; i++) {
+    assert.ok(UMP_2027[i - 1].ump2027 > UMP_2027[i].ump2027, UMP_2027[i].provinsi);
   }
   assert.equal(new Set(UMP_2027.map((r) => r.provinsi)).size, 38);
 });
@@ -79,7 +87,7 @@ test('UMP 2027: spot values DKI, Bali, Jawa Barat, NTT lowest', () => {
   assert.equal(highest.provinsi, 'DKI Jakarta');
 });
 
-test('cekUpahMinimum: compliance, shortfall, unconfirmed basis', () => {
+test('cekUpahMinimum: compliance, shortfall, Papua Pegunungan decrease', () => {
   const ok = cekUpahMinimum('DKI Jakarta', 6500000);
   assert.equal(ok.memenuhi, true);
   assert.equal(ok.selisih, 6500000 - 6136941);
@@ -89,9 +97,14 @@ test('cekUpahMinimum: compliance, shortfall, unconfirmed basis', () => {
   const exact = cekUpahMinimum('Bali', 4559287);
   assert.equal(exact.memenuhi, true);
   assert.equal(exact.selisih, 0);
-  const pending = cekUpahMinimum('Papua Pegunungan', 4508714);
-  assert.equal(pending.terkonfirmasi, false);
-  assert.equal(pending.basis, 4508714); // 2026 reference, not a 2027 figure
+  const pegunungan = cekUpahMinimum('Papua Pegunungan', 4285850);
+  assert.equal(pegunungan.terkonfirmasi, true);
+  assert.equal(pegunungan.basis, 4285850); // confirmed 2027 rate, down from 2026
+  assert.equal(pegunungan.memenuhi, true);
+  assert.equal(pegunungan.selisih, 0);
+  const pegununganUnder = cekUpahMinimum('Papua Pegunungan', 4200000);
+  assert.equal(pegununganUnder.memenuhi, false);
+  assert.equal(pegununganUnder.selisih, -85850);
   const frozen = cekUpahMinimum('Papua Tengah', 4285848);
   assert.equal(frozen.terkonfirmasi, true);
   assert.equal(frozen.basis, 4285848); // confirmed 2027 rate, same as 2026

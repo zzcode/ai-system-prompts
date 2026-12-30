@@ -9,7 +9,7 @@ const faq = [
   ["Apa bedanya UMP dan UMK?", "UMP adalah upah minimum tingkat provinsi, sedangkan UMK berlaku untuk kota/kabupaten tertentu. Bila UMK daerah tempat Anda bekerja lebih tinggi dari UMP provinsi, yang wajib dibayar adalah UMK. Contohnya Kota Bekasi Rp6.480.058, lebih tinggi dari UMP Jawa Barat Rp3.000.000. Upah minimum sektoral yang lebih tinggi juga mengalahkan UMP/UMK umum."],
   ["UMP berlaku untuk pekerja dengan masa kerja berapa?", "Upah minimum menjadi acuan terutama untuk pekerja dengan masa kerja kurang dari 1 tahun. Pekerja dengan masa kerja 1 tahun atau lebih diupah berdasarkan struktur dan skala upah perusahaan, yang seharusnya di atas upah minimum."],
   ["Apakah usaha mikro dan kecil wajib membayar penuh UMP?", "Ada pengecualian: usaha mikro dan kecil dapat membayar upah di bawah upah minimum berdasarkan kesepakatan dengan pekerja, dengan batas paling rendah 50% dari rata-rata konsumsi masyarakat tingkat provinsi atau kabupaten/kota. Di luar pengecualian itu, perusahaan wajib membayar sekurang-kurangnya upah minimum yang berlaku."],
-  ["Kenapa Papua Pegunungan belum ada angka 2027, dan bagaimana Papua Tengah?", "Papua Pegunungan belum menerbitkan keputusan UMP 2027 yang dapat dikonfirmasi, jadi tabel hanya menampilkan angka 2026 sebagai acuan sementara sampai keputusan gubernur terbit. Papua Tengah sudah ditetapkan tetap sama dengan 2026, yaitu Rp4.285.848, lewat Keputusan Gubernur Papua Tengah No. 100.3.3.1/309 Tahun 2026 yang berlaku 1 Januari 2027; upah minimum sektoral konstruksinya Rp4.485.848."],
+  ["Kenapa UMP Papua Pegunungan turun, dan bagaimana Papua Tengah?", "Papua Pegunungan adalah satu-satunya provinsi yang UMP 2027-nya turun: Rp4.285.850, turun 4,94% dari Rp4.508.714 pada 2026, menurut daftar resmi 38 provinsi dari Badan Komunikasi Pemerintah RI (Bakom) 10 Desember 2026. Papua Tengah ditetapkan tetap sama dengan 2026, yaitu Rp4.285.848 (selisih hanya Rp2 dari Papua Pegunungan), lewat Keputusan Gubernur Papua Tengah No. 100.3.3.1/309 Tahun 2026 yang berlaku 1 Januari 2027; upah minimum sektoral konstruksinya Rp4.485.848."],
   ["Gaji saya di bawah UMP 2027, harus bagaimana?", "Catat selisihnya dari kalkulator di atas, lalu tanyakan ke HRD dasar penetapan upah Anda, termasuk apakah daerah Anda punya UMK atau upah sektoral yang lebih tinggi. Bila tidak ada pengecualian usaha mikro/kecil, upah di bawah minimum dapat dilaporkan ke dinas ketenagakerjaan setempat."],
 ];
 const schema = [
@@ -52,7 +52,7 @@ const schema = [
       <table class="ref-table"><thead><tr><th>Provinsi</th><th>UMP 2026</th><th>UMP 2027</th><th>Kenaikan</th></tr></thead><tbody>
       {UMP_2027.map((r) => <tr><td>{r.provinsi}</td><td>{formatRupiah(r.ump2026)}</td><td>{r.ump2027 == null ? 'belum terkonfirmasi' : formatRupiah(r.ump2027)}</td><td>{persen(r.kenaikanPersen)}</td></tr>)}
       </tbody></table>
-      <p>Hanya Papua Pegunungan yang belum terkonfirmasi angka 2027-nya, sehingga untuk provinsi itu hanya angka 2026 yang ditampilkan sebagai acuan sementara. Papua Tengah ditetapkan tetap sama dengan 2026 (Rp4.285.848, kenaikan 0%) lewat Keputusan Gubernur No. 100.3.3.1/309 Tahun 2026; upah minimum sektoral konstruksinya Rp4.485.848. Kenaikan paling mencolok adalah Bali (42,15%) dan Jawa Barat (29,44%, dibulatkan menjadi Rp3.000.000); sebagian besar provinsi lain naik 4–15%.</p>
+      <p>Seluruh 38 provinsi sudah terkonfirmasi angka 2027-nya. Papua Pegunungan satu-satunya yang turun (Rp4.285.850, turun 4,94% dari 2026), sedangkan Papua Tengah tetap sama dengan 2026 (Rp4.285.848, kenaikan 0%) lewat Keputusan Gubernur No. 100.3.3.1/309 Tahun 2026; upah minimum sektoral konstruksinya Rp4.485.848. Kenaikan paling mencolok adalah Bali (42,15%) dan Jawa Barat (29,44%, dibulatkan menjadi Rp3.000.000); sebagian besar provinsi lain naik 4–15%.</p>
       <h2>UMK 2027 kota/kabupaten industri utama</h2>
       <p>Di kawasan industri, UMK biasanya jauh di atas UMP provinsi. Bila UMK lebih tinggi, UMK yang wajib dibayar:</p>
       <table class="ref-table"><thead><tr><th>Kota / Kabupaten</th><th>UMK 2027</th></tr></thead><tbody>
@@ -60,7 +60,7 @@ const schema = [
       </tbody></table>
       <h2>Ketentuan yang sering terlewat</h2>
       <p>Upah minimum adalah acuan untuk pekerja dengan masa kerja <strong>kurang dari 1 tahun</strong>; setelah itu berlaku struktur dan skala upah perusahaan. Usaha mikro dan kecil punya pengecualian terbatas (kesepakatan dengan pekerja, paling rendah 50% dari rata-rata konsumsi masyarakat), dan UMK atau upah minimum sektoral yang lebih tinggi selalu mengalahkan UMP. Setelah tahu upah minimum Anda, hitung gaji bersihnya di <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> dan hak THR di <a href="/id/kalkulator-thr">kalkulator THR 2027</a>.</p>
-      <p class="source-note">Diperiksa 27 Desember 2026 berdasarkan rekap UMP 2027 Kemnaker 8 Desember 2026 (disusun ulang XPND) dan Keputusan Gubernur Papua Tengah No. 100.3.3.1/309 Tahun 2026; angka resmi mengikuti keputusan gubernur masing-masing provinsi, lihat <a href="https://kemnaker.go.id" rel="noopener">Kemnaker</a>. Halaman ini alat bantu cek, bukan nasihat hukum; untuk sengketa upah hubungi dinas ketenagakerjaan setempat. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
+      <p class="source-note">Diperiksa 30 Desember 2026 berdasarkan daftar resmi UMP 2027 di 38 provinsi dari <a href="https://bakom.go.id/ump-2027-di-38-provinsi-ditetapkan-presiden-prabowo-perkuat-perlindungan-pekerja-tanpa-abaikan-dunia-usaha/" rel="noopener">Badan Komunikasi Pemerintah RI (Bakom), 10 Desember 2026</a>, rekap Kemnaker 8 Desember 2026, dan Keputusan Gubernur Papua Tengah No. 100.3.3.1/309 Tahun 2026; angka resmi mengikuti keputusan gubernur masing-masing provinsi, lihat <a href="https://kemnaker.go.id" rel="noopener">Kemnaker</a>. Halaman ini alat bantu cek, bukan nasihat hukum; untuk sengketa upah hubungi dinas ketenagakerjaan setempat. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli.</p>
       <p>Alat Indonesia lain: <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> · <a href="/id/kalkulator-thr">kalkulator THR 2027</a> · <a href="/id/kalkulator-pph21-ter">kalkulator PPh 21 TER</a> · <a href="/id">pusat alat Indonesia</a>.</p>
     </div>
       <p>Klaster gaji Indonesia: <a href="/id/kalkulator-thr">kalkulator THR</a> · <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> · <a href="/id/kalkulator-pph21-ter">kalkulator PPh 21 TER</a> · <a href="/id/terbilang-rupiah">terbilang rupiah</a>.</p>
@@ -90,8 +90,9 @@ function render() {
   if (r.terkonfirmasi) {
     $('r-label').textContent = 'UMP 2027 — ' + r.provinsi;
     $('r-ump').textContent = formatRupiah(r.ump2027);
-    $('r-sub').textContent = r.kenaikanPersen === 0 ? 'Berlaku 1 Januari 2027 · tetap sama dengan 2026' : 'Berlaku 1 Januari 2027 · naik ' + persen(r.kenaikanPersen) + ' dari 2026';
-    $('r-naik').textContent = r.kenaikanPersen === 0 ? 'Tetap sama (0,00%)' : '+' + formatRupiah(r.ump2027 - r.ump2026) + ' (' + persen(r.kenaikanPersen) + ')';
+    $('r-sub').textContent = r.kenaikanPersen === 0 ? 'Berlaku 1 Januari 2027 · tetap sama dengan 2026' : 'Berlaku 1 Januari 2027 · ' + (r.kenaikanPersen < 0 ? 'turun ' + persen(Math.abs(r.kenaikanPersen)) : 'naik ' + persen(r.kenaikanPersen)) + ' dari 2026';
+    const selisihTahun = r.ump2027 - r.ump2026;
+    $('r-naik').textContent = r.kenaikanPersen === 0 ? 'Tetap sama (0,00%)' : (selisihTahun >= 0 ? '+' : '−') + formatRupiah(Math.abs(selisihTahun)) + ' (' + persen(r.kenaikanPersen) + ')';
   } else {
     $('r-label').textContent = 'UMP 2027 — ' + r.provinsi;
     $('r-ump').textContent = 'Belum terkonfirmasi';
