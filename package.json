@@ -12,6 +12,7 @@
     "check:build": "node scripts/check-build.mjs",
     "audit:seo": "node scripts/audit-seo.mjs",
     "audit:links": "node scripts/audit-links.mjs",
+    "audit:external-links": "node scripts/check-external-links.mjs",
     "check:perf": "node scripts/check-perf.mjs",
     "audit:lang": "node scripts/audit-lang.mjs",
     "audit:release": "node scripts/audit-release.mjs",
