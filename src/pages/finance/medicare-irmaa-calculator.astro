@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/finance/medicare-irmaa-calculator';
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Medicare IRMAA Calculator 2027', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+{ '@type': 'Question', name: 'What income decides my 2027 Medicare IRMAA?', acceptedAnswer: { '@type': 'Answer', text: 'Your 2025 modified adjusted gross income: adjusted gross income from Form 1040 line 11 plus tax-exempt interest from line 2a. IRMAA starts above $112,000 single or $224,000 married filing jointly for 2027. Income you recognize in 2026 affects 2028 premiums, whose thresholds are not announced yet.' } },
+{ '@type': 'Question', name: 'How much is the first IRMAA tier in 2027?', acceptedAnswer: { '@type': 'Answer', text: '$83.70 a month extra on Part B (total $293.10 against the $209.40 standard premium) plus $15.40 a month on Part D, per person. That is $1,189.20 a year for one person with both parts, and double for a couple both on Medicare.' } },
+{ '@type': 'Question', name: 'Is IRMAA a cliff or a phase-in?', acceptedAnswer: { '@type': 'Answer', text: 'A cliff. One dollar of MAGI over a threshold buys the entire next tier for the year. The calculator shows your headroom to the next threshold, which is the number that matters before a Roth conversion or a large capital gain.' } },
+{ '@type': 'Question', name: 'Can I appeal IRMAA with Form SSA-44?', acceptedAnswer: { '@type': 'Answer', text: "Yes, after a qualifying life-changing event that reduced your income: marriage, divorce or annulment, death of a spouse, work stoppage, work reduction, loss of income-producing property, loss of pension income, or an employer settlement payment. SSA then uses a more recent year's income. A Roth conversion or one-off capital gain is not a qualifying event." } },
+{ '@type': 'Question', name: 'How does a Roth conversion affect IRMAA?', acceptedAnswer: { '@type': 'Answer', text: 'Conversion income raises MAGI in the year of conversion and therefore premiums two years later. Converting up to a threshold costs no IRMAA; converting $1 past it can cost over $1,000 a year per person in the first tier jump, so size conversions to the headroom the calculator shows, keeping a margin for other income.' } },
+{ '@type': 'Question', name: 'What if we file married separately?', acceptedAnswer: { '@type': 'Answer', text: 'The schedule is much harsher: above $112,000 you jump straight to the $460.60 Part B surcharge tier until $388,000, where the top tier applies. Filing separately rarely helps for IRMAA unless you lived apart all year.' } }
+  ] },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'U.S. money tools', item: 'https://www.kodatools.com/finance' }, { '@type': 'ListItem', position: 2, name: 'Medicare IRMAA Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en" title="Medicare IRMAA Calculator 2027" description="2027 Medicare IRMAA tiers from 2025 MAGI: Part B and Part D surcharges, cliff headroom for Roth conversions, and SSA-44 life-changing event appeal savings." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/finance">U.S. money tools</a><span class="sep">/</span>Medicare IRMAA Calculator</nav>
+    <p class="eyebrow">United States · Medicare 2027</p>
+    <h1>Medicare IRMAA Calculator 2027</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> 2027 premiums use your 2025 MAGI. Above $112,000 single or $224,000 joint, Part B rises from the $209.40 standard premium in cliff-edge tiers — the first tier adds $83.70 Part B plus $15.40 Part D per person per month, $1,189.20 a year.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="magi">2025 MAGI ($, AGI plus tax-exempt interest)</label><input type="number" id="magi" min="0" step="1000" value="113000" inputmode="decimal"></div>
+        <div class="field"><label for="filing">Filing status on the 2025 return</label><select id="filing">
+          <option value="single" selected>Single, head of household or qualifying surviving spouse</option>
+          <option value="joint">Married filing jointly</option>
+          <option value="separate">Married filing separately, lived with spouse</option>
+        </select></div>
+        <div class="field"><label for="people">People on Medicare in the household</label><select id="people"><option value="1" selected>1</option><option value="2">2</option></select></div>
+        <div class="field"><label><input type="checkbox" id="partd" checked> Include Part D surcharge</label></div>
+        <div class="field"><label for="appeal-magi">MAGI after a life-changing event ($, optional)</label><input type="number" id="appeal-magi" min="0" step="1000" value="100000" inputmode="decimal"><p class="hint">For an SSA-44 request after retirement, divorce, widowhood or another qualifying event. Leave equal to MAGI if none.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">IRMAA surcharge per year</div><div class="result-value" id="r-annual">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Part B total premium (per person)</span><span class="rr-value" id="r-partb">—</span></div>
+          <div class="result-row"><span class="rr-label">Part D surcharge (per person)</span><span class="rr-value" id="r-partd">—</span></div>
+          <div class="result-row"><span class="rr-label">Headroom to the next cliff</span><span class="rr-value" id="r-headroom">—</span></div>
+          <div class="result-row"><span class="rr-label">SSA-44 appeal saving if accepted</span><span class="rr-value" id="r-appeal">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>2027 IRMAA tiers (2025 MAGI)</h2>
+      <table class="ref-table"><thead><tr><th>Single MAGI</th><th>Joint MAGI</th><th>Part B total</th><th>Part D extra</th></tr></thead><tbody>
+      <tr><td>$112,000 or less</td><td>$224,000 or less</td><td>$209.40</td><td>$0</td></tr>
+      <tr><td>Over $112,000 to $141,000</td><td>Over $224,000 to $282,000</td><td>$293.10</td><td>$15.40</td></tr>
+      <tr><td>Over $141,000 to $177,000</td><td>Over $282,000 to $354,000</td><td>$418.80</td><td>$39.70</td></tr>
+      <tr><td>Over $177,000 to $212,000</td><td>Over $354,000 to $424,000</td><td>$544.40</td><td>$64.00</td></tr>
+      <tr><td>Over $212,000, under $500,000</td><td>Over $424,000, under $750,000</td><td>$670.00</td><td>$88.30</td></tr>
+      <tr><td>$500,000 or more</td><td>$750,000 or more</td><td>$711.80</td><td>$96.40</td></tr>
+      </tbody></table>
+      <p>Every tier is per person, so a couple both on Medicare pays twice. MAGI for IRMAA is adjusted gross income plus tax-exempt interest — municipal bond interest counts even though it is not taxed. The two-year lookback is why a retirement-year income drop does not lower premiums until you ask SSA to use newer income.</p>
+      <p class="source-note">Tiers checked December 31, 2026 against <a href="https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles" rel="noopener">CMS — 2027 Medicare Parts A and B Premiums and Deductibles</a> (November 17, 2026).</p>
+      <p>Related: <a href="/finance/quarterly-estimated-tax-calculator">quarterly estimated tax calculator</a> · <a href="/finance/escrow-analysis-checker">escrow analysis checker</a> · <a href="/guides/how-much-unemployment-will-i-get">unemployment benefits guide</a> · <a href="/finance">all U.S. money tools</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Roth conversions and the cliff</h2>
+      <p>A Roth conversion is ordinary income in the conversion year, so a 2026 conversion sets 2028 premiums — thresholds for 2028 are not announced, and using 2027 thresholds as a planning proxy is an estimate, not a guarantee. The planning number is headroom: convert up to the threshold and IRMAA does not move; cross it by $1 and the whole next tier applies for a year. Keep a buffer for dividends, capital gains and required minimum distributions that land late in the year, and remember both spouses' premiums move on a joint return.</p>
+      <p>Qualified charitable distributions from an IRA after age 70½ reduce MAGI because the amount never enters adjusted gross income, unlike a cash donation claimed as a deduction. That makes QCDs one of the few levers that can pull MAGI back under a cliff in the same year.</p>
+    </div>
+    <div class="content-section">
+      <h2>Appealing with Form SSA-44</h2>
+      <p>If a qualifying life-changing event cut your income — work stoppage or reduction, marriage, divorce, death of a spouse, loss of income-producing property or pension income, or an employer settlement payment — file Form SSA-44 and SSA recalculates using a more recent year. The appeal box above prices that saving: dropping from $113,000 to $100,000 MAGI removes the whole first tier, $1,189.20 a year for one person with Part D. One-off gains and Roth conversions are not qualifying events, and each spouse may need their own request.</p>
+      <p class="source-note">Appeal route checked December 31, 2026 against <a href="https://www.ssa.gov/medicare/lower-irmaa" rel="noopener">SSA — Request to lower an IRMAA</a> and <a href="https://www.ssa.gov/forms/ssa-44.pdf" rel="noopener">Form SSA-44</a>.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      <details class="faq-item"><summary>What income decides my 2027 Medicare IRMAA?</summary><p class="faq-answer">Your 2025 modified adjusted gross income: adjusted gross income from Form 1040 line 11 plus tax-exempt interest from line 2a. IRMAA starts above $112,000 single or $224,000 married filing jointly for 2027. Income you recognize in 2026 affects 2028 premiums, whose thresholds are not announced yet.</p></details>
+      <details class="faq-item"><summary>How much is the first IRMAA tier in 2027?</summary><p class="faq-answer">$83.70 a month extra on Part B (total $293.10 against the $209.40 standard premium) plus $15.40 a month on Part D, per person. That is $1,189.20 a year for one person with both parts, and double for a couple both on Medicare.</p></details>
+      <details class="faq-item"><summary>Is IRMAA a cliff or a phase-in?</summary><p class="faq-answer">A cliff. One dollar of MAGI over a threshold buys the entire next tier for the year. The calculator shows your headroom to the next threshold, which is the number that matters before a Roth conversion or a large capital gain.</p></details>
+      <details class="faq-item"><summary>Can I appeal IRMAA with Form SSA-44?</summary><p class="faq-answer">Yes, after a qualifying life-changing event that reduced your income: marriage, divorce or annulment, death of a spouse, work stoppage, work reduction, loss of income-producing property, loss of pension income, or an employer settlement payment. SSA then uses a more recent year's income. A Roth conversion or one-off capital gain is not a qualifying event.</p></details>
+      <details class="faq-item"><summary>How does a Roth conversion affect IRMAA?</summary><p class="faq-answer">Conversion income raises MAGI in the year of conversion and therefore premiums two years later. Converting up to a threshold costs no IRMAA; converting $1 past it can cost over $1,000 a year per person in the first tier jump, so size conversions to the headroom the calculator shows, keeping a margin for other income.</p></details>
+      <details class="faq-item"><summary>What if we file married separately?</summary><p class="faq-answer">The schedule is much harsher: above $112,000 you jump straight to the $460.60 Part B surcharge tier until $388,000, where the top tier applies. Filing separately rarely helps for IRMAA unless you lived apart all year.</p></details>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { irmaa2027 } from '../../lib/us-tax.js';
+  const $=(id)=>document.getElementById(id);
+  const usd=(n)=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2});
+  function render(){
+    const opts={filing:$('filing').value,people:parseFloat($('people').value)||1,partD:$('partd').checked};
+    const r=irmaa2027({magi:parseFloat($('magi').value)||0,...opts});
+    const a=irmaa2027({magi:parseFloat($('appeal-magi').value)||0,...opts});
+    $('r-annual').textContent=usd(r.annualHousehold);
+    $('r-sub').textContent=r.tier===0?'No IRMAA at this MAGI':'Tier '+r.tier+' — '+usd(r.monthlyPerPerson)+' a month per person';
+    $('r-partb').textContent=usd(r.totalPartB)+'/mo';
+    $('r-partd').textContent=usd(r.partD)+'/mo';
+    $('r-headroom').textContent=r.headroom===null?'Top tier':usd(r.headroom)+' to '+usd(r.nextThreshold);
+    $('r-appeal').textContent=usd(Math.max(0,r.annualHousehold-a.annualHousehold))+' a year';
+  }
+  ['magi','filing','people','partd','appeal-magi'].forEach(id=>$(id).addEventListener('input',render));
+  render();
+</script>

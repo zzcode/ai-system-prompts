@@ -104,3 +104,39 @@ test('MTD late payment: £4,000, 45 days, 2027/28', () => {
   assert.equal(mtdLatePayment({ taxOwed: 4000, daysLate: 20, firstYear: true }).penalty, 0);
   assert.equal(mtdLatePayment({ taxOwed: 4000, daysLate: 20, taxYear: '2026/27' }).penalty, 120);
 });
+
+import { irmaa2027 } from '../src/lib/us-tax.js';
+import { capitalGainsTax } from '../src/lib/uk-tools.js';
+// IRMAA 2027 (CMS 17 Nov 2026, checked 2026-12-31)
+test('IRMAA: single $113,000 MAGI = tier 1, $1,189.20/year with Part D', () => {
+  const r = irmaa2027({ magi: 113000 });
+  assert.equal(r.tier, 1);
+  assert.equal(r.totalPartB, 293.10);
+  assert.ok(Math.abs(r.annualHousehold - 1189.20) < 0.01);
+  assert.equal(r.headroom, 28000);
+});
+test('IRMAA: cliff edges and joint thresholds', () => {
+  assert.equal(irmaa2027({ magi: 112000 }).tier, 0);
+  assert.equal(irmaa2027({ magi: 112001 }).tier, 1);
+  assert.equal(irmaa2027({ magi: 224000, filing: 'joint' }).tier, 0);
+  assert.equal(irmaa2027({ magi: 500000 }).tier, 5);
+  assert.equal(irmaa2027({ magi: 200000, filing: 'separate' }).tier, 4);
+});
+// CGT 2026/27 (GOV.UK, checked 2026-12-31)
+test('CGT: GOV.UK example £52,600 gain, £20,000 taxable income = £10,842', () => {
+  const r = capitalGainsTax({ gains: 52600, taxableIncome: 20000 });
+  assert.equal(r.basicSlice, 17700);
+  assert.equal(r.higherSlice, 31900);
+  assert.equal(r.tax, 10842);
+});
+test('CGT: loss ordering preserves brought-forward losses', () => {
+  const r = capitalGainsTax({ gains: 10000, currentLosses: 4000, broughtForwardLosses: 5000 });
+  assert.equal(r.tax, 0);
+  assert.equal(r.bfUsed, 3000);
+  assert.equal(r.bfRemaining, 2000);
+});
+test('CGT: BADR gain at 18% even for higher-rate taxpayer', () => {
+  const r = capitalGainsTax({ gains: 103000, badrGain: 103000, taxableIncome: 60000 });
+  assert.equal(r.badrTaxable, 100000);
+  assert.equal(r.tax, 18000);
+});

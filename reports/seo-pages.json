@@ -3448,6 +3448,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/medicare-irmaa-calculator",
+    "primaryTopic": "Medicare IRMAA Calculator 2027",
+    "title": "Medicare IRMAA Calculator 2027 | KodaTools",
+    "description": "2027 Medicare IRMAA tiers from 2025 MAGI: Part B and Part D surcharges, cliff headroom for Roth conversions, and SSA-44 life-changing event appeal savings.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/mileage-deduction-calculator",
     "primaryTopic": "Mileage Deduction Calculator 2026",
     "title": "Mileage Deduction Calculator 2026: 72.5¢ / 76¢ IRS Rates",
@@ -5593,6 +5605,18 @@
     "primaryTopic": "UK Annual Leave Planner 2027: Long Weekends",
     "title": "UK Annual Leave Planner 2027 — Turn 7 Days into 19 Days Off",
     "description": "Maximise 2027 annual leave around England and Wales bank holidays: Easter and Christmas bridges, every long weekend, and the best breaks for your leave budget.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk/capital-gains-tax-calculator",
+    "primaryTopic": "UK Capital Gains Tax Calculator 2026/27",
+    "title": "UK Capital Gains Tax Calculator 2026/27 | KodaTools",
+    "description": "2026/27 CGT at 18% and 24% above the £3,000 annual exempt amount, with loss carry-forward, Business Asset Disposal Relief and the 60-day property rule.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

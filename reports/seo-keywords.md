@@ -291,6 +291,7 @@
 | /finance/inflation-calculator | Inflation Calculator | Inflation Calculator - How Much Is Your Money Worth? |
 | /finance/investment-calculator | Investment Calculator | Investment Calculator - Project Portfolio Growth — KodaTools |
 | /finance/loan-calculator | Loan Calculator | Loan Payment Calculator - Monthly Payment & Total Interest |
+| /finance/medicare-irmaa-calculator | Medicare IRMAA Calculator 2027 | Medicare IRMAA Calculator 2027 — KodaTools |
 | /finance/mileage-deduction-calculator | Mileage Deduction Calculator 2026 | Mileage Deduction Calculator 2026: 72.5¢ / 76¢ IRS Rates |
 | /finance/mortgage-calculator | Mortgage Calculator | Mortgage Calculator - Monthly Payment & Amortization |
 | /finance/net-worth-calculator | Net Worth Calculator | Net Worth Calculator - Calculate Your Net Worth — KodaTools |
@@ -474,6 +475,7 @@
 | /uk/ai-receptionist-cost-calculator | AI Receptionist Cost Calculator (UK) | AI Receptionist Cost Calculator UK — AI vs Hiring |
 | /uk/amount-in-words | Amount in Words (Pounds & Pence) | Amount in Words — Pounds and Pence Converter for Cheques |
 | /uk/annual-leave-planner-2027 | UK Annual Leave Planner 2027: Long Weekends | UK Annual Leave Planner 2027 — Turn 7 Days into 19 Days Off |
+| /uk/capital-gains-tax-calculator | UK Capital Gains Tax Calculator 2026/27 | UK Capital Gains Tax Calculator 2026/27 — KodaTools |
 | /uk/child-benefit-tax-charge-calculator | How Much Child Benefit Will I Pay Back? | High Income Child Benefit Charge 2026/27: £60k–£80k |
 | /uk/dividend-tax-calculator | UK Dividend Tax Calculator 2026/27 | UK Dividend Tax Calculator 2026/27 — KodaTools |
 | /uk | UK numbers, checked properly | Free UK Tools: Amount in Words & Maternity Pay — KodaTools |

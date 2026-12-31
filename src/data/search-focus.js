@@ -10,6 +10,8 @@ export const reviewedPages = {
   '/uk/stamp-duty-calculator': '2026-12-19',
   '/uk/self-assessment-penalty-calculator': '2026-12-31',
   '/uk/making-tax-digital-checker': '2026-12-31',
+  '/finance/medicare-irmaa-calculator': '2026-12-31',
+  '/uk/capital-gains-tax-calculator': '2026-12-31',
   '/uk/dividend-tax-calculator': '2026-12-31',
   '/es/calculadora-itp-vivienda': '2026-12-19',
   '/ar/real-estate-transaction-tax-calculator': '2026-12-19',

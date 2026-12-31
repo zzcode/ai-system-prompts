@@ -114,3 +114,37 @@ export function form1099gEstimate({ box1 = 0, box4 = 0, repayments = 0, marginal
     difference: estimatedTax - withheld,
     withholdingRate: benefits ? withheld / benefits : 0 };
 }
+
+// Medicare IRMAA 2027 (checked 2026-12-31 against CMS fact sheet
+// "2027 Medicare Parts A & B Premiums and Deductibles", 17 Nov 2026):
+// standard Part B $209.40/month; 2027 premiums use 2025 MAGI (AGI plus
+// tax-exempt interest). Tiers are cliffs: $1 over a threshold buys the
+// whole next surcharge for the year, per person.
+export const IRMAA_2027 = {
+  standardPartB: 209.40,
+  single: [112000, 141000, 177000, 212000, 500000],
+  joint: [224000, 282000, 354000, 424000, 750000],
+  partB: [0, 83.70, 209.40, 335.00, 460.60, 502.40],
+  partD: [0, 15.40, 39.70, 64.00, 88.30, 96.40],
+};
+export function irmaa2027({ magi = 0, filing = 'single', people = 1, partD = true } = {}) {
+  const income = Math.max(0, Number(magi) || 0);
+  const count = Math.max(1, Math.round(Number(people) || 1));
+  let tier = 0, nextThreshold = null;
+  if (filing === 'separate') {
+    tier = income >= 388000 ? 5 : income > 112000 ? 4 : 0;
+    nextThreshold = tier === 0 ? 112000 : tier === 4 ? 388000 : null;
+  } else {
+    const limits = filing === 'joint' ? IRMAA_2027.joint : IRMAA_2027.single;
+    while (tier < 5 && (tier < 4 ? income > limits[tier] : income >= limits[tier])) tier++;
+    nextThreshold = tier < 5 ? limits[tier] : null;
+  }
+  const partB = IRMAA_2027.partB[tier];
+  const partDSurcharge = partD ? IRMAA_2027.partD[tier] : 0;
+  const monthlyPerPerson = partB + partDSurcharge;
+  return { tier, partB, partD: partDSurcharge,
+    totalPartB: IRMAA_2027.standardPartB + partB,
+    monthlyPerPerson, annualHousehold: monthlyPerPerson * 12 * count,
+    headroom: nextThreshold === null ? null : nextThreshold - income,
+    nextThreshold };
+}

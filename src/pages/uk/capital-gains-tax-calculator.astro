@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/uk/capital-gains-tax-calculator';
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'UK Capital Gains Tax Calculator 2026/27', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+{ '@type': 'Question', name: 'What are the Capital Gains Tax rates for 2026/27?', acceptedAnswer: { '@type': 'Answer', text: '18% on gains inside your unused basic rate band and 24% above it, for residential property and other assets alike. The annual exempt amount is £3,000. Business Asset Disposal Relief gains pay 18% up to a £1 million lifetime limit.' } },
+{ '@type': 'Question', name: 'How do losses work against gains?', acceptedAnswer: { '@type': 'Answer', text: 'Losses in the same tax year must be set against gains first, even if that wastes your £3,000 exempt amount. Losses brought forward from earlier years are used only down to the exempt amount, so the rest stays available. Losses must be claimed within four years of the end of the tax year they arose in.' } },
+{ '@type': 'Question', name: 'When must I report and pay CGT on a property sale?', acceptedAnswer: { '@type': 'Answer', text: 'UK residential property with tax to pay must be reported and paid within 60 days of completion through a Capital Gains Tax on UK property account, even if you also file Self Assessment. Non-residents report every UK property disposal within 60 days. Other gains go on the tax return by 31 January after the tax year.' } },
+{ '@type': 'Question', name: 'What is Business Asset Disposal Relief worth now?', acceptedAnswer: { '@type': 'Answer', text: 'From 6 April 2026 the BADR rate is 18%, up from 14% in 2025/26, on up to £1 million of lifetime qualifying gains. It now saves 6 percentage points against the 24% rate instead of 14, and qualifying conditions include two years of ownership and, for shares, at least 5% of shares and voting rights as an officer or employee.' } },
+{ '@type': 'Question', name: 'Does my salary change the CGT rate?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Gains stack on top of taxable income: the part inside the £37,700 basic rate band pays 18%, the rest 24%. Gross pension contributions extend the basic rate band, which can pull gains back to 18%.' } },
+{ '@type': 'Question', name: 'Is my main home taxed?', acceptedAnswer: { '@type': 'Answer', text: 'Usually not, under Private Residence Relief for the period you lived there as your only or main home, plus the final nine months. Letting, business use or long absences can create a taxable part, which this calculator does not apportion.' } }
+  ] },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'Capital Gains Tax Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-GB" title="UK Capital Gains Tax Calculator 2026/27" description="2026/27 CGT at 18% and 24% above the £3,000 annual exempt amount, with loss carry-forward, Business Asset Disposal Relief and the 60-day property rule." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>Capital Gains Tax Calculator</nav>
+    <p class="eyebrow">United Kingdom · Capital Gains Tax</p>
+    <h1>UK Capital Gains Tax Calculator 2026/27</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> Gains above the £3,000 annual exempt amount pay 18% inside your unused basic rate band and 24% above it. With £20,000 of taxable income and a £52,600 gain, HMRC's own example gives £17,700 at 18% plus £31,900 at 24% — £10,842.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="gains">Total gains this tax year (£)</label><input type="number" id="gains" min="0" step="500" value="52600" inputmode="decimal"></div>
+        <div class="field"><label for="badr">Of which qualifying for Business Asset Disposal Relief (£)</label><input type="number" id="badr" min="0" step="500" value="0" inputmode="decimal"><p class="hint">Taxed at 18% up to the £1 million lifetime limit. Eligibility is not checked here.</p></div>
+        <div class="field"><label for="current-losses">Losses in the same tax year (£)</label><input type="number" id="current-losses" min="0" step="500" value="0" inputmode="decimal"></div>
+        <div class="field"><label for="bf-losses">Losses brought forward (£)</label><input type="number" id="bf-losses" min="0" step="500" value="0" inputmode="decimal"><p class="hint">Used only down to the £3,000 exempt amount; the rest carries forward again.</p></div>
+        <div class="field"><label for="income">Taxable income (£, after personal allowance)</label><input type="number" id="income" min="0" step="500" value="20000" inputmode="decimal"></div>
+        <div class="field"><label for="pension">Gross pension contributions (£)</label><input type="number" id="pension" min="0" step="500" value="0" inputmode="decimal"><p class="hint">Extends the basic rate band, pulling gains from 24% back to 18%.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Capital Gains Tax</div><div class="result-value" id="r-tax">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Taxable gains after losses and £3,000</span><span class="rr-value" id="r-taxable">—</span></div>
+          <div class="result-row"><span class="rr-label">At 18% (basic band plus BADR)</span><span class="rr-value" id="r-basic">—</span></div>
+          <div class="result-row"><span class="rr-label">At 24%</span><span class="rr-value" id="r-higher">—</span></div>
+          <div class="result-row"><span class="rr-label">Brought-forward losses left</span><span class="rr-value" id="r-bf">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Rates and the £3,000 exempt amount</h2>
+      <table class="ref-table"><thead><tr><th>Gain</th><th>2026/27 rate</th></tr></thead><tbody>
+      <tr><td>Inside unused basic rate band (£37,700)</td><td>18%</td></tr>
+      <tr><td>Above the basic rate band</td><td>24%</td></tr>
+      <tr><td>Business Asset Disposal Relief / Investors' Relief</td><td>18%, £1m lifetime limit</td></tr>
+      <tr><td>Trustees and personal representatives</td><td>24%</td></tr>
+      <tr><td>Annual exempt amount</td><td>£3,000 (£1,500 most trusts)</td></tr>
+      </tbody></table>
+      <p>Residential property no longer has its own higher rates: shares, crypto, second homes and buy-to-lets all use 18% and 24%. Gains stack on top of taxable income, so a higher-rate taxpayer pays 24% on everything, while someone with £20,000 of taxable income has £17,700 of basic band left for gains at 18%. Spouses each have their own £3,000 exempt amount and basic band, and no-gain-no-loss transfers between spouses can use both.</p>
+      <p class="source-note">Rates checked December 31, 2026 against <a href="https://www.gov.uk/capital-gains-tax" rel="noopener">GOV.UK — Capital Gains Tax</a> and <a href="https://www.gov.uk/guidance/capital-gains-tax-rates-and-allowances" rel="noopener">HMRC — Capital Gains Tax rates and allowances</a>. Estimate only, not tax advice.</p>
+      <p>Related: <a href="/uk/dividend-tax-calculator">dividend tax calculator</a> · <a href="/uk/inheritance-tax-calculator">inheritance tax calculator</a> · <a href="/uk/stamp-duty-calculator">stamp duty calculator</a> · <a href="/uk">all UK tools</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Losses: order matters</h2>
+      <p>Same-year losses are compulsory: they reduce gains before the £3,000 exempt amount, even when that wastes it. Brought-forward losses are gentler — they only reduce gains down to £3,000, preserving both the exempt amount and the unused losses. Example: a £10,000 gain with £4,000 of same-year losses and £5,000 brought forward leaves £6,000 after same-year losses, uses £3,000 of brought-forward losses to reach the exempt amount, pays no tax, and keeps £2,000 of losses for future years. Claim losses within four years of the tax year they arose in or they are gone.</p>
+    </div>
+    <div class="content-section">
+      <h2>Property: the 60-day rule</h2>
+      <p>Sell UK residential property with CGT to pay and you must report and pay within <strong>60 days of completion</strong> through a Capital Gains Tax on UK property account — the January tax return does not replace it, and late 60-day returns attract penalties and interest. Non-residents report every UK property disposal within 60 days even at a loss. Other assets are reported on Self Assessment by 31 January after the tax year, or through the real-time CGT service by 31 December. If you are in Self Assessment and total disposal proceeds exceed £50,000, report even if gains are inside the exempt amount.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      <details class="faq-item"><summary>What are the Capital Gains Tax rates for 2026/27?</summary><p class="faq-answer">18% on gains inside your unused basic rate band and 24% above it, for residential property and other assets alike. The annual exempt amount is £3,000. Business Asset Disposal Relief gains pay 18% up to a £1 million lifetime limit.</p></details>
+      <details class="faq-item"><summary>How do losses work against gains?</summary><p class="faq-answer">Losses in the same tax year must be set against gains first, even if that wastes your £3,000 exempt amount. Losses brought forward from earlier years are used only down to the exempt amount, so the rest stays available. Losses must be claimed within four years of the end of the tax year they arose in.</p></details>
+      <details class="faq-item"><summary>When must I report and pay CGT on a property sale?</summary><p class="faq-answer">UK residential property with tax to pay must be reported and paid within 60 days of completion through a Capital Gains Tax on UK property account, even if you also file Self Assessment. Non-residents report every UK property disposal within 60 days. Other gains go on the tax return by 31 January after the tax year.</p></details>
+      <details class="faq-item"><summary>What is Business Asset Disposal Relief worth now?</summary><p class="faq-answer">From 6 April 2026 the BADR rate is 18%, up from 14% in 2025/26, on up to £1 million of lifetime qualifying gains. It now saves 6 percentage points against the 24% rate instead of 14, and qualifying conditions include two years of ownership and, for shares, at least 5% of shares and voting rights as an officer or employee.</p></details>
+      <details class="faq-item"><summary>Does my salary change the CGT rate?</summary><p class="faq-answer">Yes. Gains stack on top of taxable income: the part inside the £37,700 basic rate band pays 18%, the rest 24%. Gross pension contributions extend the basic rate band, which can pull gains back to 18%.</p></details>
+      <details class="faq-item"><summary>Is my main home taxed?</summary><p class="faq-answer">Usually not, under Private Residence Relief for the period you lived there as your only or main home, plus the final nine months. Letting, business use or long absences can create a taxable part, which this calculator does not apportion.</p></details>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { capitalGainsTax } from '../../lib/uk-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const gbp=(n)=>'£'+Math.round(n).toLocaleString('en-GB');
+  function render(){
+    const r=capitalGainsTax({gains:parseFloat($('gains').value)||0,badrGain:parseFloat($('badr').value)||0,currentLosses:parseFloat($('current-losses').value)||0,broughtForwardLosses:parseFloat($('bf-losses').value)||0,taxableIncome:parseFloat($('income').value)||0,pensionGross:parseFloat($('pension').value)||0});
+    $('r-tax').textContent=gbp(r.tax);
+    $('r-sub').textContent=r.taxableGains?'After losses and the £3,000 exempt amount':'Covered by losses and the exempt amount';
+    $('r-taxable').textContent=gbp(r.taxableGains);
+    $('r-basic').textContent=gbp(r.basicSlice+r.badrTaxable);
+    $('r-higher').textContent=gbp(r.higherSlice);
+    $('r-bf').textContent=gbp(r.bfRemaining);
+  }
+  ['gains','badr','current-losses','bf-losses','income','pension'].forEach(id=>$(id).addEventListener('input',render));
+  render();
+</script>

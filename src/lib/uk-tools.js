@@ -374,3 +374,39 @@ export function mtdPoints({ missedQuarterly = 0, missedReturns = 0, firstYear = 
   const penalty = points >= 4 ? 200 * (points - 3) : 0;
   return { points, penalty };
 }
+
+// Capital Gains Tax 2026/27 (checked 2026-12-31 against GOV.UK "Capital
+// Gains Tax" and HMRC rates guidance): £3,000 annual exempt amount, 18%
+// within the unused basic rate band (£37,700) and 24% above, same for
+// residential property and other assets; Business Asset Disposal Relief
+// 18% up to £1m lifetime. Current-year losses must be set against gains
+// even if that wastes the exempt amount; brought-forward losses only
+// reduce gains down to the exempt amount, preserving the rest. Losses
+// must be claimed within 4 years of the tax year they arose in.
+export function capitalGainsTax({ gains = 0, currentLosses = 0, broughtForwardLosses = 0, taxableIncome = 0, badrGain = 0, pensionGross = 0 } = {}) {
+  const totalGains = Math.max(0, gains || 0);
+  const badr = Math.min(totalGains, Math.max(0, badrGain || 0));
+  let other = totalGains - badr;
+  let badrLeft = badr;
+  const useAgainstOtherFirst = (amount) => {
+    const fromOther = Math.min(other, amount); other -= fromOther;
+    const rest = amount - fromOther;
+    const fromBadr = Math.min(badrLeft, rest); badrLeft -= fromBadr;
+    return amount - fromOther - fromBadr;
+  };
+  const currentUnused = useAgainstOtherFirst(Math.max(0, currentLosses || 0));
+  const afterCurrent = other + badrLeft;
+  const bfAvailable = Math.max(0, broughtForwardLosses || 0);
+  const bfUsed = Math.min(bfAvailable, Math.max(0, afterCurrent - 3000));
+  useAgainstOtherFirst(bfUsed);
+  const aeaUsed = Math.min(3000, other + badrLeft);
+  useAgainstOtherFirst(aeaUsed);
+  const room = Math.max(0, 37700 + Math.max(0, pensionGross || 0) - Math.max(0, taxableIncome || 0));
+  const basicSlice = Math.min(other, Math.max(0, room - badrLeft));
+  const higherSlice = other - basicSlice;
+  const tax = badrLeft * 0.18 + basicSlice * 0.18 + higherSlice * 0.24;
+  return { tax, badrTaxable: badrLeft, basicSlice, higherSlice, aeaUsed,
+    bfUsed, bfRemaining: bfAvailable - bfUsed,
+    currentLossCarriedForward: currentUnused,
+    taxableGains: other + badrLeft };
+}
