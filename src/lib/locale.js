@@ -1,14 +1,4 @@
-// Browser-language -> market matching for the first-visit homepage
-// redirect and the language switcher preference.
-//
-// Rules (2026-12-14):
-// - Only the homepage, only on the first visit, auto-matches the browser
-//   language. Inner pages never redirect (SEO + shared links stay intact).
-// - A manual switch saves a preference that outranks the browser language:
-//   after that, no automatic jump ever happens again.
-// - Detection walks navigator.languages in the user's own priority order
-//   and stops at the first language we serve.
-
+// Match the preferred language to a suggested hub. Navigation always stays explicit.
 export const LOCALE_HUBS = {
   us: '/',
   ph: '/ph',
@@ -46,12 +36,8 @@ export function detectLocale(languageTags) {
   return 'us';
 }
 
-// Decide the automatic jump. Returns a hub path to replace-redirect to,
-// or null to stay. `preference` is a saved manual choice; `autoDone`
-// marks that the one automatic match has already happened.
-export function autoRedirectTarget({ pathname, languageTags, preference, autoDone }) {
-  if (pathname !== '/' && pathname !== '') return null;
-  if (preference || autoDone) return null;
-  const locale = detectLocale(languageTags);
-  return locale === 'us' ? null : LOCALE_HUBS[locale];
+// A saved choice is more useful than browser language for people living abroad.
+export function suggestedMarket(languageTags, preference) {
+  const code = Object.hasOwn(LOCALE_HUBS, preference) ? preference : detectLocale(languageTags);
+  return code === 'us' ? null : code;
 }

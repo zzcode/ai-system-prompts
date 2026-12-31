@@ -1,4 +1,5 @@
 ---
+import ToolIcon from '../../components/ToolIcon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import allTools from '../../data/tools.json';
@@ -26,7 +27,7 @@ const schema = [
     <div class="tool-grid">
       {tools.map((t) => (
         <a href={t.href} class="tool-card">
-          <span class="tc-icon" style="background:#d1fae5;color:#059669;">{t.icon}</span>
+          <ToolIcon href={t.href} />
           <span>
             <span class="tc-title">{t.name}</span>
             <span class="tc-desc">{t.desc}</span>

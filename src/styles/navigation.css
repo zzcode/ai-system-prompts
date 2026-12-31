@@ -1,0 +1,69 @@
+/* Single-row masthead. Keep the locale control available at every width. */
+.site-header { position: sticky; inset-block-start: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border-light); }
+.header-inner, .logo, .main-nav, .site-header summary, .header-search, .mobile-search {
+  display: flex; align-items: center;
+}
+.header-inner { height: 72px; padding-inline: 20px; margin-inline: auto; gap: 20px; }
+.logo { gap: 9px; flex: none; font-size: 1.38rem; letter-spacing: -.045em; font-weight: 780; color: var(--text); text-decoration: none; }
+.main-nav { gap: 2px; margin-inline: 12px auto; }
+.site-header details { position: relative; flex: none; }
+.site-header summary { list-style: none; cursor: pointer; gap: 7px; }
+.site-header summary::-webkit-details-marker { display: none; }
+.site-header a:not(.logo), .site-header summary {
+  display: flex; align-items: center; min-height: 44px; padding-inline: 12px;
+  border-radius: 9px; color: var(--text-secondary); font-size: .94rem;
+  text-decoration: none; font-weight: 540;
+}
+.main-nav > a, .site-header summary { white-space: nowrap; }
+.site-header :is(a:not(.logo),summary):hover, .site-header details[open] summary { background: var(--surface-alt); color: var(--primary); }
+.site-header a:is(.active,.current,[aria-current]) { color: var(--primary-dark); background: var(--primary-soft); }
+.header-search { flex: 1 1 250px; max-width: 280px; margin-inline-start: auto; border-radius: 10px; background: var(--surface-alt); }
+.header-search input { flex: 1; width: 0; min-width: 176px; padding-inline: 14px 0; color: var(--text); font: inherit; font-size: .94rem; background: none; border: none; }
+.header-search button, .mobile-menu summary { display: grid; place-items: center; border: 0; min-width: 44px; height: 44px; color: var(--text); background: transparent; cursor: pointer; }
+.header-search input:focus { outline: none; box-shadow: none; }
+.header-search:focus-within { box-shadow: var(--ring); }
+.lang-switcher { margin-inline-start: auto; }
+.header-search + .lang-switcher { margin-inline-start: 0; }
+.lang-switcher summary { border: 1px solid var(--border-light); }
+.globe-icon { color: var(--primary); }
+details[open] > summary .chevron-icon { transform: rotate(180deg); }
+.lang-switcher-panel, .mobile-menu-panel, .topic-nav-inner {
+  position: absolute; top: calc(100% + 8px); inset-inline-end: 0;
+  display: grid; gap: 2px; width: min(90vw, 332px); padding: 8px;
+  max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--surface); border: 1px solid var(--border-light);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg);
+}
+.topic-nav-inner { inset-inline-start: 0; inset-inline-end: auto; width: 260px; }
+.lang-switcher-panel a { gap: 10px; flex-wrap: wrap; padding-block: 6px; }
+.lang-switcher-region { color: var(--text-muted); font-size: .86rem; }
+.lang-switcher-check { margin-inline-start: auto; color: var(--primary); }
+.mobile-menu { display: none; }
+.mobile-search { margin: 5px; }
+.mobile-search input { flex: 1; min-width: 0; padding-inline: 10px; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
+.mobile-search button { background: var(--action); color: white; border: 0; margin-inline-start: 5px; padding-inline: 12px; font: inherit; border-radius: 8px; }
+:is(.mobile-search,.header-search) input, .mobile-search button { min-height: 44px; }
+.menu-heading { font-size: .9rem; padding: 12px 12px 4px; color: var(--text-muted); }
+@media (max-width: 1180px) {
+  .site-header .main-nav a.nav-p3 { display: none; }
+  .main-nav { margin-inline-start: 0; }
+  .header-inner { gap: 12px; }
+}
+@media (max-width: 1080px) {
+  .site-header .main-nav a.nav-p2 { display: none; }
+  .header-search { max-width: 224px; }
+}
+@media (max-width: 860px) {
+  .main-nav, .header-search { display: none; }
+  .header-inner { height: 62px; padding-inline: 16px; gap: 6px; }
+  .logo { font-size: 1.18rem; gap: 7px; }
+  .logo img { width: 32px; height: 32px; }
+  .site-header details { position: static; }
+  .lang-switcher-panel, .mobile-menu-panel { inset-inline-end: 12px; top: 56px; max-height: calc(100dvh - 72px); }
+  .site-header summary { padding-inline: 8px; }
+  .header-search + .lang-switcher { margin-inline-start: auto; }
+  .mobile-menu { display: block; }
+}
+@media (max-width: 355px) {
+  .lang-switcher-current { display: none; }
+}

@@ -1,6 +1,38 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Finder from '../../components/Finder.astro';
+import Directory from '../../components/Directory.astro';
 import AdSlot from '../../components/AdSlot.astro';
+const groups: [string, string[][]][] = [
+  ['การขายและเอกสาร', [
+    ['/th/promptpay-qr', 'สร้าง QR พร้อมเพย์', 'สร้าง QR รับเงินพร้อมเพย์จากเบอร์มือถือหรือเลขบัตรประชาชน ระบุยอดเงินได้ ดาวน์โหลดเป็นรูปภาพไปแปะหน้าร้าน'],
+    ['/th/vat-withholding-calculator', 'คำนวณ VAT และภาษีหัก ณ ที่จ่าย', 'แยก VAT 7% ออกจากยอดรวม คำนวณภาษีหัก ณ ที่จ่าย 3% และยอดรับสุทธิ สำหรับฟรีแลนซ์และร้านค้า'],
+    ['/th/invoice-generator', 'สร้างใบแจ้งหนี้ / ใบกำกับภาษี', 'ใบแจ้งหนี้และใบกำกับภาษีเต็มรูป VAT 7% หัก ณ ที่จ่าย จำนวนเงินตัวอักษร พิมพ์หรือบันทึก PDF ได้'],
+    ['/th/baht-amount-in-words', 'เขียนจำนวนเงินเป็นตัวอักษร', 'แปลงยอดเงินบาทเป็นตัวอักษรสำหรับเช็ค ใบเสร็จ และสัญญา พร้อมเศษสตางค์และบาทถ้วน'],
+    ['/th/payment-reminder-generator', 'สร้างข้อความทวงชำระเงิน', 'ทวงใบแจ้งหนี้เลยกำหนดอย่างสุภาพ จริงจัง หรือแจ้งครั้งสุดท้าย คัดลอกไปใช้ใน LINE ได้'],
+  ]],
+  ['เงินเดือนและสวัสดิการ', [
+    ['/th/salary-withholding-calculator', 'คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน', 'ภาษีเงินเดือนรายเดือนหลังค่าลดหย่อนและประกันสังคม พร้อมเงินเดือนสุทธิ'],
+    ['/th/social-security-calculator', 'คำนวณเงินสมทบประกันสังคม (นายจ้าง)', 'มาตรา 33 ฝ่ายละ 5% เพดานฐานค่าจ้าง 17,500 บาท สูงสุดฝ่ายละ 875 บาท สรุปต้นทุนทีม'],
+    ['/th/employee-welfare-fund-calculator', 'คำนวณกองทุนสงเคราะห์ลูกจ้าง', 'เริ่มเก็บ 1 มกราคม 2570 ฝ่ายละ 0.25% ของค่าจ้าง ไม่มีเพดาน สำหรับกิจการลูกจ้าง 10 คนขึ้นไปที่ไม่มีกองทุนสำรองเลี้ยงชีพ'],
+  ]],
+  ['วันที่และหน่วยวัด', [
+    ['/th/buddhist-year-converter', 'แปลงปี พ.ศ. ↔ ค.ศ.', 'แปลงปีพุทธศักราชเป็นคริสต์ศักราชและกลับกัน พร้อมคำนวณอายุจากปีเกิด'],
+    ['/th/land-unit-converter', 'แปลงหน่วยที่ดินไทย', 'แปลงไร่ งาน ตารางวา เป็นตารางเมตรและเอเคอร์ สำหรับเช็กขนาดที่ดินก่อนซื้อขาย'],
+  ]],
+  ['เครื่องมือสำหรับงาน AI', [
+    ['/th/ai-token-counter', 'นับโทเคน AI ภาษาไทย', 'ประมาณโทเคนและค่า API จากข้อความไทย คำนวณในเบราว์เซอร์ ไม่ส่งข้อความออก'],
+    ['/th/skill-md-validator', 'ตรวจ SKILL.md', 'เช็ก skill ของเอเจนต์ตามสเปก: name, description, ฟิลด์ที่อนุญาต และรูปแบบเสี่ยง'],
+    ['/th/ai-voice-agent-cost-calculator', 'คำนวณต้นทุนเอเจนต์เสียง AI', 'ต้นทุนต่อนาทีรวมค่าโทร เทียบกับทีมพนักงานคอลเซ็นเตอร์'],
+    ['/th/mcp-config-validator', 'ตรวจไฟล์ตั้งค่า MCP', 'เช็ก mcp.json ทำไมเซิร์ฟเวอร์ MCP ไม่โหลด คีย์ผิด args/env โทเคนรั่ว'],
+    ['/th/hide-secrets-before-ai', 'ซ่อนความลับก่อนวางให้ AI', 'แทน API key รหัสผ่าน อีเมล เบอร์มือถือ และเลขบัตรประชาชนด้วยตัวแทนก่อนวางใน ChatGPT หรือ Claude'],
+    ['/th/hidden-character-detector', 'ตรวจอักขระล่องหน', 'หาข้อความล่องหนที่ AI อ่านได้ ถอดรหัส แล้วล้างออก'],
+    ['/th/design-md-generator', 'ตัวสร้างไฟล์ DESIGN.md', 'design token สี ฟอนต์ ระยะห่าง ใน YAML ให้ AI coding agent เลิกเดารูปแบบ UI'],
+    ['/th/openai-model-retirement-check', 'ตรวจโมเดล OpenAI ที่จะหยุดให้บริการ', 'gpt-4o และ gpt-4.1 หยุดวันที่ 14 มกราคม 2027 วางโค้ดแล้วตรวจว่าบอทของคุณได้รับผลกระทบไหม'],
+    ['/th/claude-5-6-request-checker', 'ตรวจคำขอ Claude 5.6', 'Opus 5.6 และ Sonnet 5.6 มาแล้ว วางคำขอ API แล้วตรวจจุดที่จะโดน 400 ก่อนสลับโมเดล'],
+  ]],
+];
+const tools = groups.flatMap(([, entries]) => entries);
 const schema = [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย', url: 'https://www.kodatools.com/th', inLanguage: 'th' },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -8,45 +40,24 @@ const schema = [
     { '@type': 'ListItem', position: 2, name: 'เครื่องมือภาษาไทย', item: 'https://www.kodatools.com/th' },
   ] },
 ];
-const tools = [
-  ['/th/promptpay-qr', 'สร้าง QR พร้อมเพย์', 'สร้าง QR รับเงินพร้อมเพย์จากเบอร์มือถือหรือเลขบัตรประชาชน ระบุยอดเงินได้ ดาวน์โหลดเป็นรูปภาพไปแปะหน้าร้าน'],
-  ['/th/vat-withholding-calculator', 'คำนวณ VAT และภาษีหัก ณ ที่จ่าย', 'แยก VAT 7% ออกจากยอดรวม คำนวณภาษีหัก ณ ที่จ่าย 3% และยอดรับสุทธิ สำหรับฟรีแลนซ์และร้านค้า'],
-  ['/th/buddhist-year-converter', 'แปลงปี พ.ศ. ↔ ค.ศ.', 'แปลงปีพุทธศักราชเป็นคริสต์ศักราชและกลับกัน พร้อมคำนวณอายุจากปีเกิด'],
-  ['/th/baht-amount-in-words', 'เขียนจำนวนเงินเป็นตัวอักษร', 'แปลงยอดเงินบาทเป็นตัวอักษรสำหรับเช็ค ใบเสร็จ และสัญญา พร้อมเศษสตางค์และบาทถ้วน'],
-  ['/th/salary-withholding-calculator', 'คำนวณภาษีหัก ณ ที่จ่ายเงินเดือน', 'ภาษีเงินเดือนรายเดือนหลังค่าลดหย่อนและประกันสังคม พร้อมเงินเดือนสุทธิ'],
-  ['/th/invoice-generator', 'สร้างใบแจ้งหนี้ / ใบกำกับภาษี', 'ใบแจ้งหนี้และใบกำกับภาษีเต็มรูป VAT 7% หัก ณ ที่จ่าย จำนวนเงินตัวอักษร พิมพ์หรือบันทึก PDF ได้'],
-  ['/th/social-security-calculator', 'คำนวณเงินสมทบประกันสังคม (นายจ้าง)', 'มาตรา 33 ฝ่ายละ 5% เพดานฐานค่าจ้าง 17,500 บาท สูงสุดฝ่ายละ 875 บาท สรุปต้นทุนทีม'],
-  ['/th/employee-welfare-fund-calculator', 'คำนวณกองทุนสงเคราะห์ลูกจ้าง', 'เริ่มเก็บ 1 มกราคม 2570 ฝ่ายละ 0.25% ของค่าจ้าง ไม่มีเพดาน สำหรับกิจการลูกจ้าง 10 คนขึ้นไปที่ไม่มีกองทุนสำรองเลี้ยงชีพ'],
-  ['/th/ai-token-counter', 'นับโทเคน AI ภาษาไทย', 'ประมาณโทเคนและค่า API จากข้อความไทย คำนวณในเบราว์เซอร์ ไม่ส่งข้อความออก'],
-  ['/th/payment-reminder-generator', 'สร้างข้อความทวงชำระเงิน', 'ทวงใบแจ้งหนี้เลยกำหนดอย่างสุภาพ จริงจัง หรือแจ้งครั้งสุดท้าย คัดลอกไปใช้ใน LINE ได้'],
-  ['/th/skill-md-validator', 'ตรวจ SKILL.md', 'เช็ก skill ของเอเจนต์ตามสเปก: name, description, ฟิลด์ที่อนุญาต และรูปแบบเสี่ยง'],
-  ['/th/ai-voice-agent-cost-calculator', 'คำนวณต้นทุนเอเจนต์เสียง AI', 'ต้นทุนต่อนาทีรวมค่าโทร เทียบกับทีมพนักงานคอลเซ็นเตอร์'],
-  ['/th/mcp-config-validator', 'ตรวจไฟล์ตั้งค่า MCP', 'เช็ก mcp.json ทำไมเซิร์ฟเวอร์ MCP ไม่โหลด คีย์ผิด args/env โทเคนรั่ว'],
-  ['/th/hide-secrets-before-ai', 'ซ่อนความลับก่อนวางให้ AI', 'แทน API key รหัสผ่าน อีเมล เบอร์มือถือ และเลขบัตรประชาชนด้วยตัวแทนก่อนวางใน ChatGPT หรือ Claude'],
-  ['/th/hidden-character-detector', 'ตรวจอักขระล่องหน', 'หาข้อความล่องหนที่ AI อ่านได้ ถอดรหัส แล้วล้างออก'],
-  ['/th/design-md-generator', 'ตัวสร้างไฟล์ DESIGN.md', 'design token สี ฟอนต์ ระยะห่าง ใน YAML ให้ AI coding agent เลิกเดารูปแบบ UI'],
-  ['/th/openai-model-retirement-check', 'ตรวจโมเดล OpenAI ที่จะหยุดให้บริการ', 'gpt-4o และ gpt-4.1 หยุดวันที่ 14 มกราคม 2027 วางโค้ดแล้วตรวจว่าบอทของคุณได้รับผลกระทบไหม'],
-  ['/th/claude-5-6-request-checker', 'ตรวจคำขอ Claude 5.6', 'Opus 5.6 และ Sonnet 5.6 มาแล้ว วางคำขอ API แล้วตรวจจุดที่จะโดน 400 ก่อนสลับโมเดล'],
-  ['/th/land-unit-converter', 'แปลงหน่วยที่ดินไทย', 'แปลงไร่ งาน ตารางวา เป็นตารางเมตรและเอเคอร์ สำหรับเช็กขนาดที่ดินก่อนซื้อขาย'],
-];
 schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: "ไม่ได้จด VAT ออกใบกำกับภาษีได้ไหม?", acceptedAnswer: { '@type': 'Answer', text: "ไม่ได้ ใบกำกับภาษีออกได้เฉพาะผู้ประกอบการจดทะเบียน VAT เท่านั้น หากยังไม่ได้จด ให้ออกใบแจ้งหนี้หรือใบเสร็จธรรมดาและไม่บวก VAT เมื่อรายรับเกิน 1.8 ล้านบาทต่อปี ต้องยื่นขอจดทะเบียน VAT ภายใน 30 วัน (กรมสรรพากร rd.go.th)" } }, { '@type': 'Question', name: "ลูกค้าหัก 3% คืออะไร?", acceptedAnswer: { '@type': 'Answer', text: "คือภาษีหัก ณ ที่จ่ายจากค่าบริการ คิดจากยอดไม่รวม VAT ลูกค้าจะนำส่งสรรพากรแทนคุณ ขอหนังสือรับรอง 50 ทวิ ทุกครั้งเพื่อใช้เครดิตภาษีตอนยื่นประจำปี คำนวณยอดรับสุทธิได้ที่เครื่องคำนวณ VAT / หัก ณ ที่จ่าย" } }, { '@type': 'Question', name: "QR พร้อมเพย์ปลอดภัยไหม?", acceptedAnswer: { '@type': 'Answer', text: "QR สร้างในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลดข้อมูล แต่ตัว QR มีข้อมูลบัญชีปลายทางอยู่ จึงควรแชร์เฉพาะกับผู้ที่จะโอนเงินให้ หากต้องการเปลี่ยนยอดเงิน ให้สร้าง QR ใหม่และเก็บรูปเก่าออก" } }, { '@type': 'Question', name: "ฟรีแลนซ์ต้องยื่นภาษีเมื่อไหร่?", acceptedAnswer: { '@type': 'Answer', text: "ภาษีที่ถูกหัก ณ ที่จ่ายเป็นเพียงการจ่ายล่วงหน้า ไม่ใช่ภาษีสุดท้าย ยังต้องยื่นแบบภาษีเงินได้บุคคลธรรมดาประจำปีและนำ 50 ทวิ มาเครดิต กำหนดเวลาและแบบที่ใช้ให้ตรวจสอบที่ rd.go.th ก่อนยื่นทุกครั้ง" } }] });
 schema.push({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, name], i) => ({ '@type': 'ListItem', position: i + 1, name, url: `https://www.kodatools.com${href}` })) });
 ---
 <BaseLayout lang="th" {schema} title="เครื่องมือฟรีสำหรับร้านค้าและฟรีแลนซ์ไทย" description="เครื่องมือออนไลน์ฟรีภาษาไทย: สร้าง QR พร้อมเพย์ คำนวณ VAT และภาษีหัก ณ ที่จ่าย แปลงปี พ.ศ. และหน่วยที่ดิน คำนวณในเบราว์เซอร์ ไม่เก็บข้อมูล" alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'en-KE', href: 'https://www.kodatools.com/ke' }, { hreflang: 'id', href: 'https://www.kodatools.com/id' }, { hreflang: 'vi', href: 'https://www.kodatools.com/vi' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
-  <section class="hero-band">
-    <div class="container">
-      <p class="eyebrow">ฟรี · ไม่ต้องสมัคร · คำนวณในเครื่องของคุณ</p>
-      <h1>เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย</h1>
-      <p class="intro">เครื่องมือเล็ก ๆ ที่ใช้บ่อยในงานขายและงานเอกสาร ทุกอย่างคำนวณในเบราว์เซอร์ของคุณ ข้อมูลไม่ถูกส่งไปเก็บที่ไหน</p>
-      <div class="trust-row"><span>ไม่ต้องสมัคร</span><span>ข้อมูลอยู่ในเครื่องของคุณ</span><span>ใช้บนมือถือได้</span></div>
-    </div>
-  </section>
-  <section class="container tools" style="margin-top:36px">
-    {tools.map(([href, title, desc]) => <a class="card tool" href={href}><strong>{title}</strong><span>{desc}</span></a>)}
-  </section>
-  <section class="container">
-    <AdSlot />
-  </section>
+  <Finder
+    market="th"
+    title="เครื่องมือสำหรับร้านค้าและฟรีแลนซ์ไทย"
+    intro="สร้าง QR พร้อมเพย์ คำนวณภาษี หรือออกใบแจ้งหนี้ได้ฟรี ไม่ต้องสมัครสมาชิก"
+    placeholder="พร้อมเพย์ ภาษี…"
+    empty="ไม่พบเครื่องมือที่ตรงกัน ลองใช้คำค้นอื่น"
+    links={[
+      ['/th/land-unit-converter', 'หน่วยที่ดิน'],
+      ['/th/buddhist-year-converter', 'แปลง พ.ศ.'],
+      ['/th/social-security-calculator', 'ประกันสังคม'],
+    ]}
+  />
+  {groups.map(([title, tools]) => <Directory {title} {tools} />)}
+  <div class="container"><AdSlot /></div>
   <section class="container" style="padding-bottom:56px"><div class="content-section">
     <h2>เครื่องมือเหล่านี้เหมาะกับใคร</h2>
     <p>ร้านค้าออนไลน์ ร้านเล็ก ๆ และฟรีแลนซ์ที่ต้องออกเอกสาร รับเงิน และคำนวณภาษีเองโดยไม่มีนักบัญชีประจำ เส้นทางที่ใช้ง่ายที่สุดคือ ออก<a href="/th/invoice-generator">ใบแจ้งหนี้</a>ให้ลูกค้า แนบ<a href="/th/promptpay-qr">QR พร้อมเพย์</a>สำหรับรับเงิน แล้วเช็กยอดหลัง<a href="/th/vat-withholding-calculator">หัก ณ ที่จ่าย</a>ก่อนยืนยันยอดรับสุทธิ</p>
@@ -58,10 +69,3 @@ schema.push({ '@context': 'https://schema.org', '@type': 'ItemList', itemListEle
     <details class="faq-item"><summary>ฟรีแลนซ์ต้องยื่นภาษีเมื่อไหร่?</summary><p class="faq-answer">ภาษีที่ถูกหัก ณ ที่จ่ายเป็นเพียงการจ่ายล่วงหน้า ไม่ใช่ภาษีสุดท้าย ยังต้องยื่นแบบภาษีเงินได้บุคคลธรรมดาประจำปีและนำ 50 ทวิ มาเครดิต กำหนดเวลาและแบบที่ใช้ให้ตรวจสอบที่ <a href="https://www.rd.go.th/landing.html" rel="noopener">rd.go.th</a> ก่อนยื่นทุกครั้ง</p></details>
   </div></section>
 </BaseLayout>
-<style>
-  .eyebrow { font-size:.75rem; font-weight:750; letter-spacing:.1em; color:var(--primary-dark); }
-  .tools { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:16px; padding-bottom:48px; }
-  .tool { display:grid; gap:6px; padding:22px; text-decoration:none; color:var(--text); }
-  .tool strong { font-size:1.1rem; color:var(--primary-dark); }
-  .tool span { color:var(--text-secondary); }
-</style>

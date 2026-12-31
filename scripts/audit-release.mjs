@@ -94,17 +94,17 @@ for (const [path, market, lang] of samples) {
 // minimum width, nav items collapse at breakpoints instead of truncating.
 const cssFiles = readdirSync(join(dist, '_astro')).filter((n) => n.endsWith('.css'));
 const css = cssFiles.map((n) => readFileSync(join(dist, '_astro', n), 'utf8')).join('\n');
+// Astro inlines small component styles in the generated document.
+const homeStyles = [...readFileSync(fileFor('/'), 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)]
+  .map(m => m[1]).join('\n');
 if (!/\.header-search input\{[^}]*min-width:\s*176px/.test(css)) problems.push('CSS: search input min-width:176px guard missing (placeholder truncation risk)');
 for (const bp of ['1180px', '1080px', '860px']) {
   if (!css.includes(`@media (width<=${bp})`)) problems.push(`CSS: nav collapse breakpoint ${bp} missing (nav overflow risk)`);
 }
 
-// 8. Contrast & token pairing (2026-12-14 /id white-on-light incident:
-// ke/id shipped without --market tokens, the hero gradient declaration was
-// invalid, and white hero text landed on the light page background; dark
-// mode also brightened --market until hero-end white text fell to ~1.7:1).
-// Every market must define --market/--market-soft in BOTH modes, and the
-// key foreground/background token pairs must meet WCAG AA (4.5:1 text).
+// 8. Check the actual brand palette, including the finder background.
+// Read both modes from CSS, so a palette change cannot silently leave
+// this test checking hard-coded colours from an older design.
 const srcCss = readFileSync('src/styles/global.css', 'utf8');
 const lum = (hex) => {
   const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -115,50 +115,41 @@ const contrast = (a, b) => {
   const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 };
-const mix = (c1, p, c2) => '#' + [1, 3, 5].map((i) =>
-  Math.round(parseInt(c1.slice(i, i + 2), 16) * p + parseInt(c2.slice(i, i + 2), 16) * (1 - p))
-    .toString(16).padStart(2, '0')).join('');
 const markets = ['us', 'ph', 'th', 'es', 'ar', 'uk', 'ng', 'ke', 'id', 'vi'];
-const darkStart = srcCss.indexOf('--primary: #3ec6a7'); // v4 dark palette block (earlier dark blocks exist)
-const tokenFor = (cssText, market) => {
-  const m = cssText.match(new RegExp(`body\\[data-market="${market}"\\] \\{ --market: (#[0-9a-f]{6}); --market-soft: (#[0-9a-f]{6}); \\}`));
-  return m ? { market: m[1], soft: m[2] } : null;
-};
+const paletteBlocks = [...srcCss.matchAll(/:root\s*\{([^{}]+)\}/g)].filter(m => m[1].includes('--primary-soft:'));
+if (paletteBlocks.length !== 2) problems.push('CSS: expected light and dark palettes');
 const contrastRows = [];
-for (const [mode, cssText, bg, surface, text] of [
-  ['light', srcCss.slice(0, darkStart), '#fafaf7', '#ffffff', '#17211c'],
-  ['dark', srcCss.slice(darkStart), '#0e1513', '#16201d', '#edf3f0'],
-]) {
+const tokens = block => Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[a-f0-9]{6})\s*;/gi)].map(m => [m[1],m[2]]));
+const base = tokens(paletteBlocks[0]?.[1] || '');
+for (const [index, block] of paletteBlocks.entries()) {
+  const mode = index ? 'dark' : 'light';
+  const palette = tokens(block[1]);
+  const scope = srcCss.slice(block.index, paletteBlocks[index + 1]?.index);
   for (const market of markets) {
-    const tok = tokenFor(cssText, market);
-    if (!tok) { problems.push(`CSS ${mode}: market "${market}" missing --market/--market-soft tokens (hero gradient would break)`); continue; }
-    const heroEnd = mix(tok.market, 0.4, '#0c2b26');
+    const section = scope.split('body[data-market="' + market + '"] {')[1]?.split('}')[0];
+    const local = tokens(section || '');
     const pairs = [
-      ['eyebrow-on-bg', contrast(tok.market, bg)],
-      ['text-on-market-soft', contrast(text, tok.soft)],
-      ['hero-white-on-end', contrast('#ffffff', heroEnd)],
-      ['hero-eyebrow-on-end', contrast('#ffecb3', heroEnd)],
+      ['market/bg', local.market, palette.bg],
+      ['text/market-soft', palette.text, local['market-soft']],
+      ['title/finder', palette.text, palette['primary-soft']],
+      ['intro/finder', palette['text-secondary'], palette['primary-soft']],
+      ['links/finder', palette.primary, palette['primary-soft']],
+      ['label/button', palette['on-primary'], palette.primary],
+      ['white/action', '#ffffff', base.action],
+      ['muted/bg', palette['text-muted'], palette.bg],
+      ['muted/surface', palette['text-muted'], palette.surface],
+      ['results', palette['primary-dark'], palette['primary-soft']],
     ];
-    for (const [name, ratio] of pairs) {
+    const ratios = pairs.map(([name, fg, bg]) => {
+      if (!fg || !bg) { problems.push(`CSS: missing ${mode}/${market} token for ${name}`); return 0; }
+      const ratio = contrast(fg, bg);
       if (ratio < 4.5) problems.push(`contrast ${mode}/${market} ${name} ${ratio.toFixed(2)}:1 < 4.5:1`);
-    }
-    contrastRows.push(`| ${market} | ${mode} | ${pairs.map(([, r]) => r.toFixed(2)).join(' / ')} |`);
+      return ratio;
+    });
+    contrastRows.push(`| ${market} | ${mode} | ${Math.min(...ratios).toFixed(2)}:1 |`);
   }
 }
-// Hero gradient must keep the dark-mix formula + solid fallback in shipped CSS.
-if (!/\.hero-band\{[^}]*background:#0c2b26/.test(css)) problems.push('CSS: .hero-band solid dark fallback missing');
-if (!css.includes('color-mix(in srgb, var(--market,#146356) 40%, #0c2b26)')) problems.push('CSS: .hero-band gradient must mix --market 40% into #0c2b26 (contrast guard)');
-// Button text token pairs + body text pairs, both modes.
-for (const [name, fg, bg] of [
-  ['light on-primary/primary', '#ffffff', '#146356'],
-  ['dark on-primary/primary', '#0b1714', '#3ec6a7'],
-  ['btn-primary white/gradient-end', '#ffffff', '#1a7a68'],
-  ['light muted/bg', '#5f6f66', '#fafaf7'],
-  ['dark muted/bg', '#93a79c', '#0e1513'],
-]) {
-  const ratio = contrast(fg, bg);
-  if (ratio < 4.5) problems.push(`contrast ${name} ${ratio.toFixed(2)}:1 < 4.5:1`);
-}
+if (!/\.finder[^{}]*\{[^}]*background:var\(--primary-soft\)/.test(css + homeStyles)) problems.push('CSS: missing finder background');
 // No undefined CSS variables anywhere in src (undefined var = invalid
 // declaration silently dropped, the same failure class as the hero bug).
 const definedVars = new Set([...srcCss.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]));
@@ -201,7 +192,7 @@ for (const [url, alternates] of alternatesByCanonical) {
   }
 }
 
-console.log('| 市场 | 模式 | eyebrow/bg · text/soft · hero白字/尾端 · hero眉标/尾端 |');
+console.log('| 市场 | 模式 | 最低文字对比度 |');
 console.log('|---|---|---|');
 console.log(contrastRows.join('\n'));
 console.log('| 抽查页 | 市场 | 结果 |\n|---|---|---|');

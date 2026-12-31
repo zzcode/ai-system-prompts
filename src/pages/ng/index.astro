@@ -1,14 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Finder from '../../components/Finder.astro';
+import Directory from '../../components/Directory.astro';
 import AdSlot from '../../components/AdSlot.astro';
-const tools = [
-  ['/ng/jamb-aggregate-calculator', 'JAMB Aggregate Score Calculator', 'UTME + Post-UTME aggregate with custom weights, any Post-UTME maximum and optional O\'Level points.'],
-  ['/ng/post-utme-score-needed', 'What Post-UTME Score Do I Need?', 'Work backwards from a target aggregate to the exact Post-UTME score required — and whether it is reachable.'],
-  ['/ng/ui-aggregate-calculator', 'UI Aggregate Calculator (Ibadan)', 'University of Ibadan 50/50 model: (UTME ÷ 8) + (Post-UTME ÷ 2).'],
-  ['/ng/olevel-points-calculator', 'O\'Level Points Calculator', 'Best five WAEC/NECO grades to points on the 20- or 40-point scale your school publishes.'],
-  ['/ng/payment-reminder-generator', 'Payment Reminder Email', 'Polite, firm or final reminder for overdue invoices, with late-interest calculation.'],
-  ['/ng/paye-salary-calculator', 'PAYE Salary Calculator 2026', 'Net pay under the Nigeria Tax Act 2025: ₦800,000 tax-free, pension, NHF and rent relief.'],
+const groups: [string, string[][]][] = [
+  ['University admissions', [
+    ['/ng/jamb-aggregate-calculator', 'JAMB Aggregate Score Calculator', 'UTME + Post-UTME aggregate with custom weights, any Post-UTME maximum and optional O\'Level points.'],
+    ['/ng/post-utme-score-needed', 'What Post-UTME Score Do I Need?', 'Work backwards from a target aggregate to the exact Post-UTME score required — and whether it is reachable.'],
+    ['/ng/ui-aggregate-calculator', 'UI Aggregate Calculator (Ibadan)', 'University of Ibadan 50/50 model: (UTME ÷ 8) + (Post-UTME ÷ 2).'],
+    ['/ng/olevel-points-calculator', 'O\'Level Points Calculator', 'Best five WAEC/NECO grades to points on the 20- or 40-point scale your school publishes.'],
+  ]],
+  ['Pay and billing', [
+    ['/ng/paye-salary-calculator', 'PAYE Salary Calculator 2026', 'Net pay under the Nigeria Tax Act 2025: ₦800,000 tax-free, pension, NHF and rent relief.'],
+    ['/ng/payment-reminder-generator', 'Payment Reminder Email', 'Polite, firm or final reminder for overdue invoices, with late-interest calculation.'],
+  ]],
 ];
+const tools = groups.flatMap(([, entries]) => entries);
 const faq = [
   ["Which aggregate formula does my school use?", "There is no national formula. Common models are 50/50 (UTME + Post-UTME), 50/40/10 and 50/30/20 (adding O'Level points). Confirm the weights in your institution's screening notice on its admission portal, then enter them in the JAMB aggregate calculator."],
   ["How is PAYE calculated under the 2026 tax law?", "The first ₦800,000 of annual chargeable income is tax-free, then 15% to 25% bands apply after pension, NHF/NHIS and rent-relief deductions. The PAYE calculator shows every line so you can check your payslip."],
@@ -16,30 +23,24 @@ const faq = [
   ["Do you predict admission or publish cut-off marks?", "No. Cut-offs change every session with applicant numbers and slots, so we do not publish rumoured figures or admission chances. Use the target calculator with a cut-off your institution has actually published."],
 ];
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Nigeria Admission Aggregate & PAYE Calculators', url: 'https://www.kodatools.com/ng', inLanguage: 'en-NG' },
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Nigeria admission and salary calculators', url: 'https://www.kodatools.com/ng', inLanguage: 'en-NG' },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Nigeria tools', item: 'https://www.kodatools.com/ng' }] },
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
 ];
 ---
 <BaseLayout lang="en-NG" title="Nigeria Calculators — JAMB Aggregate & PAYE 2026 | KodaTools" description="Free Nigeria tools: JAMB aggregate, Post-UTME target and UI aggregate calculators, O'Level points and PAYE net salary for 2026. No sign-up, phone-friendly." schema={schema} alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'en-KE', href: 'https://www.kodatools.com/ke' }, { hreflang: 'id', href: 'https://www.kodatools.com/id' }, { hreflang: 'vi', href: 'https://www.kodatools.com/vi' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
-  <section class="hero-band">
-    <div class="container">
-      <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Nigeria tools</span></nav>
-      <p class="eyebrow">Nigeria · Free · No sign-up</p>
-      <h1>Nigeria admission &amp; salary numbers, checked properly</h1>
-      <p class="intro">First confirm which formula your institution uses — there is no national JAMB aggregate formula — then calculate. Plus net pay under the 2026 Nigeria Tax Act, line by line against your payslip.</p>
-      <div class="trust-row"><span>Works on any phone</span><span>Formulas shown, dated</span><span>Nothing uploaded</span></div>
-    </div>
-  </section>
-  <section class="container section-pad" aria-labelledby="ng-tools">
-    <p class="eyebrow">Nigeria tools</p>
-    <h2 class="section-title" id="ng-tools">Pick your calculation</h2>
-    <div class="feature-grid">
-      {tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Open tool →</a></article>)}
-    </div>
-    <AdSlot />
-  </section>
+  <Finder
+    market="ng"
+    title="Nigeria admission and salary calculators"
+    intro="Check JAMB and Post-UTME scores using your university’s formula, or estimate your monthly take-home pay in naira."
+    placeholder="JAMB, PAYE…"
+    links={[
+      ['/ng/paye-salary-calculator', 'Calculate take-home pay'],
+    ]}
+  />
+  {groups.map(([title, tools]) => <Directory {title} {tools} />)}
+  <div class="container"><AdSlot /></div>
   <section class="container" style="padding-bottom:56px">
     <div class="content-section">
       <h2>Three aggregate models — pick yours first</h2>
@@ -54,7 +55,3 @@ const schema = [
     </div>
   </section>
 </BaseLayout>
-<style>
-  .hero-band .breadcrumb, .hero-band .breadcrumb a { color: rgba(255, 255, 255, 0.85); }
-  .hero-band .breadcrumb a:hover { color: #fff; text-decoration: underline; }
-</style>

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { detectLocale, autoRedirectTarget, LOCALE_HUBS } from '../src/lib/locale.js';
+import { detectLocale, suggestedMarket, LOCALE_HUBS } from '../src/lib/locale.js';
 
 test('browser language maps to its market', () => {
   assert.equal(detectLocale(['th-TH']), 'th');
@@ -22,29 +22,12 @@ test('detection respects the browser priority order', () => {
   assert.equal(detectLocale(['th-TH', 'en-US']), 'th');
 });
 
-test('auto jump only on first homepage visit', () => {
-  assert.equal(autoRedirectTarget({ pathname: '/', languageTags: ['th-TH'] }), '/th');
-  assert.equal(autoRedirectTarget({ pathname: '/', languageTags: ['en-GB'] }), '/uk');
-  assert.equal(autoRedirectTarget({ pathname: '/', languageTags: ['en-US'] }), null);
-  // Inner pages never redirect: shared links and SEO stay intact.
-  assert.equal(autoRedirectTarget({ pathname: '/ph/invoice-generator', languageTags: ['th-TH'] }), null);
-  assert.equal(autoRedirectTarget({ pathname: '/finance', languageTags: ['es-MX'] }), null);
-});
-
-test('manual preference outranks browser language, no more auto jumps', () => {
-  assert.equal(
-    autoRedirectTarget({ pathname: '/', languageTags: ['th-TH'], preference: 'us' }),
-    null,
-  );
-  assert.equal(
-    autoRedirectTarget({ pathname: '/', languageTags: ['es-MX'], preference: 'ph' }),
-    null,
-  );
-  // The one automatic match does not repeat (no homepage trap).
-  assert.equal(
-    autoRedirectTarget({ pathname: '/', languageTags: ['th-TH'], autoDone: true }),
-    null,
-  );
+test('the home suggestion respects an explicit choice and ignores invalid preferences', () => {
+  assert.equal(suggestedMarket(['en-GB']), 'uk');
+  assert.equal(suggestedMarket(['th-TH'], 'us'), null);
+  assert.equal(suggestedMarket(['es-MX'], 'ph'), 'ph');
+  assert.equal(suggestedMarket(['en-KE'], 'constructor'), 'ke');
+  assert.equal(suggestedMarket(['en-US']), null);
 });
 
 test('every locale has a hub', () => {

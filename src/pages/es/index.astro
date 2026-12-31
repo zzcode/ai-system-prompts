@@ -1,69 +1,80 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Finder from '../../components/Finder.astro';
+import Directory from '../../components/Directory.astro';
 import AdSlot from '../../components/AdSlot.astro';
-const groups = [
-  ['Calculadoras y validadores', [
-    ['/es/puentes-2027', 'Puentes 2027 — España', 'Calendario laboral 2027: 1 día en diciembre da 5 de descanso; 7 días de vacaciones dan 24. Planifica tus puentes.'],
-    ['/es/calculadora-aguinaldo', 'Calculadora de aguinaldo — México', 'Pago antes del 20 de diciembre. 15 días de salario, parte proporcional y monto exento de ISR.'],
-    ['/es/calculadora-prima-servicios-colombia', 'Prima de servicios — Colombia', 'Prima de diciembre: a más tardar el 20 de diciembre. Proporcional a los días trabajados.'],
-    ['/es/calculadora-itp-vivienda', 'Calculadora de ITP — España', 'Impuesto de transmisiones al comprar vivienda usada: tipo de cada comunidad y valor de referencia.'],
+const groups: [string, string[][]][] = [
+  ['México', [
     ['/es/calculadora-finiquito', 'Calculadora de finiquito — México', 'Salarios pendientes, aguinaldo y vacaciones proporcionales, prima e indemnización.'],
-    ['/es/calculadora-liquidacion-colombia', 'Calculadora de liquidación — Colombia', 'Cesantías, intereses, prima, vacaciones e indemnización con el SMMLV 2026.'],
-    ['/es/calculadora-indemnizacion-despido-colombia', 'Indemnización por despido — Colombia', 'Artículo 64: según tipo de contrato y salario.'],
+    ['/es/calculadora-aguinaldo', 'Calculadora de aguinaldo — México', 'Pago antes del 20 de diciembre. 15 días de salario, parte proporcional y monto exento de ISR.'],
     ['/es/validar-curp', 'Validar CURP', 'Comprueba los 18 caracteres y el dígito verificador de tu CURP antes de un trámite.'],
     ['/es/validar-clabe', 'Validar CLABE', 'Verifica el dígito de control de una CLABE interbancaria antes de transferir.'],
+    ['/es/carta-de-renuncia-mexico', 'Carta de renuncia — México', 'Formato breve y correcto para entregar a tu patrón, sin renunciar a tu finiquito.'],
+  ]],
+  ['Colombia', [
+    ['/es/calculadora-liquidacion-colombia', 'Calculadora de liquidación — Colombia', 'Cesantías, intereses, prima, vacaciones e indemnización con el SMMLV 2026.'],
+    ['/es/calculadora-prima-servicios-colombia', 'Prima de servicios — Colombia', 'Prima de diciembre: a más tardar el 20 de diciembre. Proporcional a los días trabajados.'],
+    ['/es/calculadora-indemnizacion-despido-colombia', 'Indemnización por despido — Colombia', 'Artículo 64: según tipo de contrato y salario.'],
+    ['/es/carta-de-renuncia-colombia', 'Carta de renuncia — Colombia', 'Modelo con el preaviso de 30 días calendario.'],
+    ['/es/solicitud-permiso-laboral-colombia', 'Solicitud de permiso — Colombia', 'Licencia por luto de 5 días hábiles y demás licencias remuneradas.'],
+    ['/es/carta-de-recomendacion-colombia', 'Recomendación y certificación — Colombia', 'Certificación laboral obligatoria y carta de recomendación.'],
+    ['/es/carta-de-cobro-colombia', 'Carta de cobro — Colombia', 'Con los plazos justos de 45 días de la Ley 2024 de 2020.'],
+  ]],
+  ['Perú', [
+    ['/es/carta-de-renuncia-peru', 'Carta de renuncia — Perú', 'Modelo con el preaviso de 30 días y la solicitud de exoneración, listo para firmar.'],
+    ['/es/solicitud-permiso-laboral-peru', 'Solicitud de permiso — Perú', 'Licencia por fallecimiento de 5 días, vacaciones y permiso personal.'],
+    ['/es/carta-de-recomendacion-peru', 'Recomendación y certificado — Perú', 'Certificado de trabajo en 48 horas y carta de recomendación laboral.'],
+    ['/es/carta-de-cobro-peru', 'Carta de cobranza — Perú', 'Factura vencida en tres tonos: amable, formal y previa a carta notarial.'],
+  ]],
+  ['España', [
+    ['/es/calculadora-itp-vivienda', 'Calculadora de ITP — España', 'Impuesto de transmisiones al comprar vivienda usada: tipo de cada comunidad y valor de referencia.'],
+    ['/es/puentes-2027', 'Puentes 2027 — España', 'Calendario laboral 2027: 1 día en diciembre da 5 de descanso; 7 días de vacaciones dan 24. Planifica tus puentes.'],
+    ['/es/carta-de-renuncia-espana', 'Carta de renuncia — España', 'Dimisión / baja voluntaria con el preaviso de tu convenio colectivo.'],
+    ['/es/solicitud-permiso-laboral-espana', 'Permiso retribuido — España', 'Matrimonio 15 días, familiar grave 5, fallecimiento 2+2, mudanza 1.'],
+    ['/es/carta-de-cobro-espana', 'Reclamación de deuda — España', 'Factura impagada entre empresas: mora automática, intereses y 40 € de costes.'],
+  ]],
+  ['Argentina y Chile', [
+    ['/es/carta-de-renuncia-argentina', 'Carta de renuncia — Argentina', 'Texto breve para el telegrama laboral gratuito, con preaviso de 15 días.'],
+    ['/es/carta-de-renuncia-chile', 'Carta de renuncia — Chile', 'Modelo con aviso de 30 días y ratificación ante ministro de fe.'],
+  ]],
+  ['Facturas, recibos y otras herramientas', [
+    ['/es/factura', 'Generador de facturas', 'Completa los datos, elige el impuesto de tu país y descarga o imprime tu factura en PDF.'],
+    ['/es/recibo', 'Generador de recibos', 'Recibo de pago sencillo con monto en número y en letra, para imprimir o enviar por WhatsApp.'],
+    ['/es/convertir-numero-a-letra', 'Convertir número a letra', 'Escribe una cantidad y obtén cómo se escribe en pesos, euros o soles, con centavos.'],
+    ['/es/recordatorio-de-pago', 'Recordatorio de pago', 'Cobra una factura vencida en tres tonos, con intereses de mora opcionales.'],
+    ['/es/generador-tarjeta-2026', 'Tarjeta Mi 2026', 'Tu resumen del año en una tarjeta lista para compartir.'],
+  ]],
+  ['Herramientas de IA', [
     ['/es/contador-de-tokens', 'Contador de tokens IA', 'Estima tokens y costo de API de un texto en español, sin subirlo a ningún servidor.'],
     ['/es/generador-llms-txt', 'Generador de llms.txt', 'Crea y valida el llms.txt de tu sitio para asistentes de IA.'],
     ['/es/comprobar-modelos-openai-retirados', 'Modelos OpenAI retirados', 'gpt-4o y gpt-4.1 se apagan el 14 de enero de 2027. Pega tu código y comprueba si tu bot está afectado.'],
     ['/es/comprobar-solicitudes-claude-5-6', 'Solicitudes Claude 5.6', 'Opus 5.6 y Sonnet 5.6 ya están aquí. Pega tu solicitud API y detecta qué dará 400 antes de cambiar de modelo.'],
     ['/es/validador-skill-md', 'Validador de SKILL.md', 'Revisa tu skill de agente contra la especificación: name, description, campos y patrones de riesgo.'],
   ]],
-  ['Cartas laborales', [
-    ['/es/carta-de-renuncia-peru', 'Carta de renuncia — Perú', 'Modelo con el preaviso de 30 días y la solicitud de exoneración, listo para firmar.'],
-    ['/es/carta-de-renuncia-mexico', 'Carta de renuncia — México', 'Formato breve y correcto para entregar a tu patrón, sin renunciar a tu finiquito.'],
-    ['/es/carta-de-renuncia-colombia', 'Carta de renuncia — Colombia', 'Modelo con el preaviso de 30 días calendario.'],
-    ['/es/carta-de-renuncia-argentina', 'Carta de renuncia — Argentina', 'Texto breve para el telegrama laboral gratuito, con preaviso de 15 días.'],
-    ['/es/carta-de-renuncia-chile', 'Carta de renuncia — Chile', 'Modelo con aviso de 30 días y ratificación ante ministro de fe.'],
-    ['/es/carta-de-renuncia-espana', 'Carta de renuncia — España', 'Dimisión / baja voluntaria con el preaviso de tu convenio colectivo.'],
-    ['/es/solicitud-permiso-laboral-peru', 'Solicitud de permiso — Perú', 'Licencia por fallecimiento de 5 días, vacaciones y permiso personal.'],
-    ['/es/solicitud-permiso-laboral-colombia', 'Solicitud de permiso — Colombia', 'Licencia por luto de 5 días hábiles y demás licencias remuneradas.'],
-    ['/es/solicitud-permiso-laboral-espana', 'Permiso retribuido — España', 'Matrimonio 15 días, familiar grave 5, fallecimiento 2+2, mudanza 1.'],
-    ['/es/carta-de-recomendacion-peru', 'Recomendación y certificado — Perú', 'Certificado de trabajo en 48 horas y carta de recomendación laboral.'],
-    ['/es/carta-de-recomendacion-colombia', 'Recomendación y certificación — Colombia', 'Certificación laboral obligatoria y carta de recomendación.'],
-  ]],
-  ['Documentos y cobros', [
-    ['/es/factura', 'Generador de facturas', 'Completa los datos, elige el impuesto de tu país y descarga o imprime tu factura en PDF.'],
-    ['/es/recibo', 'Generador de recibos', 'Recibo de pago sencillo con monto en número y en letra, para imprimir o enviar por WhatsApp.'],
-    ['/es/carta-de-cobro-peru', 'Carta de cobranza — Perú', 'Factura vencida en tres tonos: amable, formal y previa a carta notarial.'],
-    ['/es/carta-de-cobro-colombia', 'Carta de cobro — Colombia', 'Con los plazos justos de 45 días de la Ley 2024 de 2020.'],
-    ['/es/carta-de-cobro-espana', 'Reclamación de deuda — España', 'Factura impagada entre empresas: mora automática, intereses y 40 € de costes.'],
-    ['/es/recordatorio-de-pago', 'Recordatorio de pago', 'Cobra una factura vencida en tres tonos, con intereses de mora opcionales.'],
-    ['/es/generador-tarjeta-2026', 'Tarjeta Mi 2026', 'Tu resumen del año en una tarjeta lista para compartir.'],
-    ['/es/convertir-numero-a-letra', 'Convertir número a letra', 'Escribe una cantidad y obtén cómo se escribe en pesos, euros o soles, con centavos.'],
-  ]],
 ];
-const allTools = groups.flatMap(([, tools]) => tools);
+const tools = groups.flatMap(([, entries]) => entries);
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Herramientas gratuitas en español, listas en un minuto', url: 'https://www.kodatools.com/es', inLanguage: 'es' },
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Calculadoras y documentos en español', url: 'https://www.kodatools.com/es', inLanguage: 'es' },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: "¿Qué hago si no me pagaron el aguinaldo? (México)", acceptedAnswer: { '@type': 'Answer', text: "El aguinaldo mínimo es de 15 días de salario y debe pagarse antes del 20 de diciembre (art. 87 LFT). Calcula lo que te corresponde en la calculadora de aguinaldo, pídelo por escrito y, si no te pagan, acude a la PROFEDET: su asesoría es gratuita (gob.mx/profedet). Tienes un año para reclamar desde que era exigible." } }, { '@type': 'Question', name: "¿Me toca finiquito si renuncio? (México)", acceptedAnswer: { '@type': 'Answer', text: "Sí. Al renunciar te corresponde finiquito: salarios pendientes, aguinaldo proporcional, vacaciones no gozadas y prima vacacional del 25%. La indemnización por despido injustificado es otra cosa. Calcúlalo en la calculadora de finiquito antes de firmar." } }, { '@type': 'Question', name: "¿Las cartas sirven para mi país?", acceptedAnswer: { '@type': 'Answer', text: "Están adaptadas por país: renuncia para Perú, México, Colombia, Argentina, Chile y España. No uses el modelo de un país en otro; CURP y CLABE son solo de México." } }, { '@type': 'Question', name: "¿Mis datos se suben a un servidor?", acceptedAnswer: { '@type': 'Answer', text: "No. Los cálculos y documentos se generan en tu propio navegador; al cerrar la página, la información desaparece. Puedes imprimir o guardar en PDF desde tu navegador." } }] },
-  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: allTools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
 ];
 ---
 <BaseLayout lang="es" title="Herramientas gratis en español: facturas y cartas" description="Facturas, números a letra, cartas de renuncia, permiso, recomendación y cobro para Perú, Colombia y España, y validador CURP/CLABE. Gratis, sin subir datos." alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'en-KE', href: 'https://www.kodatools.com/ke' }, { hreflang: 'id', href: 'https://www.kodatools.com/id' }, { hreflang: 'vi', href: 'https://www.kodatools.com/vi' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={schema}>
-  <section class="hero-band"><div class="container">
-    <nav class="breadcrumb"><a href="/">Inicio</a><span class="sep">/</span><span>Herramientas en español</span></nav>
-    <p class="eyebrow">Español · Gratis · Sin registro</p>
-    <h1>Herramientas gratuitas en español, listas en un minuto</h1>
-    <p class="intro">Cartas laborales por país (renuncia, permiso, recomendación), documentos y cartas de cobro, y calculadoras y validadores. Todo funciona en tu navegador: no necesitas registrarte y tus datos no se envían a ningún servidor.</p>
-    <div class="trust-row"><span>Imprimir o guardar en PDF</span><span>Compartir por WhatsApp</span><span>Funciona en tu móvil</span></div>
-  </div></section>
-  {groups.map(([group, tools]) => (
-    <section class="container section-pad"><p class="eyebrow">{group}</p><h2 class="section-title">{group}</h2>
-      <div class="feature-grid">{tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Abrir herramienta →</a></article>)}</div>
-    </section>
-  ))}
-  <section class="container"><AdSlot /></section>
+  <Finder
+    market="es"
+    title="Calculadoras y documentos en español"
+    intro="Calcula tu finiquito, prepara una carta de renuncia o crea una factura. Busca por país o por trámite."
+    placeholder="Trámite o país…"
+    empty="No hay coincidencias. Prueba con otra palabra."
+    links={[
+      ['/es/factura', 'Facturas'],
+      ['/es/convertir-numero-a-letra', 'Número a letra'],
+      ['/es/recibo', 'Recibos'],
+    ]}
+  />
+  {groups.map(([title, tools]) => <Directory {title} {tools} />)}
+  <div class="container"><AdSlot /></div>
   <section class="container" style="padding-bottom:56px"><div class="content-section">
     <h2>Preguntas frecuentes</h2>
     <details class="faq-item"><summary>¿Qué hago si no me pagaron el aguinaldo? (México)</summary><p class="faq-answer">El aguinaldo mínimo es de 15 días de salario y debe pagarse antes del 20 de diciembre (art. 87 LFT). Calcula lo que te corresponde en la <a href="/es/calculadora-aguinaldo">calculadora de aguinaldo</a>, pídelo por escrito y, si no te pagan, acude a la PROFEDET: su asesoría es gratuita (<a href="https://www.gob.mx/profedet" rel="noopener">gob.mx/profedet</a>). Tienes un año para reclamar desde que era exigible.</p></details>
@@ -73,7 +84,3 @@ const schema = [
     <p class="source-note">Última revisión: 14 de diciembre de 2026.</p>
   </div></section>
 </BaseLayout>
-<style>
-  .hero-band .breadcrumb, .hero-band .breadcrumb a { color: rgba(255, 255, 255, 0.85); }
-  .hero-band .breadcrumb a:hover { color: #fff; text-decoration: underline; }
-</style>

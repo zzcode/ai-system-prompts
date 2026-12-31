@@ -1,42 +1,52 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Finder from '../../components/Finder.astro';
+import Directory from '../../components/Directory.astro';
 import AdSlot from '../../components/AdSlot.astro';
-const tools = [
-  ['/uk/annual-leave-planner-2027', 'Annual Leave Planner 2027', '7 leave days → 19 days off. Easter and Christmas bridges around England & Wales bank holidays, ranked for your budget.'],
-  ['/uk/amount-in-words', 'Amount in Words (Pounds & Pence)', 'Cheque-ready British English: £342.50 becomes “Three hundred and forty-two pounds and fifty pence only”.'],
-  ['/uk/take-home-pay-calculator', 'Take-Home Pay Calculator 2026/27', 'Salary after income tax, National Insurance, pension and student loan — England, Wales & NI rates.'],
-  ['/uk/maternity-allowance-calculator', 'Maternity Allowance Calculator', 'SMP vs Maternity Allowance vs occupational pay, plus savings planning.'],
-  ['/uk/student-loan-repayment-calculator', 'Student Loan Repayment Calculator 2026/27', 'Plan 1, 2, 4, 5 and postgraduate repayments, plus pay-it-off vs write-off projection.'],
-  ['/uk/stamp-duty-calculator', 'Stamp Duty Calculator (SDLT)', 'England & NI stamp duty: first-time relief to £500,000, +5% additional property, +2% non-resident.'],
-  ['/uk/inheritance-tax-calculator', 'Inheritance Tax Calculator', '£325,000 nil-rate band plus £175,000 residence band, spouse transfer, £2m taper — step by step.'],
-  ['/uk/self-assessment-penalty-calculator', 'Self Assessment Penalty Calculator', 'Late filing £100 plus £10 a day, 5% late payment charges and 8.00% interest, split out. Paper vs online deadlines.'],
-  ['/uk/dividend-tax-calculator', 'Dividend Tax Calculator 2026/27', '£500 allowance, then 10.75%, 35.75% and 39.35%. Director salary mix, Scotland and pension band extension.'],
-  ['/uk/making-tax-digital-checker', 'Making Tax Digital Checker', '£50,000, £30,000 and £20,000 start dates, penalty points and late payment charges.'],
-  ['/uk/capital-gains-tax-calculator', 'Capital Gains Tax Calculator 2026/27', '18% and 24% above the £3,000 exempt amount, loss carry-forward, BADR and the 60-day property rule.'],
-  ['/uk/child-benefit-tax-charge-calculator', 'Child Benefit Tax Charge Calculator', 'High Income Child Benefit Charge between £60,000 and £80,000, with pension scenario.'],
-  ['/uk/ai-receptionist-cost-calculator', 'AI Receptionist Cost Calculator', 'AI plan vs hiring a receptionist, plus missed-call value.'],
-  ['/uk/payment-reminder-generator', 'Payment Reminder Email', 'Polite, firm or final reminder for overdue invoices.'],
-  ['/uk/statutory-maternity-pay-calculator', 'Statutory Maternity Pay Calculator', '2026/27 SMP: 90% of average weekly earnings for 6 weeks, then £194.32 a week for 33 weeks.'],
+const groups: [string, string[][]][] = [
+  ['Pay and benefits', [
+    ['/uk/take-home-pay-calculator', 'Take-Home Pay Calculator 2026/27', 'Salary after income tax, National Insurance, pension and student loan — England, Wales & NI rates.'],
+    ['/uk/statutory-maternity-pay-calculator', 'Statutory Maternity Pay Calculator', '2026/27 SMP: 90% of average weekly earnings for 6 weeks, then £194.32 a week for 33 weeks.'],
+    ['/uk/student-loan-repayment-calculator', 'Student Loan Repayment Calculator 2026/27', 'Plan 1, 2, 4, 5 and postgraduate repayments, plus pay-it-off vs write-off projection.'],
+    ['/uk/maternity-allowance-calculator', 'Maternity Allowance Calculator', 'SMP vs Maternity Allowance vs occupational pay, plus savings planning.'],
+    ['/uk/child-benefit-tax-charge-calculator', 'Child Benefit Tax Charge Calculator', 'High Income Child Benefit Charge between £60,000 and £80,000, with pension scenario.'],
+  ]],
+  ['Property and tax', [
+    ['/uk/stamp-duty-calculator', 'Stamp Duty Calculator (SDLT)', 'England & NI stamp duty: first-time relief to £500,000, +5% additional property, +2% non-resident.'],
+    ['/uk/capital-gains-tax-calculator', 'Capital Gains Tax Calculator 2026/27', '18% and 24% above the £3,000 exempt amount, loss carry-forward, BADR and the 60-day property rule.'],
+    ['/uk/inheritance-tax-calculator', 'Inheritance Tax Calculator', '£325,000 nil-rate band plus £175,000 residence band, spouse transfer, £2m taper — step by step.'],
+    ['/uk/dividend-tax-calculator', 'Dividend Tax Calculator 2026/27', '£500 allowance, then 10.75%, 35.75% and 39.35%. Director salary mix, Scotland and pension band extension.'],
+    ['/uk/self-assessment-penalty-calculator', 'Self Assessment Penalty Calculator', 'Late filing £100 plus £10 a day, 5% late payment charges and 8.00% interest, split out. Paper vs online deadlines.'],
+    ['/uk/making-tax-digital-checker', 'Making Tax Digital Checker', '£50,000, £30,000 and £20,000 start dates, penalty points and late payment charges.'],
+  ]],
+  ['Work and paperwork', [
+    ['/uk/annual-leave-planner-2027', 'Annual Leave Planner 2027', '7 leave days → 19 days off. Easter and Christmas bridges around England & Wales bank holidays, ranked for your budget.'],
+    ['/uk/amount-in-words', 'Amount in Words (Pounds & Pence)', 'Cheque-ready British English: £342.50 becomes “Three hundred and forty-two pounds and fifty pence only”.'],
+    ['/uk/ai-receptionist-cost-calculator', 'AI Receptionist Cost Calculator', 'AI plan vs hiring a receptionist, plus missed-call value.'],
+    ['/uk/payment-reminder-generator', 'Payment Reminder Email', 'Polite, firm or final reminder for overdue invoices.'],
+  ]],
 ];
+const tools = groups.flatMap(([, entries]) => entries);
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'UK numbers, checked properly', url: 'https://www.kodatools.com/uk', inLanguage: 'en-GB' },
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'UK pay and tax calculators', url: 'https://www.kodatools.com/uk', inLanguage: 'en-GB' },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'UK tools', item: 'https://www.kodatools.com/uk' }] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: "Which tax year do these tools use?", acceptedAnswer: { '@type': 'Answer', text: "2026/27, using GOV.UK rates and thresholds for employers. Each page states its tax year and links the official source, for example the take-home pay calculator." } }, { '@type': 'Question', name: "Do they work for Scotland?", acceptedAnswer: { '@type': 'Answer', text: "Income tax bands differ in Scotland, so the take-home pay calculator uses England, Wales and Northern Ireland rates and says so on the page. National Insurance, student loans and maternity pay follow UK-wide rules as stated per tool." } }, { '@type': 'Question', name: "Where do the figures come from?", acceptedAnswer: { '@type': 'Answer', text: "GOV.UK published rates: income tax rates and the 2026 to 2027 employer rates and thresholds. Pages show a review date; check GOV.UK if your payslip disagrees." } }] },
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
 ];
 ---
 <BaseLayout lang="en-GB" title="Free UK Tools: Amount in Words & Maternity Pay | KodaTools" description="Free UK tools: take-home pay, student loan repayments, Child Benefit tax charge, maternity pay and amount in words for 2026/27. No sign-up, sources cited." alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'en-KE', href: 'https://www.kodatools.com/ke' }, { hreflang: 'id', href: 'https://www.kodatools.com/id' }, { hreflang: 'vi', href: 'https://www.kodatools.com/vi' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={schema}>
-  <section class="hero-band"><div class="container">
-    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>UK tools</span></nav>
-    <p class="eyebrow">United Kingdom · Free · No sign-up</p>
-    <h1>UK numbers, checked properly</h1>
-    <p class="intro">Small tools for British paperwork and pay — take-home pay, student loan repayments, the Child Benefit tax charge, maternity pay and cheque wording at current GOV.UK rates. Everything runs in your browser.</p>
-    <div class="trust-row"><span>Official sources cited</span><span>£ pounds &amp; pence</span><span>Works on any phone</span></div>
-  </div></section>
-  <section class="container section-pad"><p class="eyebrow">UK tools</p><h2 class="section-title">Pick a tool</h2>
-    <div class="feature-grid">{tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Open tool →</a></article>)}</div>
-    <AdSlot />
-  </section>
+  <Finder
+    market="uk"
+    title="UK pay and tax calculators"
+    intro="Check your take-home pay, compare maternity benefits or work out stamp duty. All tools are free."
+    placeholder="Pay, tax, loans…"
+    links={[
+      ['/uk/stamp-duty-calculator', 'Stamp duty'],
+      ['/uk/amount-in-words', 'Cheque wording'],
+    ]}
+  />
+  {groups.map(([title, tools]) => <Directory {title} {tools} />)}
+  <div class="container"><AdSlot /></div>
   <section class="container" style="padding-bottom:56px"><div class="content-section">
     <h2>Built for UK paperwork and pay</h2>
     <h2>UK tools FAQ</h2>
@@ -46,7 +56,3 @@ const schema = [
     <p>Writing a cheque? Convert the figure with the <a href="/uk/amount-in-words">amount in words tool for pounds and pence</a> so the wording matches the numbers. Expecting a baby? The <a href="/uk/statutory-maternity-pay-calculator">Statutory Maternity Pay calculator</a> works out 2026/27 SMP week by week from your average earnings, using current GOV.UK rates.</p>
   </div></section>
 </BaseLayout>
-<style>
-  .hero-band .breadcrumb, .hero-band .breadcrumb a { color: rgba(255, 255, 255, 0.85); }
-  .hero-band .breadcrumb a:hover { color: #fff; text-decoration: underline; }
-</style>

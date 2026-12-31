@@ -82,6 +82,7 @@ import AdSlot from '../../components/AdSlot.astro';
   </section>
 </BaseLayout>
 <script>
+  import { localDateInput, philippineDate } from '../../lib/document-dates.js';
   import { pesoWords, formatPeso } from '../../lib/amount-words.js';
   import { computeTotals } from '../../lib/ph-documents.js';
   const $ = (id) => document.getElementById(id);
@@ -103,9 +104,8 @@ import AdSlot from '../../components/AdSlot.astro';
   addItem('', 1, '');
   $('add-item').addEventListener('click', () => { addItem(); render(); });
   const today = new Date();
-  $('inv-date').value = today.toISOString().slice(0, 10);
-  const due = new Date(today.getTime() + 15 * 864e5);
-  $('due-date').value = due.toISOString().slice(0, 10);
+  $('inv-date').value = localDateInput(today);
+  $('due-date').value = localDateInput(today, 15);
   function totals() {
     const items = [...itemsEl.querySelectorAll('.item-row')].map((row) => ({
       desc: row.querySelector('.it-desc').value,
@@ -123,7 +123,7 @@ import AdSlot from '../../components/AdSlot.astro';
       + '<div class="doc-meta"><strong>' + esc($('seller').value || 'Your business name') + '</strong>'
       + ($('seller-addr').value ? '<br>' + esc($('seller-addr').value) : '')
       + ($('seller-tin').value ? '<br>TIN: ' + esc($('seller-tin').value) : '') + '</div></div>'
-      + '<div class="doc-meta" style="text-align:right">Invoice no.: <strong>' + esc($('inv-no').value || '—') + '</strong><br>Date: ' + esc($('inv-date').value || '—') + '<br>Due: ' + esc($('due-date').value || '—') + '</div></div>'
+      + '<div class="doc-meta" style="text-align:right">Invoice no.: <strong>' + esc($('inv-no').value || '—') + '</strong><br>Date: ' + philippineDate($('inv-date').value) + '<br>Due: ' + philippineDate($('due-date').value) + '</div></div>'
       + '<p class="doc-meta" style="margin-top:18px">Bill to:<br><strong>' + esc($('buyer').value || 'Client name') + '</strong>'
       + ($('buyer-addr').value ? '<br>' + esc($('buyer-addr').value) : '')
       + ($('buyer-tin').value ? '<br>TIN: ' + esc($('buyer-tin').value) : '') + '</p>'

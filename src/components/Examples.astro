@@ -2,13 +2,13 @@
 interface Props { examples: { label: string; values: Record<string, string | number> }[] }
 const { examples } = Astro.props;
 ---
-<div class="worked-examples" aria-label="Try an example">
-  <p><strong>Try an example</strong> — choose a starting point, then adjust the inputs.</p>
+<details class="worked-examples">
+  <summary>Try an example</summary>
   <div class="example-actions">
     {examples.map(example => <button type="button" class="btn btn-ghost" data-example-values={JSON.stringify(example.values)}>{example.label}</button>)}
   </div>
   <p class="example-status" role="status"></p>
-</div>
+</details>
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-example-values]').forEach(button => {
     button.addEventListener('click', () => {
@@ -28,7 +28,8 @@ const { examples } = Astro.props;
   });
 </script>
 <style>
-.worked-examples { margin-bottom: 24px; }
+.worked-examples { margin-bottom: 10px; }
+.worked-examples summary { width: fit-content; cursor: pointer; font-weight: 650; color: var(--primary-dark); padding-block: 9px; font-size: .94rem; min-height: 44px; }
 .worked-examples p { font-size: .9rem; }
 .example-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .example-actions button { white-space: normal; text-align: left; }

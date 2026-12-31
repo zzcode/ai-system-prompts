@@ -1,0 +1,53 @@
+---
+const paths = {
+  loan: 'M5 2.5h14a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1ZM8 7h8M8 12h.1m3.9 0h.1m3.9 0h.1M8 16.5h.1m3.9 0h.1m4 0h.1',
+  home: 'm2 11 10-8.5L22 11m-17-2v12h14V9M10 21v-7h4v7',
+  savings: 'M3 3v18h18M7 15l5-5 3 3 6-7m-5 0h5v5',
+  heart: 'M20.4 5.3a5.5 5.5 0 0 0-8.4 1 5.5 5.5 0 0 0-8.4-1C.1 9 2.2 13 5 15.7l7 6 7-6c2.8-2.7 4.9-6.7 1.4-10.4ZM5 12h4l1.8-3.5 2.6 7L15 12h4',
+  receipt: 'M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zm4 6h6m-6 4h6',
+  build: 'm2 8 10-5 10 5-10 5zm0 0v8l10 5 10-5V8M12 13v8M7 5.5l10 5V15',
+  work: 'M3 7h18v13H3zM9 7V4h6v3M3 12q9 4 18 0M12 13v3',
+  document: 'M5 2.5h9l5 5v14H5zM14 3v5h5m-10 4h6m-6 4h4',
+  calendar: 'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h.5m4.5 0h.5m4.5 0h.5M7 17.5h.5m4.5 0h.5',
+  code: 'm7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18',
+  qr: 'M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h2v2h-2zm6 0v6h-6M12 6v6H6',
+  study: 'M2 9l10-5 10 5-10 5zM6 12v5q6 5 12 0v-5m4-3v8',
+  wallet: 'M3 8l14-5v5M4 8h17v12H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Zm17 4h-6v4h6',
+  convert: 'M4 7h16l-4-4m4 14H4l4 4',
+};
+function iconFor(href: string): keyof typeof paths {
+  if (/health\//.test(href)) return 'heart';
+  if (/construction\//.test(href)) return 'build';
+  if (/finance\/(?:mortgage|escrow)/.test(href)) return 'home';
+  if (/compound|interest|savings|investment|retirement/.test(href)) return 'savings';
+  if (/tip-calculator|sales-tax|discount/.test(href)) return 'receipt';
+  if (/date-time\//.test(href)) return 'calendar';
+  if (/qr-code|promptpay/.test(href)) return 'qr';
+  if (/everyday\//.test(href)) return 'document';
+  if (/kcse|kuccps|jamb|utme|aggregate|olevel/.test(href)) return 'study';
+  if (/leave|puentes|holiday|weekend|libur|lich-nghi|buddhist-year/.test(href)) return 'calendar';
+  if (/letter|carta-|surat-|quotation|permiso|recordatorio|reminder|pengingat/.test(href)) return 'document';
+  if (/invoice|factura|recibo|receipt|payslip/.test(href)) return 'receipt';
+  if (/amount|terbilang|convert|tafqit|numero|zip-code/.test(href)) return 'convert';
+  if (/salary|net-pay|gaji|luong|take-home|zakat|month-pay|finiquito|aguinaldo|thr$/.test(href)) return 'wallet';
+  if (/stamp-duty|real-estate|vivienda/.test(href)) return 'home';
+  if (/token|openai|md-|[-.]md|claude|mcp|config|detector|karakter|[-/]ai-|rahasia|solicitudes/.test(href)) return 'code';
+  if (/employer|wage|employee|insurance|maternity|contribution|security/.test(href)) return 'work';
+  return 'loan';
+}
+interface Props { name?: keyof typeof paths; href?: string }
+const {href = '', name = iconFor(href)} = Astro.props;
+---
+<span class={'tool-symbol ' + name} aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="25" height="25" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d={paths[name]}/></svg>
+</span>
+<style>
+  .tool-symbol { flex: none; display: grid; place-items: center; border-radius: 13px; width: 48px; height: 48px; color: #2453cf; background: #e9f0ff; }
+  .home,.document,.study { color: #6442b9; background: #f0ebff; }
+  .heart { color: #c43863; background: #ffeaf2; }
+  .build,.work,.calendar { color: #ab5108; background: #fff0db; }
+  .savings,.wallet,.qr { color: #067968; background: #dbf7f1; }
+  .receipt,.convert { color: #066a97; background: #e1f5ff; }
+  @media(prefers-color-scheme:dark) { .tool-symbol { color: #a6c6ff; background: #253962; } }
+  @media(max-width:600px) { .tool-symbol { width: 42px; height: 42px; } }
+</style>

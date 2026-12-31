@@ -1,28 +1,37 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Finder from '../../components/Finder.astro';
+import Directory from '../../components/Directory.astro';
 import AdSlot from '../../components/AdSlot.astro';
-const tools = [
-  ['/id/libur-panjang-2027', 'Libur Panjang 2027 — Perencana Cuti', '7 hari cuti jadi 26 hari libur. Semua jembatan cuti 2027 di sekitar hari libur nasional, diurutkan untuk jatah cuti Anda.'],
-  ['/id/kalkulator-thr', 'Kalkulator THR 2027', 'THR Lebaran/Natal penuh atau prorata dari tanggal mulai kerja, batas bayar H-7, dan perkiraan potongan PPh 21.'],
-  ['/id/ump-2027', 'UMP 2027 Semua Provinsi', 'Upah minimum 2027 berlaku 1 Januari 2027: tabel 38 provinsi, UMK kota industri, dan cek gaji Anda memenuhi upah minimum atau belum.'],
-  ['/id/kalkulator-gaji-bersih', 'Kalkulator Gaji Bersih 2027', 'Take home pay pegawai tetap: PPh 21 TER, potongan BPJS 4%, THR/bonus, dan pratinjau hitungan Desember.'],
-  ['/id/kalkulator-pph21-ter', 'Kalkulator PPh 21 TER & Tabel TER', 'Cek tarif TER kategori A, B, C dari penghasilan bruto dan status PTKP, plus tabel lengkap PP 58/2023.'],
-  ['/id/surat-lamaran-kerja', 'Generator Surat Lamaran, Resign & Izin', 'Buat surat lamaran kerja, surat resign, dan surat izin sakit siap salin, kirim WhatsApp, atau cetak.'],
-  ['/id/terbilang-rupiah', 'Terbilang Rupiah Online', 'Ubah angka menjadi huruf untuk kwitansi dan cek: seratus ribu, satu juta seribu, lengkap dengan sen.'],
-  ['/id/penghitung-token', 'Penghitung Token AI', 'Perkirakan token dan biaya API dari teks Bahasa Indonesia, dihitung lokal tanpa unggah.'],
-  ['/id/pengingat-pembayaran', 'Pengingat Pembayaran', 'Tagih invoice jatuh tempo dengan nada ramah, tegas, atau terakhir.'],
-  ['/id/generator-kartu-2026', 'Kartu Rangkuman 2026', 'Rangkuman tahun Anda dalam kartu siap bagikan.'],
-  ['/id/generator-llms-txt', 'Generator llms.txt', 'Buat dan validasi berkas llms.txt agar asisten AI memahami situs Anda.'],
-  ['/id/validator-skill-md', 'Validator SKILL.md', 'Periksa skill agent terhadap spesifikasi: name, description, field, dan pola berisiko.'],
-  ['/id/validator-konfigurasi-mcp', 'Validator Konfigurasi MCP', 'Cek mcp.json: kenapa server MCP tidak termuat, kunci salah, args/env, token bocor.'],
-  ['/id/sembunyikan-rahasia-sebelum-ke-ai', 'Sembunyikan Rahasia Sebelum ke AI', 'Kunci API, kata sandi, email, ponsel, dan NIK diganti penanda sebelum ditempel ke ChatGPT atau Claude.'],
-  ['/id/detektor-karakter-tersembunyi', 'Detektor Karakter Tersembunyi', 'Temukan teks tak terlihat yang dibaca AI, dekode pesannya, lalu bersihkan.'],
-  ['/id/generator-agents-md', 'Generator & Validator AGENTS.md', 'Buat AGENTS.md untuk Codex, Cursor, Copilot; periksa berkas lama: token bocor, teks tersembunyi.'],
-  ['/id/generator-design-md', 'Generator DESIGN.md', 'Token warna, huruf, dan jarak dalam YAML agar AI agent berhenti mengarang rupa UI.'],
-  ['/id/cek-model-openai-dihentikan', 'Cek Model OpenAI yang Dihentikan', 'gpt-4o dan gpt-4.1 dimatikan 14 Januari 2027. Tempel kode Anda dan cek apakah bot Anda terdampak.'],
-  ['/id/cek-request-claude-5-6', 'Cek Request Claude 5.6', 'Opus 5.6 dan Sonnet 5.6 sudah rilis. Tempel request API dan cek titik yang kena 400 sebelum ganti model.'],
-  ['/id/kalkulator-biaya-agen-suara-ai', 'Kalkulator Biaya Agen Suara AI', 'Biaya per menit platform dan teleponi dibandingkan tim agen call center.'],
+const groups: [string, string[][]][] = [
+  ['Gaji dan pajak', [
+    ['/id/kalkulator-gaji-bersih', 'Kalkulator Gaji Bersih 2027', 'Take home pay pegawai tetap: PPh 21 TER, potongan BPJS 4%, THR/bonus, dan pratinjau hitungan Desember.'],
+    ['/id/kalkulator-pph21-ter', 'Kalkulator PPh 21 TER & Tabel TER', 'Cek tarif TER kategori A, B, C dari penghasilan bruto dan status PTKP, plus tabel lengkap PP 58/2023.'],
+    ['/id/kalkulator-thr', 'Kalkulator THR 2027', 'THR Lebaran/Natal penuh atau prorata dari tanggal mulai kerja, batas bayar H-7, dan perkiraan potongan PPh 21.'],
+    ['/id/ump-2027', 'UMP 2027 Semua Provinsi', 'Upah minimum 2027 berlaku 1 Januari 2027: tabel 38 provinsi, UMK kota industri, dan cek gaji Anda memenuhi upah minimum atau belum.'],
+  ]],
+  ['Surat dan kebutuhan sehari-hari', [
+    ['/id/surat-lamaran-kerja', 'Generator Surat Lamaran, Resign & Izin', 'Buat surat lamaran kerja, surat resign, dan surat izin sakit siap salin, kirim WhatsApp, atau cetak.'],
+    ['/id/terbilang-rupiah', 'Terbilang Rupiah Online', 'Ubah angka menjadi huruf untuk kwitansi dan cek: seratus ribu, satu juta seribu, lengkap dengan sen.'],
+    ['/id/libur-panjang-2027', 'Libur Panjang 2027 — Perencana Cuti', '7 hari cuti jadi 26 hari libur. Semua jembatan cuti 2027 di sekitar hari libur nasional, diurutkan untuk jatah cuti Anda.'],
+    ['/id/pengingat-pembayaran', 'Pengingat Pembayaran', 'Tagih invoice jatuh tempo dengan nada ramah, tegas, atau terakhir.'],
+    ['/id/generator-kartu-2026', 'Kartu Rangkuman 2026', 'Rangkuman tahun Anda dalam kartu siap bagikan.'],
+  ]],
+  ['Alat untuk pengembang dan pengguna AI', [
+    ['/id/penghitung-token', 'Penghitung Token AI', 'Perkirakan token dan biaya API dari teks Bahasa Indonesia, dihitung lokal tanpa unggah.'],
+    ['/id/generator-llms-txt', 'Generator llms.txt', 'Buat dan validasi berkas llms.txt agar asisten AI memahami situs Anda.'],
+    ['/id/validator-skill-md', 'Validator SKILL.md', 'Periksa skill agent terhadap spesifikasi: name, description, field, dan pola berisiko.'],
+    ['/id/validator-konfigurasi-mcp', 'Validator Konfigurasi MCP', 'Cek mcp.json: kenapa server MCP tidak termuat, kunci salah, args/env, token bocor.'],
+    ['/id/sembunyikan-rahasia-sebelum-ke-ai', 'Sembunyikan Rahasia Sebelum ke AI', 'Kunci API, kata sandi, email, ponsel, dan NIK diganti penanda sebelum ditempel ke ChatGPT atau Claude.'],
+    ['/id/detektor-karakter-tersembunyi', 'Detektor Karakter Tersembunyi', 'Temukan teks tak terlihat yang dibaca AI, dekode pesannya, lalu bersihkan.'],
+    ['/id/generator-agents-md', 'Generator & Validator AGENTS.md', 'Buat AGENTS.md untuk Codex, Cursor, Copilot; periksa berkas lama: token bocor, teks tersembunyi.'],
+    ['/id/generator-design-md', 'Generator DESIGN.md', 'Token warna, huruf, dan jarak dalam YAML agar AI agent berhenti mengarang rupa UI.'],
+    ['/id/cek-model-openai-dihentikan', 'Cek Model OpenAI yang Dihentikan', 'gpt-4o dan gpt-4.1 dimatikan 14 Januari 2027. Tempel kode Anda dan cek apakah bot Anda terdampak.'],
+    ['/id/cek-request-claude-5-6', 'Cek Request Claude 5.6', 'Opus 5.6 dan Sonnet 5.6 sudah rilis. Tempel request API dan cek titik yang kena 400 sebelum ganti model.'],
+    ['/id/kalkulator-biaya-agen-suara-ai', 'Kalkulator Biaya Agen Suara AI', 'Biaya per menit platform dan teleponi dibandingkan tim agen call center.'],
+  ]],
 ];
+const tools = groups.flatMap(([, entries]) => entries);
 const faq = [
   ["Berapa potongan BPJS karyawan setiap bulan?", "Totalnya 4% dari upah (gaji pokok + tunjangan tetap) bila belum menyentuh batas upah: BPJS Kesehatan 1%, JHT 2%, dan JP 1%. Iuran perusahaan dibayar terpisah dan tidak memotong gaji Anda."],
   ["Apa bedanya TER dan tarif Pasal 17?", "Januari sampai November, PPh 21 pegawai tetap dipotong dengan tarif efektif rata-rata (TER) dikali penghasilan bruto bulan itu. Di Desember, pajak setahun dihitung ulang dengan tarif progresif Pasal 17, lalu dikurangi potongan Januari-November. TER hanya cara memotong, bukan pajak tambahan."],
@@ -30,30 +39,26 @@ const faq = [
   ["Apakah alat ini resmi dari DJP atau BPJS?", "Tidak. KodaTools tidak berafiliasi dengan DJP, BPJS Kesehatan, atau BPJS Ketenagakerjaan. Rumus diperiksa terhadap peraturan yang diterbitkan dan diberi tanggal di setiap halaman; slip gaji dan bukti potong dari perusahaan Anda yang berlaku resmi."],
 ];
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Alat Hitung Indonesia: Gaji Bersih, PPh 21 TER, Surat, Terbilang', url: 'https://www.kodatools.com/id', inLanguage: 'id' },
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Kalkulator gaji dan pajak Indonesia', url: 'https://www.kodatools.com/id', inLanguage: 'id' },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Beranda', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }] },
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
 ];
 ---
 <BaseLayout lang="id" title="Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah" description="Alat gratis Bahasa Indonesia: kalkulator gaji bersih (PPh 21 TER + BPJS), tabel TER A/B/C, surat lamaran/resign/izin, dan terbilang rupiah. Tanpa daftar." schema={schema} alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'en-KE', href: 'https://www.kodatools.com/ke' }, { hreflang: 'id', href: 'https://www.kodatools.com/id' }, { hreflang: 'vi', href: 'https://www.kodatools.com/vi' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]}>
-  <section class="hero-band">
-    <div class="container">
-      <nav class="breadcrumb"><a href="/">Beranda</a><span class="sep">/</span><span>Alat Indonesia</span></nav>
-      <p class="eyebrow">Indonesia · Gratis · Tanpa daftar</p>
-      <h1>Berapa gaji yang benar-benar masuk ke rekening?</h1>
-      <p class="intro">Hitung gaji bersih pegawai tetap dengan PPh 21 TER dan potongan BPJS, cek tarif TER dari status PTKP Anda, lalu buat surat lamaran, resign, atau izin dan terbilang rupiah — semuanya di ponsel, tanpa mengirim data ke server.</p>
-      <div class="trust-row"><span>Jalan di ponsel apa pun</span><span>Rumus ditampilkan, bertanggal</span><span>Data tidak diunggah</span></div>
-    </div>
-  </section>
-  <section class="container section-pad" aria-labelledby="id-tools">
-    <p class="eyebrow">Alat Indonesia</p>
-    <h2 class="section-title" id="id-tools">Pilih kebutuhan Anda</h2>
-    <div class="feature-grid">
-      {tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Buka alat →</a></article>)}
-    </div>
-    <AdSlot />
-  </section>
+  <Finder
+    market="id"
+    title="Kalkulator gaji dan pajak Indonesia"
+    intro="Hitung gaji bersih setelah PPh 21 dan BPJS, cek THR, atau buat surat lamaran kerja. Gratis tanpa daftar."
+    placeholder="Gaji, THR, surat…"
+    empty="Alat tidak ditemukan. Coba kata kunci lain."
+    links={[
+      ['/id/surat-lamaran-kerja', 'Surat lamaran'],
+      ['/id/terbilang-rupiah', 'Terbilang rupiah'],
+    ]}
+  />
+  {groups.map(([title, tools]) => <Directory {title} {tools} />)}
+  <div class="container"><AdSlot /></div>
   <section class="container" style="padding-bottom:56px">
     <div class="content-section">
       <h2>Status PTKP menentukan kategori TER Anda</h2>
@@ -73,7 +78,3 @@ const schema = [
     <AdSlot />
   </section>
 </BaseLayout>
-<style>
-  .hero-band .breadcrumb, .hero-band .breadcrumb a { color: rgba(255, 255, 255, 0.85); }
-  .hero-band .breadcrumb a:hover { color: #fff; text-decoration: underline; }
-</style>

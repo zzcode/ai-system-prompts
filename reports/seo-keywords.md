@@ -7,7 +7,7 @@
 | /about | About KodaTools | About KodaTools |
 | /ar/gosi-salary-calculator | حاسبة التأمينات الاجتماعية والراتب | حاسبة التأمينات الاجتماعية GOSI — خصم الراتب وصافي الأجر |
 | /ar/hasibat-al-zakat | حاسبة الزكاة | حاسبة الزكاة: زكاة المال والذهب والفضة ونصابها — KodaTools |
-| /ar | أدوات مالية مجانية بالعربية | أدوات مجانية بالعربية: تفقيط المبلغ وحاسبة الزكاة — KodaTools |
+| /ar | أدوات مالية للسعودية | أدوات مجانية بالعربية: تفقيط المبلغ وحاسبة الزكاة — KodaTools |
 | /ar/invoice-amount-in-words | مبلغ الفاتورة بالحروف وضريبة القيمة المضافة | مبلغ الفاتورة بالحروف مع الضريبة 15٪ — تفقيط — KodaTools |
 | /ar/payment-reminder-generator | مولّد رسائل تذكير بالدفع | رسالة تذكير بالدفع: طالب بفاتورة متأخرة بأدب — KodaTools |
 | /ar/real-estate-transaction-tax-calculator | حاسبة ضريبة التصرفات العقارية | حاسبة ضريبة التصرفات العقارية 5٪ — المسكن الأول والمليون |
@@ -258,7 +258,7 @@
 | /es/factura | Generador de facturas | Generador de facturas gratis en PDF, con IVA o IGV |
 | /es/generador-llms-txt | Generador y validador de llms.txt | Generador de llms.txt en español — crea y valida tu archivo |
 | /es/generador-tarjeta-2026 | Generador de tarjeta Mi 2026 | Tarjeta Mi 2026: generador de resumen del año para compartir |
-| /es | Herramientas gratuitas en español, listas en un minuto | Herramientas gratis en español: facturas y cartas |
+| /es | Calculadoras y documentos en español | Herramientas gratis en español: facturas y cartas |
 | /es/puentes-2027 | Puentes 2027 en España: planificador de vacaciones | Puentes 2027 España — Calendario y vacaciones — KodaTools |
 | /es/recibo | Generador de recibos de pago | Generador de recibos de pago gratis, con cantidad en letra |
 | /es/recordatorio-de-pago | Generador de recordatorio de pago | Recordatorio de pago: cobra sin sonar agresivo — KodaTools |
@@ -388,7 +388,7 @@
 | /id/generator-design-md | Generator DESIGN.md | Generator DESIGN.md Bahasa Indonesia untuk AI Agent |
 | /id/generator-kartu-2026 | Generator Kartu Rangkuman 2026 | Kartu Rangkuman 2026: Buat Kartu Kilas Balik Tahun Ini |
 | /id/generator-llms-txt | Generator & Validator llms.txt | Generator llms.txt Bahasa Indonesia — Buat & Validasi Berkas |
-| /id | Berapa gaji yang benar-benar masuk ke rekening? | Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah |
+| /id | Kalkulator gaji dan pajak Indonesia | Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah |
 | /id/kalkulator-biaya-agen-suara-ai | Kalkulator Biaya Agen Suara AI | Kalkulator Biaya Agen Suara AI — Biaya per Menit — KodaTools |
 | /id/kalkulator-gaji-bersih | Kalkulator Gaji Bersih 2027 — PPh 21 TER & BPJS | Kalkulator Gaji Bersih 2027 — PPh 21 TER & BPJS — KodaTools |
 | /id/kalkulator-pph21-ter | Kalkulator PPh 21 TER & Tabel TER A, B, C | Kalkulator PPh 21 TER 2027 — Tabel TER Kategori A, B, C |
@@ -402,9 +402,9 @@
 | /id/ump-2027 | UMP 2027 Semua Provinsi — Cek Gaji Anda | UMP 2027 Semua Provinsi — Cek Gaji Sesuai Upah Minimum |
 | /id/validator-konfigurasi-mcp | Validator Konfigurasi MCP | Validator Konfigurasi MCP Indonesia — Cek mcp.json |
 | /id/validator-skill-md | Validator SKILL.md | Validator SKILL.md Bahasa Indonesia — Cek Skill Agent Anda |
-| / | Check the numbers behind big decisions | Free Online Tools by Country — KodaTools |
+| / | Free calculators and document tools | Free Calculators & Document Tools by Country — KodaTools |
 | /ke/employer-cost-calculator | Kenya Employer Cost Calculator | Kenya Employer Cost Calculator — NSSF & Housing Levy |
-| /ke | Kenya payslip & KCSE numbers, checked properly | Kenya Salary, PAYE & KCSE Tools — Net Pay & KUCCPS |
+| /ke | Kenya salary and education calculators | Kenya Salary, PAYE & KCSE Tools — Net Pay & KUCCPS |
 | /ke/kcse-points-calculator | KCSE Points & Mean Grade Calculator | KCSE Points & Mean Grade Calculator — 7 Subjects, out of 84 |
 | /ke/kuccps-cluster-calculator | KUCCPS Cluster Points Calculator | KUCCPS Cluster Points Calculator — Weighted Points out of 48 |
 | /ke/net-pay-calculator | Kenya Net Pay & PAYE Calculator 2026 | Kenya Net Pay & PAYE Calculator 2026 — NSSF & SHIF |
@@ -417,7 +417,7 @@
 | /math/percentage-calculator | Percentage Calculator | Percentage Calculator - Free Online Percent Calculator |
 | /math/ratio-calculator | Ratio Calculator | Ratio Calculator - Simplify and Solve Ratios — KodaTools |
 | /math/scientific-calculator | Scientific Calculator | Scientific Calculator - Trig, Logs & Powers — KodaTools |
-| /ng | Nigeria admission & salary numbers, checked properly | Nigeria Calculators — JAMB Aggregate & PAYE 2026 — KodaTools |
+| /ng | Nigeria admission and salary calculators | Nigeria Calculators — JAMB Aggregate & PAYE 2026 — KodaTools |
 | /ng/jamb-aggregate-calculator | JAMB Aggregate Score Calculator | JAMB Aggregate Calculator 2026/2027 — UTME + Post-UTME |
 | /ng/olevel-points-calculator | O'Level Points Calculator | O'Level Points Calculator — WAEC/NECO Admission Grades |
 | /ng/paye-salary-calculator | Nigeria PAYE Salary Calculator 2026 | Nigeria PAYE Salary Calculator 2026 — Bands & Rent Relief |
@@ -434,7 +434,7 @@
 | /ph/holiday-pay-calculator | Holiday Pay Calculator Philippines | Holiday Pay Calculator Philippines: Regular/Special Rates |
 | /ph/holidays-2026 | Philippines Holidays 2026 | Philippines Holidays 2026 — Regular & Special Days |
 | /ph/income-tax-calculator | Philippines Income Tax Calculator | Philippines Income Tax Calculator 2026 — TRAIN Law Rates |
-| /ph | Business documents, done right | Free Philippines Business Tools: Invoice, Receipt, Payslip |
+| /ph | Philippine pay and business tools | Philippines Salary, Payslip and Invoice Tools — KodaTools |
 | /ph/invoice-generator | Invoice Generator Philippines | Invoice Generator Philippines: TIN & 12% VAT, Free PDF |
 | /ph/long-weekends-2027 | Philippines Long Weekends 2027: Leave Planner | Philippines Long Weekends 2027 — 9 Days → 28 Days Off |
 | /ph/minimum-wage | Minimum Wage Philippines 2026–2027 by Region | Minimum Wage Philippines 2026–2027 by Region — NCR ₱755 |
@@ -447,7 +447,7 @@
 | /ph/tax-refund-calculator | Tax Refund Calculator: Year-End Annualization 2026 | Tax Refund Calculator Philippines 2026 — Annualization |
 | /ph/zip-code | Philippines ZIP Code Finder | Philippines ZIP Codes — Postal Codes for Major Cities |
 | /privacy-policy | Privacy Policy | Privacy Policy — KodaTools |
-| /search | Search by the task you have | Search All Free Tools — KodaTools |
+| /search | Search all tools | Search All Free Tools — KodaTools |
 | /terms | Terms of Service | Terms of Service — KodaTools |
 | /th/ai-token-counter | นับโทเคน AI ภาษาไทย | นับโทเคน AI ภาษาไทย — ประมาณโทเคนและค่า API — KodaTools |
 | /th/ai-voice-agent-cost-calculator | คำนวณต้นทุนเอเจนต์เสียง AI | คำนวณต้นทุนเอเจนต์เสียง AI — ค่าใช้จ่ายต่อนาทีเทียบพนักงาน — KodaTools |
@@ -478,7 +478,7 @@
 | /uk/capital-gains-tax-calculator | UK Capital Gains Tax Calculator 2026/27 | UK Capital Gains Tax Calculator 2026/27 — KodaTools |
 | /uk/child-benefit-tax-charge-calculator | How Much Child Benefit Will I Pay Back? | High Income Child Benefit Charge 2026/27: £60k–£80k |
 | /uk/dividend-tax-calculator | UK Dividend Tax Calculator 2026/27 | UK Dividend Tax Calculator 2026/27 — KodaTools |
-| /uk | UK numbers, checked properly | Free UK Tools: Amount in Words & Maternity Pay — KodaTools |
+| /uk | UK pay and tax calculators | Free UK Tools: Amount in Words & Maternity Pay — KodaTools |
 | /uk/inheritance-tax-calculator | How Much Inheritance Tax Will Be Due? | UK Inheritance Tax Calculator — Nil-Rate Band & 40% |
 | /uk/making-tax-digital-checker | Making Tax Digital Checker: Dates and Penalties | Making Tax Digital Checker: Dates & Penalties — KodaTools |
 | /uk/maternity-allowance-calculator | Maternity Allowance Calculator 2026/27 | Maternity Allowance Calculator 2026/27 — SMP vs MA |
@@ -488,7 +488,7 @@
 | /uk/statutory-maternity-pay-calculator | Statutory Maternity Pay Calculator | Statutory Maternity Pay Calculator 2026/27 — 90% & £194.32 |
 | /uk/student-loan-repayment-calculator | How Much Student Loan Will I Repay? | UK Student Loan Repayment 2026/27 — Plans 1, 2, 4, 5, PG |
 | /uk/take-home-pay-calculator | UK Take-Home Pay Calculator 2026/27 | UK Take-Home Pay Calculator 2026/27 — Tax, NI, Pension |
-| /vi | Quy định đổi năm 2026, bạn phải nộp bao nhiêu? | Tính Thuế Hộ Kinh Doanh, Lương Gross Net & Phí Sàn Shopee |
+| /vi | Công cụ tính lương và thuế tại Việt Nam | Tính Thuế Hộ Kinh Doanh, Lương Gross Net & Phí Sàn Shopee |
 | /vi/lich-nghi-le-2027 | Lịch Nghỉ Lễ 2027 & Gợi Ý Xin Nghỉ Phép | Lịch Nghỉ Lễ 2027 Việt Nam — Tết 7 Ngày, Gợi Ý Xin Phép |
 | /vi/tinh-luong-gross-net | Tính Lương Gross sang Net 2027 | Tính Lương Gross sang Net 2027 — Thuế 5 Bậc, Bảo Hiểm 10,5% |
 | /vi/tinh-phi-san-shopee-tiktok-shop | Tính Phí Sàn Shopee & TikTok Shop | Tính Phí Sàn Shopee & TikTok Shop — Lợi Nhuận Mỗi Đơn |

@@ -29,17 +29,17 @@ const schema = [
     <div class="calc-shell"><div class="calc-grid">
       <form id="f">
         <div class="field"><label for="mode">Chế độ tính</label><select id="mode">
-          <option value="gross" selected>Gross sang Net — biết lương Gross, tính thực nhận</option>
-          <option value="net">Net sang Gross — biết Net mong muốn, tính Gross cần đề xuất</option>
+          <option value="gross" selected>Gross sang Net</option>
+          <option value="net">Net sang Gross</option>
         </select></div>
         <div class="field"><label for="amount" id="amount-label">Lương Gross / tháng (đồng)</label><input type="number" id="amount" min="0" step="500000" value="20000000" inputmode="numeric"></div>
         <div class="field"><label for="dependents">Số người phụ thuộc</label><input type="number" id="dependents" min="0" max="10" step="1" value="0" inputmode="numeric"><p class="hint">Mỗi người phụ thuộc giảm trừ thêm 6.200.000đ/tháng, phải đăng ký với cơ quan thuế.</p></div>
         <div class="field"><label for="region">Vùng lương tối thiểu</label><select id="region">
-          <option value="1" selected>Vùng I — 5.700.000đ (Hà Nội, TP.HCM và vùng phụ cận)</option>
+          <option value="1" selected>Vùng I — 5.700.000đ</option>
           <option value="2">Vùng II — 5.080.000đ</option>
           <option value="3">Vùng III — 4.450.000đ</option>
           <option value="4">Vùng IV — 4.040.000đ</option>
-        </select><p class="hint">Vùng quyết định trần đóng bảo hiểm thất nghiệp (20 lần lương tối thiểu vùng).</p></div>
+        </select><p class="hint">Vùng I gồm Hà Nội, TP.HCM và vùng phụ cận. Vùng quyết định trần đóng bảo hiểm thất nghiệp (20 lần lương tối thiểu vùng).</p></div>
         <div class="field"><label for="insurance-base">Lương đóng bảo hiểm / tháng (đồng, để trống = bằng Gross)</label><input type="number" id="insurance-base" min="0" step="500000" value="" inputmode="numeric"><p class="hint">Nhiều công ty đóng bảo hiểm trên lương cơ bản thấp hơn Gross. Chỉ dùng ở chế độ Gross sang Net.</p></div>
       </form>
       <div class="result-panel" aria-live="polite">

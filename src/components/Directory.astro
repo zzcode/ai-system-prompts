@@ -1,0 +1,37 @@
+---
+import ToolIcon from './ToolIcon.astro';
+import { extraSearchEntries } from '../data/site-index.js';
+const keywords = new Map(extraSearchEntries.map(entry => [entry.href, entry.keywords]));
+interface Props { title: string; tools: string[][] }
+const {title, tools} = Astro.props;
+---
+<section class="container" data-directory>
+  <h2>{title}</h2>
+  <div class="entries">
+    {tools.map(([href, name, description]) => (
+      <a href={href} data-keywords={keywords.get(href)}>
+        <ToolIcon {href} />
+        <div><h3>{name}</h3><p>{description}</p></div>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  section { margin-block: 36px; }
+  h2 { font-size: clamp(1.3rem, 2.1vw, 1.62rem); letter-spacing: -.02em; margin-bottom: 14px; }
+  .entries { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  a { display: flex; align-items: flex-start; gap: 16px; padding: 20px; border-radius: var(--radius-lg);
+    color: var(--text); background: var(--surface); text-decoration: none; border: 1px solid var(--border-light); }
+  a:hover { color: var(--primary); border-color: var(--primary); box-shadow: var(--shadow); }
+  h3 { font-size: 1.08rem; font-weight: 670; line-height: 1.4; overflow-wrap: anywhere; }
+  p { font-size: .94rem; margin-top: 6px; line-height: 1.55; color: var(--text-secondary); }
+  :is(:lang(th),:lang(ar)) p { line-height: 1.8; }
+  @media(max-width: 1060px) { .entries { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media(max-width: 740px) {
+    section { margin-block: 22px; }
+    .entries { grid-template-columns: minmax(0,1fr); gap: 10px; }
+    a { padding: 15px; gap: 12px; }
+    h3 { font-size: 1.02rem; }
+    p { font-size: .9rem; }
+  }
+</style>

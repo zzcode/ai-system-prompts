@@ -94,13 +94,14 @@ const schema = [
       <p>Philippines payroll cluster: <a href="/ph/13th-month-pay-calculator">13th month pay calculator</a> · <a href="/ph/salary-calculator">salary / take-home pay calculator</a> · <a href="/ph/final-pay-calculator">final pay calculator</a> · <a href="/ph/holiday-pay-calculator">holiday pay calculator</a> · <a href="/ph/tax-refund-calculator">tax refund (annualization) calculator</a> · <a href="/ph/contributions-calculator">SSS, PhilHealth &amp; Pag-IBIG contributions</a> · <a href="/ph/sss-contribution-table">SSS contribution table</a> · <a href="/ph/income-tax-calculator">income tax calculator</a> · <a href="/ph/minimum-wage">minimum wage by region</a> · <a href="/ph/freelancer-contributions-tax-calculator">freelancer contributions &amp; tax calculator</a>.</p>
 </BaseLayout>
 <script>
+  import { localDateInput, philippineDate } from '../../lib/document-dates.js';
   import { pesoWords, formatPeso } from '../../lib/amount-words.js';
   import { computePayslip } from '../../lib/ph-documents.js';
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const num = (id) => parseFloat($(id).value) || 0;
   const today = new Date();
-  $('pay-date').value = today.toISOString().slice(0, 10);
+  $('pay-date').value = localDateInput(today);
   function calc() {
     return computePayslip(
       [['Basic pay', num('basic')], ['Allowances', num('allowance')], ['Overtime / night differential', num('overtime')], ['Other earnings / 13th month', num('other-earn')]],
@@ -117,7 +118,7 @@ const schema = [
       + '<table><tbody>'
       + '<tr><td style="width:38%">Employee</td><td><strong>' + esc($('employee').value || '—') + '</strong>' + ($('position').value ? ' · ' + esc($('position').value) : '') + '</td></tr>'
       + '<tr><td>Pay period</td><td>' + esc($('period-start').value || '—') + ' to ' + esc($('period-end').value || '—') + '</td></tr>'
-      + '<tr><td>Pay date</td><td>' + esc($('pay-date').value || '—') + '</td></tr>'
+      + '<tr><td>Pay date</td><td>' + philippineDate($('pay-date').value) + '</td></tr>'
       + '</tbody></table>'
       + '<h3 style="margin:14px 0 4px">Earnings</h3><table><tbody>' + rows(c.earnings)
       + '<tr><td><strong>Gross pay</strong></td><td class="num"><strong>' + formatPeso(c.gross) + '</strong></td></tr></tbody></table>'

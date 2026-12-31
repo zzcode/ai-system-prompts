@@ -86,6 +86,7 @@ const schema = [
   </section>
 </BaseLayout>
 <script>
+import { localDateInput } from '../../lib/document-dates.js';
 import { buatSurat, suratWhatsApp, cekNoticeResign, formatTanggalId } from '../../lib/id-tools.js';
 const $ = (id) => document.getElementById(id);
 const ids = ['jenis','gaya','kota','tanggal','kepada','perusahaan','nama','posisi','sumber','pendidikan','pengalaman','fresh','jabatan','terakhir','alasan','tanggal-izin','keperluan','telepon','email'];
@@ -94,7 +95,7 @@ try {
   ids.forEach((id) => { if (saved[id] !== undefined) { if ($(id).type === 'checkbox') $(id).checked = saved[id]; else $(id).value = saved[id]; } });
   document.querySelectorAll('.lampiran').forEach((c) => { c.checked = (saved.lampiran || []).includes(c.value); });
 } catch (e) {}
-if (!$('tanggal').value) $('tanggal').value = new Date().toISOString().slice(0, 10);
+if (!$('tanggal').value) $('tanggal').value = localDateInput();
 function fields() {
   return {
     jenis: $('jenis').value, gaya: $('gaya').value, kota: $('kota').value,

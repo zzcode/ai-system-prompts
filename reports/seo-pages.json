@@ -43,7 +43,7 @@
   },
   {
     "route": "/ar",
-    "primaryTopic": "أدوات مالية مجانية بالعربية",
+    "primaryTopic": "أدوات مالية للسعودية",
     "title": "أدوات مجانية بالعربية: تفقيط المبلغ وحاسبة الزكاة | KodaTools",
     "description": "حوّل أي مبلغ إلى كلمات عربية للشيكات والفواتير، واحسب زكاة مالك وذهبك بنسبة 2.5٪. مجانًا، دون تسجيل، ودون إرسال بياناتك.",
     "structuredData": [
@@ -3054,7 +3054,7 @@
   },
   {
     "route": "/es",
-    "primaryTopic": "Herramientas gratuitas en español, listas en un minuto",
+    "primaryTopic": "Calculadoras y documentos en español",
     "title": "Herramientas gratis en español: facturas y cartas",
     "description": "Facturas, números a letra, cartas de renuncia, permiso, recomendación y cobro para Perú, Colombia y España, y validador CURP/CLABE. Gratis, sin subir datos.",
     "structuredData": [
@@ -4591,7 +4591,7 @@
   },
   {
     "route": "/id",
-    "primaryTopic": "Berapa gaji yang benar-benar masuk ke rekening?",
+    "primaryTopic": "Kalkulator gaji dan pajak Indonesia",
     "title": "Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah",
     "description": "Alat gratis Bahasa Indonesia: kalkulator gaji bersih (PPh 21 TER + BPJS), tabel TER A/B/C, surat lamaran/resign/izin, dan terbilang rupiah. Tanpa daftar.",
     "structuredData": [
@@ -4760,9 +4760,9 @@
   },
   {
     "route": "/",
-    "primaryTopic": "Check the numbers behind big decisions",
-    "title": "Free Online Tools by Country | KodaTools",
-    "description": "Free tools by country: US escrow, Philippine invoices, Thai PromptPay, Spanish letters, Arabic tafqit, UK pay, Nigeria PAYE, Kenya, Indonesia, Vietnam tax.",
+    "primaryTopic": "Free calculators and document tools",
+    "title": "Free Calculators & Document Tools by Country | KodaTools",
+    "description": "Calculate loan payments, estimate building materials or make an invoice. Find free calculators and document templates for your country. No sign-up required.",
     "structuredData": [
       "WebSite"
     ],
@@ -4782,7 +4782,7 @@
   },
   {
     "route": "/ke",
-    "primaryTopic": "Kenya payslip & KCSE numbers, checked properly",
+    "primaryTopic": "Kenya salary and education calculators",
     "title": "Kenya Salary, PAYE & KCSE Tools — Net Pay & KUCCPS",
     "description": "Free Kenya tools: net pay and PAYE with NSSF, SHIF and Housing Levy in order, employer cost, KUCCPS cluster points and KCSE mean grade. No sign-up.",
     "structuredData": [
@@ -4939,7 +4939,7 @@
   },
   {
     "route": "/ng",
-    "primaryTopic": "Nigeria admission & salary numbers, checked properly",
+    "primaryTopic": "Nigeria admission and salary calculators",
     "title": "Nigeria Calculators — JAMB Aggregate & PAYE 2026 | KodaTools",
     "description": "Free Nigeria tools: JAMB aggregate, Post-UTME target and UI aggregate calculators, O'Level points and PAYE net salary for 2026. No sign-up, phone-friendly.",
     "structuredData": [
@@ -5142,9 +5142,9 @@
   },
   {
     "route": "/ph",
-    "primaryTopic": "Business documents, done right",
-    "title": "Free Philippines Business Tools: Invoice, Receipt, Payslip",
-    "description": "Free Philippines tools: invoice generator with TIN and VAT, official receipt and quotation templates, payslip generator and peso amount-in-words. No sign-up.",
+    "primaryTopic": "Philippine pay and business tools",
+    "title": "Philippines Salary, Payslip and Invoice Tools | KodaTools",
+    "description": "Estimate take-home pay in the Philippines, check SSS contributions, and make payslips, invoices and receipts in pesos. Free tools with no sign-up.",
     "structuredData": [
       "CollectionPage",
       "BreadcrumbList",
@@ -5291,7 +5291,7 @@
   },
   {
     "route": "/search",
-    "primaryTopic": "Search by the task you have",
+    "primaryTopic": "Search all tools",
     "title": "Search All Free Tools | KodaTools",
     "description": "Search every free KodaTools calculator, document generator and guide by task, country or keyword. No sign-up; tools run in your browser.",
     "structuredData": [],
@@ -5650,7 +5650,7 @@
   },
   {
     "route": "/uk",
-    "primaryTopic": "UK numbers, checked properly",
+    "primaryTopic": "UK pay and tax calculators",
     "title": "Free UK Tools: Amount in Words & Maternity Pay | KodaTools",
     "description": "Free UK tools: take-home pay, student loan repayments, Child Benefit tax charge, maternity pay and amount in words for 2026/27. No sign-up, sources cited.",
     "structuredData": [
@@ -5771,7 +5771,7 @@
   },
   {
     "route": "/vi",
-    "primaryTopic": "Quy định đổi năm 2026, bạn phải nộp bao nhiêu?",
+    "primaryTopic": "Công cụ tính lương và thuế tại Việt Nam",
     "title": "Tính Thuế Hộ Kinh Doanh, Lương Gross Net & Phí Sàn Shopee",
     "description": "Công cụ tiếng Việt miễn phí 2026–2027: thuế hộ kinh doanh sau bỏ thuế khoán, lương Gross sang Net, thuế tháng 13, phí Shopee/TikTok Shop và lịch nghỉ 2027.",
     "structuredData": [

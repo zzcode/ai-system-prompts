@@ -1,55 +1,61 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Finder from '../../components/Finder.astro';
+import Directory from '../../components/Directory.astro';
 import AdSlot from '../../components/AdSlot.astro';
-const tools = [
-  ['/ph/long-weekends-2027', 'Long Weekends 2027 — Leave Planner', '9 leave days → 28 days off. Every 2027 bridge around regular holidays and special non-working days, ranked for your leave budget.'],
-  ['/ph/tax-refund-calculator', 'Tax Refund Calculator 2026', 'December year-end annualization: estimate your refund (due by 25 January 2027) or extra December withholding.'],
-  ['/ph/13th-month-pay-calculator', '13th Month Pay Calculator', 'Due on or before 24 December. DOLE formula with pro-rated pay for mid-year hires and the ₱90,000 tax-free limit.'],
-  ['/ph/invoice-generator', 'Invoice Generator', 'Create a Philippine sales invoice with TIN and 12% VAT fields. Add items, see totals and amount in words, then print or save as PDF.'],
-  ['/ph/official-receipt-template', 'Official Receipt Template', 'A clean official receipt (OR) layout for payments received — amount in words, payment method and signature lines included.'],
-  ['/ph/quotation-template', 'Quotation Template', 'Send a professional price quotation with validity date, itemised totals and terms your client can approve.'],
-  ['/ph/payslip-generator', 'Payslip Generator', 'Build an employee payslip with earnings and SSS, PhilHealth, Pag-IBIG and withholding tax deduction lines.'],
-  ['/ph/holidays-2026', 'Philippines Holidays 2026', 'All 12 regular holidays and special non-working days for 2026, with dates from Proclamation No. 1006.'],
-  ['/ph/sss-contribution-table', 'SSS Contribution Table 2027', '15% SSS rate (unchanged in 2027) calculator plus the full table of 61 monthly salary credit brackets.'],
-  ['/ph/minimum-wage', 'Minimum Wage by Region 2026–2027', 'All 17 wage boards: NCR ₱755/day, regional rates ₱426–₱755, kasambahay monthly rates and upcoming tranches.'],
-  ['/ph/holiday-pay-calculator', 'Holiday Pay Calculator', 'Regular holiday 200%, special non-working 130%, rest-day, overtime and night premiums — daily or monthly paid.'],
-  ['/ph/salary-calculator', 'Salary Calculator', 'Take-home pay after SSS, PhilHealth, Pag-IBIG and TRAIN income tax — broken down line by line.'],
-  ['/ph/income-tax-calculator', 'Income Tax Calculator', 'TRAIN Law rates: 0% on the first ₱250,000 a year, then 15% to 35%.'],
-  ['/ph/zip-code', 'ZIP Code Finder', '4-digit postal codes for Metro Manila, Cebu, Davao and 40+ major cities.'],
-  ['/ph/contributions-calculator', 'SSS, PhilHealth & Pag-IBIG Contributions', 'Employee vs employer split for all three mandatory contributions, with MSC bracket and caps.'],
-  ['/ph/final-pay-calculator', 'Final Pay Calculator', 'Last pay after resignation or separation: unpaid salary, pro-rated 13th month, unused SIL and separation pay.'],
-  ['/ph/freelancer-contributions-tax-calculator', 'Freelancer Contributions & Tax', 'Both-share SSS, PhilHealth and Pag-IBIG plus income tax set-aside for freelancers.'],
-  ['/ph/payment-reminder-generator', 'Payment Reminder Email', 'Polite, firm or final reminder for overdue invoices, with late-interest calculation.'],
-  ['/ph/2026-wrapped-card-generator', '2026 Wrapped Card', 'Your year in three numbers, as a share-ready PNG card.'],
-  ['/ph/ai-voice-agent-cost-calculator', 'AI Voice Agent Cost Calculator', 'Peso cost per minute for BPO and call center queues, compared with your human agent team.'],
-  ['/ph/amount-in-words-pesos', 'Amount in Words (Pesos)', 'Convert any peso amount to words for cheques, receipts and contracts — with centavos, ready to copy.'],
+const groups: [string, string[][]][] = [
+  ['Salary and benefits', [
+    ['/ph/salary-calculator', 'Salary Calculator', 'Take-home pay after SSS, PhilHealth, Pag-IBIG and TRAIN income tax — broken down line by line.'],
+    ['/ph/13th-month-pay-calculator', '13th Month Pay Calculator', 'Due on or before 24 December. DOLE formula with pro-rated pay for mid-year hires and the ₱90,000 tax-free limit.'],
+    ['/ph/payslip-generator', 'Payslip Generator', 'Build an employee payslip with earnings and SSS, PhilHealth, Pag-IBIG and withholding tax deduction lines.'],
+    ['/ph/contributions-calculator', 'SSS, PhilHealth & Pag-IBIG Contributions', 'Employee vs employer split for all three mandatory contributions, with MSC bracket and caps.'],
+    ['/ph/sss-contribution-table', 'SSS Contribution Table 2027', '15% SSS rate (unchanged in 2027) calculator plus the full table of 61 monthly salary credit brackets.'],
+    ['/ph/income-tax-calculator', 'Income Tax Calculator', 'TRAIN Law rates: 0% on the first ₱250,000 a year, then 15% to 35%.'],
+    ['/ph/tax-refund-calculator', 'Tax Refund Calculator 2026', 'December year-end annualization: estimate your refund (due by 25 January 2027) or extra December withholding.'],
+    ['/ph/final-pay-calculator', 'Final Pay Calculator', 'Last pay after resignation or separation: unpaid salary, pro-rated 13th month, unused SIL and separation pay.'],
+    ['/ph/holiday-pay-calculator', 'Holiday Pay Calculator', 'Regular holiday 200%, special non-working 130%, rest-day, overtime and night premiums — daily or monthly paid.'],
+    ['/ph/minimum-wage', 'Minimum Wage by Region 2026–2027', 'All 17 wage boards: NCR ₱755/day, regional rates ₱426–₱755, kasambahay monthly rates and upcoming tranches.'],
+    ['/ph/freelancer-contributions-tax-calculator', 'Freelancer Contributions & Tax', 'Both-share SSS, PhilHealth and Pag-IBIG plus income tax set-aside for freelancers.'],
+  ]],
+  ['Invoices and business documents', [
+    ['/ph/invoice-generator', 'Invoice Generator', 'Create a Philippine sales invoice with TIN and 12% VAT fields. Add items, see totals and amount in words, then print or save as PDF.'],
+    ['/ph/official-receipt-template', 'Official Receipt Template', 'A clean official receipt (OR) layout for payments received — amount in words, payment method and signature lines included.'],
+    ['/ph/quotation-template', 'Quotation Template', 'Send a professional price quotation with validity date, itemised totals and terms your client can approve.'],
+    ['/ph/amount-in-words-pesos', 'Amount in Words (Pesos)', 'Convert any peso amount to words for cheques, receipts and contracts — with centavos, ready to copy.'],
+    ['/ph/payment-reminder-generator', 'Payment Reminder Email', 'Polite, firm or final reminder for overdue invoices, with late-interest calculation.'],
+  ]],
+  ['Holidays and everyday tools', [
+    ['/ph/long-weekends-2027', 'Long Weekends 2027 — Leave Planner', '9 leave days → 28 days off. Every 2027 bridge around regular holidays and special non-working days, ranked for your leave budget.'],
+    ['/ph/holidays-2026', 'Philippines Holidays 2026', 'All 12 regular holidays and special non-working days for 2026, with dates from Proclamation No. 1006.'],
+    ['/ph/zip-code', 'ZIP Code Finder', '4-digit postal codes for Metro Manila, Cebu, Davao and 40+ major cities.'],
+  ]],
+  ['More tools', [
+    ['/ph/2026-wrapped-card-generator', '2026 Wrapped Card', 'Your year in three numbers, as a share-ready PNG card.'],
+    ['/ph/ai-voice-agent-cost-calculator', 'AI Voice Agent Cost Calculator', 'Peso cost per minute for BPO and call center queues, compared with your human agent team.'],
+  ]],
 ];
+const tools = groups.flatMap(([, entries]) => entries);
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Business documents, done right', url: 'https://www.kodatools.com/ph', inLanguage: 'en-PH' },
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Philippine pay and business tools', url: 'https://www.kodatools.com/ph', inLanguage: 'en-PH' },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: "Are these invoices and receipts BIR-registered?", acceptedAnswer: { '@type': 'Answer', text: "No. These are templates, not BIR-registered documents. If you are a registered taxpayer, your printed invoices and receipts must follow your BIR Authority to Print and registered series. Unregistered freelancers and sellers can still use them for billing and records. Check bir.gov.ph when in doubt." } }, { '@type': 'Question', name: "Which tool do I need: invoice, official receipt, or quotation?", acceptedAnswer: { '@type': 'Answer', text: "Use a quotation before the sale is agreed, an invoice to ask for payment, and an official receipt to acknowledge money already received. All three write the amount in words for you." } }, { '@type': 'Question', name: "Why is my take-home pay lower than my salary?", acceptedAnswer: { '@type': 'Answer', text: "Your employee share of SSS, PhilHealth and Pag-IBIG (the kaltas) comes out first, then income tax is computed on what is left under the TRAIN Law — the first ₱250,000 a year is taxed at 0%. See the line-by-line breakdown in the salary calculator and the employer/employee split in the contributions calculator." } }, { '@type': 'Question', name: "My employer hasn't released my final pay. What can I do?", acceptedAnswer: { '@type': 'Answer', text: "Under DOLE Labor Advisory No. 06-2020, final pay should generally be released within 30 calendar days from separation, unless a company policy or agreement is more favourable. First compute what you are owed with the final pay calculator, demand it in writing and keep copies, then ask DOLE for assistance via dole.gov.ph." } }] },
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: tools.map(([href, title], i) => ({ '@type': 'ListItem', position: i + 1, name: title, url: `https://www.kodatools.com${href}` })) },
 ];
 ---
-<BaseLayout lang="en-PH" title="Free Philippines Business Tools: Invoice, Receipt, Payslip | KodaTools" description="Free Philippines tools: invoice generator with TIN and VAT, official receipt and quotation templates, payslip generator and peso amount-in-words. No sign-up." alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'en-KE', href: 'https://www.kodatools.com/ke' }, { hreflang: 'id', href: 'https://www.kodatools.com/id' }, { hreflang: 'vi', href: 'https://www.kodatools.com/vi' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={schema}>
-  <section class="hero-band">
-    <div class="container">
-      <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Philippines tools</span></nav>
-      <p class="eyebrow">Philippines · Free · No sign-up</p>
-      <h1>Business documents, done right</h1>
-      <p class="intro">Invoices, official receipts, quotations and payslips with the fields Philippine businesses actually use — TIN, 12% VAT, SSS, PhilHealth and Pag-IBIG. Everything runs in your browser; nothing you type is uploaded.</p>
-      <div class="trust-row"><span>Print or save as PDF</span><span>₱ peso formatting</span><span>Works on any phone</span></div>
-    </div>
-  </section>
-  <section class="container section-pad" aria-labelledby="ph-tools">
-    <p class="eyebrow">Document tools</p>
-    <h2 class="section-title" id="ph-tools">Pick the document you need</h2>
-    <p class="section-sub">Made for freelancers, online sellers, sari-sari and small shops, and small teams who need clean paperwork without accounting software.</p>
-    <div class="feature-grid">
-      {tools.map(([href, title, desc]) => <article class="feature-card"><h3>{title}</h3><p>{desc}</p><a href={href}>Open tool →</a></article>)}
-    </div>
-    <AdSlot />
-  </section>
+<BaseLayout lang="en-PH" title="Philippines Salary, Payslip and Invoice Tools" description="Estimate take-home pay in the Philippines, check SSS contributions, and make payslips, invoices and receipts in pesos. Free tools with no sign-up." alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'en-KE', href: 'https://www.kodatools.com/ke' }, { hreflang: 'id', href: 'https://www.kodatools.com/id' }, { hreflang: 'vi', href: 'https://www.kodatools.com/vi' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={schema}>
+  <Finder
+    market="ph"
+    title="Philippine pay and business tools"
+    intro="Estimate take-home pay in pesos or make an invoice with TIN and VAT fields. No sign-up needed."
+    placeholder="Salary, invoice, SSS…"
+    links={[
+      ['/ph/invoice-generator', 'Create invoice'],
+      ['/ph/payslip-generator', 'Make payslip'],
+      ['/ph/salary-calculator', 'Net pay'],
+    ]}
+  />
+  {groups.map(([title, tools]) => <Directory {title} {tools} />)}
+  <div class="container"><AdSlot /></div>
   <section class="container" style="padding-bottom:56px">
     <div class="content-section">
       <h2>How these tools work</h2>
@@ -65,7 +71,3 @@ const schema = [
     </div>
   </section>
 </BaseLayout>
-<style>
-  .hero-band .breadcrumb, .hero-band .breadcrumb a { color: rgba(255, 255, 255, 0.85); }
-  .hero-band .breadcrumb a:hover { color: #fff; text-decoration: underline; }
-</style>

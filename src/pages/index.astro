@@ -1,89 +1,161 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
+import Finder from '../components/Finder.astro';
+import ToolIcon from '../components/ToolIcon.astro';
 const markets = [
-  { href: '/finance/escrow-analysis-checker', flag: 'United States', title: 'Home, job & money decisions', description: 'Escrow increases, unemployment benefits by state, material lists and Amazon seller margins — tools built for exact U.S. questions.', action: 'Start with escrow checker' },
-  { href: '/ph', flag: 'Philippines', title: 'Invoices, receipts & payslips', description: 'Free document tools with Philippine fields: TIN, 12% VAT, SSS, PhilHealth, Pag-IBIG and peso amount-in-words. Print or save as PDF.', action: 'Open Philippines tools' },
-  { href: '/th', flag: 'Thailand', title: 'Tools for Thai small businesses', description: 'PromptPay QR codes, VAT and withholding tax, Buddhist-year dates and land units — free, no sign-up, in Thai.', action: 'Open Thai tools' },
-  { href: '/es', flag: 'Spanish', title: 'Invoices, letters & numbers in words', description: 'Create invoices and receipts, draft a resignation letter for Peru, Mexico or Colombia, and validate CURP or CLABE — free, in Spanish.', action: 'Open Spanish tools' },
-  { href: '/ar', flag: 'Saudi Arabia', title: 'Amount in words & zakat calculator', description: 'Write amounts in Arabic words for cheques and vouchers, and calculate zakat on money and gold with the nisab — free, in Arabic.', action: 'Open Arabic tools' },
-  { href: '/uk', flag: 'United Kingdom', title: 'Amount in words & maternity pay', description: 'Write pounds and pence in words for cheques and documents, and estimate Statutory Maternity Pay from official 2026/27 rates.', action: 'Open UK tools' },
-  { href: '/ng', flag: 'Nigeria', title: 'PAYE salary & JAMB aggregate', description: 'Net pay under the 2026 tax rules, JAMB and university aggregate scores, and the Post-UTME score you need.', action: 'Open Nigeria tools' },
-  { href: '/ke', flag: 'Kenya', title: 'Net pay, NSSF, SHIF & KCSE points', description: 'Take-home pay after PAYE, NSSF, SHIF and housing levy, employer cost, and KUCCPS cluster points.', action: 'Open Kenya tools' },
-  { href: '/id', flag: 'Indonesia', title: 'Net salary, PPh 21 & work letters', description: 'Take-home pay with PPh 21 TER and BPJS, application and resignation letters, and rupiah amount-in-words — in Indonesian.', action: 'Open Indonesia tools' },
-  { href: '/vi', flag: 'Vietnam', title: 'Household business tax & gross-to-net pay', description: 'Vietnamese tools for the 2026 rules: household-business tax under the new self-declaration rules, gross-to-net salary, 13th-month bonus tax and Shopee seller fees.', action: 'Open Vietnam tools' },
+  ['us', '/finance', 'United States', 'Escrow, benefits and taxes'],
+  ['ph', '/ph', 'Philippines', 'Invoices, payslips and SSS'],
+  ['uk', '/uk', 'United Kingdom', 'Take-home pay and tax'],
+  ['es', '/es', 'Spanish', 'Letters, invoices and pay by country'],
+  ['th', '/th', 'Thailand', 'PromptPay, VAT and Thai dates'],
+  ['ar', '/ar', 'Saudi Arabia', 'Arabic amounts and zakat'],
+  ['ng', '/ng', 'Nigeria', 'JAMB scores and PAYE'],
+  ['ke', '/ke', 'Kenya', 'Net pay, KCSE and KUCCPS'],
+  ['id', '/id', 'Indonesia', 'Net salary, THR and work letters'],
+  ['vi', '/vi', 'Vietnam', 'Business tax and gross-to-net pay'],
 ];
-// December seasonal featured (2026-12-16): 13th month due Dec 24 (PH),
-// aguinaldo due Dec 20 (MX). Restore material/Amazon cards in January.
-const featured = [
-  { href: '/ph/13th-month-pay-calculator', category: 'PHILIPPINES · DUE DEC 24', title: '13th Month Pay Calculator', description: 'Check your 13th month pay before the December 24 deadline: DOLE formula, pro-rated pay for mid-year hires and the tax-free limit.', action: 'Compute 13th month pay' },
-  { href: '/finance/escrow-analysis-checker', category: 'U.S. HOMEOWNERS', title: 'Escrow Analysis Checker', description: 'Break down a mortgage escrow increase. See what changed in taxes and insurance, what is temporary, and what to verify on your statement.', action: 'Check an escrow statement' },
-  { href: '/finance/unemployment-benefits-by-state', category: 'U.S. JOB LOSS', title: 'Unemployment Benefits by State', description: 'Find the official unemployment agency for any U.S. state or D.C. Compare published weekly limits and durations where we have verified them.', action: 'Look up a state' },
-  { href: '/es/calculadora-aguinaldo', category: 'MEXICO · YEAR-END BONUS', title: 'Aguinaldo Calculator (Spanish tool)', description: 'Mexico year-end bonus was due before December 20. Open the Spanish calculator to check the 15-day minimum, pro-rated amount and tax-free part you should have received.', action: 'Open the Spanish tool' },
-  { href: '/es/calculadora-prima-servicios-colombia', category: 'COLOMBIA · DECEMBER PRIMA', title: 'Prima de Servicios Calculator (Spanish tool)', description: 'Colombia December prima was due within the first 20 days of December. Open the Spanish calculator to verify the semester amount, including the transport allowance.', action: 'Open the Spanish tool' },
-  { href: '/ph/tax-refund-calculator', category: 'PHILIPPINES · YEAR-END', title: 'Tax Refund Calculator (Annualization)', description: 'Year-end annualization: check whether your employer withheld too much and a refund is due, with the official BIR table.', action: 'Check your tax refund' },
-  { href: '/id/kalkulator-thr', category: 'INDONESIA · THR 2027', title: 'Kalkulator THR 2027 (Indonesian tool)', description: 'Estimate your 2027 THR holiday allowance and its PPh 21 tax with the official formula, in Indonesian.', action: 'Open the Indonesian tool' },
+const popular = [
+  ['loan', '/finance/loan-calculator', 'Loan calculator', 'Monthly payment and total interest'],
+  ['home', '/finance/escrow-analysis-checker', 'Escrow calculator', 'Changes in your mortgage payment'],
+  ['build', '/construction/concrete-calculator', 'Concrete calculator', 'Volume and bags for your project'],
+  ['savings', '/finance/compound-interest-calculator', 'Compound interest', 'Savings growth over time'],
+  ['receipt', '/finance/tip-calculator', 'Tip calculator', 'Tips and split bills per person'],
+  ['heart', '/health/bmi-calculator', 'BMI calculator', 'Metric and US measurements'],
+] as const;
+const localTools = [
+  ['/finance/unemployment-benefits-by-state', 'Unemployment benefits by state', 'United States'],
+  ['/ph/invoice-generator', 'Invoice generator', 'Philippines'],
+  ['/ph/13th-month-pay-calculator', '13th month pay', 'Philippines'],
+  ['/ph/tax-refund-calculator', 'Annual tax refund', 'Philippines'],
+  ['/es/calculadora-aguinaldo', 'Year-end bonus', 'Mexico'],
+  ['/es/calculadora-prima-servicios-colombia', 'Service bonus', 'Colombia'],
+  ['/id/kalkulator-thr', 'THR holiday allowance', 'Indonesia'],
+  ['/th/promptpay-qr', 'PromptPay QR code', 'Thailand'],
 ];
 const topics = [
-  ['/finance', 'Finance', 'Estimate loan payments, model seller margins and compare savings.'],
-  ['/construction', 'Construction', 'Plan concrete bags, paint coverage and tile quantities.'],
-  ['/date-time', 'Dates & time', 'Count days between dates and total your work hours.'],
-  ['/converters', 'Unit conversions', 'Convert measurements between metric and US units.'],
-  ['/math', 'Math', 'Find percentages, simplify ratios and work with fractions.'],
-  ['/health', 'Health', 'Estimate daily calorie needs, pace and body measurements.'],
-  ['/everyday', 'Everyday tools', 'Count words, generate QR codes and format text.'],
-  ['/guides', 'Guides', 'Worked examples for escrow, unemployment, renovation and money basics.'],
+  ['/finance', 'Finance'], ['/construction', 'Construction'], ['/date-time', 'Date & time'],
+  ['/converters', 'Conversions'], ['/math', 'Math'], ['/health', 'Health'], ['/everyday', 'Everyday tools'],
+  ['/tools/claude-5-6-request-checker', 'Claude 5.6 request checker'],
 ];
-const description = 'Free tools by country: US escrow, Philippine invoices, Thai PromptPay, Spanish letters, Arabic tafqit, UK pay, Nigeria PAYE, Kenya, Indonesia, Vietnam tax.';
+const description = 'Calculate loan payments, estimate building materials or make an invoice. Find free calculators and document templates for your country. No sign-up required.';
 ---
-<BaseLayout title="Free Online Tools by Country | KodaTools" description={description} focusedHome alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'en-KE', href: 'https://www.kodatools.com/ke' }, { hreflang: 'id', href: 'https://www.kodatools.com/id' }, { hreflang: 'vi', href: 'https://www.kodatools.com/vi' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'KodaTools', url: 'https://www.kodatools.com', description, potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: 'https://www.kodatools.com/search?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } }}>
-  <section class="hero-band">
-    <div class="container">
-      <p class="eyebrow">Free tools · No account · Runs in your browser</p>
-      <h1>Check the numbers behind big decisions</h1>
-      <p class="intro">A mortgage escrow jump, a job loss, an invoice that must be right, a renovation, a promotion that might lose money — start with the tool built for that exact question, in your country’s terms.</p>
-      <div class="trust-row"><span>No sign-up</span><span>Your data stays on your device</span><span>Official sources cited</span><span>Works on any phone</span></div>
+<BaseLayout title="Free Calculators & Document Tools by Country" description={description} focusedHome alternates={[{ hreflang: 'en', href: 'https://www.kodatools.com/' }, { hreflang: 'en-PH', href: 'https://www.kodatools.com/ph' }, { hreflang: 'th', href: 'https://www.kodatools.com/th' }, { hreflang: 'es', href: 'https://www.kodatools.com/es' }, { hreflang: 'ar-SA', href: 'https://www.kodatools.com/ar' }, { hreflang: 'en-GB', href: 'https://www.kodatools.com/uk' }, { hreflang: 'en-NG', href: 'https://www.kodatools.com/ng' }, { hreflang: 'en-KE', href: 'https://www.kodatools.com/ke' }, { hreflang: 'id', href: 'https://www.kodatools.com/id' }, { hreflang: 'vi', href: 'https://www.kodatools.com/vi' }, { hreflang: 'x-default', href: 'https://www.kodatools.com/' }]} schema={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'KodaTools', url: 'https://www.kodatools.com', description, potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: 'https://www.kodatools.com/search?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } }}>
+  <Finder title="Free calculators and document tools" intro="Estimate a loan payment, plan a project or create an invoice. No account needed." placeholder="Tools or countries…">
+    <div class="shortcuts">
+      <a id="suggestion" hidden></a>
+      <a href="#regions">Browse by country</a>
+      <a href="/ph/invoice-generator">Invoice generator (PH)</a>
+      <a href="/finance/unemployment-benefits-by-state">U.S. benefits</a>
     </div>
-  </section>
-  <section class="container" aria-label="Tools by country">
-    <div class="market-grid">
-      {markets.map((m) => <a class="market-card" data-market-card href={m.href}>
-        <span class="flag">{m.flag}</span>
-        <h2>{m.title}</h2>
-        <p>{m.description}</p>
-        <span class="go">{m.action} →</span>
-      </a>)}
-    </div>
-  </section>
-  <section class="container section-pad" aria-labelledby="featured">
-    <p class="eyebrow">Most useful right now</p>
-    <h2 class="section-title" id="featured">Start with the question you actually have</h2>
-    <p class="section-sub">Not sure where to begin? Read <a href="/guides/why-did-my-escrow-payment-go-up">why your escrow payment went up</a> or <a href="/guides/how-much-unemployment-will-i-get">how much unemployment you may get</a>.</p>
-    <div class="feature-grid">
-      {featured.map((tool) => <article class="feature-card">
-        <p class="eyebrow">{tool.category}</p>
-        <h3>{tool.title}</h3>
-        <p>{tool.description}</p>
-        <a href={tool.href}>{tool.action} →</a>
-      </article>)}
-    </div>
-  </section>
-  <section class="container" aria-labelledby="popular" style="padding-bottom:8px">
-    <p class="eyebrow">Everyday calculators</p>
-    <h2 class="section-title" id="popular">Popular calculators, one tap away</h2>
-    <div class="topic-grid">
-      <a href="/construction/concrete-calculator"><strong>Concrete bag calculator</strong><span>How many bags for a slab, walkway or fence post holes.</span></a>
-      <a href="/finance/loan-calculator"><strong>Loan payment calculator</strong><span>Monthly payment and total interest for any fixed-rate loan.</span></a>
-      <a href="/health/bmi-calculator"><strong>BMI calculator</strong><span>Body Mass Index in metric or imperial, with WHO categories.</span></a>
-      <a href="/finance/tip-calculator"><strong>Tip calculator</strong><span>Tip amount, total bill and an even split between people.</span></a>
-      <a href="/finance/compound-interest-calculator"><strong>Compound interest calculator</strong><span>Growth with monthly contributions, year by year.</span></a>
-      <a href="/tools/claude-5-6-request-checker"><strong>Claude 5.6 request checker</strong><span>Paste a Claude API request and flag what returns 400 on 5.6.</span></a>
-    </div>
-  </section>
-  <div class="container"><AdSlot /></div>
-  <section class="container" aria-labelledby="topics" style="padding-bottom:56px">
-    <h2 class="section-title" id="topics">Browse by topic</h2>
-    <div class="topic-grid">{topics.map(([href, label, summary]) => <a href={href}><strong>{label}</strong><span>{summary}</span></a>)}</div>
-  </section>
-</BaseLayout>
+  </Finder>
+  <div class="container catalogue">
+    <section aria-labelledby="popular">
+      <div class="section-row">
+        <h2 id="popular">Popular calculators</h2>
+        <a href="/search">All tools <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="quick-tools">
+        {popular.map(([icon, href, title, desc]) => (
+          <a href={href}>
+            <ToolIcon name={icon} />
+            <span><strong>{title}</strong><small>{desc}</small></span>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </a>
+        ))}
+      </div>
+    </section>
 
+    <section aria-labelledby="regions">
+      <h2 id="regions">Tools by country and language</h2>
+      <div class="markets">
+        {markets.map(([code, href, name, desc]) => (
+          <a class="market-card" href={href} data-locale-code={code}>
+            <strong>{name}</strong><small>{desc}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <div class="split">
+      <section aria-labelledby="local">
+        <h2 id="local">Pay, benefits and billing</h2>
+        {localTools.map(([href, name, country]) => <a href={href}><span>{name}</span><small>{country}</small></a>)}
+      </section>
+      <section aria-labelledby="topics">
+        <h2 id="topics">More tools by topic</h2>
+        <div class="topics">{topics.map(([href, name]) => <a href={href}>{name}</a>)}</div>
+        <h2>Guides</h2>
+        <a href="/guides/why-did-my-escrow-payment-go-up">Why did my escrow payment go up?</a>
+        <a href="/guides/how-much-unemployment-will-i-get">How much unemployment could I get?</a>
+        <a href="/guides">Browse all guides</a>
+      </section>
+    </div>
+    <AdSlot />
+  </div>
+  <script>
+    import { suggestedMarket, LOCALE_HUBS } from '../lib/locale.js';
+    const offers = {
+      ph: ['en-PH', 'Philippines tools'], es: ['es', 'Herramientas en español'],
+      ar: ['ar', 'أدوات بالعربية'], th: ['th', 'เครื่องมือภาษาไทย'],
+      uk: ['en-GB', 'UK tools'], ke: ['en-KE', 'Kenya tools'], ng: ['en-NG', 'Nigeria tools'],
+      vi: ['vi', 'Công cụ Việt Nam'], id: ['id', 'Alat Indonesia']
+    };
+    let saved = null;
+    try { saved = localStorage.getItem('koda-locale'); } catch {}
+    const code = suggestedMarket(navigator.languages, saved) as keyof typeof offers | null;
+    if (code) {
+      const link = document.querySelector<HTMLAnchorElement>('#suggestion')!;
+      link.href = LOCALE_HUBS[code];
+      link.dataset.localeCode = code;
+      link.lang = offers[code][0];
+      link.textContent = offers[code][1];
+      link.hidden = false;
+    }
+  </script>
+</BaseLayout>
+<style>
+  .shortcuts { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 10px; }
+  .shortcuts a, .section-row a, .split a { color: var(--primary); font-weight: 580; font-size: .92rem; text-decoration: none; display: flex; gap: 8px; align-items: center; min-height: 44px; }
+  .shortcuts a:hover, .section-row a:hover, .split a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  #suggestion { font-weight: 750; }
+  #suggestion:not([hidden]) ~ a:last-child { display: none; }
+  .catalogue { display: grid; gap: 42px; padding-block: 34px; }
+  .section-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .section-row a { font-size: 1rem; white-space: nowrap; }
+  h2 { font-size: clamp(1.35rem, 2.1vw, 1.77rem); letter-spacing: -.03em; line-height: 1.25; font-weight: 720; }
+  .quick-tools, .markets { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+  .quick-tools a, .market-card {
+    background: var(--surface); border: 1px solid var(--border-light); border-radius: 14px; color: var(--text);
+    padding: 22px 18px; text-decoration: none; line-height: 1.4; box-shadow: var(--shadow-sm);
+  }
+  .quick-tools a { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
+  .quick-tools a:hover, .market-card:hover { border-color: var(--primary); box-shadow: var(--shadow); color: var(--primary); }
+  .quick-tools svg { color: var(--text-muted); }
+  strong { display: block; font-size: 1.07rem; font-weight: 680; letter-spacing: -.015em; }
+  small { display: block; font-size: .89rem; color: var(--text-secondary); margin-top: 3px; }
+  .markets { grid-template-columns: repeat(5, minmax(0,1fr)); margin-top: 20px; }
+  .market-card { padding: 16px; }
+  .split { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7%; }
+  .split h2 { margin-bottom: 14px; }
+  .split section > a { border-bottom: 1px solid var(--border-light); justify-content: space-between; padding-block: 10px; }
+  .topics { display: flex; flex-wrap: wrap; column-gap: 24px; margin-bottom: 26px; }
+  @media (max-width: 1080px) {
+    .quick-tools { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .markets { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  }
+  @media (max-width: 740px) {
+    .catalogue { padding-block: 18px; gap: 28px; }
+    .shortcuts { column-gap: 16px; margin-bottom: -12px; }
+    .shortcuts a:last-child { display: none; }
+    #suggestion:not([hidden]) ~ a:nth-last-child(2) { display: none; }
+    .section-row { margin-bottom: 8px; }
+    .quick-tools, .split { grid-template-columns: 1fr; gap: 10px; }
+    .quick-tools a { padding: 14px; gap: 12px; }
+    .split { gap: 24px; }
+    .markets { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .market-card { padding: 12px; }
+    strong { font-size: 1.01rem; }
+    small { font-size: .85rem; }
+  }
+</style>

@@ -39,12 +39,12 @@ const rows = [
     <header class="escrow-hero">
       <p class="eyebrow">U.S. mortgage escrow</p>
       <h1>Escrow Analysis Calculator</h1>
-      <p>Compare two mortgage escrow statements to see how much of your payment increase comes from higher property taxes, insurance or a temporary shortage installment. Then check what the escrow portion could be after that installment ends.</p>
+      <p>See how much of your mortgage payment increase comes from taxes, insurance or a temporary escrow shortage.</p>
     </header>
 
     <section class="escrow-card" aria-labelledby="escrow-input-heading">
-      <h2 id="escrow-input-heading">Compare your escrow statements</h2>
-      <p id="bill-help">Use the projected annual bills behind each payment, not the amounts paid so far this year. Enter the full year’s total for each bill, with at least one amount on each side (enter 0 if none). Other blank bill amounts count as zero.</p>
+      <h2 id="escrow-input-heading">Compare annual bills</h2>
+      <p id="bill-help">Use the projected full-year totals from each statement. Enter at least one bill per statement, or 0 if none. Other blank bills count as zero.</p>
       <form id="escrow-form" autocomplete="off" aria-describedby="bill-help">
         <div class="period-grid">
           {statementPeriods.map(({ key, label }) => (
@@ -323,13 +323,13 @@ const rows = [
 </script>
 
   <style>
-    .escrow-page { max-width: 980px; padding-bottom: var(--space-8, 2rem); }
-    .escrow-hero { margin: 2rem 0 1.5rem; }
-    .escrow-hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.08; margin-bottom: .7rem; }
+    .escrow-page { max-width: 980px; padding-top: 20px; padding-bottom: var(--space-8, 2rem); }
+    .escrow-hero { margin: 1rem 0 1.25rem; }
+    .escrow-hero h1 { font-size: var(--text-3xl); letter-spacing: -.02em; line-height: 1.08; margin-bottom: .7rem; }
     .escrow-hero p:not(.eyebrow) { max-width: 67ch; color: var(--text-secondary); }
     .eyebrow, .field-kicker { color: var(--primary-dark); font-weight: 700; font-size: .8rem; }
     .escrow-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: clamp(1rem, 3vw, 1.75rem); margin: 0 0 1.25rem; }
-    .escrow-card h2 { font-size: 1.45rem; margin-bottom: .45rem; }
+    .escrow-card h2 { font-size: 1.32rem; line-height: 1.35; margin-bottom: .45rem; }
     .escrow-card > p { color: var(--text-secondary); }
     .period-grid, .options-grid, .payment-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .period-grid { margin: 1rem 0; }

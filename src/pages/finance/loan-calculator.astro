@@ -29,7 +29,7 @@ const related = [
   title="Loan Payment Calculator - Monthly Payment & Total Interest"
   h1="Loan Calculator"
   description="Calculate fixed-rate loan payments, including 0% loans. Compare 3–6 year terms, total interest and repayment costs with worked examples."
-  subtitle="Calculate the monthly payment and total interest for any fixed-rate loan in seconds."
+  subtitle="See your monthly payment and total interest for a fixed-rate loan."
   category="Finance"
   categoryHref="/finance"
   appCategory="FinanceApplication"
@@ -50,7 +50,7 @@ const related = [
             <input type="number" id="ln-amount" value="25000" step="any" inputmode="decimal" />
           </div>
         </div>
-        <div class="input-row">
+        <div class="input-row loan-terms">
           <div class="field">
             <label for="ln-rate">Annual interest rate</label>
             <div class="input-affix has-suffix">
@@ -145,3 +145,10 @@ const related = [
     <p style="font-size:0.85rem;color:var(--text-muted);"><em>Disclaimer: Estimates only, not financial advice. Actual loan terms vary by lender.</em></p>
   </section>
 </CalculatorLayout>
+
+<style>
+  @media (min-width: 370px) {
+    .loan-terms { grid-template-columns: 1.12fr 1fr; gap: 10px; }
+    .loan-terms .input-affix.has-suffix input { padding-right: 40px; }
+  }
+</style>

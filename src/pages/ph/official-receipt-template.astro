@@ -65,10 +65,11 @@ import AdSlot from '../../components/AdSlot.astro';
   </section>
 </BaseLayout>
 <script>
+  import { localDateInput, philippineDate } from '../../lib/document-dates.js';
   import { pesoWords, formatPeso } from '../../lib/amount-words.js';
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  $('or-date').value = new Date().toISOString().slice(0, 10);
+  $('or-date').value = localDateInput();
   function render() {
     const amount = parseFloat($('amount').value) || 0;
     $('preview').innerHTML =
@@ -76,7 +77,7 @@ import AdSlot from '../../components/AdSlot.astro';
       + '<div class="doc-meta"><strong>' + esc($('issuer').value || 'Your business name') + '</strong>'
       + ($('issuer-addr').value ? '<br>' + esc($('issuer-addr').value) : '')
       + ($('issuer-tin').value ? '<br>TIN: ' + esc($('issuer-tin').value) : '') + '</div></div>'
-      + '<div class="doc-meta" style="text-align:right">OR no.: <strong>' + esc($('or-no').value || '—') + '</strong><br>Date: ' + esc($('or-date').value || '—') + '</div></div>'
+      + '<div class="doc-meta" style="text-align:right">OR no.: <strong>' + esc($('or-no').value || '—') + '</strong><br>Date: ' + philippineDate($('or-date').value) + '</div></div>'
       + '<p style="margin-top:22px">Received from <strong>' + esc($('payer').value || '________________') + '</strong> the amount of</p>'
       + '<p style="font-size:1.5rem;font-weight:850;color:#0a2a4a;margin:6px 0">' + formatPeso(amount) + '</p>'
       + '<p class="words">' + esc(pesoWords(amount)) + '</p>'

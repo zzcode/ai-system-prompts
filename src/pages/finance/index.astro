@@ -1,9 +1,30 @@
 ---
+import Directory from '../../components/Directory.astro';
+import { extraSearchEntries } from '../../data/site-index.js';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import allTools from '../../data/tools.json';
 
-const tools = allTools.filter((tool) => tool.href.startsWith('/finance/'));
+const available = [...allTools, ...extraSearchEntries].filter(t => t.href.startsWith('/finance/'));
+const categories: [string, string[]][] = [
+  ['Mortgages and borrowing', ['escrow-analysis-checker', 'loan-calculator', 'mortgage-calculator', 'credit-card-payoff-calculator', 'auto-loan-calculator', 'amortization-calculator']],
+  ['Pay, benefits and taxes', ['unemployment-benefits-by-state', 'quarterly-estimated-tax-calculator', 'medicare-irmaa-calculator', 'hourly-to-salary-calculator', 'salary-calculator', '1099-tax-deadlines-2026']],
+  ['Savings and investments', ['compound-interest-calculator', 'savings-calculator', 'investment-calculator', 'retirement-calculator', 'net-worth-calculator', 'inflation-calculator']],
+  ['Freelance and business', ['gig-tax-set-aside-calculator', 'gig-driver-tax-calculator', 'mileage-deduction-calculator', 'amazon-promotion-profit-calculator', 'ai-receptionist-cost-calculator', 'payment-reminder-generator']],
+];
+const catalogue = new Map(available.map(t => [t.href, t]));
+const groups = categories.map(([title, slugs]) => {
+  const entries = slugs.map(slug => {
+    const href = '/finance/' + slug;
+    const entry = catalogue.get(href);
+    if (!entry) throw new Error('Unknown finance tool ' + href);
+    catalogue.delete(href);
+    return entry;
+  });
+  return {title, entries};
+});
+groups.push({ title: 'Everyday spending', entries: [...catalogue.values()] });
+const tools = groups.flatMap(group => group.entries);
 const schema = [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Finance Calculators', url: 'https://www.kodatools.com/finance' },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.kodatools.com/' }, { '@type': 'ListItem', position: 2, name: 'Finance', item: 'https://www.kodatools.com/finance' }] },
@@ -20,19 +41,13 @@ const schema = [
     <div class="page-head">
       <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Finance</span></nav>
       <h1>Finance Calculators</h1>
-      <p class="subtitle">Free tools to plan loans, mortgages, savings, and everyday spending. Instant, accurate, and always free.</p>
+      <p class="subtitle">Compare monthly payments, check your escrow statement or estimate how your savings could grow.</p>
     </div>
-    <div class="tool-grid">
-      {tools.map((t) => (
-        <a href={t.href} class="tool-card">
-          <span class="tc-icon" style="background:#fef3c7;color:#b45309;">{t.icon}</span>
-          <span>
-            <span class="tc-title">{t.name}</span>
-            <span class="tc-desc">{t.desc}</span>
-          </span>
-        </a>
-      ))}
-    </div>
+  </div>
+  {groups.map(({title, entries}) => (
+    <Directory {title} tools={entries.map(t => [t.href, t.name, t.desc])} />
+  ))}
+  <div class="container">
     <AdSlot />
     <section class="content-section" style="margin-top:32px;">
       <h2>Plan Your Money with Confidence</h2>

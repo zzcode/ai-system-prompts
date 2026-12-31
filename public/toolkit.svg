@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="340" viewBox="0 0 500 340" fill="none">
+  <defs>
+    <linearGradient id="case" x2=".85" y2="1">
+      <stop stop-color="#5987ff"/><stop offset=".45" stop-color="#3368ec"/><stop offset="1" stop-color="#1743bf"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".8" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#eff5ff"/>
+    </linearGradient>
+    <linearGradient id="display" x2=".2" y2="1">
+      <stop stop-color="#c4dcff"/><stop offset="1" stop-color="#f6fbff"/>
+    </linearGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#759fe8" opacity=".47"/>
+    </pattern>
+    <filter id="shade" x="-60%" y="-40%" width="240%" height="210%">
+      <feDropShadow dx="4" dy="14" stdDeviation="11" flood-color="#1d4798" flood-opacity=".2"/>
+    </filter>
+    <g id="key">
+      <rect y="3" width="30" height="25" rx="7" fill="#113cae"/>
+      <rect y="1" width="30" height="25" rx="7" fill="#bacff9"/>
+      <rect width="30" height="23" rx="7" fill="url(#paper)"/>
+    </g>
+    <g id="row">
+      <use href="#key"/><use href="#key" x="39"/><use href="#key" x="78"/>
+    </g>
+    <g id="special">
+      <rect y="3" width="30" height="25" rx="7" fill="#113cae"/>
+      <rect width="30" height="24" rx="7" fill="#133fae" stroke="#749dff" stroke-width=".8"/>
+    </g>
+    <g id="spark" fill="currentColor">
+      <path d="M0-13Q1-1 11 0 1 1 0 13-1 1-11 0-1-1 0-13"/>
+    </g>
+  </defs>
+  <rect x="32" y="35" width="432" height="268" rx="110" fill="url(#grid)"/>
+  <ellipse cx="246" cy="171" rx="214" ry="99" transform="rotate(-23 246 171)" stroke="#85a8f6" stroke-dasharray="5 7" stroke-width="1.5"/>
+  <!-- Statement with a folded corner and an itemised chart -->
+  <g transform="translate(250 21) rotate(12)" filter="url(#shade)">
+    <path d="M15 0h127l37 36v186q0 15-15 15H15q-15 0-15-15V15Q0 0 15 0" fill="url(#paper)" stroke="#c5d7ff" stroke-width="1.5"/>
+    <path d="M141 0v25q0 13 13 13h25" fill="#c4d8ff"/>
+    <rect x="23" y="33" width="62" height="9" rx="4.5" fill="#3666d7"/>
+    <rect x="23" y="51" width="91" height="6" rx="3" fill="#bfd1ef"/>
+    <path d="M24 78h128M24 135h128M24 162h128M24 189h128" stroke="#dce7f7" stroke-width="2"/>
+    <g fill="#8eadeb">
+      <rect x="79" y="117" width="14" height="17" rx="3"/>
+      <rect x="100" y="103" width="14" height="31" rx="3"/>
+      <rect x="121" y="89" width="14" height="45" rx="3" fill="#3065e1"/>
+    </g>
+    <path d="M59 151h39m27 0h22m-88 26h24m37 0h27m-30 28h30" stroke="#a4bde7" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- Keypad with recessed display -->
+  <g transform="translate(83 87) rotate(-12)" filter="url(#shade)">
+    <rect y="8" width="187" height="236" rx="24" fill="#10379e"/>
+    <rect y="3" width="187" height="236" rx="24" fill="#1948bf"/>
+    <rect width="187" height="235" rx="24" fill="url(#case)" stroke="#709cff" stroke-width="1.5"/>
+    <rect x="18" y="18" width="151" height="59" rx="12" fill="#1847b9" stroke="#95baff"/>
+    <rect x="21" y="22" width="145" height="52" rx="9" fill="url(#display)"/>
+    <path d="M32 22h72L60 74H30q-9 0-9-9V33q0-11 11-11" fill="white" opacity=".35"/>
+    <g stroke="#173678" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M68 39l6-4v25m10 0h15M84 44q0-9 8-9t6 10L84 60m33-25h-14v11h9q8 0 6 9t-15 3"/>
+      <path d="M133 35h-8v25h8zm10 0h9v25h-9z"/>
+    </g>
+    <use href="#row" x="20" y="91"/><use href="#row" x="20" y="126"/>
+    <use href="#row" x="20" y="161"/><use href="#row" x="20" y="196"/>
+    <use href="#special" x="137" y="91"/><use href="#special" x="137" y="126"/>
+    <use href="#special" x="137" y="161"/>
+    <rect x="137" y="199" width="30" height="25" rx="7" fill="#bc6711"/>
+    <rect x="137" y="196" width="30" height="24" rx="7" fill="#ffbf4b"/>
+    <path d="M146 103h12m-6-6v12m-6 29h12m-10 31 8 8m0-8-8 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M146 206h12m-12 5h12" stroke="#593600" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <!-- Pencil -->
+  <g transform="translate(444 126) rotate(35)" filter="url(#shade)">
+    <rect x="-10" y="0" width="20" height="160" rx="7" fill="#ff947d"/>
+    <path fill="#ffbd44" d="M-10 25h20v137H-10z"/>
+    <path fill="#ffda77" d="M-10 25h6v137h-6z"/>
+    <path fill="#e5901f" d="M4 25h6v137H4z"/>
+    <path fill="#acbddd" d="M-10 14h20v14h-20z"/>
+    <path fill="#e2eaff" d="M-7 14h6v14h-6z"/>
+    <path fill="#ffe0a9" d="M-10 162h20L0 187z"/>
+    <path fill="#122d65" d="M-4 177h8l-4 10z"/>
+  </g>
+  <use href="#spark" x="68" y="121" color="#3565de"/>
+  <use href="#spark" x="202" y="24" color="#ffac2e"/>
+  <use href="#spark" x="424" y="249" color="#3264df"/>
+  <circle cx="80" cy="248" r="7" stroke="#f6ac37" stroke-width="4"/>
+  <circle cx="430" cy="84" r="4" fill="#416ee7"/>
+</svg>
