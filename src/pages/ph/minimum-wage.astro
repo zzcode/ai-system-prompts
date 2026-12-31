@@ -4,24 +4,24 @@ import AdSlot from '../../components/AdSlot.astro';
 import { NCR_MINIMUM_WAGE_2026 as W, REGIONAL_MINIMUM_WAGE, wageRangeLabel } from '../../lib/ph-data.js';
 const url = 'https://www.kodatools.com/ph/minimum-wage';
 const faq = [
-  ['What is the minimum wage in the Philippines in 2026?', 'There is no single national rate. Across the 17 wage boards, daily minimum wages run from ₱426 (BARMM agriculture) to ₱755 (NCR non-agriculture). Metro Manila pays ₱755 for non-agriculture and ₱718 for agriculture and small establishments under Wage Order No. NCR-28, effective September 26, 2026.'],
+  ['What is the minimum wage in the Philippines in 2027?', 'There is no single national rate. Across the 17 wage boards, daily minimum wages run from ₱426 (BARMM agriculture) to ₱755 (NCR non-agriculture). Metro Manila pays ₱755 for non-agriculture and ₱718 for agriculture and small establishments under Wage Order No. NCR-28, effective September 26, 2026.'],
   ['Why does each region have a different minimum wage?', 'Under RA 6727, 17 Regional Tripartite Wages and Productivity Boards set rates for their regions through wage orders reviewed by the National Wages and Productivity Commission (NWPC). Ranges inside a region reflect city/municipality tiers and establishment size.'],
   ['Is the ₱780 NCR rate in January 2027 confirmed?', 'No. The ₱780 figure came from Wage Order NCR-27, which never took effect and is subject to court cases. The order in force, NCR-28, has no second tranche. Do not budget ₱780 as scheduled until NWPC confirms.'],
-  ['How much is the kasambahay (domestic worker) minimum wage?', 'It is monthly, not daily, and also varies by region: ₱7,800 in NCR, from ₱5,500 in BARMM and parts of Region IX to ₱7,500 in CALABARZON and Central Visayas. See the kasambahay column in the regional table.'],
+  ['How much is the kasambahay (domestic worker) minimum wage?', 'It is monthly, not daily, and also varies by region: ₱7,800 in NCR, from ₱5,500 in BARMM and parts of Region IX to ₱7,500 in CALABARZON, Central Luzon and Central Visayas. See the kasambahay column in the regional table.'],
   ['How do I convert the daily rate to a monthly salary?', 'Multiply the daily rate by 313 and divide by 12 for a six-day work week, or by 261 ÷ 12 for five days. The table toggle does this for every region. The result is the monthly equivalent before SSS, PhilHealth and Pag-IBIG deductions.'],
   ['Which row applies to my province?', 'Find your region in the table, then confirm your city/municipality and establishment-size tier on the NWPC regional page linked in each row — that tier decides where in the range your rate falls. Negros Occidental/Bacolod follows Region VI; Negros Oriental and Siquijor follow Region VII while the Negros Island Region has no separate wage board.'],
 ];
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Minimum Wage Philippines 2026 by Region', url, inLanguage: 'en-PH' },
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Minimum Wage Philippines 2026–2027 by Region', url, inLanguage: 'en-PH' },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Minimum Wage by Region 2026', item: url }] },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Minimum Wage by Region 2026–2027', item: url }] },
 ];
 ---
-<BaseLayout lang="en-PH" title="Minimum Wage Philippines 2026 by Region — NCR ₱755" description="Philippine minimum wage by region in 2026: NCR ₱755/day, all 17 wage boards from ₱426 to ₱755, kasambahay rates, wage orders and effectivity dates." schema={schema}>
+<BaseLayout lang="en-PH" title="Minimum Wage Philippines 2026–2027 by Region — NCR ₱755" description="Philippine minimum wage by region for 2026–2027: NCR ₱755/day, all 17 wage boards from ₱426 to ₱755, kasambahay rates, wage orders and effectivity dates." schema={schema}>
   <section class="container page-head">
-    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Minimum Wage by Region 2026</nav>
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Minimum Wage by Region 2026–2027</nav>
     <p class="eyebrow">Philippines · DOLE / NWPC</p>
-    <h1>Minimum Wage Philippines 2026 by Region</h1>
+    <h1>Minimum Wage Philippines 2026–2027 by Region</h1>
     <p class="subtitle"><strong>Direct answer:</strong> There is no single national minimum wage. In Metro Manila (NCR) it is <strong>₱755/day</strong> for non-agriculture and ₱718 for agriculture and small establishments. Across all 17 wage boards, daily rates run from ₱426 to ₱755 — find your region below.</p>
   </section>
   <section class="container">
@@ -58,10 +58,10 @@ const schema = [
           </tr>
         ))}
       </tbody></table></div>
-      <p class="source-note">*Monthly equivalent = daily × factor ÷ 12 (313 for a six-day week, 261 for five days), before SSS, PhilHealth and Pag-IBIG deductions. Rates as of December 27, 2026, from NWPC regional pages (each region name links to its NWPC page) and the wage orders cited; Region I took effect December 14, 2026 and Region II on December 16, 2026. The upcoming changes below include the new wage orders NWPC issued in December 2026; rates not yet in effect are listed there only, not in the table. Ranges reflect city/municipality and establishment-size tiers — confirm your exact tier with NWPC or DOLE before payroll. Wage orders generally take effect 15 days after publication.</p>
+      <p class="source-note">*Monthly equivalent = daily × factor ÷ 12 (313 for a six-day week, 261 for five days), before SSS, PhilHealth and Pag-IBIG deductions. Rates as of December 31, 2026, from NWPC regional pages (each region name links to its NWPC page) and the wage orders cited; Region I took effect December 14, 2026, Region II on December 16, 2026 and Region III (III-27, +₱45/day) on December 30, 2026. The upcoming changes below are the January 2027 tranches already ordered; rates not yet in effect are listed there and in the Next change column, not as current table rates. Ranges reflect city/municipality and establishment-size tiers — confirm your exact tier with NWPC or DOLE before payroll. Wage orders generally take effect 15 days after publication.</p>
       <h2>Upcoming changes to watch</h2>
       <ul>
-        <li><strong>Region III (Central Luzon):</strong> Wage Order RTWPB III-27 adds ₱45/day from December 30, 2026 — in Bataan, Bulacan, Nueva Ecija, Pampanga, Tarlac and Zambales: ₱645 non-agriculture, ₱635 retail/service, ₱615 agriculture; in Aurora: ₱605 non-agriculture, ₱590 agriculture, ₱560 retail/service. Kasambahay rises to ₱7,500/month (DW-06, same date).</li>
+        <li><strong>Region III (Central Luzon), now in effect:</strong> Wage Order RTWPB III-27 added ₱45/day from December 30, 2026 — in Bataan, Bulacan, Nueva Ecija, Pampanga, Tarlac and Zambales: ₱645 non-agriculture, ₱635 retail/service, ₱615 agriculture; in Aurora: ₱605 non-agriculture, ₱590 agriculture, ₱560 retail/service. Kasambahay is ₱7,500/month (DW-06, same date). These are the rates in the table above.</li>
         <li><strong>CAR (Cordillera):</strong> RTWPB-CAR-25 sets a single rate of ₱545/day from January 2, 2027 (from ₱505); kasambahay ₱7,000/month (DW-08).</li>
         <li><strong>Caraga (Region XIII):</strong> RXIII-21 sets ₱498/day for all sectors from January 4, 2027 (from ₱475), rising again to ₱518 on May 1, 2027; kasambahay ₱7,000/month (DW-07, from January 4).</li>
         <li><strong>Region XII:</strong> ₱501 non-agriculture / ₱484 agriculture from January 1, 2027.</li>

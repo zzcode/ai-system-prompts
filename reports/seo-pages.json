@@ -4604,8 +4604,8 @@
   },
   {
     "route": "/id/kalkulator-gaji-bersih",
-    "primaryTopic": "Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS",
-    "title": "Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS | KodaTools",
+    "primaryTopic": "Kalkulator Gaji Bersih 2027 — PPh 21 TER & BPJS",
+    "title": "Kalkulator Gaji Bersih 2027 — PPh 21 TER & BPJS | KodaTools",
     "description": "Hitung take home pay pegawai tetap: gaji Rp8.000.000 TK/0 bersih Rp7.554.552 setelah BPJS Rp320.000 dan PPh 21 TER Rp125.448. Termasuk THR/bonus.",
     "structuredData": [
       "WebApplication",
@@ -4617,7 +4617,7 @@
   {
     "route": "/id/kalkulator-pph21-ter",
     "primaryTopic": "Kalkulator PPh 21 TER & Tabel TER A, B, C",
-    "title": "Kalkulator PPh 21 TER 2026 — Tabel TER Kategori A, B, C",
+    "title": "Kalkulator PPh 21 TER 2027 — Tabel TER Kategori A, B, C",
     "description": "Cek tarif TER PPh 21 dari bruto dan status PTKP: bruto Rp8.363.200 TK/0 kena 1,5% = Rp125.448. Tabel 125 lapisan PP 58/2023 dan hitungan Desember.",
     "structuredData": [
       "WebApplication",
@@ -5059,7 +5059,7 @@
   {
     "route": "/ph/contributions-calculator",
     "primaryTopic": "SSS, PhilHealth & Pag-IBIG Contributions Calculator",
-    "title": "SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026",
+    "title": "SSS, PhilHealth & Pag-IBIG Contributions Calculator 2027",
     "description": "See exactly how much SSS, PhilHealth and Pag-IBIG you and your employer each pay every month in the Philippines, with MSC bracket, caps and total employer cost.",
     "structuredData": [
       "WebApplication",
@@ -5083,7 +5083,7 @@
   {
     "route": "/ph/freelancer-contributions-tax-calculator",
     "primaryTopic": "Freelancer Contributions & Tax Calculator",
-    "title": "Freelancer SSS, PhilHealth, Pag-IBIG & Tax Calculator 2026",
+    "title": "Freelancer SSS, PhilHealth, Pag-IBIG & Tax Calculator 2027",
     "description": "For Filipino freelancers: both-share SSS, PhilHealth and Pag-IBIG plus TRAIN income tax with 40% OSD or itemized expenses, in one monthly set-aside.",
     "structuredData": [
       "WebApplication",
@@ -5165,9 +5165,9 @@
   },
   {
     "route": "/ph/minimum-wage",
-    "primaryTopic": "Minimum Wage Philippines 2026 by Region",
-    "title": "Minimum Wage Philippines 2026 by Region — NCR ₱755",
-    "description": "Philippine minimum wage by region in 2026: NCR ₱755/day, all 17 wage boards from ₱426 to ₱755, kasambahay rates, wage orders and effectivity dates.",
+    "primaryTopic": "Minimum Wage Philippines 2026–2027 by Region",
+    "title": "Minimum Wage Philippines 2026–2027 by Region — NCR ₱755",
+    "description": "Philippine minimum wage by region for 2026–2027: NCR ₱755/day, all 17 wage boards from ₱426 to ₱755, kasambahay rates, wage orders and effectivity dates.",
     "structuredData": [
       "WebPage",
       "FAQPage",
@@ -5233,9 +5233,9 @@
   },
   {
     "route": "/ph/sss-contribution-table",
-    "primaryTopic": "SSS Contribution Table 2026",
-    "title": "SSS Contribution Table 2026 & Calculator (15% Rate)",
-    "description": "SSS contribution table for 2026: 15% of monthly salary credit, employee 5% and employer 10% plus EC. Calculator plus all 61 MSC brackets from ₱5,000 to ₱35,000.",
+    "primaryTopic": "SSS Contribution Table 2027",
+    "title": "SSS Contribution Table 2027 & Calculator (15% Rate)",
+    "description": "SSS contribution table for 2027: 15% of monthly salary credit (unchanged), employee 5%, employer 10% plus EC. Calculator and all 61 MSC brackets ₱5,000–₱35,000.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

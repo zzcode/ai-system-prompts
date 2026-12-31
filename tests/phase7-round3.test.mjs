@@ -99,6 +99,20 @@ test('PH holiday pay matrix + regional wages', () => {
   assert.ok(REGIONAL_MINIMUM_WAGE.every(r => r.sourceUrl.startsWith('https://nwpc.dole.gov.ph/')));
   const all = REGIONAL_MINIMUM_WAGE.flatMap(r => [r.nonAgri[0], r.agri[0]]);
   assert.equal(Math.min(...all), 426);
+  // Region III-27 took effect Dec 30, 2026 (+₱45/day, kasambahay DW-06)
+  const r3 = REGIONAL_MINIMUM_WAGE.find(r => r.id === 'region-iii');
+  assert.equal(r3.wageOrder, 'III-27');
+  assert.equal(r3.effective, 'Dec 30, 2026');
+  assert.deepEqual(r3.nonAgri, [605, 645]);
+  assert.deepEqual(r3.agri, [590, 615]);
+  assert.deepEqual(r3.kasambahay, [7500, 7500]);
+  // January 2027 tranches stay in nextChange, not as current rates
+  const car = REGIONAL_MINIMUM_WAGE.find(r => r.id === 'car');
+  assert.deepEqual(car.nonAgri, [505, 505]);
+  assert.match(car.nextChange, /Jan 2, 2027: ₱545/);
+  const caraga = REGIONAL_MINIMUM_WAGE.find(r => r.id === 'region-xiii');
+  assert.deepEqual(caraga.nonAgri, [475, 475]);
+  assert.match(caraga.nextChange, /Jan 4, 2027: ₱498/);
 });
 
 test('Spanish letter helpers', () => {

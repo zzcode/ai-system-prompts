@@ -62,7 +62,7 @@ export const NCR_MINIMUM_WAGE_2026 = {
   effective: 'September 26, 2026',
 };
 
-// Regional minimum wages, snapshot reviewed 2026-12-14 against NWPC
+// Regional minimum wages, snapshot reviewed 2026-12-31 against NWPC
 // regional pages (nwpc.dole.gov.ph) cross-checked with published wage
 // orders. Ranges reflect city/municipality and establishment-size
 // tiers inside a region. Confirm your exact tier on the NWPC regional
@@ -70,10 +70,10 @@ export const NCR_MINIMUM_WAGE_2026 = {
 // scheduled tranche; NCR-27's ₱780 is court-frozen, not scheduled.
 export const REGIONAL_MINIMUM_WAGE = [
   { id: 'ncr', region: 'NCR — Metro Manila', board: 'NCR', wageOrder: 'NCR-28', effective: 'Sep 26, 2026', nonAgri: [718, 755], agri: [718, 718], kasambahay: [7800, 7800], nextChange: '₱780 (NCR-27) is court-frozen — not scheduled', sourceUrl: 'https://nwpc.dole.gov.ph/ncr/' },
-  { id: 'car', region: 'CAR — Cordillera', board: 'CAR', wageOrder: 'CAR-24', effective: 'Dec 30, 2025', nonAgri: [505, 505], agri: [505, 505], kasambahay: [6600, 6600], nextChange: null, sourceUrl: 'https://nwpc.dole.gov.ph/car/' },
+  { id: 'car', region: 'CAR — Cordillera', board: 'CAR', wageOrder: 'CAR-24', effective: 'Dec 30, 2025', nonAgri: [505, 505], agri: [505, 505], kasambahay: [6600, 6600], nextChange: 'Jan 2, 2027: ₱545 all sectors (CAR-25); kasambahay ₱7,000', sourceUrl: 'https://nwpc.dole.gov.ph/car/' },
   { id: 'region-i', region: 'Region I — Ilocos', board: 'I', wageOrder: 'I-25', effective: 'Dec 14, 2026', nonAgri: [505, 545], agri: [505, 505], kasambahay: [7150, 7150], nextChange: 'May 20, 2027: small establishments/agriculture ₱515', sourceUrl: 'https://nwpc.dole.gov.ph/region-i/' },
   { id: 'region-ii', region: 'Region II — Cagayan Valley', board: 'II', wageOrder: 'II-25', effective: 'Dec 16, 2026', nonAgri: [520, 530], agri: [520, 530], kasambahay: [7000, 7000], nextChange: 'May 1, 2027: +₱10 tranche', sourceUrl: 'https://nwpc.dole.gov.ph/region-ii/' },
-  { id: 'region-iii', region: 'Region III — Central Luzon', board: 'III', wageOrder: 'III-26', effective: 'Apr 16, 2026', nonAgri: [560, 600], agri: [545, 570], kasambahay: [6500, 6500], nextChange: 'Dec 30, 2026: new tranche takes effect — confirm amount on NWPC Region III page', sourceUrl: 'https://nwpc.dole.gov.ph/region-iii/' },
+  { id: 'region-iii', region: 'Region III — Central Luzon', board: 'III', wageOrder: 'III-27', effective: 'Dec 30, 2026', nonAgri: [605, 645], agri: [590, 615], kasambahay: [7500, 7500], nextChange: 'Retail/service ₱560 (Aurora) – ₱635', sourceUrl: 'https://nwpc.dole.gov.ph/region-iii/' },
   { id: 'region-iv-a', region: 'Region IV-A — CALABARZON', board: 'IV-A', wageOrder: 'IV-A-23', effective: 'Oct 26, 2026', nonAgri: [550, 645], agri: [550, 550], kasambahay: [7500, 7500], nextChange: null, sourceUrl: 'https://nwpc.dole.gov.ph/region-iva/' },
   { id: 'region-iv-b', region: 'Region IV-B — MIMAROPA', board: 'IV-B', wageOrder: 'IV-B-13', effective: 'Jan 1, 2026', nonAgri: [455, 455], agri: [455, 455], kasambahay: [7000, 7000], nextChange: null, sourceUrl: 'https://nwpc.dole.gov.ph/region-ivb/' },
   { id: 'region-v', region: 'Region V — Bicol', board: 'V', wageOrder: 'V-23', effective: 'Dec 1, 2026', nonAgri: [480, 480], agri: [480, 480], kasambahay: [6000, 6000], nextChange: null, sourceUrl: 'https://nwpc.dole.gov.ph/region-v/' },
@@ -84,7 +84,7 @@ export const REGIONAL_MINIMUM_WAGE = [
   { id: 'region-x', region: 'Region X — Northern Mindanao', board: 'X', wageOrder: 'X-24', effective: 'May 1, 2026', nonAgri: [485, 500], agri: [485, 500], kasambahay: [6500, 6500], nextChange: null, sourceUrl: 'https://nwpc.dole.gov.ph/region-x/' },
   { id: 'region-xi', region: 'Region XI — Davao', board: 'XI', wageOrder: 'XI-24', effective: 'Sep 1, 2026', nonAgri: [540, 540], agri: [525, 525], kasambahay: [6500, 6500], nextChange: null, sourceUrl: 'https://nwpc.dole.gov.ph/region-xi/' },
   { id: 'region-xii', region: 'Region XII — SOCCSKSARGEN', board: 'XII', wageOrder: 'XII-26', effective: 'Nov 22, 2026', nonAgri: [476, 476], agri: [459, 459], kasambahay: [6450, 6450], nextChange: 'Jan 1, 2027: ₱501 non-agriculture / ₱484 agriculture', sourceUrl: 'https://nwpc.dole.gov.ph/region-xii/' },
-  { id: 'region-xiii', region: 'Region XIII — Caraga', board: 'XIII', wageOrder: 'XIII-20', effective: 'May 1, 2026', nonAgri: [475, 475], agri: [475, 475], kasambahay: [6500, 6500], nextChange: null, sourceUrl: 'https://nwpc.dole.gov.ph/region-xiii/' },
+  { id: 'region-xiii', region: 'Region XIII — Caraga', board: 'XIII', wageOrder: 'XIII-20', effective: 'May 1, 2026', nonAgri: [475, 475], agri: [475, 475], kasambahay: [6500, 6500], nextChange: 'Jan 4, 2027: ₱498 all sectors (RXIII-21), then ₱518 on May 1, 2027; kasambahay ₱7,000', sourceUrl: 'https://nwpc.dole.gov.ph/region-xiii/' },
   { id: 'barmm', region: 'BARMM', board: 'BARMM', wageOrder: 'BARMM-05', effective: 'Dec 1, 2026', nonAgri: [436, 461], agri: [426, 436], kasambahay: [5500, 5500], nextChange: null, sourceUrl: 'https://nwpc.dole.gov.ph/barmm/' },
 ];
 export function wageRangeLabel([min, max]) {

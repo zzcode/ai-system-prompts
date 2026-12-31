@@ -389,8 +389,8 @@
 | /id/generator-llms-txt | Generator & Validator llms.txt | Generator llms.txt Bahasa Indonesia — Buat & Validasi Berkas |
 | /id | Berapa gaji yang benar-benar masuk ke rekening? | Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah |
 | /id/kalkulator-biaya-agen-suara-ai | Kalkulator Biaya Agen Suara AI | Kalkulator Biaya Agen Suara AI — Biaya per Menit — KodaTools |
-| /id/kalkulator-gaji-bersih | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS | Kalkulator Gaji Bersih 2026 — PPh 21 TER & BPJS — KodaTools |
-| /id/kalkulator-pph21-ter | Kalkulator PPh 21 TER & Tabel TER A, B, C | Kalkulator PPh 21 TER 2026 — Tabel TER Kategori A, B, C |
+| /id/kalkulator-gaji-bersih | Kalkulator Gaji Bersih 2027 — PPh 21 TER & BPJS | Kalkulator Gaji Bersih 2027 — PPh 21 TER & BPJS — KodaTools |
+| /id/kalkulator-pph21-ter | Kalkulator PPh 21 TER & Tabel TER A, B, C | Kalkulator PPh 21 TER 2027 — Tabel TER Kategori A, B, C |
 | /id/kalkulator-thr | Kalkulator THR 2027: Penuh, Prorata, Setelah Pajak | Kalkulator THR 2027 — THR Lebaran, Prorata & Setelah Pajak |
 | /id/libur-panjang-2027 | Libur Panjang 2027: Perencana Cuti | Libur Panjang 2027 — Perencana Cuti dan Cuti Bersama |
 | /id/penghitung-token | Penghitung Token AI Bahasa Indonesia | Penghitung Token AI Bahasa Indonesia & Biaya API — KodaTools |
@@ -427,22 +427,22 @@
 | /ph/2026-wrapped-card-generator | 2026 Wrapped Card Generator | 2026 Wrapped Card Generator — Make Your Year-in-Review Card |
 | /ph/ai-voice-agent-cost-calculator | AI Voice Agent Cost Calculator (Philippines) | AI Voice Agent Cost Calculator Philippines — Cost/Minute |
 | /ph/amount-in-words-pesos | Amount in Words — Philippine Pesos | Amount in Words Philippines: Pesos & Centavos Converter |
-| /ph/contributions-calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator 2026 |
+| /ph/contributions-calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator | SSS, PhilHealth & Pag-IBIG Contributions Calculator 2027 |
 | /ph/final-pay-calculator | Philippines Final Pay Calculator | Final Pay Calculator Philippines — 13th Month & SIL |
-| /ph/freelancer-contributions-tax-calculator | Freelancer Contributions & Tax Calculator | Freelancer SSS, PhilHealth, Pag-IBIG & Tax Calculator 2026 |
+| /ph/freelancer-contributions-tax-calculator | Freelancer Contributions & Tax Calculator | Freelancer SSS, PhilHealth, Pag-IBIG & Tax Calculator 2027 |
 | /ph/holiday-pay-calculator | Holiday Pay Calculator Philippines | Holiday Pay Calculator Philippines: Regular/Special Rates |
 | /ph/holidays-2026 | Philippines Holidays 2026 | Philippines Holidays 2026 — Regular & Special Days |
 | /ph/income-tax-calculator | Philippines Income Tax Calculator | Philippines Income Tax Calculator 2026 — TRAIN Law Rates |
 | /ph | Business documents, done right | Free Philippines Business Tools: Invoice, Receipt, Payslip |
 | /ph/invoice-generator | Invoice Generator Philippines | Invoice Generator Philippines: TIN & 12% VAT, Free PDF |
 | /ph/long-weekends-2027 | Philippines Long Weekends 2027: Leave Planner | Philippines Long Weekends 2027 — 9 Days → 28 Days Off |
-| /ph/minimum-wage | Minimum Wage Philippines 2026 by Region | Minimum Wage Philippines 2026 by Region — NCR ₱755 |
+| /ph/minimum-wage | Minimum Wage Philippines 2026–2027 by Region | Minimum Wage Philippines 2026–2027 by Region — NCR ₱755 |
 | /ph/official-receipt-template | Official Receipt Template | Official Receipt Template Philippines: Free OR Layout |
 | /ph/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator — Overdue Invoices |
 | /ph/payslip-generator | Payslip Generator Philippines | Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG |
 | /ph/quotation-template | Quotation Template | Quotation Template Philippines: Free Price Quote PDF |
 | /ph/salary-calculator | Philippines Salary Calculator | Philippines Salary Calculator 2026 — Take-Home Pay & Tax |
-| /ph/sss-contribution-table | SSS Contribution Table 2026 | SSS Contribution Table 2026 & Calculator (15% Rate) |
+| /ph/sss-contribution-table | SSS Contribution Table 2027 | SSS Contribution Table 2027 & Calculator (15% Rate) |
 | /ph/tax-refund-calculator | Tax Refund Calculator: Year-End Annualization 2026 | Tax Refund Calculator Philippines 2026 — Annualization |
 | /ph/zip-code | Philippines ZIP Code Finder | Philippines ZIP Codes — Postal Codes for Major Cities |
 | /privacy-policy | Privacy Policy | Privacy Policy — KodaTools |

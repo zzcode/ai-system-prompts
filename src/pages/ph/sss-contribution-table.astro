@@ -11,16 +11,16 @@ const faq = [
   ['Do self-employed and voluntary members pay the same?', 'They pay the full 15% themselves under separate SSS schedules, without the employer EC premium. Check the SSS contribution table for your member type.'],
 ];
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'SSS Contribution Table & Calculator 2026', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'SSS Contribution Table & Calculator 2027', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'SSS Contribution Table 2026', item: url }] },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'SSS Contribution Table 2027', item: url }] },
 ];
 ---
-<BaseLayout lang="en-PH" title="SSS Contribution Table 2026 & Calculator (15% Rate)" description="SSS contribution table for 2026: 15% of monthly salary credit, employee 5% and employer 10% plus EC. Calculator plus all 61 MSC brackets from ₱5,000 to ₱35,000." schema={schema}>
+<BaseLayout lang="en-PH" title="SSS Contribution Table 2027 & Calculator (15% Rate)" description="SSS contribution table for 2027: 15% of monthly salary credit (unchanged), employee 5%, employer 10% plus EC. Calculator and all 61 MSC brackets ₱5,000–₱35,000." schema={schema}>
   <section class="container page-head">
     <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>SSS Contribution Table</nav>
     <p class="eyebrow">Philippines · SSS</p>
-    <h1>SSS Contribution Table 2026</h1>
+    <h1>SSS Contribution Table 2027</h1>
     <p class="subtitle"><strong>Direct answer:</strong> SSS is 15% of your monthly salary credit — you pay 5%, your employer pays 10% plus EC. Enter your monthly pay to see your exact bracket, or scan the full table below.</p>
   </section>
   <section class="container">
