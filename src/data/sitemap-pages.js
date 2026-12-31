@@ -210,6 +210,8 @@ export const staticPages = [
   { url: '/uk/stamp-duty-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/uk/inheritance-tax-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/uk/self-assessment-penalty-calculator', priority: '0.9', changefreq: 'monthly' },
+  { url: '/uk/making-tax-digital-checker', priority: '0.9', changefreq: 'monthly' },
+  { url: '/uk/dividend-tax-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/es/calculadora-itp-vivienda', priority: '0.9', changefreq: 'monthly' },
   { url: '/ar/real-estate-transaction-tax-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/th/invoice-generator', priority: '0.8', changefreq: 'monthly' },

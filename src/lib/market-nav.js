@@ -100,6 +100,8 @@ export const MARKET_NAV = {
       { href: '/uk/stamp-duty-calculator', label: 'Stamp Duty' },
       { href: '/uk/inheritance-tax-calculator', label: 'Inheritance Tax' },
       { href: '/uk/self-assessment-penalty-calculator', label: 'SA Penalties' },
+      { href: '/uk/dividend-tax-calculator', label: 'Dividend Tax' },
+      { href: '/uk/making-tax-digital-checker', label: 'MTD Checker' },
       { href: '/uk/child-benefit-tax-charge-calculator', label: 'Child Benefit Tax' },
       { href: '/uk/maternity-allowance-calculator', label: 'Maternity Allowance' },
     ],

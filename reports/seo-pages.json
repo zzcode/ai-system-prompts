@@ -5613,6 +5613,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/uk/dividend-tax-calculator",
+    "primaryTopic": "UK Dividend Tax Calculator 2026/27",
+    "title": "UK Dividend Tax Calculator 2026/27 | KodaTools",
+    "description": "2026/27 dividend tax at 10.75%, 35.75% and 39.35% above the £500 allowance, with director salary mix, Scottish salary bands and pension band extension.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/uk",
     "primaryTopic": "UK numbers, checked properly",
     "title": "Free UK Tools: Amount in Words & Maternity Pay | KodaTools",
@@ -5630,6 +5642,18 @@
     "primaryTopic": "How Much Inheritance Tax Will Be Due?",
     "title": "UK Inheritance Tax Calculator — Nil-Rate Band & 40%",
     "description": "Estimate UK inheritance tax: £325,000 nil-rate band, £175,000 residence band, spouse transfer, £2 million taper and 40% rate, broken down step by step.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/uk/making-tax-digital-checker",
+    "primaryTopic": "Making Tax Digital Checker: Dates and Penalties",
+    "title": "Making Tax Digital Checker: Dates & Penalties | KodaTools",
+    "description": "Check when Making Tax Digital for Income Tax applies to you (£50,000, £30,000, £20,000 waves) and estimate penalty points, late payment charges and interest.",
     "structuredData": [
       "WebApplication",
       "FAQPage",

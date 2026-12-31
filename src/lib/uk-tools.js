@@ -286,3 +286,91 @@ export function selfAssessmentPenalties({ filingDeadline = '', filedDate = '', p
   return { filing, payment, interestRate,
     total: filing.total + payment.total + payment.interest };
 }
+
+// Dividend tax 2026/27 (checked 2026-12-31 against GOV.UK "Tax on
+// dividends" and HMRC rates annex): £500 dividend allowance at 0% (still
+// uses band space), then 10.75% basic / 35.75% higher / 39.35% additional.
+// Rates and bands are UK-wide: Scottish taxpayers pay Scottish rates on
+// salary but UK dividend rates in UK bands. Gross pension contributions
+// extend the basic and higher rate limits and reduce adjusted net income
+// for the £100,000 personal allowance taper. Personal allowance is set
+// against salary/other income first. Employer NI 15% above £5,000
+// secondary threshold; Employment Allowance up to £10,500 (not for a
+// single-director company with no other employees above £5,000).
+export const SCOTTISH_BANDS_2026 = [[3967,0.19],[16956,0.20],[31092,0.21],[62430,0.42],[125140,0.45],[Infinity,0.48]];
+function bandTax(taxable, bands, extension = 0) {
+  let tax = 0, prev = 0;
+  for (const [limit, rate] of bands) {
+    const cap = limit === Infinity ? Infinity : limit + extension;
+    const slice = Math.max(0, Math.min(taxable, cap) - prev);
+    tax += slice * rate; prev = cap;
+    if (taxable <= cap) break;
+  }
+  return tax;
+}
+export function dividendTax({ salary = 0, otherIncome = 0, dividends = 0, pensionGross = 0, scotland = false, employmentAllowance = false } = {}) {
+  const sal = Math.max(0, salary || 0), other = Math.max(0, otherIncome || 0);
+  const div = Math.max(0, dividends || 0), pension = Math.max(0, pensionGross || 0);
+  const total = sal + other + div;
+  const adjustedNet = Math.max(0, total - pension);
+  const personalAllowance = adjustedNet <= 100000 ? 12570
+    : Math.max(0, 12570 - Math.floor((adjustedNet - 100000) / 2));
+  const taxableOther = Math.max(0, sal + other - personalAllowance);
+  const paLeftForDividends = Math.max(0, personalAllowance - (sal + other));
+  const otherTax = scotland
+    ? bandTax(taxableOther, SCOTTISH_BANDS_2026, pension)
+    : bandTax(taxableOther, [[37700,0.20],[125140,0.40],[Infinity,0.45]], pension);
+  // Dividend slices stacked on taxable other income, in UK bands.
+  let remaining = Math.max(0, div - paLeftForDividends);
+  let position = taxableOther;
+  const slices = { allowance: 0, basic: 0, higher: 0, additional: 0 };
+  const allowanceSlice = Math.min(500, remaining);
+  slices.allowance = allowanceSlice; remaining -= allowanceSlice; position += allowanceSlice;
+  const basicLimit = 37700 + pension, higherLimit = 125140 + pension;
+  slices.basic = Math.min(remaining, Math.max(0, basicLimit - position));
+  remaining -= slices.basic; position += slices.basic;
+  slices.higher = Math.min(remaining, Math.max(0, higherLimit - position));
+  remaining -= slices.higher;
+  slices.additional = remaining;
+  const dividendTaxDue = slices.basic * 0.1075 + slices.higher * 0.3575 + slices.additional * 0.3935;
+  const employeeNI = Math.max(0, Math.min(sal, 50270) - 12570) * 0.08 + Math.max(0, sal - 50270) * 0.02;
+  let employerNI = Math.max(0, sal - 5000) * 0.15;
+  if (employmentAllowance) employerNI = Math.max(0, employerNI - 10500);
+  return { total, personalAllowance, taxableOther, otherTax, slices, dividendTax: dividendTaxDue,
+    employeeNI, employerNI,
+    totalTaxAndNI: otherTax + dividendTaxDue + employeeNI,
+    takeHome: sal + div - otherTax - dividendTaxDue - employeeNI };
+}
+
+// Making Tax Digital for Income Tax (checked 2026-12-31 against GOV.UK MTD
+// guidance and penalties pages, updated 19 Nov 2026): mandatory from
+// 6 Apr 2026 for qualifying income over £50,000, over £30,000 from Apr 2027,
+// over £20,000 from Apr 2028. Late submission: 1 point per missed quarterly
+// update or tax return, £200 at 4 points and per further miss; no points
+// for late quarterly updates in the first MTD year. Late payment (balancing
+// payments, not payments on account): no penalty up to 15 days (30 in the
+// first year), then 3% of tax owed at day 15 and day 30 for 2026/27 (4%
+// each for 2027/28), plus 10% a year charged daily from day 31 for up to
+// 2 years, plus late payment interest from day 1.
+export function mtdEligibility(qualifyingIncome = 0) {
+  const q = Math.max(0, qualifyingIncome || 0);
+  if (q > 50000) return { mandatoryFrom: '6 April 2026', firstTaxYear: '2026/27' };
+  if (q > 30000) return { mandatoryFrom: '6 April 2027', firstTaxYear: '2027/28' };
+  if (q > 20000) return { mandatoryFrom: '6 April 2028', firstTaxYear: '2028/29' };
+  return { mandatoryFrom: null, firstTaxYear: null };
+}
+export function mtdLatePayment({ taxOwed = 0, daysLate = 0, taxYear = '2026/27', firstYear = false } = {}) {
+  const owed = Math.max(0, taxOwed || 0), days = Math.max(0, Math.round(daysLate || 0));
+  const pct = taxYear === '2026/27' ? 0.03 : 0.04;
+  let penalty = 0;
+  if (days > 30) penalty = owed * pct * 2;
+  else if (days > 15 && !firstYear) penalty = owed * pct;
+  const dailyCharge = days > 30 ? owed * 0.10 * Math.min(days - 30, 730) / 365 : 0;
+  const interest = owed * SA_LATE_INTEREST_RATE * days / 365;
+  return { penalty, dailyCharge, interest, total: penalty + dailyCharge + interest, pct };
+}
+export function mtdPoints({ missedQuarterly = 0, missedReturns = 0, firstYear = false } = {}) {
+  const points = (firstYear ? 0 : Math.max(0, missedQuarterly || 0)) + Math.max(0, missedReturns || 0);
+  const penalty = points >= 4 ? 200 * (points - 3) : 0;
+  return { points, penalty };
+}

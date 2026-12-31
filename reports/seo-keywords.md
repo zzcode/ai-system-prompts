@@ -475,8 +475,10 @@
 | /uk/amount-in-words | Amount in Words (Pounds & Pence) | Amount in Words — Pounds and Pence Converter for Cheques |
 | /uk/annual-leave-planner-2027 | UK Annual Leave Planner 2027: Long Weekends | UK Annual Leave Planner 2027 — Turn 7 Days into 19 Days Off |
 | /uk/child-benefit-tax-charge-calculator | How Much Child Benefit Will I Pay Back? | High Income Child Benefit Charge 2026/27: £60k–£80k |
+| /uk/dividend-tax-calculator | UK Dividend Tax Calculator 2026/27 | UK Dividend Tax Calculator 2026/27 — KodaTools |
 | /uk | UK numbers, checked properly | Free UK Tools: Amount in Words & Maternity Pay — KodaTools |
 | /uk/inheritance-tax-calculator | How Much Inheritance Tax Will Be Due? | UK Inheritance Tax Calculator — Nil-Rate Band & 40% |
+| /uk/making-tax-digital-checker | Making Tax Digital Checker: Dates and Penalties | Making Tax Digital Checker: Dates & Penalties — KodaTools |
 | /uk/maternity-allowance-calculator | Maternity Allowance Calculator 2026/27 | Maternity Allowance Calculator 2026/27 — SMP vs MA |
 | /uk/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator (UK) — Overdue Invoices |
 | /uk/self-assessment-penalty-calculator | Self Assessment Late Filing Penalty Calculator | UK Self Assessment Late Filing Penalty Calculator |

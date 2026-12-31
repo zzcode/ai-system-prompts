@@ -56,3 +56,51 @@ test('escrow shortage: $1,200 over 12 months = $100/mo, same total', () => {
   assert.equal(r.monthlyWithInstallment, 550);
   assert.equal(r.monthlyAfterLumpSum, 450);
 });
+
+import { dividendTax, mtdEligibility, mtdLatePayment, mtdPoints } from '../src/lib/uk-tools.js';
+// Dividend tax 2026/27 (GOV.UK, checked 2026-12-31)
+test('dividend: £12,570 salary + £37,700 dividends = £3,999', () => {
+  const r = dividendTax({ salary: 12570, dividends: 37700 });
+  assert.equal(r.slices.allowance, 500);
+  assert.equal(r.slices.basic, 37200);
+  assert.equal(r.dividendTax, 3999);
+  assert.equal(r.otherTax, 0);
+  assert.equal(r.employerNI, 1135.5);
+});
+test('dividend: £30k salary + £30k dividends slices', () => {
+  const r = dividendTax({ salary: 30000, dividends: 30000 });
+  assert.equal(r.slices.basic, 19770);
+  assert.equal(r.slices.higher, 9730);
+  assert.equal(Math.round(r.dividendTax), 5604);
+});
+test('dividend: £10k gross pension moves £10k from 35.75% to 10.75%', () => {
+  const base = dividendTax({ salary: 12570, dividends: 50000 });
+  const withPension = dividendTax({ salary: 12570, dividends: 50000, pensionGross: 10000 });
+  assert.equal(Math.round(base.dividendTax - withPension.dividendTax), 2500);
+});
+test('dividend: Scotland salary 42% zone, dividends still UK bands', () => {
+  const r = dividendTax({ salary: 45000, dividends: 5000, scotland: true });
+  assert.equal(r.slices.basic, 4500);
+  assert.equal(r.slices.higher, 0);
+  assert.ok(Math.abs(r.dividendTax - 483.75) < 0.01);
+});
+// MTD (GOV.UK, checked 2026-12-31)
+test('MTD eligibility waves', () => {
+  assert.equal(mtdEligibility(55000).mandatoryFrom, '6 April 2026');
+  assert.equal(mtdEligibility(50000).mandatoryFrom, '6 April 2027');
+  assert.equal(mtdEligibility(25000).mandatoryFrom, '6 April 2028');
+  assert.equal(mtdEligibility(20000).mandatoryFrom, null);
+});
+test('MTD points: first year quarterly exempt, £200 at four', () => {
+  assert.deepEqual(mtdPoints({ missedQuarterly: 4, firstYear: true }), { points: 0, penalty: 0 });
+  assert.deepEqual(mtdPoints({ missedQuarterly: 4 }), { points: 4, penalty: 200 });
+  assert.deepEqual(mtdPoints({ missedQuarterly: 4, missedReturns: 1 }), { points: 5, penalty: 400 });
+});
+test('MTD late payment: £4,000, 45 days, 2027/28', () => {
+  const r = mtdLatePayment({ taxOwed: 4000, daysLate: 45, taxYear: '2027/28' });
+  assert.equal(r.penalty, 320);
+  assert.ok(Math.abs(r.dailyCharge - 16.44) < 0.01);
+  assert.ok(Math.abs(r.interest - 39.45) < 0.01);
+  assert.equal(mtdLatePayment({ taxOwed: 4000, daysLate: 20, firstYear: true }).penalty, 0);
+  assert.equal(mtdLatePayment({ taxOwed: 4000, daysLate: 20, taxYear: '2026/27' }).penalty, 120);
+});
