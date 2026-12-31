@@ -24,7 +24,7 @@ test('final pay worked example matches the calculator', () => {
 test('core seed pages carry formula/example/source modules', () => {
   const checks = {
     'src/pages/finance/unemployment-benefits-by-state.astro': ['How the weekly amount is calculated', '$7,800 ÷ 26', '$300 a week'],
-    'src/pages/finance/escrow-analysis-checker.astro': ['The formula', 'Rules checked December 25, 2026', '/guides/why-did-my-escrow-payment-go-up'],
+    'src/pages/finance/escrow-analysis-checker.astro': ['The formula', 'Rules checked December 31, 2026', '/guides/why-did-my-escrow-payment-go-up'],
     'src/pages/tools/claude-5-6-request-checker.astro': ['Worked example: a request that breaks, fixed', 'tool_choice'],
     'src/pages/ph/13th-month-pay-calculator.astro': ['The DOLE formula', 'dole.gov.ph'],
     'src/pages/id/kalkulator-thr.astro': ['Permenaker 6/2016', 'Rp4.000.000'],

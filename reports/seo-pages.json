@@ -5662,6 +5662,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/uk/self-assessment-penalty-calculator",
+    "primaryTopic": "Self Assessment Late Filing Penalty Calculator",
+    "title": "UK Self Assessment Late Filing Penalty Calculator",
+    "description": "Estimate HMRC late filing and late payment penalties plus interest: £100 start, £10 a day after 3 months, 5% charges, paper and online deadlines.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/uk/stamp-duty-calculator",
     "primaryTopic": "How Much Stamp Duty Will I Pay?",
     "title": "UK Stamp Duty Calculator 2026 — SDLT & First-Time Buyer",

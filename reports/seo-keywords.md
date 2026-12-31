@@ -479,6 +479,7 @@
 | /uk/inheritance-tax-calculator | How Much Inheritance Tax Will Be Due? | UK Inheritance Tax Calculator — Nil-Rate Band & 40% |
 | /uk/maternity-allowance-calculator | Maternity Allowance Calculator 2026/27 | Maternity Allowance Calculator 2026/27 — SMP vs MA |
 | /uk/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator (UK) — Overdue Invoices |
+| /uk/self-assessment-penalty-calculator | Self Assessment Late Filing Penalty Calculator | UK Self Assessment Late Filing Penalty Calculator |
 | /uk/stamp-duty-calculator | How Much Stamp Duty Will I Pay? | UK Stamp Duty Calculator 2026 — SDLT & First-Time Buyer |
 | /uk/statutory-maternity-pay-calculator | Statutory Maternity Pay Calculator | Statutory Maternity Pay Calculator 2026/27 — 90% & £194.32 |
 | /uk/student-loan-repayment-calculator | How Much Student Loan Will I Repay? | UK Student Loan Repayment 2026/27 — Plans 1, 2, 4, 5, PG |

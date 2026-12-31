@@ -241,3 +241,48 @@ export function sdltRefund({ price = 0, completionDate = '', saleDate = '' } = {
   }
   return { refund, sellBy: isoDay(sellBy), filingDate: isoDay(filingDate), claimBy, soldInTime };
 }
+
+// Self Assessment late filing / late payment penalties (traditional regime,
+// checked 2026-12-31 against GOV.UK "Self Assessment tax returns: Penalties"
+// and HMRC interest rates page: late payment interest 8.00% from 24 Nov 2026).
+// Filing: £100 at once (even with no tax due), £10/day after 3 months for up
+// to 90 days (£900 max), then 5% of tax due or £300 (higher) at 6 and again
+// at 12 months. Late payment: 5% of tax unpaid at 30 days, 6 months and
+// 12 months after the 31 January payment deadline, plus daily interest.
+// MTD for Income Tax taxpayers are under the points regime instead for tax
+// years they are in MTD; this function is the traditional regime only.
+export const SA_LATE_INTEREST_RATE = 0.08; // from 24 Nov 2026, checked 2026-12-31
+function addMonthsClamped(d, months) {
+  const r = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + months, d.getUTCDate()));
+  if (r.getUTCDate() !== d.getUTCDate()) r.setUTCDate(0);
+  return r;
+}
+const parseDay = (s) => { const d = s ? new Date(s + 'T00:00:00Z') : null; return d && !isNaN(d) ? d : null; };
+export function selfAssessmentPenalties({ filingDeadline = '', filedDate = '', paymentDeadline = '', paidDate = '', taxDue = 0, paidByDeadline = 0, interestRate = SA_LATE_INTEREST_RATE } = {}) {
+  const tax = Math.max(0, Number(taxDue) || 0);
+  const unpaid = Math.max(0, tax - Math.max(0, Number(paidByDeadline) || 0));
+  const fd = parseDay(filingDeadline), filed = parseDay(filedDate);
+  const pd = parseDay(paymentDeadline), paid = parseDay(paidDate);
+  let filing = { initial: 0, dailyDays: 0, daily: 0, sixMonth: 0, twelveMonth: 0, total: 0, daysLate: 0 };
+  if (fd && filed && filed > fd) {
+    const daysLate = Math.round((filed - fd) / 86400000);
+    const dailyStart = addMonthsClamped(fd, 3);
+    const dailyDays = Math.min(90, Math.max(0, Math.round((filed - dailyStart) / 86400000)));
+    const sixMonth = filed > addMonthsClamped(fd, 6) ? Math.max(300, tax * 0.05) : 0;
+    const twelveMonth = filed > addMonthsClamped(fd, 12) ? Math.max(300, tax * 0.05) : 0;
+    filing = { initial: 100, dailyDays, daily: dailyDays * 10, sixMonth, twelveMonth, daysLate,
+      total: 100 + dailyDays * 10 + sixMonth + twelveMonth };
+  }
+  let payment = { thirtyDay: 0, sixMonth: 0, twelveMonth: 0, total: 0, daysLate: 0, interest: 0, unpaid };
+  if (pd && paid && paid > pd && unpaid > 0) {
+    const daysLate = Math.round((paid - pd) / 86400000);
+    const thirtyDay = daysLate > 30 ? unpaid * 0.05 : 0;
+    const sixMonth = paid > addMonthsClamped(pd, 6) ? unpaid * 0.05 : 0;
+    const twelveMonth = paid > addMonthsClamped(pd, 12) ? unpaid * 0.05 : 0;
+    payment = { thirtyDay, sixMonth, twelveMonth, daysLate, unpaid,
+      total: thirtyDay + sixMonth + twelveMonth,
+      interest: unpaid * interestRate * daysLate / 365 };
+  }
+  return { filing, payment, interestRate,
+    total: filing.total + payment.total + payment.interest };
+}

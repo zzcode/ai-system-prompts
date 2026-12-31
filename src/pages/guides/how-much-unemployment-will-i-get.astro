@@ -114,6 +114,33 @@ const schema = {
       </ul>
       <p><strong>Worked example:</strong> $400 a week for 20 weeks in 2026 puts $8,000 in Box 1. With 10% withholding, Box 4 shows $800. If those benefit dollars are taxed at 12%, the tax on them is $960 — leaving $160 to cover from a refund, other withholding, or an estimated payment. The last 2026 estimated-tax payment is due <strong>January 15, 2027</strong>; our <a href="/finance/quarterly-estimated-tax-calculator">quarterly estimated tax calculator</a> can size it. Payments count in the year they were issued, so a December week paid in January lands on next year's form. State tax treatment varies — some states do not tax benefits at all.</p>
 
+
+      <h3>Mini check: does Box 4 cover the tax on Box 1?</h3>
+      <p>Enter the two boxes from your 1099-G and the federal rate those benefit dollars fall into. This is an estimate of the tax on the benefits alone — your real bill depends on total income, deductions and credits, and state tax is separate.</p>
+      <div class="calc-shell"><div class="calc-grid">
+        <form id="g1099-form">
+          <div class="field"><label for="g1099-box1">Box 1 — unemployment compensation ($)</label><input type="number" id="g1099-box1" min="0" step="100" value="8000" inputmode="decimal"></div>
+          <div class="field"><label for="g1099-box4">Box 4 — federal tax withheld ($)</label><input type="number" id="g1099-box4" min="0" step="50" value="800" inputmode="decimal"></div>
+          <div class="field"><label for="g1099-repaid">Benefits repaid in the same year ($)</label><input type="number" id="g1099-repaid" min="0" step="50" value="0" inputmode="decimal"><p class="hint">Repayments in a later year follow different rules; leave at 0 if unsure and check IRS Publication 525.</p></div>
+          <div class="field"><label for="g1099-rate">Federal rate on these dollars</label><select id="g1099-rate">
+            <option value="0">0% — under the standard deduction</option>
+            <option value="0.10">10%</option>
+            <option value="0.12" selected>12%</option>
+            <option value="0.22">22%</option>
+            <option value="0.24">24%</option>
+          </select></div>
+        </form>
+        <div class="result-panel" aria-live="polite">
+          <div class="result-main"><div class="result-label">Estimated difference</div><div class="result-value" id="g1099-diff">—</div><div class="result-sub" id="g1099-sub"></div></div>
+          <div class="result-rows">
+            <div class="result-row"><span class="rr-label">Taxable benefits (Box 1)</span><span class="rr-value" id="g1099-taxable">—</span></div>
+            <div class="result-row"><span class="rr-label">Estimated tax on benefits</span><span class="rr-value" id="g1099-tax">—</span></div>
+            <div class="result-row"><span class="rr-label">Withheld (Box 4)</span><span class="rr-value" id="g1099-withheld">—</span></div>
+          </div>
+        </div>
+      </div></div>
+      <p class="source-note">Box meanings checked December 31, 2026 against <a href="https://www.irs.gov/individuals/employees/unemployment-compensation" rel="noopener">IRS — Unemployment compensation</a> and the Form 1099-G recipient instructions: Box 1 goes on Schedule 1 (Form 1040), line 7; Box 4 on Form 1040, line 25b.</p>
+
       <h2>Find your state's official program</h2>
       <p>The only reliable way to know your number is to check your state's official unemployment agency, which publishes its current weekly limits and duration. Our lookup tool gathers each state's official agency and compares verified benefit limits where available, so you can start in the right place.</p>
       <p><a href="/finance/unemployment-benefits-by-state">Find your state's unemployment program →</a></p>
@@ -147,3 +174,19 @@ const schema = {
     </section>
   </div>
 </BaseLayout>
+<script>
+  import { form1099gEstimate } from '../../lib/us-tax.js';
+  const g$=(id)=>document.getElementById(id);
+  const usd=(n)=>'$'+Math.round(Math.abs(n)).toLocaleString('en-US');
+  function render1099(){
+    const r=form1099gEstimate({box1:parseFloat(g$('g1099-box1').value)||0,box4:parseFloat(g$('g1099-box4').value)||0,repayments:parseFloat(g$('g1099-repaid').value)||0,marginalRate:parseFloat(g$('g1099-rate').value)||0});
+    g$('g1099-diff').textContent=(r.difference>0?'Still to cover ':'Over-withheld by ')+usd(r.difference);
+    g$('g1099-sub').textContent='Withholding was '+(r.withholdingRate*100).toFixed(1)+'% of Box 1; W-4V withholding is a flat 10%';
+    g$('g1099-taxable').textContent=usd(r.taxable);
+    g$('g1099-tax').textContent=usd(r.estimatedTax);
+    g$('g1099-withheld').textContent=usd(r.withheld);
+  }
+  ['g1099-box1','g1099-box4','g1099-repaid','g1099-rate'].forEach(id=>g$(id).addEventListener('input',render1099));
+  render1099();
+</script>
+

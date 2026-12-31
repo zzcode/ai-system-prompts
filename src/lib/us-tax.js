@@ -96,3 +96,21 @@ export const QUARTERLY_DUE_DATES_2026 = [
   { label: 'Q3 (Jun 1 – Aug 31)', due: 'September 15, 2026' },
   { label: 'Q4 (Sep 1 – Dec 31)', due: 'January 15, 2027' },
 ];
+
+// Form 1099-G unemployment mini estimate (checked 2026-12-31 against IRS
+// "Unemployment compensation" and Form 1099-G recipient instructions):
+// Box 1 is taxable unemployment compensation (Schedule 1 line 7), Box 4 is
+// federal tax withheld (Form 1040 line 25b). Estimated tax here is only
+// taxable benefits x the user's marginal rate; actual tax depends on total
+// income, deductions and credits. Repayments of benefits reduce the amount
+// included only in the year repaid rules; kept as an explicit input.
+export function form1099gEstimate({ box1 = 0, box4 = 0, repayments = 0, marginalRate = 0.12 } = {}) {
+  const benefits = Math.max(0, Number(box1) || 0);
+  const withheld = Math.max(0, Number(box4) || 0);
+  const repaid = Math.min(benefits, Math.max(0, Number(repayments) || 0));
+  const taxable = benefits - repaid;
+  const estimatedTax = taxable * Math.max(0, Number(marginalRate) || 0);
+  return { benefits, withheld, repaid, taxable, estimatedTax,
+    difference: estimatedTax - withheld,
+    withholdingRate: benefits ? withheld / benefits : 0 };
+}

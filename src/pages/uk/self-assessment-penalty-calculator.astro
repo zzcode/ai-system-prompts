@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/uk/self-assessment-penalty-calculator';
+const faq = [
+["How much is the penalty for filing Self Assessment one day late?", "£100, even if you owe no tax or paid on time. After 3 months HMRC adds £10 a day for up to 90 days (£900 maximum), then 5% of the tax due or £300, whichever is greater, at 6 months and again at 12 months."],
+["What are the Self Assessment deadlines?", "Paper returns are due by 31 October after the tax year; online returns and the balancing payment are due by the following 31 January. For 2025/26 that is 31 October 2026 on paper, or 31 January 2027 online and for payment."],
+["How do late payment penalties and interest work?", "On top of filing penalties, HMRC charges 5% of the tax unpaid at 30 days, 6 months and 12 months after the payment deadline, plus interest on the amount owed from the deadline until you pay. The late payment interest rate is 8.00% from 24 November 2026."],
+["Does Making Tax Digital change these penalties?", "Yes, for tax years when you are in Making Tax Digital for Income Tax. MTD replaces the £100 filing regime with penalty points: one point per late quarterly update or tax return, and a £200 penalty at four points, with different late payment penalties. Sole traders and landlords over £50,000 joined from 6 April 2026, but their 2025/26 return is still filed the usual way by 31 January 2027, so this calculator covers that return."],
+["Can I appeal a Self Assessment penalty?", "Yes, usually within 30 days of the date on the penalty notice, online or on form SA370 (SA371 for partnerships). You need a reasonable excuse, such as serious illness, a hospital stay, a close relative dying shortly before the deadline, or HMRC system problems, and you must file or pay as soon as you are able. Not having the money, or relying on someone else without taking reasonable care, is not normally accepted."],
+["What if I did not need to file a return at all?", "Ask HMRC to withdraw the notice to file. If HMRC agrees you did not need to send a return, the late filing penalties for that return are cancelled without a reasonable excuse argument."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'UK Self Assessment Late Filing Penalty Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'Self Assessment Penalty Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en-GB" title="UK Self Assessment Late Filing Penalty Calculator" description="Estimate HMRC late filing and late payment penalties plus interest: £100 start, £10 a day after 3 months, 5% charges, paper and online deadlines." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>Self Assessment Penalty Calculator</nav>
+    <p class="eyebrow">United Kingdom · Self Assessment</p>
+    <h1>Self Assessment Late Filing Penalty Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> Filing one day late costs £100 even with no tax due. On a £10,000 bill filed and paid seven months late, filing penalties are £1,500, late payment penalties £1,000, plus about £465 interest at the current 8.00% rate — £2,965 in total. The three charges are separate, so this calculator splits them.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="tax-year">Tax year</label><select id="tax-year">
+          <option value="2025" selected>2025/26 — online and payment due 31 January 2027</option>
+          <option value="2024">2024/25 — online and payment due 31 January 2026</option>
+          <option value="2026">2026/27 — online and payment due 31 January 2028</option>
+        </select><p class="hint" id="deadline-hint"></p></div>
+        <div class="field"><label for="method">How do you file?</label><select id="method">
+          <option value="online" selected>Online — deadline 31 January</option>
+          <option value="paper">Paper — deadline 31 October</option>
+        </select></div>
+        <div class="field"><label for="filed">Date you filed (or will file)</label><input type="date" id="filed" value="2027-08-31"></div>
+        <div class="field"><label for="tax">Tax due for the year (£)</label><input type="number" id="tax" min="0" step="100" value="10000" inputmode="decimal"></div>
+        <div class="field"><label for="paid-by">Paid by the 31 January deadline (£)</label><input type="number" id="paid-by" min="0" step="100" value="0" inputmode="decimal"></div>
+        <div class="field"><label for="paid">Date the rest is paid in full</label><input type="date" id="paid" value="2027-08-31"><p class="hint">Interest uses the current 8.00% late payment rate for the whole period. HMRC rates move with the Bank of England base rate, so the real interest figure can differ.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Penalties plus interest</div><div class="result-value" id="r-total">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Late filing penalties</span><span class="rr-value" id="r-filing">—</span></div>
+          <div class="result-row"><span class="rr-label">— £100 initial plus daily £10</span><span class="rr-value" id="r-daily">—</span></div>
+          <div class="result-row"><span class="rr-label">— 6 and 12 month charges</span><span class="rr-value" id="r-six">—</span></div>
+          <div class="result-row"><span class="rr-label">Late payment penalties (5% × 3)</span><span class="rr-value" id="r-payment">—</span></div>
+          <div class="result-row"><span class="rr-label">Interest at 8.00%</span><span class="rr-value" id="r-interest">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>How the three charges stack</h2>
+      <table class="ref-table"><thead><tr><th>Charge</th><th>When it starts</th><th>Amount</th></tr></thead><tbody>
+      <tr><td>Late filing — initial</td><td>1 day after the filing deadline</td><td>£100, even with no tax due</td></tr>
+      <tr><td>Late filing — daily</td><td>After 3 months</td><td>£10 a day, up to 90 days (£900)</td></tr>
+      <tr><td>Late filing — 6 and 12 months</td><td>6 months, then 12 months late</td><td>5% of tax due or £300, whichever is greater, each time</td></tr>
+      <tr><td>Late payment</td><td>30 days, 6 months, 12 months after 31 January</td><td>5% of tax unpaid at each point</td></tr>
+      <tr><td>Interest</td><td>From the payment deadline until paid</td><td>8.00% a year from 24 November 2026, charged daily</td></tr>
+      </tbody></table>
+      <p>Worked examples: file one day late with nothing to pay and the bill is £100. File four months late and daily penalties add roughly £300 on top. A £2,000 bill filed and paid 13 months late attracts £100 + £900 + £300 + £300 = £1,600 in filing penalties alone, because the £300 floor beats 5% of £2,000, plus three 5% late payment charges of £100 and interest. Paying the tax on time does not stop filing penalties, and filing on time does not stop late payment penalties or interest.</p>
+      <p>Two deadlines, one payment date: paper returns are due <strong>31 October</strong>, online returns <strong>31 January</strong>, and the balancing payment is due 31 January either way. If you missed the paper deadline you can still file online by 31 January and avoid the £100.</p>
+      <p class="source-note">Rates and deadlines checked December 31, 2026 against <a href="https://www.gov.uk/self-assessment-tax-returns/penalties" rel="noopener">GOV.UK — Self Assessment penalties</a> and <a href="https://www.gov.uk/government/publications/rates-and-allowances-hmrc-interest-rates-for-late-and-early-payments/rates-and-allowances-hmrc-interest-rates" rel="noopener">HMRC interest rates for late payments</a>. Estimate only; HMRC's penalty notice is the official figure.</p>
+      <p>Related: <a href="/uk/stamp-duty-calculator">stamp duty calculator</a> · <a href="/uk/inheritance-tax-calculator">inheritance tax calculator</a> · <a href="/uk/take-home-pay-calculator">take-home pay calculator</a> · <a href="/uk">all UK tools</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Making Tax Digital is a different penalty system</h2>
+      <p>Sole traders and landlords with qualifying income over £50,000 joined Making Tax Digital for Income Tax from 6 April 2026 (over £30,000 from April 2027). For tax years inside MTD, the £100 regime above is replaced by penalty points: one point for each late quarterly update or tax return, a £200 penalty at four points, and late payment penalties that scale with how long the tax is unpaid. There are no penalty points for late quarterly updates in the first MTD year, but late tax returns and late payments still attract penalties.</p>
+      <p>The boundary that matters now: joining MTD in April 2026 does not change the 2025/26 return, which is filed the usual way by 31 January 2027 under the penalties on this page. MTD penalties first bite on the 2026/27 tax return due 31 January 2028. If you are unsure which system covers your return, check your HMRC sign-up letter before relying on either estimate.</p>
+      <p class="source-note">MTD scope checked December 31, 2026 against <a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/using-making-tax-digital-for-income-tax-for-the-first-time" rel="noopener">GOV.UK — Use Making Tax Digital for Income Tax</a>.</p>
+    </div>
+    <div class="content-section">
+      <h2>Appealing with a reasonable excuse</h2>
+      <p>File or pay first, then appeal within <strong>30 days of the date on the penalty notice</strong>, online or on form SA370 (SA371 for partnerships). A reasonable excuse is something that stopped you meeting the deadline for a valid reason — serious illness, an unexpected hospital stay, a close relative dying shortly before the deadline, a fire or flood, or HMRC system problems — and you must put things right as soon as you are able once it ends. Keep evidence with dates.</p>
+      <p>HMRC does not normally accept not having the money, forgetting, or relying on an accountant or someone else without taking reasonable care yourself. If HMRC refuses, the letter offers a statutory review or an appeal to the tax tribunal, usually within 30 days. If you never needed to file, ask HMRC to withdraw the notice to file instead — agreement cancels the penalties outright.</p>
+      <p class="source-note">Appeal route checked December 31, 2026 against <a href="https://www.gov.uk/guidance/check-when-to-appeal-a-self-assessment-penalty-for-late-filing-or-late-payment" rel="noopener">GOV.UK — Appeal a Self Assessment penalty for late filing or late payment</a>.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { selfAssessmentPenalties } from '../../lib/uk-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const gbp=(n)=>'£'+Math.round(n).toLocaleString('en-GB');
+  function deadlines(){
+    const y=parseInt($('tax-year').value,10);
+    const online=(y+2)+'-01-31', paper=(y+1)+'-10-31';
+    return { filing: $('method').value==='paper'?paper:online, payment: online, paper, online };
+  }
+  function render(){
+    const d=deadlines();
+    $('deadline-hint').textContent='Paper deadline '+d.paper+', online and payment deadline '+d.online+'.';
+    const r=selfAssessmentPenalties({filingDeadline:d.filing,filedDate:$('filed').value,paymentDeadline:d.payment,paidDate:$('paid').value,taxDue:parseFloat($('tax').value)||0,paidByDeadline:parseFloat($('paid-by').value)||0});
+    $('r-total').textContent=gbp(r.total);
+    $('r-sub').textContent=r.filing.daysLate?('Filed '+r.filing.daysLate+' days late, paid '+r.payment.daysLate+' days late'):'Filed and paid on time on these dates';
+    $('r-filing').textContent=gbp(r.filing.total);
+    $('r-daily').textContent=gbp(r.filing.initial+r.filing.daily)+(r.filing.dailyDays?' ('+r.filing.dailyDays+' daily charges)':'');
+    $('r-six').textContent=gbp(r.filing.sixMonth+r.filing.twelveMonth);
+    $('r-payment').textContent=gbp(r.payment.total);
+    $('r-interest').textContent=gbp(r.payment.interest);
+  }
+  ['tax-year','method','filed','tax','paid-by','paid'].forEach(id=>$(id).addEventListener('input',render));
+  render();
+</script>

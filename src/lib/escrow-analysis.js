@@ -53,3 +53,22 @@ export function checkEscrowAnalysis({ previous, updated, shortagePlan, reportedC
     cushion: reserve === null ? null : { entered: reserve, reference: cushionReference, difference: reserve - cushionReference },
   };
 }
+
+// Escrow shortage lump sum vs spread comparison (checked 2026-12-31 against
+// CFPB Mortgage Servicing FAQs / Regulation X 12 CFR 1024.17(f)(3)): a
+// shortage at or above one month's escrow payment may be required in equal
+// monthly payments over at least 12 months; the servicer cannot require a
+// lump sum on the annual statement but may accept a voluntary one. Total
+// repaid is the same either way (no interest on the shortage itself); the
+// difference is monthly cash flow and how soon the installment ends.
+export function shortageComparison({ shortage = 0, months = 12, baseMonthlyEscrow = 0 } = {}) {
+  const amount = Math.max(0, Number(shortage) || 0);
+  const term = Math.max(1, Math.round(Number(months) || 12));
+  const base = Math.max(0, Number(baseMonthlyEscrow) || 0);
+  const installment = amount / term;
+  return { amount, months: term, installment,
+    lumpSumNow: amount, totalSpread: amount,
+    monthlyWithInstallment: base + installment,
+    monthlyAfterLumpSum: base,
+    cashKeptBySpreading: amount - installment };
+}

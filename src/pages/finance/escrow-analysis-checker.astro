@@ -169,6 +169,28 @@ const rows = [
       <h3>What happens if I pay the shortage upfront?</h3>
       <p>If your servicer offers an upfront payment and confirms it will remove the installment, compare <strong>With new installment</strong> and <strong>Without new installment</strong> above. Paying the shortage upfront doesn’t undo an increase in projected taxes or insurance. Ask the servicer to confirm the revised payment amount and its effective date before relying on the comparison.</p>
       <p>Deciding how to repay it? Compare <a href="/guides/escrow-shortage-lump-sum-vs-spread">escrow shortage lump sum vs. spreading over 12 months</a>.</p>
+
+      <h3>Mini calculator: lump sum vs 12-month spread</h3>
+      <p>The total repaid is the same either way — a shortage carries no interest of its own. The choice is cash flow: pay it all now and the temporary installment disappears, or spread it and keep the cash while the monthly payment runs higher until the installment ends.</p>
+      <div class="calc-shell"><div class="calc-grid">
+        <form id="shortage-form">
+          <div class="field"><label for="sc-shortage">Shortage on your statement ($)</label><input type="number" id="sc-shortage" min="0" step="50" value="1200" inputmode="decimal"></div>
+          <div class="field"><label for="sc-months">Months to spread over</label><input type="number" id="sc-months" min="1" max="60" step="1" value="12" inputmode="numeric"><p class="hint">Regulation X requires at least 12 months when the servicer requires monthly repayment.</p></div>
+          <div class="field"><label for="sc-base">New base monthly escrow ($)</label><input type="number" id="sc-base" min="0" step="10" value="450" inputmode="decimal"><p class="hint">The permanent part from higher taxes and insurance, before any shortage installment.</p></div>
+        </form>
+        <div class="result-panel" aria-live="polite">
+          <div class="result-main"><div class="result-label">Monthly shortage installment</div><div class="result-value" id="sc-installment">—</div><div class="result-sub" id="sc-sub"></div></div>
+          <div class="result-rows">
+            <div class="result-row"><span class="rr-label">Lump sum to end it now</span><span class="rr-value" id="sc-lump">—</span></div>
+            <div class="result-row"><span class="rr-label">Monthly escrow while spreading</span><span class="rr-value" id="sc-spread-monthly">—</span></div>
+            <div class="result-row"><span class="rr-label">Monthly escrow after lump sum</span><span class="rr-value" id="sc-lump-monthly">—</span></div>
+            <div class="result-row"><span class="rr-label">Total repaid either way</span><span class="rr-value" id="sc-total">—</span></div>
+          </div>
+        </div>
+      </div></div>
+      <p>One limit from Regulation X: if the shortage is at least one month's escrow payment, the servicer cannot require a lump sum on the annual statement, but may accept a voluntary one. A shortage smaller than one month's escrow may be due within 30 days instead. Before paying upfront, get written confirmation that the money is applied to escrow and of the revised payment and effective date — extra principal does not fix a shortage.</p>
+      <p class="source-note">Shortage rules checked December 31, 2026 against <a href="https://www.consumerfinance.gov/compliance/compliance-resources/mortgage-resources/mortserv/mortgage-servicing-faqs/#escrow-accounts-deficiencies-shortages-and-surpluses" rel="noopener">CFPB Mortgage Servicing FAQs: deficiencies, shortages and surpluses</a>.</p>
+
       <h3>Shortage and deficiency are not the same</h3>
       <p>A <strong>shortage</strong> is the gap between the account’s current balance and its target balance at the analysis date. A <strong>deficiency</strong> is the amount by which an actual balance is below zero. Use only the temporary shortage installment for this calculator; it doesn’t calculate repayment rules for a deficiency or a surplus credit. See <a href="/guides/escrow-shortage-vs-deficiency">escrow shortage vs. deficiency</a> for the different timelines.</p>
       <p>Under Regulation X for covered loans, if a servicer requires repayment of a shortage in monthly installments, they must be equal payments spread over at least 12 months. A shortage smaller than one month’s escrow payment may instead be due within 30 days, or the servicer may leave the shortage in place. Deficiencies have separate rules, and loan documents can affect deficiency repayment when payments are not current.</p>
@@ -188,12 +210,12 @@ const rows = [
       </ul>
       <h3>Related mortgage and income checks</h3>
       <p>Escrow is only one layer of the payment. Estimate principal and interest with the <a href="/finance/mortgage-calculator">mortgage calculator</a>, see how extra principal changes the payoff date in the <a href="/finance/amortization-calculator">amortization calculator</a>, or check <a href="/guides/how-much-house-can-i-afford">how much house you can afford</a> at current tax and insurance levels. If the payment jump follows a job loss, compare <a href="/finance/unemployment-benefits-by-state">unemployment benefits by state</a> for the official filing route and weekly limits.</p>
-      <p class="source-note">Rules checked December 25, 2026 against the CFPB Regulation X escrow rules and mortgage servicing FAQs linked above. For education and estimation, not legal or financial advice. Start with the guide to <a href="/guides/why-did-my-escrow-payment-go-up">why your escrow payment went up</a> if the statement itself is new to you.</p>
+      <p class="source-note">Rules checked December 31, 2026 against the CFPB Regulation X escrow rules and mortgage servicing FAQs linked above. For education and estimation, not legal or financial advice. Start with the guide to <a href="/guides/why-did-my-escrow-payment-go-up">why your escrow payment went up</a> if the statement itself is new to you.</p>
     </section>
   </div>
 
   <script>
-    import { checkEscrowAnalysis } from '../../lib/escrow-analysis.js';
+    import { checkEscrowAnalysis, shortageComparison } from '../../lib/escrow-analysis.js';
 
     const get = (id: string) => document.getElementById(id)!;
     const input = (id: string) => get(id) as HTMLInputElement;
@@ -285,7 +307,20 @@ const rows = [
     });
     (get('escrow-submit') as HTMLButtonElement).disabled = false;
     (get('escrow-example') as HTMLButtonElement).disabled = false;
-  </script>
+  
+    const scUsd = (n) => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    function renderShortage() {
+      const r = shortageComparison({ shortage: parseFloat(input('sc-shortage').value) || 0, months: parseFloat(input('sc-months').value) || 12, baseMonthlyEscrow: parseFloat(input('sc-base').value) || 0 });
+      get('sc-installment').textContent = scUsd(r.installment);
+      get('sc-sub').textContent = 'Spreading keeps ' + scUsd(r.cashKeptBySpreading) + ' in hand today versus paying now';
+      get('sc-lump').textContent = scUsd(r.lumpSumNow);
+      get('sc-spread-monthly').textContent = scUsd(r.monthlyWithInstallment);
+      get('sc-lump-monthly').textContent = scUsd(r.monthlyAfterLumpSum);
+      get('sc-total').textContent = scUsd(r.totalSpread);
+    }
+    ['sc-shortage', 'sc-months', 'sc-base'].forEach((id) => input(id).addEventListener('input', renderShortage));
+    renderShortage();
+</script>
 
   <style>
     .escrow-page { max-width: 980px; padding-bottom: var(--space-8, 2rem); }
