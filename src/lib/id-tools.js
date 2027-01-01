@@ -415,6 +415,29 @@ export function hitungThr({ gajiPokok = 0, tunjanganTetap = 0, masaKerjaBulan = 
   return { upahSebulan, masaKerjaBulan: masa, berhak, thr, batasBayar, bruto, tarifBiasa, tarifThr, pajakBiasa, pajakBulanThr, tambahanPajak, thrBersih: thr - tambahanPajak };
 }
 
+// THR saat hubungan kerja berakhir sebelum hari raya, Permenaker 6/2016
+// Pasal 7: PKWTT yang berakhir terhitung sejak 30 hari sebelum hari raya
+// berhak THR; ayat (3) mengecualikan PKWT yang berakhir sebelum hari raya.
+// Teks ayat (1) menyebut pemutusan hubungan kerja; apakah resign atas
+// kemauan sendiri termasuk tidak disebut tegas — tafsir umum praktisi
+// memasukkannya, jadi hasil untuk resign disajikan dua tafsir.
+export function cekThrResign({ statusKerja = 'PKWTT', tanggalBerakhir = '', tanggalHariRaya = '', masaKerjaBulan = 0, upahSebulan = 0 } = {}) {
+  const akhir = new Date(tanggalBerakhir + 'T00:00:00Z');
+  const raya = new Date(tanggalHariRaya + 'T00:00:00Z');
+  if (Number.isNaN(akhir.getTime()) || Number.isNaN(raya.getTime())) return { valid: false };
+  const selisihHari = Math.round((raya - akhir) / 86400000);
+  const masa = Math.max(0, Math.floor(Number(masaKerjaBulan) || 0));
+  const upah = Math.max(0, Number(upahSebulan) || 0);
+  const jumlah = masa >= 12 ? upah : Math.round(masa / 12 * upah);
+  let hasil;
+  if (masa < 1) hasil = 'belum-1-bulan';
+  else if (selisihHari <= 0) hasil = 'masih-kerja';
+  else if (statusKerja === 'PKWT') hasil = 'pkwt-tidak-berhak';
+  else if (selisihHari <= 30) hasil = 'pkwtt-dalam-30-hari';
+  else hasil = 'pkwtt-lebih-30-hari';
+  return { valid: true, selisihHari, hasil, jumlah };
+}
+
 // ---------------------------------------------------------------- UMP 2027
 // Upah Minimum Provinsi 2027, berlaku 1 Januari 2027. Rekap Kemnaker
 // 8 Desember 2026 (disusun ulang XPND); angka resmi mengikuti keputusan

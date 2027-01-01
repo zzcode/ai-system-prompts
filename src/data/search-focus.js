@@ -271,7 +271,7 @@ export const reviewedPages = {
   '/id/generator-design-md': '2026-12-18',
   '/th/design-md-generator': '2026-12-18',
   '/ph/tax-refund-calculator': '2026-12-18',
-  '/id/kalkulator-thr': '2026-12-18',
+  '/id/kalkulator-thr': '2027-01-01',
   '/ph/long-weekends-2027': '2026-12-19',
   '/es/puentes-2027': '2026-12-19',
   '/id/libur-panjang-2027': '2026-12-19',

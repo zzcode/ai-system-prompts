@@ -37,3 +37,20 @@ test('escrow refund deadline: 20 Regulation X business days (Sundays and federal
   assert.equal(escrowRefundDeadline('2027-01-01'), '2027-01-26');
   assert.equal(escrowRefundDeadline('2026-12-24'), '2027-01-20');
 });
+
+import { cekThrResign } from '../src/lib/id-tools.js';
+
+test('THR resign: PKWTT dalam 30 hari berhak penuh, PKWT dikecualikan, lewat 30 hari gugur', () => {
+  const pkwtt = cekThrResign({ statusKerja: 'PKWTT', tanggalBerakhir: '2027-02-20', tanggalHariRaya: '2027-03-10', masaKerjaBulan: 24, upahSebulan: 8000000 });
+  assert.equal(pkwtt.selisihHari, 18);
+  assert.equal(pkwtt.hasil, 'pkwtt-dalam-30-hari');
+  assert.equal(pkwtt.jumlah, 8000000);
+  const batas = cekThrResign({ statusKerja: 'PKWTT', tanggalBerakhir: '2027-02-08', tanggalHariRaya: '2027-03-10', masaKerjaBulan: 6, upahSebulan: 8000000 });
+  assert.equal(batas.selisihHari, 30);
+  assert.equal(batas.hasil, 'pkwtt-dalam-30-hari');
+  assert.equal(batas.jumlah, 4000000);
+  const pkwt = cekThrResign({ statusKerja: 'PKWT', tanggalBerakhir: '2027-03-05', tanggalHariRaya: '2027-03-10', masaKerjaBulan: 8, upahSebulan: 6000000 });
+  assert.equal(pkwt.hasil, 'pkwt-tidak-berhak');
+  const lewat = cekThrResign({ statusKerja: 'PKWTT', tanggalBerakhir: '2027-01-15', tanggalHariRaya: '2027-03-10', masaKerjaBulan: 24, upahSebulan: 8000000 });
+  assert.equal(lewat.hasil, 'pkwtt-lebih-30-hari');
+});

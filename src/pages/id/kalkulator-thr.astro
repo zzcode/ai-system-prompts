@@ -9,6 +9,7 @@ const faq = [
   ["Apa sanksi bila perusahaan terlambat membayar THR?", "Keterlambatan dikenai denda 5% dari total THR yang harus dibayar, dihitung sejak lewat batas H-7, dan denda itu tidak menghapus kewajiban membayar THR-nya (Permenaker 6/2016 dan PP 36/2021). Untuk Idulfitri 2027 batasnya 3 Maret 2027; bila perusahaan Anda belum membayar lewat tanggal itu, catat tanggalnya dan tanyakan ke HR, atau laporkan ke Dinas Ketenagakerjaan setempat."],
   ["Kenapa THR yang masuk rekening lebih kecil?", "THR adalah penghasilan kena pajak. Di bulan THR dibayar, PPh 21 dipotong dengan tarif TER atas gaji ditambah THR, sehingga potongannya naik dibanding bulan biasa. Kalkulator ini memperkirakan tambahan potongan itu dari status PTKP Anda; angka akhir di slip gaji bisa berbeda karena premi BPJS perusahaan dan komponen bruto lain."],
   ["Bagaimana THR pekerja harian lepas?", "Upah sebulannya memakai rata-rata upah per bulan: 12 bulan terakhir bila masa kerja 12 bulan atau lebih, atau rata-rata selama masa kerja bila kurang dari setahun. Rumus prorata setelah itu sama. Isi rata-rata itu sebagai gaji pokok di kalkulator ini."],
+  ["Resign sebelum Lebaran, masih dapat THR?", "Tergantung status dan tanggal berakhirnya hubungan kerja (Pasal 7 Permenaker 6/2016). Karyawan tetap (PKWTT) yang hubungan kerjanya berakhir terhitung sejak 30 hari sebelum hari raya tetap berhak THR — untuk Idulfitri 10 Maret 2027, berakhir pada 8 Februari 2027 atau sesudahnya. Karyawan kontrak (PKWT) yang berakhir sebelum hari raya tidak berhak, berapa pun dekatnya. Catatan: teks Pasal 7 ayat (1) menyebut pemutusan hubungan kerja dan tidak menyebut resign secara tegas; tafsir umum praktisi memasukkan resign, tetapi perusahaan bisa berpegang pada teks harfiah, jadi periksa perjanjian kerja atau peraturan perusahaan Anda."],
   ["Apakah kalkulator ini resmi dari Kemnaker?", "Tidak. KodaTools tidak berafiliasi dengan Kementerian Ketenagakerjaan. Rumus mengikuti Permenaker 6/2016 dan PP 36/2021; bila perjanjian kerja atau peraturan perusahaan memberi lebih besar, angka perusahaan yang berlaku. Teks Bahasa Indonesia di halaman ini menunggu peninjauan penutur asli."],
 ];
 const schema = [
@@ -56,6 +57,27 @@ const schema = [
     </div>
     <AdSlot />
       <p>Klaster gaji Indonesia: <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> · <a href="/id/kalkulator-pph21-ter">kalkulator PPh 21 TER</a> · <a href="/id/ump-2027">UMP 2027 per provinsi</a> · <a href="/id/terbilang-rupiah">terbilang rupiah</a>.</p>
+    <div class="content-section" id="resign-sebelum-lebaran">
+      <h2>Resign sebelum Lebaran: cek hak THR Anda</h2>
+      <p>Pasal 7 Permenaker 6/2016 membedakan dua hal: <strong>status kerja</strong> dan <strong>tanggal efektif berakhirnya hubungan kerja</strong> (hari kerja terakhir, bukan tanggal surat resign diserahkan). Karyawan tetap (PKWTT) yang hubungan kerjanya berakhir terhitung sejak 30 hari sebelum hari raya tetap berhak atas THR tahun berjalan, sebesar THR karyawan aktif: penuh bila masa kerja 12 bulan atau lebih, prorata bila 1 sampai kurang dari 12 bulan. Untuk Idulfitri 2027 yang diperkirakan 10 Maret 2027, batas 30 harinya adalah <strong>8 Februari 2027</strong>: berakhir pada tanggal itu atau sesudahnya masih berhak, berakhir sebelumnya gugur. Karyawan kontrak (PKWT) dikecualikan oleh Pasal 7 ayat (3): bila kontrak berakhir sebelum hari raya, tidak berhak THR meskipun hanya beberapa hari sebelumnya, kecuali perusahaan memberi kebijakan lebih baik.</p>
+      <p><strong>Dua tafsir soal resign.</strong> Teks Pasal 7 ayat (1) menyebut &ldquo;pemutusan hubungan kerja&rdquo; dan tidak menyebut pengunduran diri secara tegas. Tafsir umum di kalangan praktisi ketenagakerjaan memasukkan resign ke dalamnya, sehingga PKWTT yang resign efektif dalam 30 hari sebelum hari raya tetap dibayar THR. Tafsir harfiah membatasi hak itu pada PHK oleh perusahaan, dan sebagian perusahaan berpegang pada tafsir ini untuk menolak. Karena peraturan tidak memutuskannya secara eksplisit, hasil cek di bawah menyajikan kedua tafsir untuk kasus resign; kepastian akhirnya ada di perjanjian kerja, peraturan perusahaan, atau perjanjian bersama Anda, dan sengketa bisa dibawa ke Dinas Ketenagakerjaan setempat.</p>
+      <div class="calc-shell"><div class="calc-grid">
+        <form id="f-resign">
+          <div class="field"><label for="resign-status">Status kerja</label><select id="resign-status">
+            <option value="PKWTT">PKWTT — karyawan tetap</option>
+            <option value="PKWT">PKWT — karyawan kontrak</option>
+          </select></div>
+          <div class="field"><label for="resign-akhir">Tanggal efektif berakhirnya hubungan kerja</label><input id="resign-akhir" type="date" value="2027-02-20"><p class="hint">Hari kerja terakhir, setelah masa pemberitahuan selesai.</p></div>
+          <div class="field"><label for="resign-masa">Masa kerja sampai tanggal berakhir (bulan penuh)</label><input id="resign-masa" type="number" min="0" step="1" value="24"></div>
+          <div class="field"><label for="resign-upah">Upah sebulan: gaji pokok + tunjangan tetap (Rp)</label><input id="resign-upah" type="number" min="0" step="any" value="8000000"></div>
+        </form>
+        <div class="result-panel" aria-live="polite">
+          <div class="result-main"><div class="result-label">Hasil cek THR resign</div><div class="result-value" id="resign-hasil">—</div><div class="result-sub" id="resign-sub"></div></div>
+        </div>
+      </div></div>
+      <p>Contoh: PKWTT masa kerja 24 bulan, upah Rp8.000.000, hubungan kerja berakhir 20 Februari 2027 — 18 hari sebelum Idulfitri 10 Maret 2027, di dalam batas 30 hari. Menurut tafsir umum THR penuh Rp8.000.000 tetap dibayar; menurut tafsir harfiah perusahaan bisa menolak karena berakhirnya atas kemauan sendiri. Contoh lain: PKWT berakhir 5 Maret 2027, hanya 5 hari sebelum Lebaran, tetap tidak berhak menurut Pasal 7 ayat (3). Bila THR sudah terlanjur dibayar sebelum resign, Permenaker 6/2016 tidak mengatur kewajiban mengembalikannya.</p>
+      <p class="source-note">Pasal 7 Permenaker No. 6 Tahun 2016 menurut <a href="https://jdih.kemnaker.go.id/peraturan/detail/1207/peraturan-menteri-nomor-6-tahun-2016" rel="noopener">JDIH Kemnaker</a>; tanggal Idulfitri 2027 menurut SKB 3 Menteri, menunggu sidang isbat. Diperiksa 1 Januari 2027. Bukan nasihat hukum; teks Bahasa Indonesia menunggu peninjauan penutur asli.</p>
+    </div>
     <div class="content-section">
       <h2>Pertanyaan yang sering ditanyakan</h2>
       {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
@@ -65,7 +87,7 @@ const schema = [
   </section>
 </BaseLayout>
 <script>
-import { hitungThr, masaKerjaBulanPenuh, formatRupiah } from '../../lib/id-tools.js';
+import { hitungThr, masaKerjaBulanPenuh, formatRupiah, cekThrResign } from '../../lib/id-tools.js';
 const $ = (id) => document.getElementById(id);
 const tgl = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 function render() {
@@ -99,4 +121,24 @@ function render() {
 }
 for (const id of ['hari-raya','mulai','pokok','tetap','status']) $(id).addEventListener('input', render);
 render();
+
+function renderResign() {
+  const r = cekThrResign({
+    statusKerja: $('resign-status').value,
+    tanggalBerakhir: $('resign-akhir').value,
+    tanggalHariRaya: $('hari-raya').value,
+    masaKerjaBulan: Number($('resign-masa').value) || 0,
+    upahSebulan: Number($('resign-upah').value) || 0,
+  });
+  const hasil = $('resign-hasil'), sub = $('resign-sub');
+  if (!r.valid) { hasil.textContent = 'Isi tanggal berakhir'; sub.textContent = ''; return; }
+  if (r.hasil === 'belum-1-bulan') { hasil.textContent = 'Belum berhak'; sub.textContent = 'Masa kerja belum 1 bulan penuh, syarat minimal THR belum terpenuhi.'; }
+  else if (r.hasil === 'masih-kerja') { hasil.textContent = formatRupiah(r.jumlah); sub.textContent = 'Hubungan kerja berakhir pada atau sesudah hari raya, jadi THR dibayar seperti karyawan aktif, paling lambat H-7.'; }
+  else if (r.hasil === 'pkwt-tidak-berhak') { hasil.textContent = 'Tidak berhak'; sub.textContent = `Berakhir ${r.selisihHari} hari sebelum hari raya. Pasal 7 ayat (3): PKWT yang berakhir sebelum hari raya tidak berhak THR, kecuali kebijakan perusahaan lebih baik.`; }
+  else if (r.hasil === 'pkwtt-dalam-30-hari') { hasil.textContent = formatRupiah(r.jumlah) + ' (tafsir umum)'; sub.textContent = `Berakhir ${r.selisihHari} hari sebelum hari raya, di dalam batas 30 hari Pasal 7 ayat (1). Tafsir umum: resign termasuk, THR dibayar. Tafsir harfiah: teks hanya menyebut pemutusan hubungan kerja, perusahaan bisa menolak — periksa perjanjian kerja/PKB Anda.`; }
+  else { hasil.textContent = 'Tidak berhak'; sub.textContent = `Berakhir ${r.selisihHari} hari sebelum hari raya, lebih dari batas 30 hari Pasal 7 ayat (1), jadi hak THR gugur.`; }
+}
+for (const id of ['resign-status','resign-akhir','resign-masa','resign-upah']) $(id).addEventListener('input', renderResign);
+$('hari-raya').addEventListener('input', renderResign);
+renderResign();
 </script>
