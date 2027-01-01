@@ -5,7 +5,7 @@ const url = 'https://www.kodatools.com/es/calculadora-itp-coche-segunda-mano';
 const faq = [
 ["¿Cómo se calcula el ITP de un coche de segunda mano en 2027?", "Busca el precio medio de tu modelo en la Orden HAC/1394/2026 (BOE de 29 de diciembre de 2026), multiplícalo por el porcentaje según los años desde la primera matriculación y obtienes el valor fiscal. El ITP se paga sobre el mayor entre el precio pactado y ese valor fiscal, al tipo de tu comunidad autónoma."],
 ["¿Y si compro el coche por menos del valor fiscal?", "Pagas sobre el valor fiscal igualmente: declarar un precio más bajo no reduce la base. Ejemplo: precio medio 20.000 € y 5,5 años de antigüedad dan un valor fiscal de 7.800 € (39 %); si pactas 6.000 €, tributas sobre 7.800 €."],
-["¿Qué tipo de ITP aplica en mi comunidad?", "Depende de dónde vivas: Madrid 4 %, Cataluña 5 % (0 % con distintivo 0 emisiones), Castilla y León 5 % y 8 % para turismos de más de 15 caballos fiscales, Galicia 3 %. En la calculadora el tipo es editable para el resto de comunidades; confirma el tuyo en tu agencia tributaria autonómica, porque algunas cobran cantidades fijas a vehículos antiguos de poco valor."],
+["¿Qué tipo de ITP aplica en mi comunidad?", "El tipo general es 4 % en Andalucía, Aragón, Asturias, Illes Balears, Madrid, Murcia, Navarra, País Vasco (Álava, Bizkaia y Gipuzkoa) y La Rioja; 5 % en Cataluña y Castilla y León; 5,5 % en Canarias; 6 % en Cantabria, Castilla-La Mancha, Extremadura y la Comunitat Valenciana; y 3 % en Galicia. Ceuta y Melilla aplican el 4 % con bonificación del 50 % de la cuota para residentes, es decir, un 2 % efectivo. Hay tipos especiales: 8 % para turismos de más de 15 caballos fiscales en Andalucía, Asturias, Illes Balears y Castilla y León; 1 % en Andalucía y 0 % en Cataluña, Illes Balears y Galicia con distintivo 0 emisiones (2 % ECO en Illes Balears); y 8 % en la Comunitat Valenciana en los casos de mayor valor o cilindrada. Además, varias comunidades cobran cuota fija (o mínima) a vehículos antiguos en vez del porcentaje: elige tu comunidad en la calculadora y confirma tu caso en tu agencia tributaria autonómica antes de liquidar."],
 ["¿Compro a un profesional: pago ITP?", "No. Si te vende un profesional con factura e IVA, no hay ITP. El ITP es para compras entre particulares."],
 ["¿Qué fecha manda, la del contrato o la del cambio de nombre?", "La del contrato de compraventa: fija qué tablas se aplican. Una compra firmada el 31 de diciembre de 2026 usa las tablas de 2026 aunque pagues el impuesto en enero; una firmada en 2027 usa la Orden HAC/1394/2026."],
 ];
@@ -29,15 +29,40 @@ const schema = [
         <div class="field"><label for="medio">Precio medio de tu modelo en las tablas 2027 (€)</label><input type="number" id="medio" min="0" step="100" value="20000" inputmode="decimal"><p class="hint">Está en el anexo I de la Orden HAC/1394/2026: busca marca, versión, cilindrada y años de venta.</p></div>
         <div class="field"><label for="edad">Años desde la primera matriculación</label><input type="number" id="edad" min="0" step="0.5" value="5.5" inputmode="decimal"></div>
         <div class="field"><label for="region">Comunidad donde vives (comprador)</label><select id="region">
-          <option value="4">Comunidad de Madrid — 4 %</option>
-          <option value="5">Cataluña — 5 %</option>
-          <option value="0">Cataluña, distintivo 0 emisiones — 0 %</option>
+          <option value="4">Andalucía — 4 %</option>
+          <option value="8">Andalucía, más de 15 caballos fiscales — 8 %</option>
+          <option value="1">Andalucía, distintivo 0 emisiones — 1 %</option>
+          <option value="4">Aragón — 4 % (cuota fija si tiene más de 10 años)</option>
+          <option value="4">Asturias — 4 %</option>
+          <option value="8">Asturias, más de 15 caballos fiscales — 8 %</option>
+          <option value="4">Illes Balears — 4 %</option>
+          <option value="8">Illes Balears, más de 15 caballos fiscales — 8 %</option>
+          <option value="2">Illes Balears, distintivo ECO — 2 %</option>
+          <option value="0">Illes Balears, distintivo 0 emisiones — 0 %</option>
+          <option value="5.5">Canarias — 5,5 % (cuota fija en coches de 12 a 29 años)</option>
+          <option value="6">Cantabria — 6 % (cuota mínima si tiene más de 10 años)</option>
+          <option value="6">Castilla-La Mancha — 6 %</option>
           <option value="5">Castilla y León — 5 %</option>
           <option value="8">Castilla y León, más de 15 caballos fiscales — 8 %</option>
-          <option value="3">Galicia — 3 %</option>
-          <option value="custom">Otra comunidad — escribe tu tipo abajo</option>
+          <option value="5">Cataluña — 5 %</option>
+          <option value="0">Cataluña, distintivo 0 emisiones — 0 %</option>
+          <option value="2">Ceuta — 2 % efectivo (4 % con bonificación del 50 %)</option>
+          <option value="6">Extremadura — 6 %</option>
+          <option value="3">Galicia — 3 % (cuota fija desde 15 años)</option>
+          <option value="0">Galicia, distintivo 0 emisiones — 0 %</option>
+          <option value="4" selected>Comunidad de Madrid — 4 %</option>
+          <option value="2">Melilla — 2 % efectivo (4 % con bonificación del 50 %)</option>
+          <option value="4">Región de Murcia — 4 % (cuota fija si tiene más de 12 años)</option>
+          <option value="4">Navarra — 4 % (tablas propias; exención desde 10 años con excepciones)</option>
+          <option value="4">País Vasco: Álava — 4 % (tablas propias)</option>
+          <option value="4">País Vasco: Bizkaia — 4 % (tablas propias)</option>
+          <option value="4">País Vasco: Gipuzkoa — 4 % (tablas propias)</option>
+          <option value="4">La Rioja — 4 %</option>
+          <option value="6">Comunitat Valenciana — 6 % (sin cuota fija)</option>
+          <option value="8">Comunitat Valenciana — 8 % (valor alto o más de 2.000 cc, sin cuota fija)</option>
+          <option value="custom">Caso especial — escribe tu tipo abajo</option>
         </select></div>
-        <div class="field"><label for="tipo">Tipo de ITP (%)</label><input type="number" id="tipo" min="0" step="0.25" value="4" inputmode="decimal"><p class="hint">Editable: si tu comunidad no está en la lista, escribe su tipo. Algunas cobran cantidad fija a coches antiguos de poco valor.</p></div>
+        <div class="field"><label for="tipo">Tipo de ITP (%)</label><input type="number" id="tipo" min="0" step="0.25" value="4" inputmode="decimal"><p class="hint">Editable: ajústalo si tu caso es especial. Varias comunidades cobran cuota fija o mínima a coches antiguos en vez del porcentaje (ver notas abajo); en esos casos el resultado porcentual no es la cuota final.</p></div>
         <div class="field"><label for="uso">Uso anterior del vehículo</label><select id="uso">
           <option value="normal">Uso particular normal</option>
           <option value="especial">Taxi, autoescuela o alquiler sin conductor</option>
@@ -71,8 +96,8 @@ const schema = [
       <tr><td>Más de 11, hasta 12</td><td>13 %</td><td>2.600 €</td></tr>
       <tr><td>Más de 12</td><td>10 %</td><td>2.000 €</td></tr>
       </tbody></table>
-      <p>Ejemplo completo: precio medio 20.000 €, 5,5 años (39 %) → valor fiscal 7.800 €. Si pactas 6.000 €, la base es 7.800 € y en Madrid pagas el 4 %: 312 €. Si pactas 9.000 €, la base es el precio y pagas 360 €. En Cataluña el mismo coche pagaría el 5 % (390 € sobre 7.800 €), o 0 € con distintivo 0 emisiones, aunque hay que presentar el impuesto igualmente. Ojo con los casos especiales: en Aragón no se paga por coches de más de 10 años y hasta 1.000 cc, en Cataluña los de 10 años o más no presentan el impuesto salvo históricos o valor de tablas de 40.000 € o más, y en la Comunitat Valenciana muchos coches de más de 5 años y menos de 20.000 € pagan cantidad fija. Confirma tu caso en tu agencia tributaria autonómica antes de liquidar.</p>
-      <p class="source-note">Precios medios y porcentajes según la Orden HAC/1394/2026 (BOE, 29 de diciembre de 2026), en vigor el 1 de enero de 2027; base sobre el mayor entre precio y valor de comprobación según el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359" rel="noopener">texto refundido de la Ley del ITP y AJD (BOE)</a>. Tipos autonómicos revisados el 1 de enero de 2027; cálculo orientativo, sin tasas de la DGT.</p>
+      <p>Ejemplo completo: precio medio 20.000 €, 5,5 años (39 %) → valor fiscal 7.800 €. Si pactas 6.000 €, la base es 7.800 € y en Madrid pagas el 4 %: 312 €. Si pactas 9.000 €, la base es el precio y pagas 360 €. En Cataluña el mismo coche pagaría el 5 % (390 € sobre 7.800 €), o 0 € con distintivo 0 emisiones, aunque hay que presentar el impuesto igualmente. Ojo con los casos especiales, porque en varias comunidades la cuota no es un porcentaje: desde el 1 de enero de 2027, en Aragón los vehículos de más de 10 años que no sean históricos pagan cuota fija según distintivo y cilindrada (0 € con distintivo 0 emisiones, 25 € ECO, 60 € en turismos de hasta 1.500 cc y 100 € entre 1.500 y 2.000 cc; el resto, al 4 %); en la Comunitat Valenciana muchos coches de más de 5 años y menos de 20.000 € pagan cantidad fija según antigüedad y cilindrada; y también hay cuotas fijas o mínimas para vehículos antiguos en Canarias (12 a 29 años), Cantabria (cuota mínima desde 10 años), Galicia (desde 15 años) y Murcia (desde 12 años). En Cataluña los de 10 años o más no presentan el impuesto salvo históricos o valor de tablas de 40.000 € o más, y en Navarra los turismos de 10 años o más están exentos salvo históricos o base de 40.000 € o más. Navarra y el País Vasco usan además sus propias tablas de precios medios, no la orden estatal. Confirma tu caso en tu agencia tributaria autonómica antes de liquidar.</p>
+      <p class="source-note">Precios medios y porcentajes según la Orden HAC/1394/2026 (BOE, 29 de diciembre de 2026), en vigor el 1 de enero de 2027; base sobre el mayor entre precio y valor de comprobación según el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359" rel="noopener">texto refundido de la Ley del ITP y AJD (BOE)</a>. Tipos autonómicos revisados el 1 de enero de 2027 con la <a href="https://www.hacienda.gob.es/es-ES/Areas%20Tematicas/Financiacion%20Autonomica/Paginas/tributacion-autonomica-2026.aspx" rel="noopener">Tributación Autonómica del Ministerio de Hacienda</a>, las normas autonómicas y forales vigentes y la <a href="https://sede.agenciatributaria.gob.es/Sede/declaraciones-informativas-otros-impuestos-tasas/impuesto-sobre-transmisiones-patrimoniales-actos-juridicos/itp-ajd-vehiculos-embarcaciones-recreo-usados.html" rel="noopener">Agencia Tributaria para Ceuta y Melilla</a>; cálculo orientativo, sin tasas de la DGT.</p>
       <p>Relacionado: <a href="/es/calculadora-itp-vivienda">calculadora de ITP de vivienda usada</a> · <a href="/es/calculadora-finiquito">calculadora de finiquito</a> · <a href="/es">todas las herramientas</a></p>
     </div>
     <div class="content-section">

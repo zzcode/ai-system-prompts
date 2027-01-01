@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { itpCocheEspana } from '../src/lib/es-tools.js';
+import { readFileSync } from 'node:fs';
 
 test('ITP coche: valor fiscal manda si el precio pactado es menor', () => {
   const r = itpCocheEspana({ precio: 6000, precioMedio: 20000, antiguedadAnios: 5.5, tipo: 0.04 });
@@ -22,6 +23,26 @@ test('ITP coche: antigüedad, uso especial y tipos autonómicos', () => {
   assert.equal(itpCocheEspana({ precioMedio: 20000, antiguedadAnios: 5.5, usoEspecial: true }).valorFiscal, 5460);
   assert.equal(itpCocheEspana({ precio: 6000, precioMedio: 20000, antiguedadAnios: 5.5, tipo: 0.05 }).impuesto, 390);
   assert.equal(itpCocheEspana({ precio: 6000, precioMedio: 20000, antiguedadAnios: 5.5, tipo: 0 }).impuesto, 0);
+});
+
+test('ITP coche: presets de todas las comunidades y Ceuta/Melilla (verificados 2027-01-01)', () => {
+  const page = readFileSync(new URL('../src/pages/es/calculadora-itp-coche-segunda-mano.astro', import.meta.url), 'utf8');
+  const presets = [
+    'Andalucía — 4 %', 'Andalucía, más de 15 caballos fiscales — 8 %', 'Andalucía, distintivo 0 emisiones — 1 %',
+    'Aragón — 4 %', 'Asturias — 4 %', 'Asturias, más de 15 caballos fiscales — 8 %',
+    'Illes Balears — 4 %', 'Illes Balears, distintivo ECO — 2 %', 'Illes Balears, distintivo 0 emisiones — 0 %',
+    'Canarias — 5,5 %', 'Cantabria — 6 %', 'Castilla-La Mancha — 6 %',
+    'Castilla y León — 5 %', 'Cataluña — 5 %', 'Ceuta — 2 % efectivo', 'Extremadura — 6 %',
+    'Galicia — 3 %', 'Galicia, distintivo 0 emisiones — 0 %', 'Comunidad de Madrid — 4 %',
+    'Melilla — 2 % efectivo', 'Región de Murcia — 4 %', 'Navarra — 4 %',
+    'País Vasco: Álava — 4 %', 'País Vasco: Bizkaia — 4 %', 'País Vasco: Gipuzkoa — 4 %',
+    'La Rioja — 4 %', 'Comunitat Valenciana — 6 %', 'Comunitat Valenciana — 8 %',
+  ];
+  for (const p of presets) assert.ok(page.includes(p), `falta preset: ${p}`);
+  assert.ok(page.includes('value="5.5"'), 'Canarias debe precargar 5.5');
+  // Aragón 2027: cuota fija, ya no exención hasta 1.000 cc
+  assert.ok(page.includes('60 € en turismos de hasta 1.500 cc'));
+  assert.ok(!page.includes('no se paga por coches de más de 10 años y hasta 1.000 cc'));
 });
 
 import { escrowRefundEstimate, escrowRefundDeadline } from '../src/lib/escrow-analysis.js';
