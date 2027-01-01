@@ -23,3 +23,17 @@ test('ITP coche: antigüedad, uso especial y tipos autonómicos', () => {
   assert.equal(itpCocheEspana({ precio: 6000, precioMedio: 20000, antiguedadAnios: 5.5, tipo: 0.05 }).impuesto, 390);
   assert.equal(itpCocheEspana({ precio: 6000, precioMedio: 20000, antiguedadAnios: 5.5, tipo: 0 }).impuesto, 0);
 });
+
+import { escrowRefundEstimate, escrowRefundDeadline } from '../src/lib/escrow-analysis.js';
+
+test('escrow refund estimate: balance + deposits - disbursements', () => {
+  const r = escrowRefundEstimate({ balance: 2400, monthlyDeposit: 450, paymentsSinceStatement: 2, disbursementsSinceStatement: 1800 });
+  assert.equal(r.deposits, 900);
+  assert.equal(r.refund, 1500);
+  assert.equal(escrowRefundEstimate({ balance: -200 }).refund, -200);
+});
+
+test('escrow refund deadline: 20 Regulation X business days (Sundays and federal holidays excluded)', () => {
+  assert.equal(escrowRefundDeadline('2027-01-01'), '2027-01-26');
+  assert.equal(escrowRefundDeadline('2026-12-24'), '2027-01-20');
+});

@@ -3376,6 +3376,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/finance/escrow-refund-after-payoff",
+    "primaryTopic": "Escrow refund after mortgage payoff: how much, and by when?",
+    "title": "Escrow Refund After Mortgage Payoff: Amount & Deadline",
+    "description": "Estimate your escrow refund after paying off your mortgage and the Regulation X deadline: refund within 20 business days of payoff.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/finance/gig-driver-tax-calculator",
     "primaryTopic": "Gig Driver Tax Calculator 2026",
     "title": "Gig Driver Tax Calculator 2026: DoorDash, Uber, Instacart",

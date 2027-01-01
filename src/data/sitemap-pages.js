@@ -23,6 +23,7 @@ export const staticPages = [
   { url: '/finance/gig-driver-tax-calculator', priority: '0.9', changefreq: 'monthly' },
   // Finance
   { url: '/finance/escrow-analysis-checker', priority: '0.9', changefreq: 'monthly' },
+  { url: '/finance/escrow-refund-after-payoff', priority: '0.9', changefreq: 'monthly' },
   { url: '/finance/unemployment-benefits-by-state', priority: '0.9', changefreq: 'monthly' },
   { url: '/finance/mortgage-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/finance/loan-calculator', priority: '0.9', changefreq: 'monthly' },

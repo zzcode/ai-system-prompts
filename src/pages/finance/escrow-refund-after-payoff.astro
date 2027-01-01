@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/finance/escrow-refund-after-payoff';
+const faq = [
+["How long does the servicer have to refund my escrow after payoff?", "20 business days after you pay the mortgage loan in full, under Regulation X, 12 CFR 1024.34(b). Business days here are all calendar days except Sundays and federal holidays, so 20 business days is roughly three and a half calendar weeks."],
+["How much escrow refund will I get?", "Whatever balance is left in the escrow account at payoff: your last statement balance, plus escrow deposits from payments made since that statement, minus any tax or insurance disbursements the servicer paid in between. Example: $2,400 balance + two $450 deposits − $1,800 insurance disbursement = $1,500 refund."],
+["Can the servicer keep my escrow to pay upcoming taxes or insurance?", "After payoff the loan is closed, so the servicer refunds the balance instead of holding it for future bills. From payoff on, property taxes and homeowners insurance are yours to pay directly — set the refund aside for the next tax or premium due date."],
+["What if my escrow balance is negative at payoff?", "A negative balance means the servicer advanced money for your taxes or insurance. That amount can be netted against the refund or billed to you; check the payoff statement and the final escrow statement line by line."],
+["The 20 business days passed and no refund. What now?", "Send the servicer a written notice of error under Regulation X, 12 CFR 1024.35, keeping a copy. If it is not resolved, you can complain to the CFPB. Keep your payoff confirmation and final escrow statement as evidence of the dates."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Escrow Refund After Mortgage Payoff Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Finance calculators', item: 'https://www.kodatools.com/finance' }, { '@type': 'ListItem', position: 2, name: 'Escrow refund after payoff', item: url }] },
+];
+---
+<BaseLayout lang="en" title="Escrow Refund After Mortgage Payoff: Amount & Deadline" description="Estimate your escrow refund after paying off your mortgage and the Regulation X deadline: refund within 20 business days of payoff." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/finance">Finance calculators</a><span class="sep">/</span>Escrow refund after payoff</nav>
+    <p class="eyebrow">U.S. mortgage · Escrow</p>
+    <h1>Escrow refund after mortgage payoff: how much, and by when?</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> the servicer must refund your remaining escrow balance within <strong>20 business days</strong> after you pay the loan in full (Regulation X, 12 CFR 1024.34(b)). A $2,400 statement balance with two more $450 deposits and an $1,800 insurance payment in between means a $1,500 refund.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="balance">Escrow balance on your last statement ($)</label><input type="number" id="balance" step="any" value="2400" inputmode="decimal"></div>
+        <div class="field"><label for="deposit">Monthly escrow deposit ($)</label><input type="number" id="deposit" min="0" step="any" value="450" inputmode="decimal"><p class="hint">The escrow portion of your monthly payment, not the whole payment.</p></div>
+        <div class="field"><label for="payments">Payments made since that statement</label><input type="number" id="payments" min="0" step="1" value="2" inputmode="numeric"></div>
+        <div class="field"><label for="disbursed">Tax/insurance paid out since that statement ($)</label><input type="number" id="disbursed" min="0" step="any" value="1800" inputmode="decimal"></div>
+        <div class="field"><label for="payoff">Payoff date (loan paid in full)</label><input type="date" id="payoff" value="2027-01-01"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Estimated escrow refund</div><div class="result-value" id="r-refund">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Deposits since statement</span><span class="rr-value" id="r-deposits">—</span></div>
+          <div class="result-row"><span class="rr-label">Refund deadline (20 business days)</span><span class="rr-value" id="r-deadline">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>The 20-business-day rule</h2>
+      <p>Regulation X, 12 CFR 1024.34(b), requires the servicer to refund any escrow balance within 20 business days after the borrower pays the mortgage loan in full. In Regulation X a business day is every calendar day except Sundays and federal legal public holidays — Saturdays count. That makes the deadline about three and a half calendar weeks after payoff, sooner than most people expect from "20 business days".</p>
+      <p>Worked example: payoff on Friday, January 1, 2027. Sundays (January 3, 10, 17, 24) and Martin Luther King Jr. Day (January 18) do not count, so the 20th business day is <strong>Tuesday, January 26, 2027</strong>. The calculator above does this count for your payoff date, including federal holidays.</p>
+      <h2>Estimating the amount</h2>
+      <p>Start from the escrow balance on your most recent statement or escrow analysis. Add the escrow deposits from every payment you made after that statement, and subtract any property tax or insurance disbursements the servicer paid after it. What is left is the refund. If a tax or insurance bill comes due between your last payment and payoff, the servicer may still pay it from escrow, which lowers the refund; after payoff, those bills are yours to pay directly, so do not spend the refund before checking the next due dates.</p>
+      <p class="source-note">Refund deadline checked January 1, 2027 against Regulation X, 12 CFR 1024.34(b), via the <a href="https://www.consumerfinance.gov/rules-policy/final-rules/code-federal-regulations/" rel="noopener">CFPB Regulation X text</a> and <a href="https://www.consumerfinance.gov/compliance/compliance-resources/mortgage-resources/mortserv/mortgage-servicing-faqs/#escrow-accounts-deficiencies-shortages-and-surpluses" rel="noopener">CFPB mortgage servicing FAQs</a>. Education only, not legal or financial advice.</p>
+      <p>Related: <a href="/finance/escrow-analysis-checker">escrow analysis checker</a> · <a href="/guides/escrow-shortage-lump-sum-vs-spread">escrow shortage: lump sum vs. spread</a> · <a href="/guides/why-did-my-escrow-payment-go-up">why did my escrow payment go up</a> · <a href="/finance/mortgage-calculator">mortgage calculator</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { escrowRefundEstimate, escrowRefundDeadline } from '../../lib/escrow-analysis.js';
+  const $=(id)=>document.getElementById(id);
+  const usd=(n)=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:0});
+  function render(){
+    const r=escrowRefundEstimate({balance:parseFloat($('balance').value)||0,monthlyDeposit:parseFloat($('deposit').value)||0,paymentsSinceStatement:parseFloat($('payments').value)||0,disbursementsSinceStatement:parseFloat($('disbursed').value)||0});
+    $('r-refund').textContent=r.refund>=0?usd(r.refund):'−'+usd(-r.refund);
+    $('r-sub').textContent=r.refund>=0?'Remaining escrow balance the servicer must refund.':'Negative balance: the servicer advanced funds and may net or bill this amount.';
+    $('r-deposits').textContent=usd(r.deposits);
+    const deadline=escrowRefundDeadline($('payoff').value);
+    $('r-deadline').textContent=deadline?new Date(deadline+'T00:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}):'Enter a payoff date';
+  }
+  ['balance','deposit','payments','disbursed','payoff'].forEach(id=>$(id).addEventListener('input',render)); render();
+</script>

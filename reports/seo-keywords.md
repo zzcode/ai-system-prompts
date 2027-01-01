@@ -285,6 +285,7 @@
 | /finance/credit-card-payoff-calculator | Credit Card Payoff Calculator | Credit Card Payoff Calculator - When Will I Be Debt Free? |
 | /finance/discount-calculator | Discount Calculator | Discount Calculator - Sale Price & Savings Calculator |
 | /finance/escrow-analysis-checker | Escrow Analysis Calculator | Escrow Analysis Calculator: Check Your Payment Increase |
+| /finance/escrow-refund-after-payoff | Escrow refund after mortgage payoff: how much, and by when? | Escrow Refund After Mortgage Payoff: Amount & Deadline |
 | /finance/gig-driver-tax-calculator | Gig Driver Tax Calculator 2026 | Gig Driver Tax Calculator 2026: DoorDash, Uber, Instacart |
 | /finance/gig-tax-set-aside-calculator | Gig Tax Set-Aside Calculator | Gig Tax Set-Aside Calculator 2026 — % of 1099 Income |
 | /finance/hourly-to-salary-calculator | Hourly to Salary Calculator | Hourly to Salary Calculator - Annual Pay — KodaTools |
