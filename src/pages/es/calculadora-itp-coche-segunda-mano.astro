@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/calculadora-itp-coche-segunda-mano';
+const faq = [
+["¿Cómo se calcula el ITP de un coche de segunda mano en 2027?", "Busca el precio medio de tu modelo en la Orden HAC/1394/2026 (BOE de 29 de diciembre de 2026), multiplícalo por el porcentaje según los años desde la primera matriculación y obtienes el valor fiscal. El ITP se paga sobre el mayor entre el precio pactado y ese valor fiscal, al tipo de tu comunidad autónoma."],
+["¿Y si compro el coche por menos del valor fiscal?", "Pagas sobre el valor fiscal igualmente: declarar un precio más bajo no reduce la base. Ejemplo: precio medio 20.000 € y 5,5 años de antigüedad dan un valor fiscal de 7.800 € (39 %); si pactas 6.000 €, tributas sobre 7.800 €."],
+["¿Qué tipo de ITP aplica en mi comunidad?", "Depende de dónde vivas: Madrid 4 %, Cataluña 5 % (0 % con distintivo 0 emisiones), Castilla y León 5 % y 8 % para turismos de más de 15 caballos fiscales, Galicia 3 %. En la calculadora el tipo es editable para el resto de comunidades; confirma el tuyo en tu agencia tributaria autonómica, porque algunas cobran cantidades fijas a vehículos antiguos de poco valor."],
+["¿Compro a un profesional: pago ITP?", "No. Si te vende un profesional con factura e IVA, no hay ITP. El ITP es para compras entre particulares."],
+["¿Qué fecha manda, la del contrato o la del cambio de nombre?", "La del contrato de compraventa: fija qué tablas se aplican. Una compra firmada el 31 de diciembre de 2026 usa las tablas de 2026 aunque pagues el impuesto en enero; una firmada en 2027 usa la Orden HAC/1394/2026."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora de ITP de coche de segunda mano 2027', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'ITP coche segunda mano', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Calculadora ITP coche segunda mano 2027" description="ITP de un coche usado entre particulares en 2027: valor fiscal de la Orden HAC/1394/2026 por antigüedad y tipo de tu comunidad autónoma." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>ITP coche segunda mano</nav>
+    <p class="eyebrow">España · Impuestos de vehículos</p>
+    <h1>¿Cuánto ITP pagas por un coche de segunda mano?</h1>
+    <p class="subtitle"><strong>Respuesta directa:</strong> el ITP se paga sobre el mayor entre el precio pactado y el valor fiscal de Hacienda. Un coche con precio medio de tablas de 20.000 € y 5,5 años vale fiscalmente 7.800 €: en Madrid (4 %) pagas 312 € aunque lo compres por 6.000 €.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="precio">Precio pactado con el vendedor (€)</label><input type="number" id="precio" min="0" step="100" value="6000" inputmode="decimal"></div>
+        <div class="field"><label for="medio">Precio medio de tu modelo en las tablas 2027 (€)</label><input type="number" id="medio" min="0" step="100" value="20000" inputmode="decimal"><p class="hint">Está en el anexo I de la Orden HAC/1394/2026: busca marca, versión, cilindrada y años de venta.</p></div>
+        <div class="field"><label for="edad">Años desde la primera matriculación</label><input type="number" id="edad" min="0" step="0.5" value="5.5" inputmode="decimal"></div>
+        <div class="field"><label for="region">Comunidad donde vives (comprador)</label><select id="region">
+          <option value="4">Comunidad de Madrid — 4 %</option>
+          <option value="5">Cataluña — 5 %</option>
+          <option value="0">Cataluña, distintivo 0 emisiones — 0 %</option>
+          <option value="5">Castilla y León — 5 %</option>
+          <option value="8">Castilla y León, más de 15 caballos fiscales — 8 %</option>
+          <option value="3">Galicia — 3 %</option>
+          <option value="custom">Otra comunidad — escribe tu tipo abajo</option>
+        </select></div>
+        <div class="field"><label for="tipo">Tipo de ITP (%)</label><input type="number" id="tipo" min="0" step="0.25" value="4" inputmode="decimal"><p class="hint">Editable: si tu comunidad no está en la lista, escribe su tipo. Algunas cobran cantidad fija a coches antiguos de poco valor.</p></div>
+        <div class="field"><label for="uso">Uso anterior del vehículo</label><select id="uso">
+          <option value="normal">Uso particular normal</option>
+          <option value="especial">Taxi, autoescuela o alquiler sin conductor</option>
+        </select><p class="hint">Con uso especial el valor fiscal se reduce al 70 %.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">ITP a pagar</div><div class="result-value" id="r-tax">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Valor fiscal (tablas × antigüedad)</span><span class="rr-value" id="r-fiscal">—</span></div>
+          <div class="result-row"><span class="rr-label">Base imponible (el mayor)</span><span class="rr-value" id="r-base">—</span></div>
+          <div class="result-row"><span class="rr-label">Precio + ITP</span><span class="rr-value" id="r-total">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Valor fiscal 2027: porcentaje según antigüedad</h2>
+      <p>La Orden HAC/1394/2026, publicada en el BOE el 29 de diciembre de 2026 y en vigor desde el 1 de enero de 2027, aprueba los precios medios de venta de vehículos usados. El valor fiscal es ese precio medio multiplicado por el porcentaje de antigüedad del anexo IV, que no cambia en 2027. Navarra y el País Vasco aprueban sus propias tablas.</p>
+      <table class="ref-table"><thead><tr><th>Años desde la matriculación</th><th>Porcentaje del precio medio</th><th>Valor fiscal si el precio medio es 20.000 €</th></tr></thead><tbody>
+      <tr><td>Hasta 1</td><td>100 %</td><td>20.000 €</td></tr>
+      <tr><td>Más de 1, hasta 2</td><td>84 %</td><td>16.800 €</td></tr>
+      <tr><td>Más de 2, hasta 3</td><td>67 %</td><td>13.400 €</td></tr>
+      <tr><td>Más de 3, hasta 4</td><td>56 %</td><td>11.200 €</td></tr>
+      <tr><td>Más de 4, hasta 5</td><td>47 %</td><td>9.400 €</td></tr>
+      <tr><td>Más de 5, hasta 6</td><td>39 %</td><td>7.800 €</td></tr>
+      <tr><td>Más de 6, hasta 7</td><td>34 %</td><td>6.800 €</td></tr>
+      <tr><td>Más de 7, hasta 8</td><td>28 %</td><td>5.600 €</td></tr>
+      <tr><td>Más de 8, hasta 9</td><td>24 %</td><td>4.800 €</td></tr>
+      <tr><td>Más de 9, hasta 10</td><td>19 %</td><td>3.800 €</td></tr>
+      <tr><td>Más de 10, hasta 11</td><td>17 %</td><td>3.400 €</td></tr>
+      <tr><td>Más de 11, hasta 12</td><td>13 %</td><td>2.600 €</td></tr>
+      <tr><td>Más de 12</td><td>10 %</td><td>2.000 €</td></tr>
+      </tbody></table>
+      <p>Ejemplo completo: precio medio 20.000 €, 5,5 años (39 %) → valor fiscal 7.800 €. Si pactas 6.000 €, la base es 7.800 € y en Madrid pagas el 4 %: 312 €. Si pactas 9.000 €, la base es el precio y pagas 360 €. En Cataluña el mismo coche pagaría el 5 % (390 € sobre 7.800 €), o 0 € con distintivo 0 emisiones, aunque hay que presentar el impuesto igualmente. Ojo con los casos especiales: en Aragón no se paga por coches de más de 10 años y hasta 1.000 cc, en Cataluña los de 10 años o más no presentan el impuesto salvo históricos o valor de tablas de 40.000 € o más, y en la Comunitat Valenciana muchos coches de más de 5 años y menos de 20.000 € pagan cantidad fija. Confirma tu caso en tu agencia tributaria autonómica antes de liquidar.</p>
+      <p class="source-note">Precios medios y porcentajes según la Orden HAC/1394/2026 (BOE, 29 de diciembre de 2026), en vigor el 1 de enero de 2027; base sobre el mayor entre precio y valor de comprobación según el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359" rel="noopener">texto refundido de la Ley del ITP y AJD (BOE)</a>. Tipos autonómicos revisados el 1 de enero de 2027; cálculo orientativo, sin tasas de la DGT.</p>
+      <p>Relacionado: <a href="/es/calculadora-itp-vivienda">calculadora de ITP de vivienda usada</a> · <a href="/es/calculadora-finiquito">calculadora de finiquito</a> · <a href="/es">todas las herramientas</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { itpCocheEspana } from '../../lib/es-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const eur=(n)=>n.toLocaleString('es-ES',{maximumFractionDigits:0})+' €';
+  $('region').addEventListener('change',()=>{
+    if($('region').value!=='custom') $('tipo').value=$('region').value;
+    render();
+  });
+  function render(){
+    const precio=parseFloat($('precio').value)||0;
+    const r=itpCocheEspana({precio,precioMedio:parseFloat($('medio').value)||0,antiguedadAnios:parseFloat($('edad').value)||0,tipo:(parseFloat($('tipo').value)||0)/100,usoEspecial:$('uso').value==='especial'});
+    $('r-tax').textContent=eur(r.impuesto);
+    $('r-sub').textContent='Base '+(r.base===r.valorFiscal&&r.valorFiscal>precio?'valor fiscal de las tablas':'precio pactado')+' · tipo '+String(parseFloat($('tipo').value)||0).replace('.',',')+' %';
+    $('r-fiscal').textContent=eur(r.valorFiscal)+' ('+Math.round(r.porcentaje*100)+' % del precio medio)';
+    $('r-base').textContent=eur(r.base);
+    $('r-total').textContent=eur(precio+r.impuesto);
+  }
+  ['precio','medio','edad','tipo','uso'].forEach(id=>$(id).addEventListener('input',render)); render();
+</script>

@@ -237,6 +237,7 @@
 | /es/calculadora-aguinaldo | Calculadora de aguinaldo — México | Calculadora de aguinaldo México — 15 días y proporcional |
 | /es/calculadora-finiquito | Calculadora de finiquito — México | Calculadora de finiquito México — renuncia y despido (LFT) |
 | /es/calculadora-indemnizacion-despido-colombia | Indemnización por despido sin justa causa — Colombia | Indemnización por despido Colombia 2026 (art. 64 CST) |
+| /es/calculadora-itp-coche-segunda-mano | ¿Cuánto ITP pagas por un coche de segunda mano? | Calculadora ITP coche segunda mano 2027 — KodaTools |
 | /es/calculadora-itp-vivienda | ¿Cuánto ITP pagas por una vivienda usada? | Calculadora ITP 2026 por comunidad autónoma — KodaTools |
 | /es/calculadora-liquidacion-colombia | Calculadora de liquidación laboral — Colombia | Liquidación laboral Colombia 2026: cesantías y prima |
 | /es/calculadora-prima-servicios-colombia | Calculadora de prima de servicios — Colombia | Calculadora prima de servicios Colombia 2026 — KodaTools |

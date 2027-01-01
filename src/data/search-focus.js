@@ -15,6 +15,7 @@ export const reviewedPages = {
   '/ph/salary-grade-2027': '2027-01-01',
   '/uk/dividend-tax-calculator': '2026-12-31',
   '/es/calculadora-itp-vivienda': '2026-12-19',
+  '/es/calculadora-itp-coche-segunda-mano': '2027-01-01',
   '/ar/real-estate-transaction-tax-calculator': '2026-12-19',
   '/': '2026-12-31',
   '/ph': '2026-12-31',

@@ -2801,6 +2801,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/es/calculadora-itp-coche-segunda-mano",
+    "primaryTopic": "¿Cuánto ITP pagas por un coche de segunda mano?",
+    "title": "Calculadora ITP coche segunda mano 2027 | KodaTools",
+    "description": "ITP de un coche usado entre particulares en 2027: valor fiscal de la Orden HAC/1394/2026 por antigüedad y tipo de tu comunidad autónoma.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/es/calculadora-itp-vivienda",
     "primaryTopic": "¿Cuánto ITP pagas por una vivienda usada?",
     "title": "Calculadora ITP 2026 por comunidad autónoma | KodaTools",

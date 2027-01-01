@@ -67,6 +67,7 @@ export const MARKET_NAV = {
     ],
     topics: [
       { href: '/es/calculadora-itp-vivienda', label: 'ITP vivienda' },
+      { href: '/es/calculadora-itp-coche-segunda-mano', label: 'ITP coche usado' },
       { href: '/es/calculadora-aguinaldo', label: 'Aguinaldo' },
       { href: '/es/calculadora-liquidacion-colombia', label: 'Liquidación Colombia' },
       { href: '/es/recibo', label: 'Recibo' },

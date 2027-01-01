@@ -158,3 +158,21 @@ export function itpEspana({ price = 0, referenceValue = 0, region = 'madrid' } =
   else { let prev = 0; for (const [cap, rate] of r.bands) { const slice = Math.max(0, Math.min(base, cap) - prev); tax += slice * rate; prev = cap; if (base <= cap) break; } }
   return { base, tax, effectiveRate: base ? tax / base : 0, regionName: r.name };
 }
+
+// ITP coche segunda mano España 2027: valor fiscal = precio medio de la
+// Orden HAC/1394/2026 (BOE 29-12-2026, en vigor 01-01-2027) x porcentaje
+// por antigüedad (Anexo IV, sin cambios). Base = mayor(precio pactado,
+// valor fiscal). Taxi/autoescuela/alquiler sin conductor: 70% del resultado.
+// Tipos autonómicos verificados 2027-01-01: Madrid 4%, Cataluña 5%
+// (0 emisiones 0%), Castilla y León 5% (8% si >15 caballos fiscales),
+// Galicia 3%. Resto de comunidades: tipo editable, no se presume.
+export const ITP_COCHE_PORCENTAJES = [100, 84, 67, 56, 47, 39, 34, 28, 24, 19, 17, 13, 10];
+export function itpCocheEspana({ precio = 0, precioMedio = 0, antiguedadAnios = 0, tipo = 0.04, usoEspecial = false } = {}) {
+  const age = Math.max(0, Number(antiguedadAnios) || 0);
+  const pct = ITP_COCHE_PORCENTAJES[Math.min(Math.max(Math.ceil(age), 1), 13) - 1] / 100;
+  let valorFiscal = Math.max(0, Number(precioMedio) || 0) * pct;
+  if (usoEspecial) valorFiscal *= 0.7;
+  const base = Math.max(Math.max(0, Number(precio) || 0), valorFiscal);
+  const rate = Math.max(0, Number(tipo) || 0);
+  return { porcentaje: pct, valorFiscal, base, tipo: rate, impuesto: base * rate };
+}
