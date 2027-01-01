@@ -152,3 +152,66 @@ export function yearEndTaxAdjustment({ monthlySalary = 0, monthsWorked = 12, oth
   const difference = taxDue - withheldTotal;
   return { salary, months, contributionsMonthly, bonuses, bonusTaxable, taxable, taxDue, withheldJanNov, withheldEstimated, withheldTotal, decemberWithholding: Math.max(0, difference), refund: Math.max(0, -difference) };
 }
+
+// Government Salary Grade table 2027: fourth and final tranche of
+// Executive Order No. 64, s. 2024 (Section 3 schedule, Section 5
+// implementation from 1 January 2027), monthly basic salary in pesos
+// for civilian personnel. SG 1-32 have Steps 1-8; SG 33 has two steps.
+// Cross-checked cell by cell 2027-01-01 against two independent
+// reproductions of the EO 64 schedule (jontotheworld.com and
+// governmentph.com, identical in all 258 cells); a third reproduction
+// (owwamember.com) differed only at SG 7 Step 2/Step 6 by PHP 10 and
+// was not used. 2026 comparison is Step 1 only (third tranche): the
+// available 2026 full-table reproduction had truncated cells, so no
+// per-step 2026 figures are published here.
+export const SALARY_GRADE_2027 = [
+  [15208,15304,15423,15542,15663,15784,15906,16030],
+  [16118,16233,16349,16466,16582,16700,16820,16939],
+  [17120,17244,17366,17490,17616,17740,17868,17994],
+  [18180,18309,18440,18571,18704,18836,18971,19106],
+  [19296,19434,19573,19712,19852,19994,20137,20280],
+  [20474,20620,20767,20916,21065,21215,21367,21520],
+  [21872,22024,22196,22362,22526,22683,22860,23030],
+  [23399,23603,23808,24014,24221,24432,24644,24859],
+  [25433,25627,25823,26021,26220,26421,26624,26828],
+  [28247,28462,28678,28896,29116,29337,29561,29787],
+  [33387,33501,33790,34082,34378,34679,34983,35292],
+  [35650,35771,36059,36350,36645,36944,37246,37552],
+  [37828,37987,38303,38623,38948,39276,39608,39945],
+  [40505,40882,41263,41650,42040,42436,42837,43243],
+  [44148,44564,44985,45412,45844,46281,46723,47172],
+  [47829,48286,48750,49219,49694,50175,50662,51154],
+  [51877,52381,52891,53407,53929,54459,54993,55536],
+  [56332,56885,57447,58013,58589,59171,59760,60356],
+  [61916,62729,63556,64395,65249,66116,66999,67895],
+  [69138,70056,70990,71938,72903,73857,74813,75756],
+  [76594,77628,78679,79747,80833,81936,82982,84121],
+  [85431,86598,87785,88991,90216,91380,92645,93930],
+  [95296,96612,97952,99320,100814,102331,103873,105308],
+  [107022,108627,110260,111918,113603,115317,116952,118719],
+  [121559,123385,125242,127128,129047,130995,132977,134989],
+  [137362,139425,141523,143655,145823,148024,150262,152538],
+  [155217,157550,159921,162184,164630,166512,169030,171587],
+  [173788,176411,179077,181457,184205,186999,189319,192196],
+  [194570,197521,200519,203567,206663,209044,212230,215469],
+  [218237,221556,224726,227943,231209,234743,238113,241758],
+  [308730,314460,320302,325952,331707,337758,343862,350080],
+  [364586,371607,378767,385708,393154,400750,408500,416404],
+  [459469,472641],
+];
+// 2026 third-tranche Step 1 by grade (SG 1-33), same cross-check;
+// anchors SG 1 = 14,634, SG 11 = 31,705, SG 33 = 449,157.
+export const SALARY_GRADE_2026_STEP1 = [14634,15522,16486,17506,18581,19716,20914,22423,24329,26917,31705,33947,36125,38764,42178,45694,49562,53818,59153,66052,73303,81796,91306,102603,116643,131807,148940,167129,187531,210718,300961,356237,449157];
+// Common position examples only where the grade assignment is well
+// documented (DepEd teacher ladder; Nurse I minimum SG 15 under
+// RA 9173; President SG 33). A grade holds many other titles.
+export const SALARY_GRADE_POSITIONS = { 11: 'Teacher I', 12: 'Teacher II', 13: 'Teacher III', 15: 'Nurse I', 33: 'President of the Philippines' };
+export function salaryGrade2027({ grade = 11, step = 1 } = {}) {
+  const g = Math.min(33, Math.max(1, Math.round(grade) || 11));
+  const row = SALARY_GRADE_2027[g - 1];
+  const s = Math.min(row.length, Math.max(1, Math.round(step) || 1));
+  const monthly = row[s - 1];
+  const step1_2026 = SALARY_GRADE_2026_STEP1[g - 1];
+  const step1_2027 = row[0];
+  return { grade: g, step: s, steps: row.length, monthly, annual: monthly * 12, step1_2026, step1_2027, step1Increase: step1_2027 - step1_2026, step1Pct: (step1_2027 - step1_2026) / step1_2026 * 100, position: SALARY_GRADE_POSITIONS[g] || '' };
+}

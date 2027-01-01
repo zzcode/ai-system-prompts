@@ -12,6 +12,7 @@ export const reviewedPages = {
   '/uk/making-tax-digital-checker': '2026-12-31',
   '/finance/medicare-irmaa-calculator': '2026-12-31',
   '/uk/capital-gains-tax-calculator': '2026-12-31',
+  '/ph/salary-grade-2027': '2027-01-01',
   '/uk/dividend-tax-calculator': '2026-12-31',
   '/es/calculadora-itp-vivienda': '2026-12-19',
   '/ar/real-estate-transaction-tax-calculator': '2026-12-19',

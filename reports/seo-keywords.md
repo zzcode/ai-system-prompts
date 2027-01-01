@@ -443,6 +443,7 @@
 | /ph/payslip-generator | Payslip Generator Philippines | Payslip Generator Philippines: SSS, PhilHealth, Pag-IBIG |
 | /ph/quotation-template | Quotation Template | Quotation Template Philippines: Free Price Quote PDF |
 | /ph/salary-calculator | Philippines Salary Calculator | Philippines Salary Calculator 2026 — Take-Home Pay & Tax |
+| /ph/salary-grade-2027 | Salary Grade 2027 Philippines — SG 1–33 Table | Salary Grade 2027 Philippines — SG 1–33 Table — KodaTools |
 | /ph/sss-contribution-table | SSS Contribution Table 2027 | SSS Contribution Table 2027 & Calculator (15% Rate) |
 | /ph/tax-refund-calculator | Tax Refund Calculator: Year-End Annualization 2026 | Tax Refund Calculator Philippines 2026 — Annualization |
 | /ph/zip-code | Philippines ZIP Code Finder | Philippines ZIP Codes — Postal Codes for Major Cities |

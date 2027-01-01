@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SALARY_GRADE_2027, SALARY_GRADE_2026_STEP1, SALARY_GRADE_POSITIONS } from '../../lib/ph-payroll.js';
+const url = 'https://www.kodatools.com/ph/salary-grade-2027';
+const fmt = (n) => '₱' + n.toLocaleString('en-US');
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Salary Grade 2027 Philippines', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+{ '@type': 'Question', name: 'How much is Salary Grade 11 in 2027?', acceptedAnswer: { '@type': 'Answer', text: 'SG 11 Step 1 is ₱33,387 a month from January 1, 2027, rising to ₱35,292 at Step 8. Teacher I is SG 11. The 2026 Step 1 rate was ₱31,705, so Step 1 rises by ₱1,682 (about 5.3%).' } },
+{ '@type': 'Question', name: 'When does the 2027 salary grade table take effect?', acceptedAnswer: { '@type': 'Answer', text: 'January 1, 2027 for national government agencies. It is the fourth and final tranche of Executive Order No. 64, s. 2024 (Section 5). EO 64 sets no further tranche after 2027, so a later increase would need a new law or executive order.' } },
+{ '@type': 'Question', name: 'Are military, police and firefighters on this table?', acceptedAnswer: { '@type': 'Answer', text: 'No. This schedule is for civilian government personnel. Military and uniformed personnel (AFP, PNP, BFP, BJMP) are paid under a separate Base Pay Schedule, and job order / contract of service workers without an employer-employee relationship are also excluded.' } },
+{ '@type': 'Question', name: 'Will LGU employees get exactly these rates?', acceptedAnswer: { '@type': 'Answer', text: 'Not automatically. LGUs need sanggunian authorization and must observe Personnel Services limits; EO 64 Section 4 sets percentage ceilings by LGU income class and financial capability, although an LGU may fully adopt the schedule if it can fund it uniformly. Check the schedule your province, city or municipality actually adopted.' } },
+{ '@type': 'Question', name: 'Does the table include PERA, bonuses and deductions?', acceptedAnswer: { '@type': 'Answer', text: 'No. The figures are monthly basic salary only. Allowances such as PERA, the medical allowance of up to ₱7,000 a year, bonuses and incentives are separate, and income tax plus GSIS, PhilHealth and Pag-IBIG deductions still come out of pay.' } },
+{ '@type': 'Question', name: 'What is the highest salary grade in 2027?', acceptedAnswer: { '@type': 'Answer', text: 'Salary Grade 33, the President’s grade, at ₱459,469 (Step 1) and ₱472,641 (Step 2). SG 33 has only two steps; SG 1 to 32 have eight. Under EO 64 the new rates for the President, Vice President and members of Congress apply only after the incumbents’ terms end.' } }
+  ] },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Philippines tools', item: 'https://www.kodatools.com/ph' }, { '@type': 'ListItem', position: 2, name: 'Salary Grade 2027', item: url }] },
+];
+---
+<BaseLayout lang="en-PH" title="Salary Grade 2027 Philippines — SG 1–33 Table" description="2027 salary grade table Philippines: SG 1–33, Steps 1–8 monthly basic pay from Jan 1, 2027 (EO 64 fourth tranche), with 2026 Step 1 comparison." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/ph">Philippines tools</a><span class="sep">/</span>Salary Grade 2027</nav>
+    <p class="eyebrow">Philippines · Government pay · EO 64</p>
+    <h1>Salary Grade 2027 Philippines — SG 1–33 Table</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> From <strong>January 1, 2027</strong>, the fourth and final tranche of Executive Order No. 64, s. 2024 sets civilian basic pay from <strong>₱15,208</strong> (SG 1, Step 1) to <strong>₱459,469</strong> (SG 33, Step 1). A Teacher I at SG 11, Step 1 moves from ₱31,705 in 2026 to <strong>₱33,387</strong> — up ₱1,682 a month. Pick your grade and step below, or read the full table.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="grade">Salary Grade (SG)</label>
+          <select id="grade">{SALARY_GRADE_2027.map((_, i) => <option value={i + 1} selected={i + 1 === 11}>SG {i + 1}{SALARY_GRADE_POSITIONS[i + 1] ? ` — ${SALARY_GRADE_POSITIONS[i + 1]}` : ''}</option>)}</select>
+          <p class="hint">Your grade is on your appointment papers and payslip. SG 33 has only 2 steps; all other grades have 8.</p></div>
+        <div class="field"><label for="step">Step</label>
+          <select id="step">{[1,2,3,4,5,6,7,8].map((s) => <option value={s} selected={s === 1}>Step {s}</option>)}</select>
+          <p class="hint">Step 1 is the entry rate of the grade; higher steps are in-grade increments, mostly for length of service.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label" id="r-label">SG 11, Step 1 — monthly basic salary 2027</div><div class="result-value" id="r-monthly">₱33,387</div><div class="result-sub" id="r-sub">Teacher I · basic salary only, before allowances and deductions</div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Annual basic salary (× 12)</span><span class="rr-value" id="r-annual">₱400,644</span></div>
+          <div class="result-row"><span class="rr-label" id="r-cmp-label">Step 1 of this grade: 2026 → 2027</span><span class="rr-value" id="r-cmp">₱31,705 → ₱33,387</span></div>
+          <div class="result-row"><span class="rr-label">Step 1 increase vs 2026</span><span class="rr-value" id="r-inc">+₱1,682 (+5.3%)</span></div>
+        </div>
+      </div>
+    </div></div>
+    <p class="hint">Annual = monthly × 12 and excludes allowances, bonuses and deductions. The 2026 comparison is shown at <strong>Step 1 of the grade</strong> for every selection, so if you are on a higher step your exact increase is the 2027 rate for your step minus your 2026 rate for the same step — check your Notice of Salary Adjustment (NOSA) or HR for that figure.</p>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Complete Salary Grade 2027 table (monthly basic salary)</h2>
+      <div class="table-scroll">
+      <table class="ref-table"><thead><tr><th>Salary Grade</th><th>Step 1</th><th>Step 2</th><th>Step 3</th><th>Step 4</th><th>Step 5</th><th>Step 6</th><th>Step 7</th><th>Step 8</th><th>2026 Step 1</th><th>Step 1 increase</th></tr></thead><tbody>
+      {SALARY_GRADE_2027.map((row, i) => (
+        <tr><td>SG {i + 1}</td>{[0,1,2,3,4,5,6,7].map((s) => <td>{row[s] ? fmt(row[s]) : '—'}</td>)}<td>{fmt(SALARY_GRADE_2026_STEP1[i])}</td><td>+{fmt(row[0] - SALARY_GRADE_2026_STEP1[i])}</td></tr>
+      ))}
+      </tbody></table>
+      </div>
+      <p>Fourth tranche, effective January 1, 2027, for civilian personnel in national government agencies. The percentage increase is not flat: at Step 1 it runs from about 3.9% at SG 1 (+₱574) to about 5.3% at SG 11 (+₱1,682) and about 2.3% at SG 33 (+₱10,312). Full-time regular or contractual personnel receive these monthly rates; part-time pay is proportionate to service rendered, and casual personnel are paid a daily wage of the monthly rate divided by 22 working days.</p>
+      <p class="source-note">Rates checked January 1, 2027 against the Executive Order No. 64, s. 2024 salary schedule (Section 3; fourth tranche from January 1, 2027 under Section 5) and cross-checked cell by cell across two independent reproductions of that schedule. Official references: <a href="https://www.dbm.gov.ph/index.php/homepage-2/2919-dagdag-sahod-at-benepisyo-pangandaman-thanks-pbbm-foar-eo-64-orders-dbm-to-rush-guidelines-for-salary-increase" rel="noopener">DBM — EO 64 salary increase announcement</a> and the <a href="https://asg.ph/law-library/doc/aabf639b-8015-455c-a020-f93091b464bd" rel="noopener">full text of Executive Order No. 64 (August 2, 2024)</a>. DBM issues an implementing National Budget Circular for each tranche — confirm your agency’s NOSA with HR; official figures prevail.</p>
+      <p>Related: <a href="/ph/salary-calculator">salary / take-home pay calculator</a> · <a href="/ph/contributions-calculator">SSS, PhilHealth &amp; Pag-IBIG contributions</a> · <a href="/ph/13th-month-pay-calculator">13th month pay calculator</a> · <a href="/ph/minimum-wage">minimum wage by region</a> · <a href="/ph">all Philippines tools</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Common positions by salary grade</h2>
+      <table class="ref-table"><thead><tr><th>Position</th><th>Salary Grade</th><th>2027 Step 1</th><th>2026 Step 1</th><th>Increase</th></tr></thead><tbody>
+      <tr><td>Teacher I</td><td>SG 11</td><td>₱33,387</td><td>₱31,705</td><td>+₱1,682</td></tr>
+      <tr><td>Teacher II</td><td>SG 12</td><td>₱35,650</td><td>₱33,947</td><td>+₱1,703</td></tr>
+      <tr><td>Teacher III</td><td>SG 13</td><td>₱37,828</td><td>₱36,125</td><td>+₱1,703</td></tr>
+      <tr><td>Nurse I</td><td>SG 15</td><td>₱44,148</td><td>₱42,178</td><td>+₱1,970</td></tr>
+      <tr><td>President of the Philippines</td><td>SG 33</td><td>₱459,469</td><td>₱449,157</td><td>+₱10,312</td></tr>
+      </tbody></table>
+      <p>Examples only — each grade holds many other titles, and reclassification can move a position’s grade (teachers follow the DepEd–DBM teacher ladder; Nurse I’s SG 15 minimum is set by RA 9173). Your appointment papers, not your job title alone, fix your grade and step.</p>
+    </div>
+    <div class="content-section">
+      <h2>Who is covered — and who is not</h2>
+      <p>EO 64 covers <strong>civilian</strong> government personnel in the executive, legislative and judicial branches, constitutional commissions and offices, state universities and colleges, covered GOCCs, and LGUs — regular, contractual or casual, appointive or elective, full-time or part-time. It does <strong>not</strong> cover:</p>
+      <ul>
+        <li><strong>Military and uniformed personnel</strong> (AFP, PNP, BFP, BJMP) — they follow a separate Base Pay Schedule, not this civilian table.</li>
+        <li><strong>Job order (JO) and contract of service (COS)</strong> workers and consultants without an employer–employee relationship.</li>
+        <li><strong>GOCCs under their own compensation system</strong> set by the Governance Commission for GOCCs.</li>
+      </ul>
+      <p><strong>LGU employees:</strong> implementation needs sanggunian authorization and must fit Personnel Services limits. EO 64 Section 4 caps LGU rates at a percentage of this schedule by income class and financial capability, though an LGU with sufficient funds may fully adopt it if applied uniformly to all positions — so your actual LGU rate may be below the table. <strong>President, Vice President and members of Congress:</strong> the new rates take effect only after the incumbents’ terms end, as the Constitution requires.</p>
+      <p><strong>Basic salary is not take-home pay.</strong> The table excludes allowances such as PERA, the medical allowance of up to ₱7,000 a year for qualified civilian personnel (from FY 2025, under EO 64), bonuses and incentives; income tax and GSIS, PhilHealth and Pag-IBIG deductions still apply. Estimate the deduction side with the <a href="/ph/contributions-calculator">contributions calculator</a> and the <a href="/ph/salary-calculator">take-home pay calculator</a> (note government employees contribute to GSIS rather than SSS).</p>
+      <p>EO 64 has exactly four tranches — January 1 of 2024, 2025, 2026 and 2027 — so there is <strong>no scheduled 2028 increase</strong> under this order; any later raise needs a new law or executive order.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      <details class="faq-item"><summary>How much is Salary Grade 11 in 2027?</summary><p class="faq-answer">SG 11 Step 1 is ₱33,387 a month from January 1, 2027, rising to ₱35,292 at Step 8. Teacher I is SG 11. The 2026 Step 1 rate was ₱31,705, so Step 1 rises by ₱1,682 (about 5.3%).</p></details>
+      <details class="faq-item"><summary>When does the 2027 salary grade table take effect?</summary><p class="faq-answer">January 1, 2027 for national government agencies. It is the fourth and final tranche of Executive Order No. 64, s. 2024 (Section 5). EO 64 sets no further tranche after 2027, so a later increase would need a new law or executive order.</p></details>
+      <details class="faq-item"><summary>Are military, police and firefighters on this table?</summary><p class="faq-answer">No. This schedule is for civilian government personnel. Military and uniformed personnel (AFP, PNP, BFP, BJMP) are paid under a separate Base Pay Schedule, and job order / contract of service workers without an employer-employee relationship are also excluded.</p></details>
+      <details class="faq-item"><summary>Will LGU employees get exactly these rates?</summary><p class="faq-answer">Not automatically. LGUs need sanggunian authorization and must observe Personnel Services limits; EO 64 Section 4 sets percentage ceilings by LGU income class and financial capability, although an LGU may fully adopt the schedule if it can fund it uniformly. Check the schedule your province, city or municipality actually adopted.</p></details>
+      <details class="faq-item"><summary>Does the table include PERA, bonuses and deductions?</summary><p class="faq-answer">No. The figures are monthly basic salary only. Allowances such as PERA, the medical allowance of up to ₱7,000 a year, bonuses and incentives are separate, and income tax plus GSIS, PhilHealth and Pag-IBIG deductions still come out of pay.</p></details>
+      <details class="faq-item"><summary>What is the highest salary grade in 2027?</summary><p class="faq-answer">Salary Grade 33, the President’s grade, at ₱459,469 (Step 1) and ₱472,641 (Step 2). SG 33 has only two steps; SG 1 to 32 have eight. Under EO 64 the new rates for the President, Vice President and members of Congress apply only after the incumbents’ terms end.</p></details>
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<style>
+  .table-scroll { overflow-x: auto; }
+  .table-scroll .ref-table { min-width: 760px; }
+</style>
+<script>
+  import { salaryGrade2027 } from '../../lib/ph-payroll.js';
+  const $ = (id) => document.getElementById(id);
+  const peso = (n) => '₱' + Math.round(n).toLocaleString('en-US');
+  function render() {
+    const r = salaryGrade2027({ grade: parseInt($('grade').value, 10), step: parseInt($('step').value, 10) });
+    [...$('step').options].forEach((o) => { o.disabled = parseInt(o.value, 10) > r.steps; });
+    if (parseInt($('step').value, 10) !== r.step) $('step').value = String(r.step);
+    $('r-label').textContent = `SG ${r.grade}, Step ${r.step} — monthly basic salary 2027`;
+    $('r-monthly').textContent = peso(r.monthly);
+    $('r-sub').textContent = (r.position ? r.position + ' · ' : '') + 'basic salary only, before allowances and deductions';
+    $('r-annual').textContent = peso(r.annual);
+    $('r-cmp').textContent = `${peso(r.step1_2026)} → ${peso(r.step1_2027)}`;
+    $('r-inc').textContent = `+${peso(r.step1Increase)} (+${r.step1Pct.toFixed(1)}%)`;
+  }
+  ['grade', 'step'].forEach((id) => $(id).addEventListener('change', render));
+  render();
+</script>

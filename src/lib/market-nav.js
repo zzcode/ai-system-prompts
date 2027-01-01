@@ -36,6 +36,7 @@ export const MARKET_NAV = {
       { href: '/ph/final-pay-calculator', label: 'Final Pay' },
       { href: '/ph/holidays-2026', label: 'Holidays 2026' },
       { href: '/ph/minimum-wage', label: 'Minimum Wage' },
+      { href: '/ph/salary-grade-2027', label: 'Salary Grade 2027' },
       { href: '/ph/amount-in-words-pesos', label: 'Amount in Words' },
       { href: '/ph/zip-code', label: 'ZIP Code' },
     ],

@@ -5244,6 +5244,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/ph/salary-grade-2027",
+    "primaryTopic": "Salary Grade 2027 Philippines — SG 1–33 Table",
+    "title": "Salary Grade 2027 Philippines — SG 1–33 Table | KodaTools",
+    "description": "2027 salary grade table Philippines: SG 1–33, Steps 1–8 monthly basic pay from Jan 1, 2027 (EO 64 fourth tranche), with 2026 Step 1 comparison.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/ph/sss-contribution-table",
     "primaryTopic": "SSS Contribution Table 2027",
     "title": "SSS Contribution Table 2027 & Calculator (15% Rate)",
