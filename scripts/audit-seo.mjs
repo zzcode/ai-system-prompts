@@ -61,7 +61,9 @@ for(const file of walk('dist').filter(p=>p.endsWith('.html'))){
 const tools=JSON.parse(fs.readFileSync('src/data/tools.json','utf8'));
 const home=fs.readFileSync('dist/index.html','utf8');
 const newTools=['/finance/escrow-analysis-checker','/finance/unemployment-benefits-by-state'];
-// December seasonal featured (2026-12-16): Amazon card yields to 13th month/aguinaldo until January restore.
+// January normal state (restored 2027-01-02): December seasonal tools
+// (13th month/aguinaldo/prima) left the homepage list; evergreen and
+// January-timely local tools lead instead. Seasonal pages stay on hubs.
 const promoted=new Set([...newTools, '/construction/material-planner',
  // GSC 2026-12-23 advantage pages (concrete 3.9, bmi 4.6, loan 6.0, tip 7.0,
  // compound 7.9) + new Claude 5.6 checker: homepage popular strip expands
@@ -82,7 +84,8 @@ for(const t of tools){
  assert.equal(hasLink(home,t.href),promoted.has(t.href),`Incorrect home exposure: ${t.href}`);
 }
 for(const route of promoted) assert.ok(hasLink(home,route),`Missing homepage link: ${route}`);
-for(const route of ['/ph/13th-month-pay-calculator','/es/calculadora-aguinaldo','/es/calculadora-prima-servicios-colombia']) assert.ok(hasLink(home,route),`Missing seasonal homepage link: ${route}`);
+for(const route of ['/ph/tax-refund-calculator','/id/kalkulator-thr','/id/ump-2027','/uk/take-home-pay-calculator','/es/calculadora-itp-vivienda']) assert.ok(hasLink(home,route),`Missing normal-state homepage link: ${route}`);
+for(const route of ['/ph/13th-month-pay-calculator','/es/calculadora-aguinaldo','/es/calculadora-prima-servicios-colombia']) assert.ok(!hasLink(home,route),`December seasonal tool back on homepage outside its season: ${route}`);
 for(const name of ['sitemap.xml','sitemap-core.xml']) {
  const xml=fs.readFileSync(`dist/${name}`,'utf8');
  for(const route of newTools) assert.ok(xml.includes(`<loc>https://www.kodatools.com${route}</loc>`),`Missing URL in ${name}: ${route}`);

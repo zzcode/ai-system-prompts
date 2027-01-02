@@ -6,19 +6,19 @@ import AdSlot from '../../components/AdSlot.astro';
 const groups: [string, string[][]][] = [
   ['México', [
     ['/es/calculadora-finiquito', 'Calculadora de finiquito — México', 'Salarios pendientes, aguinaldo y vacaciones proporcionales, prima e indemnización.'],
-    ['/es/calculadora-aguinaldo', 'Calculadora de aguinaldo — México', 'Pago antes del 20 de diciembre. 15 días de salario, parte proporcional y monto exento de ISR.'],
     ['/es/validar-curp', 'Validar CURP', 'Comprueba los 18 caracteres y el dígito verificador de tu CURP antes de un trámite.'],
     ['/es/validar-clabe', 'Validar CLABE', 'Verifica el dígito de control de una CLABE interbancaria antes de transferir.'],
     ['/es/carta-de-renuncia-mexico', 'Carta de renuncia — México', 'Formato breve y correcto para entregar a tu patrón, sin renunciar a tu finiquito.'],
+    ['/es/calculadora-aguinaldo', 'Calculadora de aguinaldo — México', '15 días de salario, parte proporcional y monto exento de ISR. Si no te lo pagaron, tienes un año para reclamar.'],
   ]],
   ['Colombia', [
     ['/es/calculadora-liquidacion-colombia', 'Calculadora de liquidación — Colombia', 'Cesantías, intereses, prima, vacaciones e indemnización con el SMMLV 2026.'],
-    ['/es/calculadora-prima-servicios-colombia', 'Prima de servicios — Colombia', 'Prima de diciembre: a más tardar el 20 de diciembre. Proporcional a los días trabajados.'],
     ['/es/calculadora-indemnizacion-despido-colombia', 'Indemnización por despido — Colombia', 'Artículo 64: según tipo de contrato y salario.'],
     ['/es/carta-de-renuncia-colombia', 'Carta de renuncia — Colombia', 'Modelo con el preaviso de 30 días calendario.'],
     ['/es/solicitud-permiso-laboral-colombia', 'Solicitud de permiso — Colombia', 'Licencia por luto de 5 días hábiles y demás licencias remuneradas.'],
     ['/es/carta-de-recomendacion-colombia', 'Recomendación y certificación — Colombia', 'Certificación laboral obligatoria y carta de recomendación.'],
     ['/es/carta-de-cobro-colombia', 'Carta de cobro — Colombia', 'Con los plazos justos de 45 días de la Ley 2024 de 2020.'],
+    ['/es/calculadora-prima-servicios-colombia', 'Prima de servicios — Colombia', 'Prima de junio y diciembre, proporcional a los días trabajados.'],
   ]],
   ['Perú', [
     ['/es/carta-de-renuncia-peru', 'Carta de renuncia — Perú', 'Modelo con el preaviso de 30 días y la solicitud de exoneración, listo para firmar.'],
@@ -43,7 +43,6 @@ const groups: [string, string[][]][] = [
     ['/es/recibo', 'Generador de recibos', 'Recibo de pago sencillo con monto en número y en letra, para imprimir o enviar por WhatsApp.'],
     ['/es/convertir-numero-a-letra', 'Convertir número a letra', 'Escribe una cantidad y obtén cómo se escribe en pesos, euros o soles, con centavos.'],
     ['/es/recordatorio-de-pago', 'Recordatorio de pago', 'Cobra una factura vencida en tres tonos, con intereses de mora opcionales.'],
-    ['/es/generador-tarjeta-2026', 'Tarjeta Mi 2026', 'Tu resumen del año en una tarjeta lista para compartir.'],
   ]],
   ['Herramientas de IA', [
     ['/es/contador-de-tokens', 'Contador de tokens IA', 'Estima tokens y costo de API de un texto en español, sin subirlo a ningún servidor.'],
@@ -51,6 +50,7 @@ const groups: [string, string[][]][] = [
     ['/es/comprobar-modelos-openai-retirados', 'Modelos OpenAI retirados', 'gpt-4o y gpt-4.1 se apagan el 14 de enero de 2027. Pega tu código y comprueba si tu bot está afectado.'],
     ['/es/comprobar-solicitudes-claude-5-6', 'Solicitudes Claude 5.6', 'Opus 5.6 y Sonnet 5.6 ya están aquí. Pega tu solicitud API y detecta qué dará 400 antes de cambiar de modelo.'],
     ['/es/validador-skill-md', 'Validador de SKILL.md', 'Revisa tu skill de agente contra la especificación: name, description, campos y patrones de riesgo.'],
+    ['/es/generador-tarjeta-2026', 'Tarjeta Mi 2026', 'Tu resumen del año en una tarjeta lista para compartir.'],
   ]],
 ];
 const tools = groups.flatMap(([, entries]) => entries);

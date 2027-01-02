@@ -7,16 +7,16 @@ const groups: [string, string[][]][] = [
   ['Salary and benefits', [
     ['/ph/salary-grade-2027', 'Salary Grade 2027 — Government Pay Table', 'SG 1–33 monthly basic salary from January 1, 2027 (EO 64 fourth tranche): Teacher I SG 11 is ₱33,387, with 2026 Step 1 comparison.'],
     ['/ph/salary-calculator', 'Salary Calculator', 'Take-home pay after SSS, PhilHealth, Pag-IBIG and TRAIN income tax — broken down line by line.'],
-    ['/ph/13th-month-pay-calculator', '13th Month Pay Calculator', 'Due on or before 24 December. DOLE formula with pro-rated pay for mid-year hires and the ₱90,000 tax-free limit.'],
+    ['/ph/tax-refund-calculator', 'Tax Refund Calculator 2026', 'December year-end annualization: estimate your refund (due by 25 January 2027) or extra December withholding.'],
     ['/ph/payslip-generator', 'Payslip Generator', 'Build an employee payslip with earnings and SSS, PhilHealth, Pag-IBIG and withholding tax deduction lines.'],
     ['/ph/contributions-calculator', 'SSS, PhilHealth & Pag-IBIG Contributions', 'Employee vs employer split for all three mandatory contributions, with MSC bracket and caps.'],
     ['/ph/sss-contribution-table', 'SSS Contribution Table 2027', '15% SSS rate (unchanged in 2027) calculator plus the full table of 61 monthly salary credit brackets.'],
     ['/ph/income-tax-calculator', 'Income Tax Calculator', 'TRAIN Law rates: 0% on the first ₱250,000 a year, then 15% to 35%.'],
-    ['/ph/tax-refund-calculator', 'Tax Refund Calculator 2026', 'December year-end annualization: estimate your refund (due by 25 January 2027) or extra December withholding.'],
     ['/ph/final-pay-calculator', 'Final Pay Calculator', 'Last pay after resignation or separation: unpaid salary, pro-rated 13th month, unused SIL and separation pay.'],
     ['/ph/holiday-pay-calculator', 'Holiday Pay Calculator', 'Regular holiday 200%, special non-working 130%, rest-day, overtime and night premiums — daily or monthly paid.'],
     ['/ph/minimum-wage', 'Minimum Wage by Region 2026–2027', 'All 17 wage boards: NCR ₱755/day, regional rates ₱426–₱755, kasambahay monthly rates and upcoming tranches.'],
     ['/ph/freelancer-contributions-tax-calculator', 'Freelancer Contributions & Tax', 'Both-share SSS, PhilHealth and Pag-IBIG plus income tax set-aside for freelancers.'],
+    ['/ph/13th-month-pay-calculator', '13th Month Pay Calculator', 'DOLE formula with pro-rated pay for mid-year hires and the ₱90,000 tax-free limit — check what you were owed.'],
   ]],
   ['Invoices and business documents', [
     ['/ph/invoice-generator', 'Invoice Generator', 'Create a Philippine sales invoice with TIN and 12% VAT fields. Add items, see totals and amount in words, then print or save as PDF.'],
@@ -31,8 +31,8 @@ const groups: [string, string[][]][] = [
     ['/ph/zip-code', 'ZIP Code Finder', '4-digit postal codes for Metro Manila, Cebu, Davao and 40+ major cities.'],
   ]],
   ['More tools', [
-    ['/ph/2026-wrapped-card-generator', '2026 Wrapped Card', 'Your year in three numbers, as a share-ready PNG card.'],
     ['/ph/ai-voice-agent-cost-calculator', 'AI Voice Agent Cost Calculator', 'Peso cost per minute for BPO and call center queues, compared with your human agent team.'],
+    ['/ph/2026-wrapped-card-generator', '2026 Wrapped Card', 'Your year in three numbers, as a share-ready PNG card.'],
   ]],
 ];
 const tools = groups.flatMap(([, entries]) => entries);

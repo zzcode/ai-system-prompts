@@ -23,14 +23,17 @@ const popular = [
   ['receipt', '/finance/tip-calculator', 'Tip calculator', 'Tips and split bills per person'],
   ['heart', '/health/bmi-calculator', 'BMI calculator', 'Metric and US measurements'],
 ] as const;
+// January normal state (restored 2027-01-02): December seasonal tools
+// (PH 13th month, MX aguinaldo, CO prima) stay reachable from their hubs;
+// the homepage list leads with evergreen and January-timely tools instead.
 const localTools = [
   ['/finance/unemployment-benefits-by-state', 'Unemployment benefits by state', 'United States'],
   ['/ph/invoice-generator', 'Invoice generator', 'Philippines'],
-  ['/ph/13th-month-pay-calculator', '13th month pay', 'Philippines'],
   ['/ph/tax-refund-calculator', 'Annual tax refund', 'Philippines'],
-  ['/es/calculadora-aguinaldo', 'Year-end bonus', 'Mexico'],
-  ['/es/calculadora-prima-servicios-colombia', 'Service bonus', 'Colombia'],
   ['/id/kalkulator-thr', 'THR holiday allowance', 'Indonesia'],
+  ['/id/ump-2027', '2027 minimum wage by province', 'Indonesia'],
+  ['/uk/take-home-pay-calculator', 'Take-home pay calculator', 'United Kingdom'],
+  ['/es/calculadora-itp-vivienda', 'Property transfer tax (ITP)', 'Spain'],
   ['/th/promptpay-qr', 'PromptPay QR code', 'Thailand'],
 ];
 const topics = [
