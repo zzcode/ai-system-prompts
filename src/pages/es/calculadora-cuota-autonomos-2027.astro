@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/es/calculadora-cuota-autonomos-2027';
+const faq = [
+["¿Cuánto paga un autónomo en 2027 si gana 1.200 € al mes?", "Con rendimientos netos computables de 1.200 € al mes caes en el tramo 1 de la tabla general: base mínima de 950,98 € y cuota mínima de 300,51 € al mes (950,98 × 31,60 %). Puedes elegir una base mayor, hasta 1.300 € en ese tramo, con cuota de hasta 410,80 €."],
+["¿Qué cambia en la cuota de autónomos en 2027?", "El Real Decreto-ley 46/2026 mantiene en 2027 los 15 tramos de 2025 (tabla reducida de 3 y tabla general de 12). El MEI sube al 1 % y el tipo total queda en el 31,60 %. La base máxima de los tramos 11 y 12 sigue al tope del Régimen General de 2027 y está pendiente de la orden de cotización, por eso aquí no se fija esa cifra."],
+["¿Cómo calculo mis rendimientos netos computables?", "Suma tu rendimiento neto del IRPF y las cuotas que ya pagaste, resta los gastos genéricos (7 %, o 3 % si eres autónomo societario o asimilado) y divide entre 12. Ejemplo: 12.000 € de rendimiento neto + 3.600 € de cuotas = 15.600 €; menos el 7 % son 14.508 € al año, es decir, 1.209 € al mes, tramo general 1."],
+["¿Qué pasa en la regularización de fin de año?", "La Seguridad Social cruza lo pagado con tus rendimientos reales. Si pagaste de menos, ingresas la diferencia antes de que acabe el mes siguiente a la notificación; si pagaste de más, te devuelven el exceso antes del 30 de abril del año siguiente, tras recibir los datos de Hacienda. Ejemplo: pagaste la mínima del tramo general 1 (300,51 €) pero tus rendimientos reales fueron 2.500 € al mes (tramo general 7, cuota mínima 428,56 €): la diferencia es 128,05 € al mes, unos 1.536,60 € al año a ingresar."],
+["¿Puedo cambiar mi base de cotización durante el año?", "Sí, hasta seis veces al año en los periodos bimestrales previstos, para acercarla a tus rendimientos previstos y evitar una regularización grande. Esta calculadora no incluye la tarifa plana de 80 € para nuevos autónomos, bonificaciones ni pluriactividad: si te aplica alguna, tu cuota real será menor que la mínima de tu tramo."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora de cuota de autónomos 2027', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Herramientas en español', item: 'https://www.kodatools.com/es' }, { '@type': 'ListItem', position: 2, name: 'Cuota autónomos 2027', item: url }] },
+];
+---
+<BaseLayout lang="es" title="Calculadora cuota autónomos 2027: tramos y regularización" description="Cuota de autónomos 2027 en España: los 15 tramos por rendimientos netos, base mínima y máxima, tipo del 31,60 % y regularización de fin de año." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/es">Herramientas en español</a><span class="sep">/</span>Cuota autónomos 2027</nav>
+    <p class="eyebrow">España · Seguridad Social</p>
+    <h1>¿Cuánto es la cuota de autónomos en 2027?</h1>
+    <p class="subtitle"><strong>Respuesta directa:</strong> depende de tus rendimientos netos. En 2027 se mantienen los 15 tramos de 2025 y el tipo total es el 31,60 % (con el MEI al 1 %). Si ganas 1.200 € al mes, tu cuota mínima es 300,51 €; si ganas 670 € o menos, 206,53 €; y si superas los 6.000 €, 609,28 € como mínimo.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="modo">¿Cómo quieres introducir tus rendimientos?</label><select id="modo">
+          <option value="directo" selected>Ya sé mis rendimientos netos mensuales</option>
+          <option value="irpf">Calcularlos desde mi IRPF anual</option>
+        </select></div>
+        <div class="field" id="campo-directo"><label for="rendimiento">Rendimientos netos computables (€/mes)</label><input type="number" id="rendimiento" min="0" step="50" value="1200" inputmode="decimal"><p class="hint">Media mensual: rendimiento neto del IRPF más cuotas pagadas, menos gastos genéricos.</p></div>
+        <div id="grupo-irpf" hidden>
+          <div class="field"><label for="neto-anual">Rendimiento neto anual en el IRPF (€)</label><input type="number" id="neto-anual" min="0" step="100" value="12000" inputmode="decimal"></div>
+          <div class="field"><label for="cuotas-anuales">Cuotas de autónomo pagadas en el año (€)</label><input type="number" id="cuotas-anuales" min="0" step="100" value="3600" inputmode="decimal"><p class="hint">Se suman de nuevo porque ya se restaron como gasto.</p></div>
+          <div class="field"><label for="gastos">Gastos genéricos</label><select id="gastos">
+            <option value="0.07" selected>7 % (autónomo persona física)</option>
+            <option value="0.03">3 % (autónomo societario o asimilado)</option>
+          </select></div>
+        </div>
+        <div class="field"><label for="base">Base de cotización que eliges (€/mes)</label><input type="number" id="base" min="0" step="10" value="0" inputmode="decimal"><p class="hint">Déjala a 0 para la base mínima de tu tramo. Si escribes otra, se ajusta entre la mínima y la máxima del tramo; en los tramos 11 y 12 la máxima está pendiente de la orden de cotización y tu cifra se usa tal cual por encima de la mínima.</p></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Cuota mensual mínima de tu tramo</div><div class="result-value" id="r-cuota-min">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Rendimientos computables usados</span><span class="rr-value" id="r-rendimiento">—</span></div>
+          <div class="result-row"><span class="rr-label">Tramo</span><span class="rr-value" id="r-tramo">—</span></div>
+          <div class="result-row"><span class="rr-label">Base mínima – máxima del tramo</span><span class="rr-value" id="r-bases">—</span></div>
+          <div class="result-row"><span class="rr-label">Cuota con la base elegida</span><span class="rr-value" id="r-cuota">—</span></div>
+          <div class="result-row"><span class="rr-label">Cuota mínima al año (× 12)</span><span class="rr-value" id="r-anual">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Los 15 tramos de 2027: base y cuota mínima</h2>
+      <p>El Real Decreto-ley 46/2026, publicado en el BOE el 16 de diciembre de 2026 y convalidado el 22 de diciembre, prorroga para 2027 los tramos de 2025 del sistema por rendimientos netos. El tipo total es el 31,60 %: contingencias comunes 28,30 %, contingencias profesionales 1,30 %, cese de actividad 0,90 %, formación 0,10 % y MEI 1,00 %. La base máxima de los tramos 11 y 12 sigue al tope del Régimen General de 2027 y está pendiente de la orden de cotización; hasta que se publique, la calculadora solo fija la cuota mínima de esos tramos y acepta tu base elegida por encima de la mínima.</p>
+      <table class="ref-table"><thead><tr><th>Tramo</th><th>Rendimientos netos (€/mes)</th><th>Base mínima – máxima (€/mes)</th><th>Cuota mínima (€/mes)</th></tr></thead><tbody>
+      <tr><td>Reducida 1</td><td>Hasta 670</td><td>653,59 – 718,94</td><td>206,53</td></tr>
+      <tr><td>Reducida 2</td><td>Más de 670 hasta 900</td><td>718,95 – 900,00</td><td>227,19</td></tr>
+      <tr><td>Reducida 3</td><td>Más de 900 y menos de 1.166,70</td><td>849,67 – 1.166,70</td><td>268,50</td></tr>
+      <tr><td>General 1</td><td>1.166,70 – 1.300</td><td>950,98 – 1.300,00</td><td>300,51</td></tr>
+      <tr><td>General 2</td><td>Más de 1.300 hasta 1.500</td><td>960,78 – 1.500,00</td><td>303,61</td></tr>
+      <tr><td>General 3</td><td>Más de 1.500 hasta 1.700</td><td>960,78 – 1.700,00</td><td>303,61</td></tr>
+      <tr><td>General 4</td><td>Más de 1.700 hasta 1.850</td><td>1.143,79 – 1.850,00</td><td>361,44</td></tr>
+      <tr><td>General 5</td><td>Más de 1.850 hasta 2.030</td><td>1.209,15 – 2.030,00</td><td>382,09</td></tr>
+      <tr><td>General 6</td><td>Más de 2.030 hasta 2.330</td><td>1.274,51 – 2.330,00</td><td>402,75</td></tr>
+      <tr><td>General 7</td><td>Más de 2.330 hasta 2.760</td><td>1.356,21 – 2.760,00</td><td>428,56</td></tr>
+      <tr><td>General 8</td><td>Más de 2.760 hasta 3.190</td><td>1.437,91 – 3.190,00</td><td>454,38</td></tr>
+      <tr><td>General 9</td><td>Más de 3.190 hasta 3.620</td><td>1.519,61 – 3.620,00</td><td>480,20</td></tr>
+      <tr><td>General 10</td><td>Más de 3.620 hasta 4.050</td><td>1.601,31 – 4.050,00</td><td>506,01</td></tr>
+      <tr><td>General 11</td><td>Más de 4.050 hasta 6.000</td><td>1.732,03 – pendiente</td><td>547,32</td></tr>
+      <tr><td>General 12</td><td>Más de 6.000</td><td>1.928,10 – pendiente</td><td>609,28</td></tr>
+      </tbody></table>
+      <p>Ejemplo completo: rendimientos de 1.200 € al mes → tramo general 1, base mínima 950,98 €, cuota 950,98 × 31,60 % = 300,51 € al mes (3.606,12 € al año). Con 670 € o menos pagas la cuota más baja, 206,53 €, y con más de 6.000 € la mínima sube a 609,28 €. Elegir una base mayor que la mínima es voluntario y mejora tus futuras prestaciones, pero no es obligatorio dentro de tu tramo.</p>
+      <h2>Cómo se calculan los rendimientos computables</h2>
+      <p>Según el artículo 308 de la Ley General de la Seguridad Social, partes del rendimiento neto que declaras en el IRPF, sumas de nuevo las cuotas de autónomo que pagaste (porque ya las restaste como gasto) y aplicas una deducción por gastos genéricos del 7 %, o del 3 % si eres autónomo societario o asimilado. El resultado anual dividido entre 12 es tu media mensual y decide tu tramo. Ejemplo: 12.000 € de rendimiento neto + 3.600 € de cuotas = 15.600 €; menos el 7 % quedan 14.508 €, es decir, 1.209 € al mes.</p>
+      <h2>Previsión de la regularización: ¿te tocará pagar o te devolverán?</h2>
+      <p>Al cerrar el año, la Seguridad Social regulariza con tus rendimientos reales que le pasa Hacienda. Si tu base quedó por debajo de la mínima de tu tramo real, ingresas la diferencia antes de que acabe el mes siguiente a la notificación; si pagaste por encima de lo que correspondía, te devuelven el exceso antes del 30 de abril del año siguiente. Esta previsión compara tu cuota pagada con la mínima del tramo real: no incluye bonificaciones, pluriactividad ni la tarifa plana de 80 €, así que si te aplica alguna excepción tu resultado real puede ser menor. Para reducir la sorpresa puedes cambiar tu base hasta seis veces al año en los periodos bimestrales previstos.</p>
+    </div>
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f-reg">
+        <div class="field"><label for="reg-pagada">Cuota mensual que pagaste este año (€)</label><input type="number" id="reg-pagada" min="0" step="1" value="300.51" inputmode="decimal"></div>
+        <div class="field"><label for="reg-rendimiento">Tus rendimientos netos reales (€/mes)</label><input type="number" id="reg-rendimiento" min="0" step="50" value="2500" inputmode="decimal"></div>
+        <div class="field"><label for="reg-meses">Meses cotizados en el año</label><input type="number" id="reg-meses" min="0" max="12" step="1" value="12" inputmode="numeric"></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label" id="reg-label">Regularización prevista</div><div class="result-value" id="reg-total">—</div><div class="result-sub" id="reg-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Tramo real y base mínima</span><span class="rr-value" id="reg-tramo">—</span></div>
+          <div class="result-row"><span class="rr-label">Cuota mínima debida (€/mes)</span><span class="rr-value" id="reg-debida">—</span></div>
+          <div class="result-row"><span class="rr-label">Diferencia mensual</span><span class="rr-value" id="reg-diferencia">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="content-section">
+      <p>Con los valores de ejemplo pagaste 300,51 € al mes pero tus rendimientos reales de 2.500 € te colocan en el tramo general 7, con cuota mínima de 428,56 €: la diferencia de 128,05 € al mes suma 1.536,60 € a ingresar en la regularización. Si la diferencia sale negativa, es el importe aproximado que te devolverían antes del 30 de abril del año siguiente.</p>
+      <p class="source-note">Tramos y bases según el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-26373" rel="noopener">Real Decreto-ley 46/2026 (BOE)</a>, que mantiene en 2027 los tramos de 2025; sistema de cotización y MEI del 1 % revisados el 2 de enero de 2027 en la <a href="https://www.seg-social.es/wps/portal/wss/internet/HerramientasWeb/9d2fd4f1-ab0f-42a6-8d10-2e74b378ee24" rel="noopener">Seguridad Social</a> y plazos de la <a href="https://www.seg-social.es/wps/portal/wss/internet/HerramientasWeb/a0f05310-9c20-45ba-9dd2-47c9e88f34c1?changeLanguage=es" rel="noopener">regularización anual</a> en la misma fuente oficial. Cálculo orientativo: confirma tu caso en Import@ss antes de cambiar tu base.</p>
+      <p>Relacionado: <a href="/es/calculadora-itp-vivienda">calculadora de ITP de vivienda usada</a> · <a href="/es/calculadora-itp-coche-segunda-mano">calculadora de ITP de coche de segunda mano</a> · <a href="/es/calculadora-finiquito">calculadora de finiquito</a> · <a href="/es/factura">generador de facturas</a> · <a href="/es">todas las herramientas</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { cuotaAutonomos2027, rendimientoComputableMensual, regularizacionAutonomos2027 } from '../../lib/es-tools.js';
+  const $=(id)=>document.getElementById(id);
+  const eur=(n)=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+  function render(){
+    const modo=$('modo').value;
+    $('campo-directo').hidden=modo!=='directo';
+    $('grupo-irpf').hidden=modo!=='irpf';
+    const rendimiento=modo==='irpf'
+      ? rendimientoComputableMensual({rendimientoNetoAnual:parseFloat($('neto-anual').value)||0,cuotasAnuales:parseFloat($('cuotas-anuales').value)||0,gastosGenericos:parseFloat($('gastos').value)||0.07})
+      : Math.max(0,parseFloat($('rendimiento').value)||0);
+    const r=cuotaAutonomos2027({rendimientoMensual:rendimiento,baseElegida:parseFloat($('base').value)||0});
+    $('r-cuota-min').textContent=eur(r.cuotaMin);
+    $('r-sub').textContent='Tipo total 31,60 % sobre la base mínima de '+eur(r.baseMin)+(r.baseMax==null?' · base máxima pendiente de la orden de cotización':'');
+    $('r-rendimiento').textContent=eur(rendimiento);
+    $('r-tramo').textContent=r.tramo.nombre;
+    $('r-bases').textContent=eur(r.baseMin)+' – '+(r.baseMax==null?'pendiente':eur(r.baseMax));
+    $('r-cuota').textContent=eur(r.cuota)+' (base '+eur(r.baseAplicada)+')';
+    $('r-anual').textContent=eur(Math.round(r.cuotaMin*12*100)/100);
+  }
+  function renderReg(){
+    const r=regularizacionAutonomos2027({cuotaPagadaMensual:parseFloat($('reg-pagada').value)||0,rendimientoMensualReal:parseFloat($('reg-rendimiento').value)||0,meses:parseFloat($('reg-meses').value)||0});
+    $('reg-label').textContent=r.total>0?'A ingresar en la regularización':(r.total<0?'Devolución prevista':'Sin diferencia prevista');
+    $('reg-total').textContent=eur(Math.abs(r.total));
+    $('reg-sub').textContent=r.total>0?'Antes de que acabe el mes siguiente a la notificación.':(r.total<0?'Antes del 30 de abril del año siguiente.':'Lo pagado coincide con la mínima de tu tramo real.');
+    $('reg-tramo').textContent=r.tramo.nombre+' · '+eur(r.baseMin);
+    $('reg-debida').textContent=eur(r.cuotaDebidaMin);
+    $('reg-diferencia').textContent=(r.diferenciaMensual>0?'+':'')+eur(r.diferenciaMensual);
+  }
+  ['modo','rendimiento','neto-anual','cuotas-anuales','gastos','base'].forEach(id=>$(id).addEventListener('input',render));
+  ['reg-pagada','reg-rendimiento','reg-meses'].forEach(id=>$(id).addEventListener('input',renderReg));
+  render(); renderReg();
+</script>

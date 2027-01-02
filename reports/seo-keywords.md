@@ -235,6 +235,7 @@
 | /date-time | Date & Time Calculators | Date & Time Calculators - Age, Dates & Countdowns |
 | /date-time/time-calculator | Time Calculator | Time Calculator - Hours Between Times & Duration — KodaTools |
 | /es/calculadora-aguinaldo | Calculadora de aguinaldo — México | Calculadora de aguinaldo México — 15 días y proporcional |
+| /es/calculadora-cuota-autonomos-2027 | ¿Cuánto es la cuota de autónomos en 2027? | Calculadora cuota autónomos 2027: tramos y regularización |
 | /es/calculadora-finiquito | Calculadora de finiquito — México | Calculadora de finiquito México — renuncia y despido (LFT) |
 | /es/calculadora-indemnizacion-despido-colombia | Indemnización por despido sin justa causa — Colombia | Indemnización por despido Colombia 2026 (art. 64 CST) |
 | /es/calculadora-itp-coche-segunda-mano | ¿Cuánto ITP pagas por un coche de segunda mano? | Calculadora ITP coche segunda mano 2027 — KodaTools |

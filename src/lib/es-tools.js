@@ -176,3 +176,78 @@ export function itpCocheEspana({ precio = 0, precioMedio = 0, antiguedadAnios = 
   const rate = Math.max(0, Number(tipo) || 0);
   return { porcentaje: pct, valorFiscal, base, tipo: rate, impuesto: base * rate };
 }
+
+// Cuota de autónomos España 2027 (RETA por rendimientos netos).
+// Real Decreto-ley 46/2026 (BOE-A-2026-26373, 16-12-2026, convalidado
+// 22-12-2026) mantiene para 2027 los 15 tramos de 2025 de la disposición
+// transitoria primera del RDL 13/2022 (tabla reducida 3 + general 12).
+// Tipo total 31,60%: contingencias comunes 28,30 + profesionales 1,30 +
+// cese de actividad 0,90 + formación 0,10 + MEI 1,00 (MEI 2027 = 1%,
+// disposición transitoria 43ª LGSS). La base máxima de los tramos 11 y 12
+// sigue al tope del Régimen General 2027 y queda pendiente de la orden de
+// cotización: baseMax null, no se incrusta ninguna cifra sin verificar.
+// Rendimientos computables (art. 308 LGSS): rendimiento neto IRPF + cuotas
+// pagadas, menos gastos genéricos 7% (3% societarios y asimilados).
+// Verificado 2027-01-02.
+export const AUTONOMOS_TIPO_2027 = 0.316;
+export const AUTONOMOS_TRAMOS_2027 = [
+  { id: 'reducida-1', nombre: 'Tabla reducida 1', hasta: 670, baseMin: 653.59, baseMax: 718.94 },
+  { id: 'reducida-2', nombre: 'Tabla reducida 2', hasta: 900, baseMin: 718.95, baseMax: 900 },
+  { id: 'reducida-3', nombre: 'Tabla reducida 3', hasta: 1166.70, hastaExclusivo: true, baseMin: 849.67, baseMax: 1166.70 },
+  { id: 'general-1', nombre: 'Tabla general 1', hasta: 1300, baseMin: 950.98, baseMax: 1300 },
+  { id: 'general-2', nombre: 'Tabla general 2', hasta: 1500, baseMin: 960.78, baseMax: 1500 },
+  { id: 'general-3', nombre: 'Tabla general 3', hasta: 1700, baseMin: 960.78, baseMax: 1700 },
+  { id: 'general-4', nombre: 'Tabla general 4', hasta: 1850, baseMin: 1143.79, baseMax: 1850 },
+  { id: 'general-5', nombre: 'Tabla general 5', hasta: 2030, baseMin: 1209.15, baseMax: 2030 },
+  { id: 'general-6', nombre: 'Tabla general 6', hasta: 2330, baseMin: 1274.51, baseMax: 2330 },
+  { id: 'general-7', nombre: 'Tabla general 7', hasta: 2760, baseMin: 1356.21, baseMax: 2760 },
+  { id: 'general-8', nombre: 'Tabla general 8', hasta: 3190, baseMin: 1437.91, baseMax: 3190 },
+  { id: 'general-9', nombre: 'Tabla general 9', hasta: 3620, baseMin: 1519.61, baseMax: 3620 },
+  { id: 'general-10', nombre: 'Tabla general 10', hasta: 4050, baseMin: 1601.31, baseMax: 4050 },
+  { id: 'general-11', nombre: 'Tabla general 11', hasta: 6000, baseMin: 1732.03, baseMax: null },
+  { id: 'general-12', nombre: 'Tabla general 12', hasta: Infinity, baseMin: 1928.10, baseMax: null },
+];
+const round2 = (n) => Math.round(n * 100) / 100;
+export function tramoAutonomos2027(rendimientoMensual) {
+  const r = Math.max(0, Number(rendimientoMensual) || 0);
+  return AUTONOMOS_TRAMOS_2027.find((t) => (t.hastaExclusivo ? r < t.hasta : r <= t.hasta));
+}
+export function cuotaAutonomos2027({ rendimientoMensual = 0, baseElegida = 0 } = {}) {
+  const tramo = tramoAutonomos2027(rendimientoMensual);
+  const elegida = Math.max(0, Number(baseElegida) || 0);
+  let baseAplicada = tramo.baseMin;
+  if (elegida > 0) {
+    baseAplicada = Math.max(tramo.baseMin, elegida);
+    if (tramo.baseMax != null) baseAplicada = Math.min(tramo.baseMax, baseAplicada);
+  }
+  return {
+    tramo, tipo: AUTONOMOS_TIPO_2027,
+    baseMin: tramo.baseMin, baseMax: tramo.baseMax, baseAplicada,
+    cuotaMin: round2(tramo.baseMin * AUTONOMOS_TIPO_2027),
+    cuotaMax: tramo.baseMax == null ? null : round2(tramo.baseMax * AUTONOMOS_TIPO_2027),
+    cuota: round2(baseAplicada * AUTONOMOS_TIPO_2027),
+  };
+}
+// Rendimiento computable mensual desde datos anuales de IRPF:
+// (rendimiento neto + cuotas pagadas) x (1 - gastos genéricos) / 12.
+export function rendimientoComputableMensual({ rendimientoNetoAnual = 0, cuotasAnuales = 0, gastosGenericos = 0.07 } = {}) {
+  const total = Math.max(0, Number(rendimientoNetoAnual) || 0) + Math.max(0, Number(cuotasAnuales) || 0);
+  const pct = Math.min(1, Math.max(0, Number(gastosGenericos) || 0));
+  return round2(total * (1 - pct) / 12);
+}
+// Previsión de regularización: cuota debida por la base mínima del tramo
+// real frente a la cuota mensual pagada. Positivo = a ingresar (pagar antes
+// de fin del mes siguiente a la notificación); negativo = devolución (antes
+// del 30 de abril del año siguiente, tras los datos de Hacienda). No incluye
+// bonificaciones, pluriactividad ni tarifa plana.
+export function regularizacionAutonomos2027({ cuotaPagadaMensual = 0, rendimientoMensualReal = 0, meses = 12 } = {}) {
+  const debida = cuotaAutonomos2027({ rendimientoMensual: rendimientoMensualReal });
+  const pagada = round2(Math.max(0, Number(cuotaPagadaMensual) || 0));
+  const m = Math.min(12, Math.max(0, Math.trunc(Number(meses) || 0)));
+  const diferenciaMensual = round2(debida.cuotaMin - pagada);
+  return {
+    tramo: debida.tramo, baseMin: debida.baseMin, cuotaDebidaMin: debida.cuotaMin,
+    cuotaPagadaMensual: pagada, meses: m, diferenciaMensual,
+    total: round2(diferenciaMensual * m),
+  };
+}

@@ -2777,6 +2777,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/es/calculadora-cuota-autonomos-2027",
+    "primaryTopic": "¿Cuánto es la cuota de autónomos en 2027?",
+    "title": "Calculadora cuota autónomos 2027: tramos y regularización",
+    "description": "Cuota de autónomos 2027 en España: los 15 tramos por rendimientos netos, base mínima y máxima, tipo del 31,60 % y regularización de fin de año.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/es/calculadora-finiquito",
     "primaryTopic": "Calculadora de finiquito — México",
     "title": "Calculadora de finiquito México — renuncia y despido (LFT)",

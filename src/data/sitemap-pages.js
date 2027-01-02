@@ -218,6 +218,7 @@ export const staticPages = [
   { url: '/uk/dividend-tax-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/es/calculadora-itp-vivienda', priority: '0.9', changefreq: 'monthly' },
   { url: '/es/calculadora-itp-coche-segunda-mano', priority: '0.9', changefreq: 'monthly' },
+  { url: '/es/calculadora-cuota-autonomos-2027', priority: '0.9', changefreq: 'monthly' },
   { url: '/ar/real-estate-transaction-tax-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/th/invoice-generator', priority: '0.8', changefreq: 'monthly' },
   { url: '/th/social-security-calculator', priority: '0.8', changefreq: 'monthly' },

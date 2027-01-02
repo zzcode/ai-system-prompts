@@ -98,3 +98,48 @@ test('PPh final UMKM: omzet lewat Rp4,8 miliar ditandai untuk tarif umum tahun b
   assert.equal(r.lewatBatasOmzet, true);
   assert.equal(r.pajakSetahun, 27500000);
 });
+
+import { cuotaAutonomos2027, rendimientoComputableMensual, regularizacionAutonomos2027, AUTONOMOS_TRAMOS_2027 } from '../src/lib/es-tools.js';
+
+test('Cuota autónomos 2027: 1.200 €/mes -> general 1, base 950,98, cuota 300,51', () => {
+  const r = cuotaAutonomos2027({ rendimientoMensual: 1200 });
+  assert.equal(r.tramo.id, 'general-1');
+  assert.equal(r.baseMin, 950.98);
+  assert.equal(r.baseMax, 1300);
+  assert.equal(r.cuotaMin, 300.51);
+  assert.equal(r.cuotaMax, 410.8);
+});
+
+test('Cuota autónomos 2027: extremos 206,53 (<=670) y 609,28 (>6.000), base máxima 11/12 pendiente', () => {
+  assert.equal(cuotaAutonomos2027({ rendimientoMensual: 670 }).cuotaMin, 206.53);
+  assert.equal(cuotaAutonomos2027({ rendimientoMensual: 0 }).tramo.id, 'reducida-1');
+  const top = cuotaAutonomos2027({ rendimientoMensual: 6000.01 });
+  assert.equal(top.tramo.id, 'general-12');
+  assert.equal(top.cuotaMin, 609.28);
+  assert.equal(top.baseMax, null);
+  assert.equal(top.cuotaMax, null);
+  assert.equal(AUTONOMOS_TRAMOS_2027.length, 15);
+  // 1.166,70 belongs to general 1, just below stays in reducida 3
+  assert.equal(cuotaAutonomos2027({ rendimientoMensual: 1166.69 }).tramo.id, 'reducida-3');
+  assert.equal(cuotaAutonomos2027({ rendimientoMensual: 1166.70 }).tramo.id, 'general-1');
+  // chosen base clamps inside the tramo; in tramo 11 it is used as entered
+  assert.equal(cuotaAutonomos2027({ rendimientoMensual: 1200, baseElegida: 2000 }).baseAplicada, 1300);
+  assert.equal(cuotaAutonomos2027({ rendimientoMensual: 5000, baseElegida: 3000 }).cuota, 948);
+});
+
+test('Rendimientos computables: 12.000 + 3.600 cuotas, -7% -> 1.209 €/mes; -3% societario', () => {
+  assert.equal(rendimientoComputableMensual({ rendimientoNetoAnual: 12000, cuotasAnuales: 3600, gastosGenericos: 0.07 }), 1209);
+  assert.equal(rendimientoComputableMensual({ rendimientoNetoAnual: 12000, cuotasAnuales: 3600, gastosGenericos: 0.03 }), 1261);
+  assert.equal(cuotaAutonomos2027({ rendimientoMensual: 1209 }).cuotaMin, 300.51);
+});
+
+test('Regularización: pagó mínima general 1, real 2.500 -> general 7, +128,05/mes, 1.536,60/año', () => {
+  const r = regularizacionAutonomos2027({ cuotaPagadaMensual: 300.51, rendimientoMensualReal: 2500, meses: 12 });
+  assert.equal(r.tramo.id, 'general-7');
+  assert.equal(r.baseMin, 1356.21);
+  assert.equal(r.cuotaDebidaMin, 428.56);
+  assert.equal(r.diferenciaMensual, 128.05);
+  assert.equal(r.total, 1536.6);
+  const devolucion = regularizacionAutonomos2027({ cuotaPagadaMensual: 428.56, rendimientoMensualReal: 1200, meses: 12 });
+  assert.equal(devolucion.total, -1536.6);
+});
