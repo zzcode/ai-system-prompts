@@ -9,6 +9,9 @@ const faq = [
 ["Why does the residence band disappear on larger estates?", "For estates worth more than £2 million the residence nil-rate band is tapered away by £1 for every £2 above £2 million. A single person's £175,000 band is gone at £2.35 million; a couple's combined £350,000 is gone at £2.7 million. Inside the taper zone the effective marginal rate is 60%, because each extra £2 is taxed and also removes £1 of band."],
 ["Do gifts in the last 7 years matter?", "Yes. Gifts made in the 7 years before death use up the nil-rate band first, leaving less of it for the estate. If those gifts exceed the nil-rate band, tax may be due on the excess, reduced by taper relief the longer ago the gift was made — taper relief cuts the tax, not the gift's value. This calculator deducts the gifts from the nil-rate band but does not calculate tax on the gifts themselves."],
 ["When is inheritance tax due?", "By the end of the sixth month after the month of death; interest runs after that. Tax on property can usually be paid in instalments over 10 years. Inheritance tax applies across the whole UK, including Scotland and Wales."],
+["Will my pension be inheritance taxed from April 2027?", "For deaths on or after 6 April 2027, most unused pension funds and pension death benefits form part of the estate for inheritance tax under the Finance Act 2026; deaths before that date keep the old rules even if the pension is paid later. Death-in-service benefits and a dependant's scheme pension stay outside the estate, and pension passing to a spouse, civil partner or charity remains exempt. A £600,000 estate plus a £600,000 unused pension pays £40,000 before the change and £280,000 after it, on the figures in the comparison above."],
+["Can a pension push an estate over £2 million and lose the residence band?", "Yes. From 6 April 2027 the pension counts in the estate value tested against the £2 million taper threshold, even where it passes exempt to a spouse or charity. A £1,900,000 estate with a home to children and a £300,000 unused pension pays £560,000 before the change; after it the £2,200,000 estate loses £100,000 of residence band to the taper, leaving £75,000, and the bill rises to £720,000 — £40,000 of that rise comes from the lost band alone."],
+["Who pays the tax on a pension, and is there income tax as well?", "The personal representatives report and pay the inheritance tax, and they can instruct the pension scheme to withhold tax and pay HMRC directly under the direct payment scheme; the scheme then pays within 35 days of being notified. Income tax can still apply when the beneficiary draws the pension: usually none if death was before age 75 (lump sums are subject to the lump sum and death benefit allowance), and at the beneficiary's own rate if death was at 75 or later — charged only on what is left after inheritance tax, so the same money is not taxed twice in full."],
 ];
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'UK Inheritance Tax Calculator', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } },
@@ -16,17 +19,17 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'UK tools', item: 'https://www.kodatools.com/uk' }, { '@type': 'ListItem', position: 2, name: 'Inheritance Tax Calculator', item: url }] },
 ];
 ---
-<BaseLayout lang="en-GB" title="UK Inheritance Tax Calculator — Nil-Rate Band & 40%" description="Estimate UK inheritance tax: £325,000 nil-rate band, £175,000 residence band, spouse transfer, £2 million taper and 40% rate, broken down step by step." schema={schema} alternates={[{ hreflang: 'en-GB', href: url }, { hreflang: 'x-default', href: url }]}>
+<BaseLayout lang="en-GB" title="UK Inheritance Tax Calculator — Nil-Rate Band & 40%" description="Estimate UK inheritance tax: £325,000 nil-rate band, £175,000 residence band, spouse transfer, £2 million taper, 40% rate and pensions from April 2027." schema={schema} alternates={[{ hreflang: 'en-GB', href: url }, { hreflang: 'x-default', href: url }]}>
   <section class="container page-head">
     <nav class="breadcrumb"><a href="/uk">UK tools</a><span class="sep">/</span>Inheritance Tax Calculator</nav>
     <p class="eyebrow">United Kingdom · Inheritance tax</p>
     <h1>How Much Inheritance Tax Will Be Due?</h1>
-    <p class="subtitle"><strong>Direct answer:</strong> A £600,000 estate that includes a home left to children pays £40,000 — the £325,000 nil-rate band and £175,000 residence nil-rate band shelter £500,000, and the rest is taxed at 40%. A couple using both sets of allowances can shelter up to £1 million.</p>
+    <p class="subtitle"><strong>Direct answer:</strong> A £600,000 estate that includes a home left to children pays £40,000 — the £325,000 nil-rate band and £175,000 residence nil-rate band shelter £500,000, and the rest is taxed at 40%. A couple using both sets of allowances can shelter up to £1 million. From 6 April 2027 most unused pension funds join the estate too — the comparison further down shows what that does to the bill.</p>
   </section>
   <section class="container">
     <div class="calc-shell"><div class="calc-grid">
       <form id="f">
-        <div class="field"><label for="estate">Estate value after debts (£)</label><input type="number" id="estate" min="0" step="5000" value="600000" inputmode="decimal"><p class="hint">Everything owned at death, including the home, minus debts and funeral costs — but <strong>including</strong> anything passing to a spouse, civil partner or charity. HMRC tests the £2 million taper threshold on this figure, before exemptions.</p></div>
+        <div class="field"><label for="estate">Estate value after debts (£)</label><input type="number" id="estate" min="0" step="5000" value="600000" inputmode="decimal"><p class="hint">Everything owned at death, including the home, minus debts and funeral costs — but <strong>including</strong> anything passing to a spouse, civil partner or charity. HMRC tests the £2 million taper threshold on this figure, before exemptions. For a death on or after 6 April 2027, include most unused pension funds in this figure (any part passing to a spouse or charity goes in the next field); for an earlier death, leave pensions out — see the pension section below.</p></div>
         <div class="field"><label for="exempt">Passing to spouse or charity (£)</label><input type="number" id="exempt" min="0" step="5000" value="0" inputmode="decimal"><p class="hint">The exempt part of the estate above. It escapes tax, but it still counts towards the £2 million taper threshold.</p></div>
         <div class="field"><label for="home">Home left to direct descendants (£)</label><input type="number" id="home" min="0" step="5000" value="400000" inputmode="decimal"><p class="hint">Value of the home (or share) going to children, grandchildren, adopted, foster or stepchildren. Enter 0 if there is no home or it goes to someone else.</p></div>
         <div class="field"><label for="spouse-nrb">Late spouse's unused nil-rate band (%)</label><input type="number" id="spouse-nrb" min="0" max="100" step="1" value="0" inputmode="decimal"><p class="hint">100 if they left everything to their spouse and used none of their £325,000 band.</p></div>
@@ -64,9 +67,36 @@ const schema = [
       <p><strong>Home worth less than the band:</strong> a £550,000 estate with a £120,000 home to a daughter gets a residence band of £120,000, not £175,000 — allowances £445,000, taxable £105,000, tax £42,000.</p>
       <p><strong>Exempt gifts still count for the taper:</strong> a £2,400,000 estate after debts with £800,000 passing to a spouse leaves a chargeable estate of £1,600,000 — but the taper is tested on the full £2,400,000, so the residence band is wiped out entirely and tax is 40% of (£1,600,000 − £325,000) = £510,000. Deducting the exempt part first would wrongly keep the residence band and understate the bill by £70,000.</p>
       <p><strong>Taper zone:</strong> a single £2,350,000 estate loses the whole residence band (£350,000 over the £2 million threshold removes £175,000 of band), so tax is 40% of £2,025,000 = £810,000. At £2,100,000 the band is £125,000 — still worth claiming.</p>
+      <h2>Pensions join the estate from 6 April 2027</h2>
+      <p>Under the Finance Act 2026 (Royal Assent 18 March 2026), for deaths <strong>on or after 6 April 2027</strong> most unused pension funds and pension death benefits form part of the estate for inheritance tax — HMRC calls this notional pension property. For a death before that date the old rules apply, even if the pension is only paid out afterwards. Two kinds of benefit stay outside the estate: death-in-service benefits, and a dependant's scheme pension from a defined-benefit or collective defined-contribution scheme. Pension passing to a spouse, civil partner or charity remains exempt, like other exempt gifts — but it still counts in the estate value tested against the £2 million taper threshold, so a large pension can taper the residence nil-rate band away even when the pension itself escapes tax.</p>
+      <p>That taper is the sharp edge. A single person's £1,900,000 estate including a home left to children pays £560,000 today (£500,000 of allowances, the rest at 40%). Add a £300,000 unused pension and, from 6 April 2027, the estate is £2,200,000: the £200,000 over the threshold removes £100,000 of residence band, leaving £75,000, allowances fall to £400,000 and the bill rises to £720,000. Of the £160,000 rise, £40,000 comes from the lost residence band alone. Try your own figures:</p>
+      <div class="calc-shell"><div class="calc-grid">
+        <form id="pf">
+          <div class="field"><label for="p-estate">Estate excluding pension, after debts (£)</label><input type="number" id="p-estate" min="0" step="5000" value="600000" inputmode="decimal"><p class="hint">Everything except the pension, including the home and anything passing to a spouse or charity.</p></div>
+          <div class="field"><label for="p-pension">Unused pension funds (£)</label><input type="number" id="p-pension" min="0" step="5000" value="600000" inputmode="decimal"><p class="hint">Most unused funds and death benefits. Leave out death-in-service benefits and a dependant's scheme pension.</p></div>
+          <div class="field"><label for="p-pension-exempt">Of that pension, to spouse or charity (£)</label><input type="number" id="p-pension-exempt" min="0" step="5000" value="0" inputmode="decimal"><p class="hint">Exempt from tax, but still counts towards the £2 million taper threshold.</p></div>
+          <div class="field"><label for="p-exempt">Of the estate, to spouse or charity (£)</label><input type="number" id="p-exempt" min="0" step="5000" value="0" inputmode="decimal"></div>
+          <div class="field"><label for="p-home">Home left to direct descendants (£)</label><input type="number" id="p-home" min="0" step="5000" value="400000" inputmode="decimal"></div>
+          <div class="field"><label for="p-spouse-nrb">Late spouse's unused nil-rate band (%)</label><input type="number" id="p-spouse-nrb" min="0" max="100" step="1" value="0" inputmode="decimal"></div>
+          <div class="field"><label for="p-spouse-rnrb">Late spouse's unused residence band (%)</label><input type="number" id="p-spouse-rnrb" min="0" max="100" step="1" value="0" inputmode="decimal"></div>
+        </form>
+        <div class="result-panel" aria-live="polite">
+          <div class="result-main"><div class="result-label">Extra tax from 6 April 2027</div><div class="result-value" id="p-diff">—</div><div class="result-sub" id="p-sub"></div></div>
+          <div class="result-rows">
+            <div class="result-row"><span class="rr-label">Death before 6 April 2027</span><span class="rr-value" id="p-before">—</span></div>
+            <div class="result-row"><span class="rr-label">Death on or after 6 April 2027</span><span class="rr-value" id="p-after">—</span></div>
+            <div class="result-row"><span class="rr-label">Estate value for the £2m taper test</span><span class="rr-value" id="p-taper-value">—</span></div>
+            <div class="result-row"><span class="rr-label">Residence nil-rate band</span><span class="rr-value" id="p-rnrb">—</span></div>
+            <div class="result-row"><span class="rr-label">Pension's proportional share of the bill</span><span class="rr-value" id="p-share">—</span></div>
+          </div>
+        </div>
+      </div></div>
+      <p class="hint" id="p-note"></p>
+      <p>On the pre-filled figures — a £600,000 estate including a £400,000 home to children, plus a £600,000 unused pension — the bill rises from £40,000 to £280,000: allowances stay at £500,000, so the whole pension is taxed at 40%. The proportional share spreads the allowances across the whole chargeable estate instead of letting the rest of the estate use them first, which is why it is lower than the extra tax; it is an illustration, not HMRC's assessment. The rate is 40%, or 36% where at least 10% of the net estate goes to charity — neither calculator on this page models the 36% rate.</p>
+      <p>The personal representatives are responsible for reporting and paying the tax, including on the pension. They can instruct the pension scheme to withhold the tax and pay HMRC directly under the direct payment scheme; the scheme then pays within 35 days of being notified. Inheritance tax is normally due by the end of the sixth month after the month of death. Income tax can still follow when the beneficiary draws the pension: usually none if death was before age 75, although lump sums are subject to the lump sum and death benefit allowance; at 75 or later the beneficiary pays income tax at their own rate, but only on what is left after inheritance tax, so the same money is not taxed twice in full. Whether drawing a pension earlier, or nominating a spouse, helps depends on personal circumstances — take regulated advice before acting.</p>
       <h2>What this calculator does not include</h2>
-      <p>The reduced 36% rate where at least 10% of the net estate goes to charity (charity gifts themselves are exempt — enter them in the spouse-or-charity field, not deducted from the estate value, because they still count towards the £2 million taper threshold), tax on gifts above the nil-rate band and taper relief on them, trusts, business or agricultural relief, foreign assets and domicile rules, and downsizing addition where a home was sold after 8 July 2015. From 6 April 2027 most unused pension funds count as part of the estate, so add them to the estate value for deaths on or after that date. This is an estimate, not tax advice; executors should confirm the return with HMRC guidance or a solicitor.</p>
-      <p class="source-note">Thresholds checked December 20, 2026 against <a href="https://www.gov.uk/inheritance-tax" rel="noopener">GOV.UK — Inheritance Tax</a> and <a href="https://www.gov.uk/guidance/check-if-you-can-get-an-additional-inheritance-tax-threshold" rel="noopener">GOV.UK — residence nil-rate band guidance</a>: nil-rate band £325,000, residence nil-rate band £175,000, taper from £2,000,000, all frozen to 2030/31.</p>
+      <p>The reduced 36% rate where at least 10% of the net estate goes to charity (charity gifts themselves are exempt — enter them in the spouse-or-charity field, not deducted from the estate value, because they still count towards the £2 million taper threshold), tax on gifts above the nil-rate band and taper relief on them, trusts, business or agricultural relief, foreign assets and domicile rules, and downsizing addition where a home was sold after 8 July 2015. Pensions are covered in the section above: in the main calculator, include most unused pension funds in the estate value for deaths on or after 6 April 2027 and leave them out for earlier deaths. This is an estimate, not tax advice; executors should confirm the return with HMRC guidance or a solicitor.</p>
+      <p class="source-note">Thresholds and pension rules checked January 2, 2027 against <a href="https://www.gov.uk/inheritance-tax" rel="noopener">GOV.UK — Inheritance Tax</a>, <a href="https://www.gov.uk/guidance/check-if-you-can-get-an-additional-inheritance-tax-threshold" rel="noopener">GOV.UK — residence nil-rate band guidance</a>, <a href="https://www.gov.uk/government/publications/inheritance-tax-on-pensions-technical-note/technical-note-inheritance-tax-on-pensions" rel="noopener">HMRC technical note — Inheritance tax on pensions</a> and <a href="https://www.gov.uk/government/publications/inheritance-tax-unused-pension-funds-and-death-benefits/inheritance-tax-unused-pension-funds-and-death-benefits" rel="noopener">GOV.UK — Inheritance tax: unused pension funds and death benefits</a>: nil-rate band £325,000, residence nil-rate band £175,000, taper from £2,000,000, all frozen to 2030/31; most unused pension funds join the estate for deaths on or after 6 April 2027.</p>
       <p>Related: <a href="/uk/stamp-duty-calculator">stamp duty calculator (SDLT)</a> · <a href="/uk/take-home-pay-calculator">take-home pay calculator</a> · <a href="/uk/self-assessment-penalty-calculator">Self Assessment penalty calculator</a> · <a href="/uk/child-benefit-tax-charge-calculator">Child Benefit tax charge</a> · <a href="/uk">all UK tools</a></p>
     </div>
     <div class="content-section">
@@ -77,7 +107,7 @@ const schema = [
   </section>
 </BaseLayout>
 <script>
-  import { inheritanceTax } from '../../lib/uk-tools.js';
+  import { inheritanceTax, pensionIhtComparison } from '../../lib/uk-tools.js';
   const $=(id)=>document.getElementById(id);
   const gbp=(n)=>'£'+Math.round(n).toLocaleString('en-GB');
   function render(){
@@ -112,4 +142,26 @@ const schema = [
       : (r.estate>2000000&&r.rnrb>0?'Note: this estate is in the taper zone — each extra £2 of estate removes £1 of residence band, an effective 60% marginal rate.':'');
   }
   ['estate','exempt','home','spouse-nrb','spouse-rnrb','gifts'].forEach(id=>$(id).addEventListener('input',render)); render();
+  function renderPension(){
+    const r=pensionIhtComparison({
+      estateExcludingPension:parseFloat($('p-estate').value)||0,
+      unusedPension:parseFloat($('p-pension').value)||0,
+      pensionToSpouseOrCharity:parseFloat($('p-pension-exempt').value)||0,
+      exempt:parseFloat($('p-exempt').value)||0,
+      homeToDescendants:parseFloat($('p-home').value)||0,
+      spouseUnusedNrbPercent:parseFloat($('p-spouse-nrb').value)||0,
+      spouseUnusedRnrbPercent:parseFloat($('p-spouse-rnrb').value)||0,
+    });
+    $('p-diff').textContent=(r.difference>0?'+':'')+gbp(r.difference);
+    $('p-before').textContent=gbp(r.before.tax);
+    $('p-after').textContent=gbp(r.after.tax);
+    $('p-taper-value').textContent=gbp(r.before.estate)+' → '+gbp(r.after.estate);
+    $('p-rnrb').textContent=gbp(r.before.rnrb)+' → '+gbp(r.after.rnrb);
+    $('p-share').textContent=gbp(r.pensionProportionalTax);
+    $('p-sub').textContent=r.difference===0?'No change on these figures':'Same estate, same allowances — only the pension treatment changes';
+    $('p-note').textContent=r.pushedOverTaperThreshold
+      ? 'The pension pushes this estate over the £2,000,000 taper threshold'+(r.rnrbLost?', removing '+gbp(r.rnrbLost)+' of residence nil-rate band.':', so the residence band starts tapering away.')
+      : (r.rnrbLost?'The pension tapers away a further '+gbp(r.rnrbLost)+' of residence nil-rate band.':'');
+  }
+  ['p-estate','p-pension','p-pension-exempt','p-exempt','p-home','p-spouse-nrb','p-spouse-rnrb'].forEach(id=>$(id).addEventListener('input',renderPension)); renderPension();
 </script>

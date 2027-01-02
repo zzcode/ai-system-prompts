@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { inheritanceTax, IHT_NRB, IHT_RNRB, IHT_TAPER_THRESHOLD, IHT_RATE } from '../src/lib/uk-tools.js';
+import { inheritanceTax, pensionIhtComparison, IHT_NRB, IHT_RNRB, IHT_TAPER_THRESHOLD, IHT_RATE } from '../src/lib/uk-tools.js';
 
 // UK Inheritance Tax, GOV.UK thresholds checked 2026-12-20, frozen to 2030/31.
 test('IHT parameters are locked to GOV.UK figures', () => {
@@ -78,4 +78,42 @@ test('exempt spouse share does not save the residence band from taper', () => {
   assert.equal(r.chargeable, 1600000);
   assert.equal(r.rnrb, 0);
   assert.equal(r.tax, 510000);
+});
+
+// Pensions join the estate for deaths on/after 6 April 2027 (Finance Act
+// 2026), GOV.UK/HMRC technical note checked 2027-01-02.
+test('pension comparison: £600k estate + £600k pension, tax £40k before, £280k after', () => {
+  const r = pensionIhtComparison({ estateExcludingPension: 600000, unusedPension: 600000, homeToDescendants: 400000 });
+  assert.equal(r.before.tax, 40000);
+  assert.equal(r.after.estate, 1200000);
+  assert.equal(r.after.allowances, 500000);
+  assert.equal(r.after.tax, 280000); // (£1.2m - £500k) x 40%
+  assert.equal(r.difference, 240000);
+  assert.equal(r.pushedOverTaperThreshold, false);
+  assert.equal(r.rnrbLost, 0);
+  assert.equal(r.pensionProportionalTax, 140000); // half the chargeable estate, half the bill
+});
+test('pension comparison: pension pushes estate over £2m and tapers the residence band', () => {
+  const r = pensionIhtComparison({ estateExcludingPension: 1900000, unusedPension: 300000, homeToDescendants: 400000 });
+  assert.equal(r.before.allowances, 500000);
+  assert.equal(r.before.tax, 560000); // (£1.9m - £500k) x 40%
+  assert.equal(r.after.estate, 2200000);
+  assert.equal(r.after.rnrb, 75000); // £175k - (£200k over £2m / 2)
+  assert.equal(r.after.allowances, 400000);
+  assert.equal(r.after.tax, 720000); // (£2.2m - £400k) x 40%
+  assert.equal(r.difference, 160000); // £120k on the pension + £40k from £100k of lost residence band
+  assert.equal(r.pushedOverTaperThreshold, true);
+  assert.equal(r.rnrbLost, 100000);
+});
+test('pension to spouse or charity is exempt but still counts for the taper test', () => {
+  const r = pensionIhtComparison({ estateExcludingPension: 1900000, unusedPension: 300000, pensionToSpouseOrCharity: 300000, homeToDescendants: 400000 });
+  assert.equal(r.chargeablePension, 0);
+  assert.equal(r.after.chargeable, 1900000);
+  assert.equal(r.after.rnrb, 75000); // taper tested on £2.2m before exemptions
+  assert.equal(r.after.tax, 600000); // (£1.9m - £400k) x 40%
+  assert.equal(r.pensionProportionalTax, 0);
+  // Pension-to-spouse input is clamped to the pension itself.
+  const clamped = pensionIhtComparison({ estateExcludingPension: 600000, unusedPension: 100000, pensionToSpouseOrCharity: 900000, homeToDescendants: 400000 });
+  assert.equal(clamped.pensionExempt, 100000);
+  assert.equal(clamped.after.tax, 40000);
 });

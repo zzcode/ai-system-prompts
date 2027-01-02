@@ -210,6 +210,40 @@ export function inheritanceTax({ estate = 0, exempt = 0, homeToDescendants = 0, 
   };
 }
 
+// Pensions and IHT from 6 April 2027 (Finance Act 2026, Royal Assent
+// 18 March 2026), checked 2027-01-02 against GOV.UK/HMRC technical note
+// "Inheritance tax on pensions" and the policy paper "Inheritance tax:
+// unused pension funds and death benefits": for deaths on or after
+// 6 April 2027 most unused pension funds and pension death benefits form
+// part of the estate (notional pension property); deaths before that date
+// keep the old rules even if the pension is paid later. Death-in-service
+// benefits and a dependant's scheme pension (DB/CDC) stay out. Pension
+// passing to a spouse, civil partner or charity is exempt but, like other
+// exempt value, still counts in the pre-exemption estate that the £2m RNRB
+// taper is tested on — so a pension can taper the residence band away.
+// estateExcludingPension / exempt exclude the pension; the pension share
+// passing to a spouse or charity is passed separately and added to exempt
+// only in the "after" run.
+export function pensionIhtComparison({ estateExcludingPension = 0, unusedPension = 0, pensionToSpouseOrCharity = 0, exempt = 0, homeToDescendants = 0, spouseUnusedNrbPercent = 0, spouseUnusedRnrbPercent = 0 } = {}) {
+  const estate = Math.max(0, Number(estateExcludingPension) || 0);
+  const pension = Math.max(0, Number(unusedPension) || 0);
+  const pensionExempt = Math.min(pension, Math.max(0, Number(pensionToSpouseOrCharity) || 0));
+  const shared = { homeToDescendants, spouseUnusedNrbPercent, spouseUnusedRnrbPercent };
+  const before = inheritanceTax({ estate, exempt, ...shared });
+  const after = inheritanceTax({ estate: estate + pension, exempt: Math.max(0, Number(exempt) || 0) + pensionExempt, ...shared });
+  const chargeablePension = pension - pensionExempt;
+  return {
+    before, after, pension, pensionExempt, chargeablePension,
+    difference: after.tax - before.tax,
+    pushedOverTaperThreshold: before.estate <= IHT_TAPER_THRESHOLD && after.estate > IHT_TAPER_THRESHOLD,
+    rnrbLost: Math.max(0, before.rnrb - after.rnrb),
+    // Illustrative only: the after-2027 bill spread pro-rata over the
+    // chargeable estate, so allowances are shared with the pension rather
+    // than used by the rest of the estate first. Not HMRC's assessment.
+    pensionProportionalTax: after.chargeable > 0 ? Math.round(after.tax * chargeablePension / after.chargeable) : 0,
+  };
+}
+
 // SDLT higher-rates refund (England & NI), checked 2026-12-25 against GOV.UK
 // "Higher rates of SDLT" + "Apply for a refund of the higher rates": sell or
 // give away the previous main home within 3 years of buying the new home

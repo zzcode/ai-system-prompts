@@ -6,7 +6,7 @@ export const reviewedPages = {
   '/es/comprobar-solicitudes-claude-5-6': '2026-12-23',
   '/th/employee-welfare-fund-calculator': '2026-12-21',
   '/id/ump-2027': '2026-12-21',
-  '/uk/inheritance-tax-calculator': '2026-12-20',
+  '/uk/inheritance-tax-calculator': '2027-01-02',
   '/uk/stamp-duty-calculator': '2026-12-19',
   '/uk/self-assessment-penalty-calculator': '2026-12-31',
   '/uk/making-tax-digital-checker': '2026-12-31',

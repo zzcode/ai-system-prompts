@@ -5749,7 +5749,7 @@
     "route": "/uk/inheritance-tax-calculator",
     "primaryTopic": "How Much Inheritance Tax Will Be Due?",
     "title": "UK Inheritance Tax Calculator — Nil-Rate Band & 40%",
-    "description": "Estimate UK inheritance tax: £325,000 nil-rate band, £175,000 residence band, spouse transfer, £2 million taper and 40% rate, broken down step by step.",
+    "description": "Estimate UK inheritance tax: £325,000 nil-rate band, £175,000 residence band, spouse transfer, £2 million taper, 40% rate and pensions from April 2027.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
