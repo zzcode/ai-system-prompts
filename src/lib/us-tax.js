@@ -148,3 +148,42 @@ export function irmaa2027({ magi = 0, filing = 'single', people = 1, partD = tru
     headroom: nextThreshold === null ? null : nextThreshold - income,
     nextThreshold };
 }
+
+// No tax on overtime deduction, tax year 2026 (checked 2027-01-02 against
+// IRS FS-2026-13, Aug 2026, and the final 2026 Schedule 1-A Part III,
+// lines 16-27): only the FLSA section 7 overtime premium (the "half" in
+// time-and-a-half) counts, reported for 2026 in W-2 box 12 code TT
+// (line 16) or 1099-MISC box 14 / 1099-NEC box 1d (line 18). Line 21 caps
+// the total at $12,500 ($25,000 married filing jointly); MAGI (line 22,
+// Form 1040 line 11b plus excluded income from Part I) over $150,000
+// ($300,000 joint) reduces the deduction by $100 per full $1,000 of excess
+// (lines 24-26, excess divided by 1,000 rounded down). Line 27 flows to
+// line 44 and Form 1040 line 13a. Tax years 2025-2028; valid SSN required
+// and married couples must file jointly. FICA and state tax still apply.
+export const OVERTIME_DEDUCTION_2026 = {
+  cap: { single: 12500, joint: 25000 },
+  magiThreshold: { single: 150000, joint: 300000 },
+};
+export function noTaxOnOvertime({ qualifiedOvertime = 0, filing = 'single', magi = 0, marginalRate = 0 } = {}) {
+  const joint = filing === 'joint';
+  const cap = joint ? OVERTIME_DEDUCTION_2026.cap.joint : OVERTIME_DEDUCTION_2026.cap.single;
+  const threshold = joint
+    ? OVERTIME_DEDUCTION_2026.magiThreshold.joint
+    : OVERTIME_DEDUCTION_2026.magiThreshold.single;
+  const total = clamp(qualifiedOvertime); // Schedule 1-A line 20
+  const capped = Math.min(total, cap); // line 21
+  const excess = Math.max(0, clamp(magi) - threshold); // line 24
+  const phaseOutSteps = Math.floor(excess / 1000); // line 25
+  const phaseOut = phaseOutSteps * 100; // line 26
+  const deduction = Math.max(0, capped - phaseOut); // line 27
+  return { total, cap, capped, threshold, excess, phaseOutSteps, phaseOut,
+    deduction, taxSaved: deduction * clamp(marginalRate) };
+}
+
+// Hours-based estimate of the qualified premium: regular rate x overtime
+// hours x 0.5. This assumes FLSA time-and-a-half on a single regular rate;
+// the amount actually deductible for 2026 is the code TT amount the
+// employer reports, so treat this as a planning estimate only.
+export function overtimePremiumEstimate({ hourlyRate = 0, overtimeHours = 0 } = {}) {
+  return clamp(hourlyRate) * clamp(overtimeHours) * 0.5;
+}

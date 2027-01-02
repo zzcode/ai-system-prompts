@@ -297,6 +297,7 @@
 | /finance/mileage-deduction-calculator | Mileage Deduction Calculator 2026 | Mileage Deduction Calculator 2026: 72.5¢ / 76¢ IRS Rates |
 | /finance/mortgage-calculator | Mortgage Calculator | Mortgage Calculator - Monthly Payment & Amortization |
 | /finance/net-worth-calculator | Net Worth Calculator | Net Worth Calculator - Calculate Your Net Worth — KodaTools |
+| /finance/no-tax-on-overtime-calculator | No Tax on Overtime Calculator 2026 | No Tax on Overtime Calculator 2026 — KodaTools |
 | /finance/payment-reminder-generator | Payment Reminder Email Generator | Payment Reminder Email Generator (US) — Overdue Invoices |
 | /finance/quarterly-estimated-tax-calculator | Quarterly Estimated Tax Calculator 2026 | Quarterly Estimated Tax Calculator 2026 — 1099 Income |
 | /finance/retirement-calculator | Retirement Calculator | Retirement Calculator - Project Your Retirement Savings |

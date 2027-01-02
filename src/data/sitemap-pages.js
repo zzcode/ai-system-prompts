@@ -214,6 +214,7 @@ export const staticPages = [
   { url: '/uk/making-tax-digital-checker', priority: '0.9', changefreq: 'monthly' },
   { url: '/uk/capital-gains-tax-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/finance/medicare-irmaa-calculator', priority: '0.9', changefreq: 'monthly' },
+  { url: '/finance/no-tax-on-overtime-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/uk/dividend-tax-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/es/calculadora-itp-vivienda', priority: '0.9', changefreq: 'monthly' },
   { url: '/es/calculadora-itp-coche-segunda-mano', priority: '0.9', changefreq: 'monthly' },

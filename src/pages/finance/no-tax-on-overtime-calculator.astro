@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/finance/no-tax-on-overtime-calculator';
+const faq = [
+  ['What is code TT in W-2 box 12?', 'Code TT is how your employer reports qualified overtime compensation for 2026: the overtime premium required by section 7 of the Fair Labor Standards Act, meaning the extra half in time-and-a-half. Add code TT from every W-2 on Schedule 1-A line 16. Overtime reported on Form 1099-MISC box 14 or Form 1099-NEC box 1d goes on line 18 instead.'],
+  ['Is all of my overtime pay tax-free?', 'No. Only the premium half counts, not the full time-and-a-half rate, and the deduction is capped at $12,500, or $25,000 married filing jointly. Overtime required only by state law, a union contract or employer policy, and voluntary extra pay above the FLSA requirement, does not count. The rest of your overtime pay is taxed like any other wages.'],
+  ['Does the deduction reduce Social Security, Medicare or state tax?', 'No. It is a federal income tax deduction claimed on Schedule 1-A and carried to Form 1040 line 13a; your overtime stays in wages, so Social Security and Medicare (FICA) tax and state tax still apply in full. It is not tax-exempt income.'],
+  ['Can I claim it if I am married filing separately?', 'No. Married couples must file jointly to claim the overtime deduction, and you need a valid Social Security number. The deduction applies for tax years 2025 through 2028.'],
+  ['How does the MAGI phase-out work?', 'Modified adjusted gross income (Form 1040 line 11b plus excluded foreign income from Schedule 1-A Part I) above $150,000, or $300,000 married filing jointly, reduces the deduction by $100 for each full $1,000 of excess. An excess under $1,000 reduces nothing; at $275,000 MAGI for a single filer the reduction reaches $12,500 and the deduction is gone.'],
+  ['Can I lower my withholding during the year instead of waiting?', 'Yes. IRS guidance (FS-2026-13, Q8 and Q9) lets you estimate the deduction and enter it on Form W-4 Step 4(b) so less federal tax is withheld from each paycheck. Your employer cannot reduce withholding on its own; the adjustment has to come from your W-4.'],
+  ['What if my employer reported the wrong code TT amount for 2026?', 'For 2026 only the amount your employer reports in code TT can be counted. If it is understated, ask the employer for a corrected Form W-2c. If it is overstated, claim only the qualified overtime premium you were actually paid, not the higher reported figure.'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'No Tax on Overtime Calculator 2026', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'U.S. money tools', item: 'https://www.kodatools.com/finance' }, { '@type': 'ListItem', position: 2, name: 'No Tax on Overtime Calculator', item: url }] },
+];
+---
+<BaseLayout lang="en" title="No Tax on Overtime Calculator 2026" description="2026 no tax on overtime deduction from W-2 box 12 code TT: $12,500 cap ($25,000 joint), MAGI phase-out over $150,000/$300,000, Schedule 1-A Part III." schema={schema}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/finance">U.S. money tools</a><span class="sep">/</span>No Tax on Overtime Calculator</nav>
+    <p class="eyebrow">United States · Federal tax 2026</p>
+    <h1>No Tax on Overtime Calculator 2026</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> for 2026 you deduct the qualified overtime premium your employer reports in W-2 box 12 code TT, up to $12,500 ($25,000 married filing jointly), phased out by $100 per full $1,000 of MAGI over $150,000 ($300,000 joint) on Schedule 1-A Part III.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="mode">How do you want to enter your overtime?</label><select id="mode">
+          <option value="code-tt" selected>Code TT amount from my W-2 (box 12)</option>
+          <option value="hours">Estimate from hourly rate and overtime hours</option>
+        </select></div>
+        <div class="field" id="field-code-tt"><label for="code-tt">Qualified overtime, code TT total ($)</label><input type="number" id="code-tt" min="0" step="100" value="6400" inputmode="decimal"><p class="hint">Add code TT from every W-2 (Schedule 1-A line 16), plus any 1099-MISC box 14 / 1099-NEC box 1d amount (line 18).</p></div>
+        <div id="field-hours" hidden>
+          <div class="field"><label for="hourly-rate">Regular hourly rate ($)</label><input type="number" id="hourly-rate" min="0" step="0.25" value="30" inputmode="decimal"></div>
+          <div class="field"><label for="ot-hours">Overtime hours in 2026</label><input type="number" id="ot-hours" min="0" step="1" value="200" inputmode="decimal"><p class="hint">Estimate only: rate × hours × 0.5 assumes FLSA time-and-a-half. Your 2026 deduction is limited to the code TT amount your employer reports.</p></div>
+        </div>
+        <div class="field"><label for="filing">Filing status</label><select id="filing">
+          <option value="single" selected>Single or head of household</option>
+          <option value="joint">Married filing jointly</option>
+        </select><p class="hint">Married couples must file jointly to claim this deduction.</p></div>
+        <div class="field"><label for="magi">Modified adjusted gross income, MAGI ($)</label><input type="number" id="magi" min="0" step="1000" value="85000" inputmode="decimal"><p class="hint">Form 1040 line 11b plus excluded foreign income (Schedule 1-A lines 3 and 22). Phase-out starts over $150,000 single / $300,000 joint.</p></div>
+        <div class="field"><label for="rate">Marginal federal tax rate (optional, for tax saved)</label><select id="rate">
+          <option value="0">Skip — deduction only</option>
+          <option value="0.10">10%</option>
+          <option value="0.12">12%</option>
+          <option value="0.22" selected>22%</option>
+          <option value="0.24">24%</option>
+          <option value="0.32">32%</option>
+          <option value="0.35">35%</option>
+          <option value="0.37">37%</option>
+        </select></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Overtime deduction (Schedule 1-A line 27)</div><div class="result-value" id="r-deduction">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Qualified overtime counted (line 20)</span><span class="rr-value" id="r-total">—</span></div>
+          <div class="result-row"><span class="rr-label">After the cap (line 21)</span><span class="rr-value" id="r-capped">—</span></div>
+          <div class="result-row"><span class="rr-label">MAGI phase-out (line 26)</span><span class="rr-value" id="r-phaseout">—</span></div>
+          <div class="result-row"><span class="rr-label">Estimated federal tax saved</span><span class="rr-value" id="r-saved">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>How Schedule 1-A Part III works</h2>
+      <p>The deduction is claimed in Part III of Schedule 1-A (Form 1040), lines 16–27. Line 16 totals code TT from every employer's W-2 box 12; line 18 adds overtime reported on Form 1099-MISC box 14 or Form 1099-NEC box 1d; line 20 is the combined qualified overtime. Line 21 applies the cap — the smaller of line 20 or $12,500 ($25,000 married filing jointly). Lines 22–26 phase it out: MAGI from line 3 over $150,000 ($300,000 joint) is divided by $1,000 and rounded down (line 25), then multiplied by $100 (line 26). Line 27, the deduction, is line 21 minus line 26, never below zero. It joins the other Schedule 1-A deductions on line 44 and lands on Form 1040 line 13a, reducing taxable income — your overtime pay itself stays in wages.</p>
+      <table class="ref-table"><thead><tr><th>Example</th><th>Qualified overtime</th><th>MAGI</th><th>Deduction</th></tr></thead><tbody>
+      <tr><td>Single, code TT $30,000</td><td>$30,000 → capped $12,500</td><td>$100,000</td><td>$12,500</td></tr>
+      <tr><td>Married filing jointly</td><td>$30,000 → capped $25,000</td><td>$320,000 (excess $20,000, minus $2,000)</td><td>$23,000</td></tr>
+      <tr><td>Single, just over the threshold</td><td>$8,000</td><td>$150,900 (excess $900, no full $1,000 step)</td><td>$8,000</td></tr>
+      <tr><td>Single, high income</td><td>$30,000 → capped $12,500</td><td>$275,000 (reduction $12,500)</td><td>$0</td></tr>
+      <tr><td>Hours estimate: $30/hour × 200 overtime hours × 0.5</td><td>$3,000 premium</td><td>Under $150,000</td><td>$3,000 if code TT matches</td></tr>
+      </tbody></table>
+      <p class="source-note">Rules checked January 2, 2027 against <a href="https://www.irs.gov/pub/taxpros/fs-2026-13.pdf" rel="noopener">IRS FS-2026-13 (August 2026)</a> and the final <a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf" rel="noopener">2026 Schedule 1-A (Form 1040)</a>, Part III lines 16–27. Not tax advice.</p>
+      <p>Related: <a href="/finance/quarterly-estimated-tax-calculator">quarterly estimated tax calculator</a> · <a href="/finance/gig-driver-tax-calculator">gig driver tax calculator</a> · <a href="/finance/unemployment-benefits-by-state">unemployment benefits by state</a> · <a href="/finance">all U.S. money tools</a></p>
+    </div>
+    <div class="content-section">
+      <h2>What counts as qualified overtime — and what does not</h2>
+      <p>Only the overtime premium required by section 7 of the Fair Labor Standards Act counts: the extra half when you are paid time-and-a-half for hours over 40 in a week. If your regular rate is $30 and you work 10 overtime hours, you are paid $450, but only the $150 premium is qualified overtime. Premiums paid because of state daily-overtime law, a union contract or employer policy, double-time above the FLSA requirement, and voluntary bonuses for extra shifts are not qualified, even if your pay stub calls them overtime.</p>
+      <p>For 2026 the reporting is the gatekeeper: only the amount your employer puts in W-2 box 12 code TT can be counted, so the hours estimate above is for planning and for checking your W-2, not a substitute for it. If code TT understates your FLSA premium, ask for a corrected Form W-2c; if it overstates it, claim only what you were actually paid. You also need a valid Social Security number, married couples must file jointly, and the deduction runs for tax years 2025 through 2028. Social Security and Medicare tax and state income tax are unaffected.</p>
+    </div>
+    <div class="content-section">
+      <h2>Lower your withholding with Form W-4 Step 4(b)</h2>
+      <p>You do not have to wait for a refund. Under IRS FS-2026-13 Q8 and Q9, you may estimate your overtime deduction for the year and enter it in Step 4(b) of Form W-4, which reduces the federal tax withheld from each paycheck. Your employer cannot cut withholding on its own initiative — the change must come from your W-4 — and if you overestimate, you will owe the difference when you file, so re-estimate if your overtime hours drop. At a 22% marginal rate, a $6,400 deduction is worth about $1,408 over the year, roughly $54 per biweekly paycheck.</p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { noTaxOnOvertime, overtimePremiumEstimate } from '../../lib/us-tax.js';
+  const $=(id)=>document.getElementById(id);
+  const usd=(n)=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2});
+  function render(){
+    const hoursMode=$('mode').value==='hours';
+    $('field-code-tt').hidden=hoursMode;
+    $('field-hours').hidden=!hoursMode;
+    const qualified=hoursMode
+      ? overtimePremiumEstimate({hourlyRate:parseFloat($('hourly-rate').value)||0,overtimeHours:parseFloat($('ot-hours').value)||0})
+      : parseFloat($('code-tt').value)||0;
+    const rate=parseFloat($('rate').value)||0;
+    const r=noTaxOnOvertime({qualifiedOvertime:qualified,filing:$('filing').value,magi:parseFloat($('magi').value)||0,marginalRate:rate});
+    $('r-deduction').textContent=usd(r.deduction);
+    $('r-sub').textContent=(hoursMode?'Estimated premium — final amount is your W-2 code TT. ':'')+(r.deduction>0?'Carried to Form 1040 line 13a via Schedule 1-A line 44.':'No deduction at these figures.');
+    $('r-total').textContent=usd(r.total);
+    $('r-capped').textContent=usd(r.capped)+' of '+usd(r.cap)+' cap';
+    $('r-phaseout').textContent=r.phaseOut>0?'-'+usd(r.phaseOut)+' ('+r.phaseOutSteps+' × $100)':'$0';
+    $('r-saved').textContent=rate>0?usd(r.taxSaved)+' at '+(rate*100)+'%':'Pick a rate to estimate';
+  }
+  ['mode','code-tt','hourly-rate','ot-hours','filing','magi','rate'].forEach(id=>$(id).addEventListener('input',render));
+  render();
+</script>

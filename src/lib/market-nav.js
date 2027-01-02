@@ -22,6 +22,7 @@ export const MARKET_NAV = {
       { href: '/everyday', label: 'Everyday' },
       { href: '/guides', label: 'Guides' },
       { href: '/tools/gemini-api-cost-calculator', label: 'Gemini API Cost' },
+      { href: '/finance/no-tax-on-overtime-calculator', label: 'Overtime Tax' },
     ],
   },
   ph: {
