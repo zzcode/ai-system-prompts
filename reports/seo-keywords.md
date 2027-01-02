@@ -393,6 +393,7 @@
 | /id | Kalkulator gaji dan pajak Indonesia | Kalkulator Gaji Bersih, PPh 21 TER, Surat & Terbilang Rupiah |
 | /id/kalkulator-biaya-agen-suara-ai | Kalkulator Biaya Agen Suara AI | Kalkulator Biaya Agen Suara AI — Biaya per Menit — KodaTools |
 | /id/kalkulator-gaji-bersih | Kalkulator Gaji Bersih 2027 — PPh 21 TER & BPJS | Kalkulator Gaji Bersih 2027 — PPh 21 TER & BPJS — KodaTools |
+| /id/kalkulator-pph-final-umkm | Kalkulator PPh Final UMKM 0,5% | Kalkulator PPh Final UMKM 0,5% — PP 20/2026 — KodaTools |
 | /id/kalkulator-pph21-ter | Kalkulator PPh 21 TER & Tabel TER A, B, C | Kalkulator PPh 21 TER 2027 — Tabel TER Kategori A, B, C |
 | /id/kalkulator-thr | Kalkulator THR 2027: Penuh, Prorata, Setelah Pajak | Kalkulator THR 2027 — THR Lebaran, Prorata & Setelah Pajak |
 | /id/libur-panjang-2027 | Libur Panjang 2027: Perencana Cuti | Libur Panjang 2027 — Perencana Cuti dan Cuti Bersama |
@@ -474,6 +475,7 @@
 | /th/vat-withholding-calculator | คำนวณ VAT และภาษีหัก ณ ที่จ่าย | คำนวณ VAT 7% และภาษีหัก ณ ที่จ่าย 3% — KodaTools |
 | /tools/claude-5-6-request-checker | Will your Claude request break on 5.6? | Claude 5.6 API Migration Checker — Will Your Request 400? |
 | /tools/excel-to-json | Excel to JSON Converter | Excel to JSON Converter: XLSX & CSV, No Upload — KodaTools |
+| /tools/gemini-api-cost-calculator | Gemini API Cost Calculator | Gemini API Cost Calculator — 2027 Prices per 1M Tokens |
 | /tools/skill-md-validator | SKILL.md Validator | SKILL.md Validator — Check Agent Skills Against the Spec |
 | /uk/ai-receptionist-cost-calculator | AI Receptionist Cost Calculator (UK) | AI Receptionist Cost Calculator UK — AI vs Hiring |
 | /uk/amount-in-words | Amount in Words (Pounds & Pence) | Amount in Words — Pounds and Pence Converter for Cheques |

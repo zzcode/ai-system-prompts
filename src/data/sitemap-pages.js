@@ -246,6 +246,7 @@ export const staticPages = [
   { url: '/id', priority: '0.8', changefreq: 'monthly' },
   { url: '/id/kalkulator-gaji-bersih', priority: '0.8', changefreq: 'monthly' },
   { url: '/id/kalkulator-pph21-ter', priority: '0.8', changefreq: 'monthly' },
+  { url: '/id/kalkulator-pph-final-umkm', priority: '0.9', changefreq: 'monthly' },
   { url: '/id/surat-lamaran-kerja', priority: '0.8', changefreq: 'monthly' },
   { url: '/id/terbilang-rupiah', priority: '0.8', changefreq: 'monthly' },
   { url: '/es/calculadora-liquidacion-colombia', priority: '0.8', changefreq: 'monthly' },
@@ -313,6 +314,7 @@ export const staticPages = [
   { url: '/id/ump-2027', priority: '0.9', changefreq: 'monthly' },
   // Daily intel 2026-12-23: Claude 5.6 request migration checker en/th/id/es
   { url: '/tools/claude-5-6-request-checker', priority: '0.9', changefreq: 'monthly' },
+  { url: '/tools/gemini-api-cost-calculator', priority: '0.9', changefreq: 'monthly' },
   { url: '/th/claude-5-6-request-checker', priority: '0.9', changefreq: 'monthly' },
   { url: '/id/cek-request-claude-5-6', priority: '0.9', changefreq: 'monthly' },
   { url: '/es/comprobar-solicitudes-claude-5-6', priority: '0.9', changefreq: 'monthly' },

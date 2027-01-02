@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const url = 'https://www.kodatools.com/id/kalkulator-pph-final-umkm';
+const faq = [
+  ["Siapa yang masih bisa memakai PPh final UMKM 0,5% di 2027?", "Orang pribadi dan PT perorangan tanpa batas waktu. Koperasi selama 4 tahun pajak sejak tahun terdaftar. CV, firma, dan BUMDes hanya masa transisi 4 tahun pajak dan PT biasa 3 tahun pajak, itu pun hanya bagi yang sudah memakai sebelum 22 April 2026. CV/firma/PT biasa/BUMDes yang terdaftar 22 April 2026 atau sesudahnya tidak dapat masuk sama sekali menurut PP 20/2026."],
+  ["Berapa pajaknya dan bagaimana cara menyetor?", "0,5% dari omzet (peredaran bruto) sebulan. Khusus orang pribadi, omzet Rp500 juta pertama dalam setahun bebas pajak, jadi pajak setahun = 0,5% x (omzet - Rp500 juta). Setor tiap bulan paling lambat tanggal 15 bulan berikutnya. Contoh: orang pribadi omzet Rp1,8 miliar setahun membayar 0,5% x Rp1,3 miliar = Rp6.500.000 setahun."],
+  ["Omzet saya melewati Rp4,8 miliar, bagaimana?", "Batas pemakaian tarif 0,5% adalah omzet paling banyak Rp4,8 miliar setahun. Bila melewati batas itu, mulai tahun pajak berikutnya Anda memakai tarif umum dan tidak dapat kembali ke tarif 0,5% (Pasal 57 ayat (4) PP 20/2026; konfirmasikan ke DJP). Siapkan pembukuan sejak sekarang karena tarif umum dihitung dari laba."],
+  ["Apa yang terjadi setelah masa transisi habis?", "Anda pindah ke tarif umum: untuk badan, 22% dari laba kena pajak (Pasal 17 UU PPh), dengan kemungkinan pengurangan Pasal 31E bagi badan beromzet sampai Rp50 miliar. Anda wajib menyelenggarakan pembukuan. Contoh: PT biasa terdaftar 2024 tahun terakhirnya 2026, jadi mulai 2027 sudah tarif umum."],
+  ["Penghasilan pekerjaan bebas ikut kena 0,5%?", "Tidak. Penghasilan dari pekerjaan bebas (misalnya jasa keahlian perorangan) dikecualikan dari skema PPh final UMKM. PT perorangan juga dikecualikan bila menjalankan jasa keahlian yang sama dengan pendirinya. Penghasilan seperti itu dihitung dengan tarif umum."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Kalkulator PPh Final UMKM 0,5%', url, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Alat Indonesia', item: 'https://www.kodatools.com/id' }, { '@type': 'ListItem', position: 2, name: 'Kalkulator PPh Final UMKM 0,5%', item: url }] },
+];
+---
+<BaseLayout lang="id" title="Kalkulator PPh Final UMKM 0,5% — PP 20/2026" description="Cek apakah usaha Anda masih bisa memakai PPh final UMKM 0,5% di 2027 menurut PP 20/2026, tahun terakhirnya, dan pajak setahun dari omzet Anda." schema={schema} alternates={[{ hreflang: 'id', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/id">Alat Indonesia</a><span class="sep">/</span>Kalkulator PPh Final UMKM 0,5%</nav>
+    <p class="eyebrow">Indonesia · Pajak UMKM</p>
+    <h1>Kalkulator PPh Final UMKM 0,5%</h1>
+    <p class="subtitle"><strong>Jawaban langsung:</strong> sejak <strong>PP 20/2026 berlaku 22 April 2026</strong>, tarif final 0,5% dari omzet hanya tanpa batas waktu untuk <strong>orang pribadi</strong> (omzet Rp500 juta pertama setahun bebas) dan <strong>PT perorangan</strong>. Koperasi dapat 4 tahun pajak; CV/firma/BUMDes dan PT biasa hanya masa transisi bagi yang sudah memakai sebelum 22 April 2026. Cek posisi usaha Anda untuk tahun pajak 2027 di bawah.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="bentuk">Bentuk usaha</label><select id="bentuk">
+          <option value="orang-pribadi" selected>Orang pribadi</option>
+          <option value="pt-perorangan">PT perorangan (satu pendiri)</option>
+          <option value="koperasi">Koperasi</option>
+          <option value="cv">CV</option>
+          <option value="firma">Firma</option>
+          <option value="pt-biasa">PT biasa</option>
+          <option value="bumdes">BUMDes</option>
+        </select></div>
+        <div class="field"><label for="tahun">Tahun terdaftar NPWP</label><input type="number" id="tahun" min="1990" max="2027" step="1" value="2024" inputmode="numeric"></div>
+        <div class="field"><label for="kapan2026">Bila terdaftar tahun 2026, kapan tepatnya?</label><select id="kapan2026">
+          <option value="sebelum" selected>1 Januari – 21 April 2026 (sebelum PP 20/2026)</option>
+          <option value="sesudah">22 April 2026 atau sesudahnya</option>
+        </select><p class="hint">Hanya berpengaruh untuk CV, firma, PT biasa, dan BUMDes yang terdaftar pada 2026.</p></div>
+        <div class="field"><label for="omzet">Omzet (peredaran bruto) setahun (Rp)</label><input type="number" id="omzet" min="0" step="10000000" value="1800000000" inputmode="numeric"><p class="hint">Batas pemakaian tarif 0,5%: omzet paling banyak Rp4,8 miliar setahun.</p></div>
+        <div class="field"><label for="bebas">Penghasilan dari pekerjaan bebas?</label><select id="bebas">
+          <option value="tidak" selected>Tidak</option>
+          <option value="ya">Ya (jasa keahlian perorangan)</option>
+        </select></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Status tahun pajak 2027</div><div class="result-value" id="r-status">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Tahun pajak terakhir tarif 0,5%</span><span class="rr-value" id="r-terakhir">—</span></div>
+          <div class="result-row"><span class="rr-label">Pajak setahun (0,5%)</span><span class="rr-value" id="r-pajak">—</span></div>
+          <div class="result-row"><span class="rr-label">Rata-rata sebulan</span><span class="rr-value" id="r-bulan">—</span></div>
+          <div class="result-row"><span class="rr-label">Batas setor tiap bulan</span><span class="rr-value">Tanggal 15 bulan berikutnya</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>Aturan PP 20/2026 secara ringkas</h2>
+      <p>PP 20/2026 berlaku <strong>22 April 2026</strong> dan mengubah PP 55/2022. Tarifnya tetap <strong>0,5% × omzet</strong> dengan batas omzet <strong>Rp4,8 miliar setahun</strong>, tetapi siapa yang boleh memakai dipersempit:</p>
+      <ul>
+      <li><strong>Orang pribadi:</strong> tanpa batas waktu, dan omzet <strong>Rp500 juta pertama setahun bebas pajak</strong>.</li>
+      <li><strong>PT perorangan</strong> (didirikan satu orang): tanpa batas waktu, kecuali menjalankan jasa keahlian yang sama dengan pendirinya.</li>
+      <li><strong>Koperasi:</strong> 4 tahun pajak sejak tahun terdaftar.</li>
+      <li><strong>CV, firma, BUMDes:</strong> 4 tahun pajak dan <strong>PT biasa:</strong> 3 tahun pajak — hanya masa transisi bagi yang sudah memakai sebelum 22 April 2026. Terdaftar 22 April 2026 atau sesudahnya, bentuk-bentuk ini <strong>tidak dapat masuk</strong>.</li>
+      <li>Penghasilan dari <strong>pekerjaan bebas</strong> dikecualikan.</li>
+      </ul>
+      <p>Bila omzet melewati Rp4,8 miliar, mulai tahun pajak berikutnya berlaku tarif umum dan Anda <strong>tidak dapat kembali</strong> ke tarif 0,5% (Pasal 57 ayat (4); konfirmasikan ke DJP). Setoran dilakukan tiap bulan dari omzet bulan itu, paling lambat <strong>tanggal 15 bulan berikutnya</strong>; angka rata-rata sebulan di kalkulator hanya perkiraan dari omzet setahun.</p>
+      <h2>Tabel masa transisi CV/firma dan PT biasa</h2>
+      <table class="ref-table"><thead><tr><th>Tahun terdaftar NPWP</th><th>CV / firma / BUMDes (4 tahun)</th><th>PT biasa (3 tahun)</th></tr></thead><tbody>
+      <tr><td>Sebelum Juli 2018</td><td colspan="2">Dihitung sejak 2018 — sudah berakhir</td></tr>
+      <tr><td>2023</td><td>Terakhir 2026</td><td>Terakhir 2025 (sudah berakhir)</td></tr>
+      <tr><td>2024</td><td>Terakhir 2027</td><td>Terakhir 2026 — 2027 tarif umum</td></tr>
+      <tr><td>2025</td><td>Terakhir 2028</td><td>Terakhir 2027</td></tr>
+      <tr><td>1 Jan – 21 Apr 2026</td><td>Terakhir 2029</td><td>Terakhir 2028</td></tr>
+      <tr><td>22 Apr 2026 atau sesudahnya</td><td colspan="2">Tidak dapat masuk tarif 0,5%</td></tr>
+      </tbody></table>
+      <p>Contoh hitung: orang pribadi beromzet Rp1,8 miliar setahun membayar 0,5% × (Rp1,8 miliar − Rp500 juta) = <strong>Rp6.500.000 setahun</strong>. Koperasi terdaftar 2024 masih dapat memakai tarif 0,5% sampai tahun pajak 2027. Sebaliknya CV terdaftar 2023 berakhir pada 2026 dan PT biasa terdaftar 2024 juga berakhir pada 2026, sehingga keduanya memakai tarif umum mulai 2027.</p>
+      <h2>Bila sudah tidak bisa memakai 0,5%</h2>
+      <p>Anda beralih ke <strong>tarif umum</strong>: untuk badan, <strong>22% dari laba kena pajak</strong> (Pasal 17 UU PPh), dengan kemungkinan pengurangan tarif Pasal 31E bagi badan beromzet sampai Rp50 miliar. Konsekuensi terbesarnya bukan tarif, melainkan kewajiban <strong>pembukuan</strong>: laba harus dapat dibuktikan dari catatan, bukan lagi sekadar omzet. Mulailah merapikan pembukuan pada tahun terakhir tarif 0,5% agar peralihan tidak mengejutkan.</p>
+      <p class="source-note">Aturan diperiksa 2 Januari 2027 terhadap sumber resmi DJP di <a href="https://www.pajak.go.id" rel="noopener">pajak.go.id</a> dan FAQ PP 20/2026. Perkiraan untuk perencanaan, bukan nasihat pajak; ketentuan resmi DJP yang berlaku, konfirmasikan kasus Anda ke KPP atau konsultan pajak.</p>
+      <p>Alat Indonesia lain: <a href="/id/kalkulator-gaji-bersih">kalkulator gaji bersih</a> · <a href="/id/kalkulator-pph21-ter">kalkulator PPh 21 TER</a> · <a href="/id/ump-2027">UMP 2027 semua provinsi</a> · <a href="/id">pusat alat Indonesia</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Pertanyaan yang sering diajukan</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { pphFinalUmkm } from '../../lib/id-pph-final-umkm.js';
+  const $ = (id) => document.getElementById(id);
+  const rp = (n) => 'Rp' + Math.round(n).toLocaleString('id-ID');
+  function render() {
+    const tahun = parseInt($('tahun').value, 10) || 2027;
+    const r = pphFinalUmkm({
+      bentuk: $('bentuk').value,
+      tahunTerdaftar: tahun,
+      terdaftarSetelah22042026: tahun === 2026 && $('kapan2026').value === 'sesudah',
+      omzetSetahun: parseFloat($('omzet').value) || 0,
+      pekerjaanBebas: $('bebas').value === 'ya',
+      tahunPajak: 2027,
+    });
+    if (r.bisaTahunIni) {
+      $('r-status').textContent = 'Masih bisa 0,5% di 2027';
+      $('r-sub').textContent = r.lewatBatasOmzet
+        ? 'Omzet melewati Rp4,8 miliar: mulai tahun pajak berikutnya tarif umum dan tidak dapat kembali ke 0,5% (Pasal 57 ayat (4)). Siapkan pembukuan.'
+        : 'Setor 0,5% dari omzet tiap bulan, paling lambat tanggal 15 bulan berikutnya.';
+      $('r-pajak').textContent = rp(r.pajakSetahun);
+      $('r-bulan').textContent = rp(r.rataRataSebulan);
+    } else {
+      $('r-status').textContent = 'Tidak bisa 0,5% di 2027';
+      $('r-sub').textContent = 'Berlaku tarif umum: badan 22% dari laba (Pasal 17), kemungkinan pengurangan Pasal 31E, dan wajib pembukuan.';
+      $('r-pajak').textContent = 'Tarif umum';
+      $('r-bulan').textContent = '—';
+    }
+    $('r-terakhir').textContent = r.tanpaBatas
+      ? 'Tanpa batas waktu'
+      : r.tidakPernahBisa
+        ? 'Tidak dapat masuk (terdaftar 22 Apr 2026+)'
+        : String(r.tahunTerakhir);
+  }
+  ['bentuk', 'tahun', 'kapan2026', 'omzet', 'bebas'].forEach((id) => $(id).addEventListener('input', render));
+  render();
+</script>

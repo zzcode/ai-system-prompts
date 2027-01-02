@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { GEMINI_MODELS } from '../../lib/gemini-pricing.js';
+const url = 'https://www.kodatools.com/tools/gemini-api-cost-calculator';
+const faq = [
+  ["What changed on January 1, 2027?", "The introductory pricing for Gemini 3.8 Flash and Gemini 3.6 Flash ended. Input rose from $0.75 to $1.50 per 1M tokens and output from $3.75 to $7.50 — exactly double. Cached input stayed at $0.15. If your December bill was mostly uncached input and output on either model, expect roughly twice the token cost for the same traffic."],
+  ["How is a request priced?", "Uncached input tokens at the input rate, cached input tokens at the much lower cached rate, and output tokens at the output rate, all per 1M tokens. Thinking tokens are billed as output, so include them in the output figure. Example on 3.8 Flash: 100k input with 80k cached plus 10k output costs $0.03 + $0.012 + $0.075 = $0.117 per request."],
+  ["What is the Batch / Flex discount?", "Batch and Flex processing cost 50% of the Standard rates for the same model. The calculator's tier selector applies that half-price factor to every line. Latency and availability differ from Standard, so it suits offline jobs rather than interactive traffic."],
+  ["Is there still a free tier?", "Yes. The free tier remains free within its rate limits; this calculator prices the paid Standard and Batch/Flex tiers. Grounding with Google Search is billed separately: 5,000 grounded prompts free, then $14 per 1,000 prompts."],
+  ["What is the January 12, 2027 cache-write charge?", "From January 12, 2027, writing to the Gemini 4 context cache is charged at 1.25x the input rate, on top of the discounted cached-read rate. Whether Gemini Helium is covered is not stated on the official pricing page as checked on January 2, 2027 — verify on the pricing page before budgeting cache-heavy Helium workloads."],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Gemini API Cost Calculator', url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Developer tools', item: 'https://www.kodatools.com/tools/excel-to-json' }, { '@type': 'ListItem', position: 2, name: 'Gemini API Cost Calculator', item: url }] },
+];
+const money = (n) => '$' + n.toFixed(n < 0.1 ? 3 : 2);
+---
+<BaseLayout lang="en-US" title="Gemini API Cost Calculator — 2027 Prices per 1M Tokens" description="Estimate Gemini API cost per request and per month at January 2027 prices, including the 3.8/3.6 Flash doubling, cached input and Batch 50% off." schema={schema} alternates={[{ hreflang: 'en', href: url }, { hreflang: 'x-default', href: url }]}>
+  <section class="container page-head">
+    <nav class="breadcrumb"><a href="/tools/excel-to-json">Developer tools</a><span class="sep">/</span>Gemini API Cost Calculator</nav>
+    <p class="eyebrow">Developer tools · Gemini API pricing</p>
+    <h1>Gemini API Cost Calculator</h1>
+    <p class="subtitle"><strong>Direct answer:</strong> on <strong>January 1, 2027</strong> the introductory prices for <strong>Gemini 3.8 Flash</strong> and <strong>3.6 Flash</strong> ended and doubled to <strong>$1.50 input / $7.50 output</strong> per 1M tokens (cached input unchanged at $0.15). Pick a model below to price a request at current Standard or Batch/Flex rates, with the December 2026 comparison shown for the two doubled models.</p>
+  </section>
+  <section class="container">
+    <div class="calc-shell"><div class="calc-grid">
+      <form id="f">
+        <div class="field"><label for="model">Model</label><select id="model">
+          {GEMINI_MODELS.map((m) => <option value={m.id} selected={m.id === 'gemini-3.8-flash'}>{m.name} — ${m.input.toFixed(2)} in / ${m.output.toFixed(2)} out</option>)}
+        </select><p class="hint" id="model-note"></p></div>
+        <div class="field"><label for="input">Input tokens per request</label><input type="number" id="input" min="0" step="1000" value="100000" inputmode="numeric"></div>
+        <div class="field"><label for="cached">Of which cached input tokens</label><input type="number" id="cached" min="0" step="1000" value="80000" inputmode="numeric"><p class="hint">Served from context cache at the cached rate. Cannot exceed input tokens.</p></div>
+        <div class="field"><label for="output">Output tokens per request</label><input type="number" id="output" min="0" step="500" value="10000" inputmode="numeric"><p class="hint">Include thinking tokens — Google bills them at the output rate.</p></div>
+        <div class="field"><label for="requests">Requests per month</label><input type="number" id="requests" min="0" step="100" value="10000" inputmode="numeric"></div>
+        <div class="field"><label for="tier">Tier</label><select id="tier">
+          <option value="standard" selected>Standard</option>
+          <option value="batch">Batch / Flex (50% of Standard)</option>
+        </select></div>
+      </form>
+      <div class="result-panel" aria-live="polite">
+        <div class="result-main"><div class="result-label">Cost per request</div><div class="result-value" id="r-per-request">—</div><div class="result-sub" id="r-sub"></div></div>
+        <div class="result-rows">
+          <div class="result-row"><span class="rr-label">Cost per month</span><span class="rr-value" id="r-per-month">—</span></div>
+          <div class="result-row"><span class="rr-label">Uncached input</span><span class="rr-value" id="r-uncached">—</span></div>
+          <div class="result-row"><span class="rr-label">Cached input</span><span class="rr-value" id="r-cached">—</span></div>
+          <div class="result-row"><span class="rr-label">Output (incl. thinking)</span><span class="rr-value" id="r-output">—</span></div>
+          <div class="result-row" id="r-dec-row"><span class="rr-label">Same usage at December 2026 prices</span><span class="rr-value" id="r-dec">—</span></div>
+        </div>
+      </div>
+    </div></div>
+    <AdSlot />
+    <div class="content-section">
+      <h2>January 1, 2027: 3.8 Flash and 3.6 Flash doubled</h2>
+      <table class="ref-table"><thead><tr><th>Model</th><th>Until Dec 31, 2026 (in / out)</th><th>From Jan 1, 2027 (in / out)</th><th>Cached input</th></tr></thead><tbody>
+      <tr><td>Gemini 3.8 Flash</td><td>$0.75 / $3.75</td><td><strong>$1.50 / $7.50</strong></td><td>$0.15 (unchanged)</td></tr>
+      <tr><td>Gemini 3.6 Flash</td><td>$0.75 / $3.75</td><td><strong>$1.50 / $7.50</strong></td><td>$0.15 (unchanged)</td></tr>
+      </tbody></table>
+      <p>Worked example at the new 3.8 Flash rates: a request with 100k input tokens, 80k of them cached, and 10k output tokens costs 20k × $1.50/1M + 80k × $0.15/1M + 10k × $7.50/1M = $0.03 + $0.012 + $0.075 = <strong>$0.117 per request</strong>. The same request in December cost $0.015 + $0.012 + $0.0375 = $0.0645, so cache-heavy workloads feel less than the full doubling — the cached rate did not move.</p>
+      <h2>Current prices per 1M tokens (Standard paid tier)</h2>
+      <table class="ref-table"><thead><tr><th>Model</th><th>Input</th><th>Output</th><th>Cached input</th></tr></thead><tbody>
+      {GEMINI_MODELS.map((m) => <tr><td>{m.name}</td><td>{money(m.input)}</td><td>{money(m.output)}</td><td>{money(m.cached)}</td></tr>)}
+      </tbody></table>
+      <p>Gemini 3.1 Pro Preview is tiered by prompt size: prompts up to 200k input tokens pay $2.00 / $12.00 (cached $0.20); prompts over 200k input tokens pay $4.00 / $18.00 (cached $0.40) for the whole request — the calculator switches tier automatically and says so. Gemini 3.1 Flash-Lite audio input is $0.50 per 1M tokens instead of the $0.25 text rate. Batch and Flex processing cost 50% of Standard on every line.</p>
+      <h2>Cache writes, free tier and grounding</h2>
+      <p>From <strong>January 12, 2027</strong>, writing to the Gemini 4 context cache is charged at <strong>1.25× the input rate</strong>, in addition to the discounted cached-read rate above. Whether Gemini Helium is covered by the cache-write charge is not stated on the official pricing page as checked on January 2, 2027, so verify there before budgeting cache-heavy Helium workloads rather than assuming either way. This calculator prices reads only; add your cache-write volume separately.</p>
+      <p>The <strong>free tier is still free</strong> within its rate limits — the figures here are the paid tiers. <strong>Grounding with Google Search</strong> is billed separately from tokens: 5,000 grounded prompts free, then <strong>$14 per 1,000 prompts</strong>. If your app grounds every request, that line can exceed the token cost on Flash-Lite models.</p>
+      <p class="source-note">Prices checked January 2, 2027 against Google's official pricing page, <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener">ai.google.dev/gemini-api/docs/pricing</a>. Estimates for budgeting only — Google can change rates, tiers and free limits; confirm on the official page before committing spend. Not affiliated with Google.</p>
+      <p>Related: <a href="/tools/claude-5-6-request-checker">Claude 5.6 request checker</a> · <a href="/tools/skill-md-validator">SKILL.md validator</a> · <a href="/tools/excel-to-json">Excel to JSON converter</a></p>
+    </div>
+    <div class="content-section">
+      <h2>Frequently asked questions</h2>
+      {faq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p class="faq-answer">{a}</p></details>)}
+    </div>
+    <AdSlot />
+  </section>
+</BaseLayout>
+<script>
+  import { geminiCost } from '../../lib/gemini-pricing.js';
+  const $ = (id) => document.getElementById(id);
+  const usd = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 6 });
+  function render() {
+    const r = geminiCost({
+      modelId: $('model').value,
+      inputTokens: parseFloat($('input').value) || 0,
+      cachedTokens: parseFloat($('cached').value) || 0,
+      outputTokens: parseFloat($('output').value) || 0,
+      requestsPerMonth: parseFloat($('requests').value) || 0,
+      tier: $('tier').value,
+    });
+    $('model-note').textContent = r.model.note || '';
+    $('r-per-request').textContent = usd(r.perRequest);
+    $('r-sub').textContent = r.rates.longContext
+      ? 'Long-context tier applied: input over 200k tokens, so $4.00 / $18.00 rates (cached $0.40).'
+      : `${r.model.name} at $${r.rates.input.toFixed(2)} in / $${r.rates.output.toFixed(2)} out / $${r.rates.cached.toFixed(3)} cached per 1M tokens${r.factor === 0.5 ? ', Batch/Flex half price applied' : ''}.`;
+    $('r-per-month').textContent = usd(r.perMonth);
+    $('r-uncached').textContent = usd(r.uncachedCost);
+    $('r-cached').textContent = usd(r.cachedCost);
+    $('r-output').textContent = usd(r.outputCost);
+    if (r.dec2026PerMonth === null) {
+      $('r-dec-row').style.display = 'none';
+    } else {
+      $('r-dec-row').style.display = '';
+      $('r-dec').textContent = `${usd(r.dec2026PerMonth)}/mo (now +${usd(r.increasePerMonth)}/mo)`;
+    }
+  }
+  ['model', 'input', 'cached', 'output', 'requests', 'tier'].forEach((id) => $(id).addEventListener('input', render));
+  render();
+</script>

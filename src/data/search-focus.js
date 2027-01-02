@@ -17,6 +17,8 @@ export const reviewedPages = {
   '/es/calculadora-itp-vivienda': '2026-12-19',
   '/es/calculadora-itp-coche-segunda-mano': '2027-01-01',
   '/finance/escrow-refund-after-payoff': '2027-01-01',
+  '/tools/gemini-api-cost-calculator': '2027-01-02',
+  '/id/kalkulator-pph-final-umkm': '2027-01-02',
   '/ar/real-estate-transaction-tax-calculator': '2026-12-19',
   '/': '2026-12-31',
   '/ph': '2026-12-31',

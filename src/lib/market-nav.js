@@ -21,6 +21,7 @@ export const MARKET_NAV = {
       { href: '/converters', label: 'Converters' },
       { href: '/everyday', label: 'Everyday' },
       { href: '/guides', label: 'Guides' },
+      { href: '/tools/gemini-api-cost-calculator', label: 'Gemini API Cost' },
     ],
   },
   ph: {
@@ -160,6 +161,7 @@ export const MARKET_NAV = {
       { href: '/id/kalkulator-gaji-bersih', label: 'BPJS & PPh 21' },
       { href: '/id/surat-lamaran-kerja', label: 'Surat Kerja' },
       { href: '/id/ump-2027', label: 'UMP 2027' },
+      { href: '/id/kalkulator-pph-final-umkm', label: 'PPh Final UMKM' },
     ],
   },
 };

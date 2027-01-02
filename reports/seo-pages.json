@@ -4651,6 +4651,18 @@
     "technicalSEO": "pass"
   },
   {
+    "route": "/id/kalkulator-pph-final-umkm",
+    "primaryTopic": "Kalkulator PPh Final UMKM 0,5%",
+    "title": "Kalkulator PPh Final UMKM 0,5% — PP 20/2026 | KodaTools",
+    "description": "Cek apakah usaha Anda masih bisa memakai PPh final UMKM 0,5% di 2027 menurut PP 20/2026, tahun terakhirnya, dan pajak setahun dari omzet Anda.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
     "route": "/id/kalkulator-pph21-ter",
     "primaryTopic": "Kalkulator PPh 21 TER & Tabel TER A, B, C",
     "title": "Kalkulator PPh 21 TER 2027 — Tabel TER Kategori A, B, C",
@@ -5593,6 +5605,18 @@
     "primaryTopic": "Excel to JSON Converter",
     "title": "Excel to JSON Converter: XLSX & CSV, No Upload | KodaTools",
     "description": "Convert XLSX or CSV to JSON in your browser: export one worksheet or all sheets, preview and download. Files stay on your device, no account or upload.",
+    "structuredData": [
+      "WebApplication",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "technicalSEO": "pass"
+  },
+  {
+    "route": "/tools/gemini-api-cost-calculator",
+    "primaryTopic": "Gemini API Cost Calculator",
+    "title": "Gemini API Cost Calculator — 2027 Prices per 1M Tokens",
+    "description": "Estimate Gemini API cost per request and per month at January 2027 prices, including the 3.8/3.6 Flash doubling, cached input and Batch 50% off.",
     "structuredData": [
       "WebApplication",
       "FAQPage",
